@@ -1,0 +1,470 @@
+{
+"introductionToMultipleRegression": {
+"num": "9.1",
+"kind": "Section",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"loansDataMatrix": {
+"num": "9.1",
+"kind": "Figure",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"loansVariables": {
+"num": "9.2",
+"kind": "Figure",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"ind_and_cat_vars_as_predictors": {
+"num": "9.1.1",
+"kind": "Section",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"intRateVsPastBankrModel": {
+"num": "9.3",
+"kind": "Figure",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"intRateVsVerIncomeModel": {
+"num": "9.4",
+"kind": "Figure",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"verIncomeEquationExample": {
+"num": "9.2",
+"kind": "Example",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"includingAndAssessingManyVariablesInAModel": {
+"num": "9.1.2",
+"kind": "Section",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"loansFullModelOutput": {
+"num": "9.5",
+"kind": "Figure",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"loansFullModelEqWCoef": {
+"num": "9.8",
+"kind": "Example",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"pastBankrCoefDiffExplained": {
+"num": "9.11",
+"kind": "Example",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"computeUnadjR2ForFullLoansModel": {
+"num": "9.13",
+"kind": "Guided Practice",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"baby_weights_smoke": {
+"num": "9.1",
+"kind": "Exercise",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"baby_weights_parity": {
+"num": "9.2",
+"kind": "Exercise",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"baby_weights_mlr": {
+"num": "9.3",
+"kind": "Exercise",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"absent_from_school_mlr": {
+"num": "9.4",
+"kind": "Exercise",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"gpa": {
+"num": "9.5",
+"kind": "Exercise",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"cherry_trees": {
+"num": "9.6",
+"kind": "Exercise",
+"sub": null,
+"file": "9-1-introduction-to-multiple-regression.html"
+},
+"model_selection_section": {
+"num": "9.2",
+"kind": "Section",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"modelSelection": {
+"num": "9.2",
+"kind": "Section",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"loansFullModelModelSelectionSection": {
+"num": "9.6",
+"kind": "Figure",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"loansModelAllButIssued": {
+"num": "9.7",
+"kind": "Figure",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"loansBackwardElimEx": {
+"num": "9.17",
+"kind": "Example",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"loansForwardElimEx": {
+"num": "9.18",
+"kind": "Example",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"baby_weights_model_select_backward": {
+"num": "9.7",
+"kind": "Exercise",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"absent_from_school_model_select_backward": {
+"num": "9.8",
+"kind": "Exercise",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"baby_weights_model_select_forward": {
+"num": "9.9",
+"kind": "Exercise",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"absent_from_school_model_select_forward": {
+"num": "9.10",
+"kind": "Exercise",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"movie_lovers_pval_select": {
+"num": "9.11",
+"kind": "Exercise",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"movie_lovers_adjrsq_select": {
+"num": "9.12",
+"kind": "Exercise",
+"sub": null,
+"file": "9-2-model-selection.html"
+},
+"multipleRegressionModelAssumptions": {
+"num": "9.3",
+"kind": "Section",
+"sub": null,
+"file": "9-3-checking-model-conditions-using-graphs.html"
+},
+"diagnostic_plots_subsection": {
+"num": "9.3.1",
+"kind": "Section",
+"sub": null,
+"file": "9-3-checking-model-conditions-using-graphs.html"
+},
+"loansDiagNormalHistogram": {
+"num": "9.8",
+"kind": "Figure",
+"sub": null,
+"file": "9-3-checking-model-conditions-using-graphs.html"
+},
+"loansDiagEvsAbsF": {
+"num": "9.9",
+"kind": "Figure",
+"sub": null,
+"file": "9-3-checking-model-conditions-using-graphs.html"
+},
+"loansDiagEvsVariables": {
+"num": "9.10",
+"kind": "Figure",
+"sub": null,
+"file": "9-3-checking-model-conditions-using-graphs.html"
+},
+"loansDebtToIncomeHist": {
+"num": "9.11",
+"kind": "Figure",
+"sub": null,
+"file": "9-3-checking-model-conditions-using-graphs.html"
+},
+"loansDiagEvsTransformDebtToIncome": {
+"num": "9.12",
+"kind": "Figure",
+"sub": null,
+"file": "9-3-checking-model-conditions-using-graphs.html"
+},
+"baby_weights_conds": {
+"num": "9.13",
+"kind": "Exercise",
+"sub": null,
+"file": "9-3-checking-model-conditions-using-graphs.html"
+},
+"movie_returns_altogether": {
+"num": "9.14",
+"kind": "Exercise",
+"sub": null,
+"file": "9-3-checking-model-conditions-using-graphs.html"
+},
+"mario_kart_case_study": {
+"num": "9.4",
+"kind": "Section",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"marioKartDataMatrix": {
+"num": "9.13",
+"kind": "Figure",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"marioKartVariables": {
+"num": "9.14",
+"kind": "Figure",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"condNewVarForMarioKartOnly": {
+"num": "9.20",
+"kind": "Guided Practice",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"MarioKartFullModelOutput": {
+"num": "9.15",
+"kind": "Figure",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"eqForMultRegrOfTotalPrForAllPredWithCoef": {
+"num": "9.21",
+"kind": "Guided Practice",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"computeMultipleRegressionResidualForMarioKart": {
+"num": "9.23",
+"kind": "Guided Practice",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"colinearityOfCondNewAndStockPhoto": {
+"num": "9.24",
+"kind": "Example",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"backwardEliminationExampleWMarioKartData": {
+"num": "9.25",
+"kind": "Example",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"totPrPredictionUsedStockPhotoTwoWheels": {
+"num": "9.27",
+"kind": "Guided Practice",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"mkDiagResHist": {
+"num": "9.16",
+"kind": "Figure",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"mkDiagnosticEvsAbsF": {
+"num": "9.17",
+"kind": "Figure",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"mkDiagnosticInOrder": {
+"num": "9.18",
+"kind": "Figure",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"mkDiagnosticEvsVariables": {
+"num": "9.19",
+"kind": "Figure",
+"sub": null,
+"file": "9-4-multiple-regression-case-study-mario-kart.html"
+},
+"logisticRegression": {
+"num": "9.5",
+"kind": "Section",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"resumeFirstName": {
+"num": "9.20",
+"kind": "Figure",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"resumeVariables": {
+"num": "9.21",
+"kind": "Figure",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"modelingTheProbabilityOfAnEvent": {
+"num": "9.5.2",
+"kind": "Section",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"logitTransformationFigureHoriz": {
+"num": "9.22",
+"kind": "Figure",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"logisticExampleWithHonors": {
+"num": "9.29",
+"kind": "Example",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"resumeLogisticModelResults": {
+"num": "9.23",
+"kind": "Figure",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"resumeLogisticReducedModel": {
+"num": "9.24",
+"kind": "Figure",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"exampleForResumeAndWhiteQuantified": {
+"num": "9.31",
+"kind": "Example",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"logistic_regr_diagnostics_subsection": {
+"num": "9.5.4",
+"kind": "Section",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"logisticModelPredict": {
+"num": "9.25",
+"kind": "Figure",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"logisticModelBucketDiag": {
+"num": "9.26",
+"kind": "Figure",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"sex_imbalance_leads_to_discrimination": {
+"num": "9.33",
+"kind": "Example",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"possum_classification_model_select": {
+"num": "9.15",
+"kind": "Exercise",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"challenger_disaster_model_select": {
+"num": "9.16",
+"kind": "Exercise",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"possum_classification_predict": {
+"num": "9.17",
+"kind": "Exercise",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"challenger_disaster_predict": {
+"num": "9.18",
+"kind": "Exercise",
+"sub": null,
+"file": "9-5-introduction-to-logistic-regression.html"
+},
+"mult_regr_facts": {
+"num": "9.19",
+"kind": "Exercise",
+"sub": null,
+"file": "9-6-chapter-exercises.html"
+},
+"log_regr_facts": {
+"num": "9.20",
+"kind": "Exercise",
+"sub": null,
+"file": "9-6-chapter-exercises.html"
+},
+"spam_filtering_model_sel": {
+"num": "9.21",
+"kind": "Exercise",
+"sub": null,
+"file": "9-6-chapter-exercises.html"
+},
+"movie_returns_by_genre": {
+"num": "9.22",
+"kind": "Exercise",
+"sub": null,
+"file": "9-6-chapter-exercises.html"
+},
+"spam_filtering_predict": {
+"num": "9.23",
+"kind": "Exercise",
+"sub": null,
+"file": "9-6-chapter-exercises.html"
+},
+"multipleRegressionAndANOVA": {
+"num": "9",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+},
+"multipleAndLogisticRegression": {
+"num": "9",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+},
+"ch_regr_mult_and_log": {
+"num": "9",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+}
+}

@@ -1,0 +1,602 @@
+{
+"numericalData": {
+"num": "2.1",
+"kind": "Section",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"scatterPlots": {
+"num": "2.1.1",
+"kind": "Section",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"loan50_amt_vs_income": {
+"num": "2.1",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"medianHHIncomePoverty": {
+"num": "2.2",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"dotPlot": {
+"num": "2.1.2",
+"kind": "Section",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"loan_int_rate_dot_plot": {
+"num": "2.3",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"loan_int_rate_dot_plot_stacked": {
+"num": "2.4",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"wtdMeanOfIncome": {
+"num": "2.8",
+"kind": "Example",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"histogramsAndShape": {
+"num": "2.1.3",
+"kind": "Section",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"binnedIntRateAmountTable": {
+"num": "2.5",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"loan50IntRateHist": {
+"num": "2.6",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"shapeFirstDiscussed": {
+"num": "2.1.3",
+"kind": "Section",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"singleBiMultiModalPlots": {
+"num": "2.7",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"variability": {
+"num": "2.1.4",
+"kind": "Section",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"varianceIsDefined": {
+"num": "2.1.4",
+"kind": "Section",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"sdRuleForIntRate": {
+"num": "2.8",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"severalDiffDistWithSdOf1": {
+"num": "2.9",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"loan_int_rate_box_plot_layout": {
+"num": "2.10",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"loan_int_rate_robust_ex": {
+"num": "2.11",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"robustOrNotTable": {
+"num": "2.12",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"interestRateWhichIsMoreRobust": {
+"num": "2.17",
+"kind": "Guided Practice",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"transformingDataSubsection": {
+"num": "2.1.7",
+"kind": "Section",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"county_pop_transformed_i": {
+"num": "2.13(a)",
+"kind": "Figure",
+"sub": "a",
+"file": "2-1-examining-numerical-data.html"
+},
+"county_pop_transformed_log": {
+"num": "2.13(b)",
+"kind": "Figure",
+"sub": "b",
+"file": "2-1-examining-numerical-data.html"
+},
+"county_pop_transformed": {
+"num": "2.13",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"county_pop_change_v_pop_transform_i": {
+"num": "2.14(a)",
+"kind": "Figure",
+"sub": "a",
+"file": "2-1-examining-numerical-data.html"
+},
+"county_pop_change_v_pop_transform_log": {
+"num": "2.14(b)",
+"kind": "Figure",
+"sub": "b",
+"file": "2-1-examining-numerical-data.html"
+},
+"county_pop_change_v_pop_transform_main": {
+"num": "2.14",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"map_example_poverty_and_unemployment": {
+"num": "2.21",
+"kind": "Example",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"countyPovertyMap": {
+"num": "2.15(a)",
+"kind": "Figure",
+"sub": "a",
+"file": "2-1-examining-numerical-data.html"
+},
+"countyUnemploymentRateMap": {
+"num": "2.15(b)",
+"kind": "Figure",
+"sub": "b",
+"file": "2-1-examining-numerical-data.html"
+},
+"countyIntensityMaps1": {
+"num": "2.15",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"countyHomeownershipMap": {
+"num": "2.16(a)",
+"kind": "Figure",
+"sub": "a",
+"file": "2-1-examining-numerical-data.html"
+},
+"countyMedIncomeMap": {
+"num": "2.16(b)",
+"kind": "Figure",
+"sub": "b",
+"file": "2-1-examining-numerical-data.html"
+},
+"countyIntensityMaps2": {
+"num": "2.16",
+"kind": "Figure",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"mammal_life_spans": {
+"num": "2.1",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"association_plots": {
+"num": "2.2",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"reproducing_bacteria": {
+"num": "2.3",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"office_productivity": {
+"num": "2.4",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"parameters_stats": {
+"num": "2.5",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"college_sleeping": {
+"num": "2.6",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"days_off_mining": {
+"num": "2.7",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"air_quality_durham": {
+"num": "2.11",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"estimate_mean_median_simple": {
+"num": "2.12",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"hist_vs_box": {
+"num": "2.13",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"dist_shape_fb_friends": {
+"num": "2.14",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"dist_shape_pets_dist_height": {
+"num": "2.15",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"dist_shape_housing_alcohol_salary": {
+"num": "2.16",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"income_coffee_shop": {
+"num": "2.17",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"midrange": {
+"num": "2.18",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"county_commute_times": {
+"num": "2.19",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"county_hispanic_pop": {
+"num": "2.20",
+"kind": "Exercise",
+"sub": null,
+"file": "2-1-examining-numerical-data.html"
+},
+"categoricalData": {
+"num": "2.2",
+"kind": "Section",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_home_app_type_totals": {
+"num": "2.17",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_homeownership_totals": {
+"num": "2.18",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_homeownership_bar_plot": {
+"num": "2.19",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"rowPropAppTypeHomeownership": {
+"num": "2.20",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"colPropAppTypeHomeownership": {
+"num": "2.21",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"weighingRowColumnProportions": {
+"num": "2.25",
+"kind": "Example",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"emailSpamHTMLTableTotals": {
+"num": "2.22",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"bar_plots_subsection": {
+"num": "2.2.3",
+"kind": "Section",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_app_type_home_seg_bar": {
+"num": "2.23(a)",
+"kind": "Figure",
+"sub": "a",
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_app_type_home_sbs_bar": {
+"num": "2.23(b)",
+"kind": "Figure",
+"sub": "b",
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_app_type_home_seg_bar_standardized": {
+"num": "2.23(c)",
+"kind": "Figure",
+"sub": "c",
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_app_type_home_seg_bar_plot": {
+"num": "2.23",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"mosaic_plots_subsection": {
+"num": "2.2.4",
+"kind": "Section",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_home_mosaic": {
+"num": "2.24(a)",
+"kind": "Figure",
+"sub": "a",
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_app_type_home_mosaic": {
+"num": "2.24(b)",
+"kind": "Figure",
+"sub": "b",
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_app_type_home_mosaic_plot": {
+"num": "2.24",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_app_type_home_mosaic_rev": {
+"num": "2.25",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"loan_homeownership_pie_chart": {
+"num": "2.26",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"comparingAcrossGroups": {
+"num": "2.2.6",
+"kind": "Section",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"countyIncomeSplitByPopGainTable": {
+"num": "2.27",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"countyIncomeSplitByPopGain": {
+"num": "2.28",
+"kind": "Figure",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"comparingPriceByTypeExercise": {
+"num": "2.28",
+"kind": "Guided Practice",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"antibiotic_use_children": {
+"num": "2.21",
+"kind": "Exercise",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"immigration": {
+"num": "2.22",
+"kind": "Exercise",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"dream_act_mosaic": {
+"num": "2.23",
+"kind": "Exercise",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"raise_taxes_mosaic": {
+"num": "2.24",
+"kind": "Exercise",
+"sub": null,
+"file": "2-2-considering-categorical-data.html"
+},
+"caseStudyMalariaVaccine": {
+"num": "2.3",
+"kind": "Section",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"classRightLeftSideApple": {
+"num": "2.30",
+"kind": "Example",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"variabilityWithinData": {
+"num": "2.3.1",
+"kind": "Section",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"malaria_vaccine_20_exp_summary": {
+"num": "2.29",
+"kind": "Figure",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"malaria_vaccine_20_what_is_convincing": {
+"num": "2.33",
+"kind": "Example",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"simulatingTheStudy": {
+"num": "2.3.2",
+"kind": "Section",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"malaria_vaccine_20_exp_summary_rand_1": {
+"num": "2.30",
+"kind": "Figure",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"malaria_vaccine_20_exp_summary_rand_1_diff": {
+"num": "2.34",
+"kind": "Guided Practice",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"malaria_rand_dot_plot": {
+"num": "2.31",
+"kind": "Figure",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"randomization_avandia": {
+"num": "2.25",
+"kind": "Exercise",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"randomization_heart_transplants": {
+"num": "2.26",
+"kind": "Exercise",
+"sub": null,
+"file": "2-3-case-study-malaria-vaccine.html"
+},
+"makeup_exam": {
+"num": "2.27",
+"kind": "Exercise",
+"sub": null,
+"file": "2-4-chapter-exercises.html"
+},
+"infant_mortality": {
+"num": "2.28",
+"kind": "Exercise",
+"sub": null,
+"file": "2-4-chapter-exercises.html"
+},
+"dist_shape_TV_watchers": {
+"num": "2.29",
+"kind": "Exercise",
+"sub": null,
+"file": "2-4-chapter-exercises.html"
+},
+"new_stat": {
+"num": "2.30",
+"kind": "Exercise",
+"sub": null,
+"file": "2-4-chapter-exercises.html"
+},
+"oscar_winners": {
+"num": "2.31",
+"kind": "Exercise",
+"sub": null,
+"file": "2-4-chapter-exercises.html"
+},
+"dist_shape_exam_scores": {
+"num": "2.32",
+"kind": "Exercise",
+"sub": null,
+"file": "2-4-chapter-exercises.html"
+},
+"stats_scores_box": {
+"num": "2.33",
+"kind": "Exercise",
+"sub": null,
+"file": "2-4-chapter-exercises.html"
+},
+"marathon_winners": {
+"num": "2.34",
+"kind": "Exercise",
+"sub": null,
+"file": "2-4-chapter-exercises.html"
+},
+"summarizingData": {
+"num": "2",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+},
+"ch_summarizing_data": {
+"num": "2",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+}
+}

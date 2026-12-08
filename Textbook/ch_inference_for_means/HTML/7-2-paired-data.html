@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.2 Paired data</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 7: Inference for numerical data</span></header>
+<nav class="pager"><a href="7-1-one-sample-means-with-the-t-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 7 contents</a><a href="../../index.html">Book contents</a></span><a href="7-3-difference-of-two-means.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">7.2</span> Paired data</h1>
+<p><span class="anchor" id="pairedData"></span></p>
+<p>In an earlier edition of this textbook, we found that Amazon prices were, on average, lower than those of the UCLA Bookstore for UCLA courses in 2010. It’s been several years, and many stores have adapted to the online market, so we wondered, how is the UCLA Bookstore doing today?</p>
+<p>We sampled 201 UCLA courses. Of those, 68 required books could be found on Amazon. A portion of the data set from these courses is shown in Figure <a class="xref" href="#textbooksDF">7.8</a>, where prices are in US dollars.</p>
+<figure id="textbooksDF">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: left;">subject</th>
+<th style="text-align: left;">course_number</th>
+<th style="text-align: center;">bookstore</th>
+<th style="text-align: center;">amazon</th>
+<th style="text-align: center;">price_difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">American Indian Studies</td>
+<td style="text-align: left;">M10</td>
+<td style="text-align: center;">47.97</td>
+<td style="text-align: center;">47.45</td>
+<td style="text-align: center;">0.52</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Anthropology</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: center;">14.26</td>
+<td style="text-align: center;">13.55</td>
+<td style="text-align: center;">0.71</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Arts and Architecture</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: center;">13.50</td>
+<td style="text-align: center;">12.53</td>
+<td style="text-align: center;">0.97</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">68</td>
+<td style="text-align: left;">Jewish Studies</td>
+<td style="text-align: left;">M10</td>
+<td style="text-align: center;">35.96</td>
+<td style="text-align: center;">32.40</td>
+<td style="text-align: center;">3.56</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.8.</span> Four cases of the <code>textbooks</code> data set.</figcaption>
+</figure>
+<h2 id="section-7.2.1"><span class="sec-num">7.2.1</span> Paired observations</h2>
+<p>Each textbook has two corresponding prices in the data set: one for the UCLA Bookstore and one for Amazon. When two sets of observations have this special correspondence, they are said to be <strong>paired</strong>.</p>
+<div class="box onebox">
+<p class="box-title">Paired data</p>
+<p>Two sets of observations are <em>paired</em> if each observation in one set has a special correspondence or connection with exactly one observation in the other data set.</p>
+</div>
+<p>To analyze paired data, it is often useful to look at the difference in outcomes of each pair of observations. In the textbook data, we look at the differences in prices, which is represented as the <code>price_difference</code> variable in the data set. Here the differences are taken as <span class="math display">\[\begin{aligned}
+\text{UCLA Bookstore price} - \text{Amazon price}
+\end{aligned}\]</span> It is important that we always subtract using a consistent order; here Amazon prices are always subtracted from UCLA prices. The first difference shown in Figure <a class="xref" href="#textbooksDF">7.8</a> is computed as <span class="math inline">\(47.97 - 47.45 = 0.52\)</span>. Similarly, the second difference is computed as <span class="math inline">\(14.26 - 13.55 = 0.71\)</span>, and the third is <span class="math inline">\(13.50 - 12.53 = 0.97\)</span>. A histogram of the differences is shown in Figure <a class="xref" href="#diffInTextbookPricesF18">7.9</a>. Using differences between paired observations is a common and useful way to analyze paired data.</p>
+<figure id="diffInTextbookPricesF18">
+<p><img alt='A histogram is shown for "UCLA bookstore Price minus Amazon Price, in US dollars", where values range from -$20 to positive $80. The distribution has a prominent peak at or slightly above $0, with the wide majority of data lying between $20 and positive $20. There are also 4 bins above $20 that have non-zero heights: bin $20 to $30 has a height of 2, bin $30 to $40 has a height of 2, bin $50 to $60 has a height of 1, and bin $70 to $80 has a height of 1.' class="oi-figure" src="figures/diffInTextbookPricesF18.svg" style="width:63%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.9.</span> Histogram of the difference in price for each book sampled.</figcaption>
+</figure>
+<h2 id="section-7.2.2"><span class="sec-num">7.2.2</span> Inference for paired data</h2>
+<p>To analyze a paired data set, we simply analyze the differences. We can use the same <span class="math inline">\(t\)</span>-distribution techniques we applied in Section <a class="xref" href="7-1-one-sample-means-with-the-t-distribution.html#oneSampleMeansWithTDistribution">7.1</a>.</p>
+<figure id="textbooksSummaryStats">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(n_{_{\text{\emph{diff}}}}\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(\bar{x}_{_{\text{\emph{diff}}}}\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(s_{_{\text{\emph{diff}}}}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">68</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">3.58</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">13.42</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.10.</span> Summary statistics for the 68 price differences.</figcaption>
+</figure>
+<div class="box example" data-number="7.17"><p class="box-title">Example 7.17</p><div class="prompt">
+
+<p>Set up a hypothesis test to determine whether, on average, there is a difference between Amazon’s price for a book and the UCLA bookstore’s price. Also, check the conditions for whether we can move forward with the test using the <span class="math inline">\(t\)</span>-distribution.</p>
+</div><div class="solution">
+<p><span class="anchor" id="htSetupTextbookPriceDiff"></span>We are considering two scenarios: there is no difference or there is some difference in average prices.</p>
+<ul>
+<li><p><span class="math inline">\(\mu_{\text{\emph{diff}}} = 0\)</span>. There is no difference in the average textbook price.</p></li>
+<li><p><span class="math inline">\(\mu_{\text{\emph{diff}}} \neq 0\)</span>. There is a difference in average prices.</p></li>
+</ul>
+<p>Next, we check the independence and normality conditions. The observations are based on a simple random sample, so independence is reasonable. While there are some outliers, <span class="math inline">\(n = 68{}\)</span> and none of the outliers are particularly extreme, so the normality of <span class="math inline">\(\bar{x}\)</span> is satisfied. With these conditions satisfied, we can move forward with the <span class="math inline">\(t\)</span>-distribution.</p>
+</div>
+</div>
+<div class="box example" data-number="7.18"><p class="box-title">Example 7.18</p><div class="prompt">
+
+<p>Complete the hypothesis test started in Example <a class="xref" href="#htSetupTextbookPriceDiff">7.17</a>.</p>
+</div><div class="solution">
+<p><span class="anchor" id="SEAndTScoreTextbookPriceDiff"></span> To compute the test compute the standard error associated with <span class="math inline">\(\bar{x}_{\text{\emph{diff}}}\)</span> using the standard deviation of the differences (<span class="math inline">\(s_{_{\text{\emph{diff}}}} = 13.42{}\)</span>) and the number of differences (<span class="math inline">\(n_{_{\text{\emph{diff}}}} = 68{}\)</span>): <span class="math display">\[\begin{aligned}
+  SE_{\bar{x}_{\text{\emph{diff}}}}
+    = \frac{s_{\text{\emph{diff}}}}{\sqrt{n_{\text{\emph{diff}}}}}
+    = \frac{13.42{}}{\sqrt{68{}}} = 1.63{}
+  
+\end{aligned}\]</span> The test statistic is the T-score of <span class="math inline">\(\bar{x}_{\text{\emph{diff}}}\)</span> under the null condition that the actual mean difference is 0: <span class="math display">\[\begin{aligned}
+  T
+    = \frac{\bar{x}_{\text{\emph{diff}}} - 0}
+        {SE_{\bar{x}_{\text{\emph{diff}}}}}
+    = \frac{3.58{} - 0}{1.63{}} = 2.20
+  
+\end{aligned}\]</span> To visualize the p-value, the sampling distribution of <span class="math inline">\(\bar{x}_{\text{\emph{diff}}}\)</span> is drawn as though <span class="math inline">\(H_0\)</span> is true, and the p-value is represented by the two shaded tails:</p>
+<div class="center">
+<p><img alt="A bell-shaped distribution is shown, with a center of mu-sub-0, which has a value of 0. The area under the distribution above x-bar-sub-diff equals 3.58 is shaded, as is the corresponding tail below -3.58." class="oi-figure" src="figures/textbooksF18HTTails.svg" style="width:53%"/></p>
+</div>
+<p>The degrees of freedom is <span class="math inline">\(df = 68{} - 1 = 67{}\)</span>. Using statistical software, we find the one-tail area of 0.0156. Doubling this area gives the p-value: 0.0312.</p>
+<p>Because the p-value is less than 0.05, we reject the null hypothesis. Amazon prices are, on average, lower than the UCLA Bookstore prices for UCLA courses.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="7.19"><p class="box-title">Guided Practice 7.19</p>
+
+<p>Create a 95% confidence interval for the average price difference between books at the UCLA bookstore and books on Amazon.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Conditions have already verified and the standard error computed in Example <a class="xref" href="#htSetupTextbookPriceDiff">7.17</a>. To find the interval, identify <span class="math inline">\(t^{\star}_{67{}}\)</span> using statistical software or the <span class="math inline">\(t\)</span>-table (<span class="math inline">\(t^{\star}_{67{}} = 2.00\)</span>), and plug it, the point estimate, and the standard error into the confidence interval formula: <span class="math display">\[\begin{aligned}
+  \text{point estimate} \ \pm\ z^{\star} \times SE
+      \quad\to\quad
+          3.58{} \ \pm\ 2.00 \times 1.63{}
+      \quad\to\quad (0.32, 6.84)
+  
+\end{aligned}\]</span> We are 95% confident that Amazon is, on average, between $0.32 and $6.84 less expensive than the UCLA Bookstore for UCLA course books.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="7.20"><p class="box-title">Guided Practice 7.20</p>
+
+<p>We have strong evidence that Amazon is, on average, less expensive. How should this conclusion affect UCLA student buying habits? Should UCLA students always buy their books on Amazon?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The average price difference is only mildly useful for this question. Examine the distribution shown in Figure <a class="xref" href="#diffInTextbookPricesF18">7.9</a>. There are certainly a handful of cases where Amazon prices are far below the UCLA Bookstore’s, which suggests it is worth checking Amazon (and probably other online sites) before purchasing. However, in many cases the Amazon price is above what the UCLA Bookstore charges, and most of the time the price isn’t that different. Ultimately, if getting a book immediately from the bookstore is notably more convenient, e.g. to get started on reading or homework, it’s likely a good idea to go with the UCLA Bookstore unless the price difference on a specific book happens to be quite large.</p>
+<p>For reference, this is a very different result from what we (the authors) had seen in a similar data set from 2010. At that time, Amazon prices were almost uniformly lower than those of the UCLA Bookstore’s and by a large margin, making the case to use Amazon over the UCLA Bookstore quite compelling at that time. Now we frequently check multiple websites to find the best price.</p>
+</details>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="air_quality_shortened" data-number="7.15" id="air_quality_shortened">
+
+<p><span class="eoce-num">7.15</span> <strong class="eoce-title">Air quality.</strong> Air quality measurements were collected in a random sample of 25 country capitals in 2013, and then again in the same cities in 2014. We would like to use these data to compare average air quality between the two years. Should we use a paired or non-paired test? Explain your reasoning.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>Paired, data are recorded in the same cities at two different time points. The air quality in a city at one point is not independent of the air quality in the same city at another time point.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="tf_paired" data-number="7.16" id="tf_paired">
+
+<p><span class="eoce-num">7.16</span> <strong class="eoce-title">True / False: paired.</strong> Determine if the following statements are true or false. If false, explain.</p>
+<ol class="parts" type="a">
+<li><p>In a paired analysis we first take the difference of each pair of observations, and then we do inference on these differences.</p></li>
+<li><p>Two data sets of different sizes cannot be analyzed as paired data.</p></li>
+<li><p>Consider two sets of data that are paired with each other. Each observation in one data set has a natural correspondence with exactly one observation from the other data set.</p></li>
+<li><p>Consider two sets of data that are paired with each other. Each observation in one data set is subtracted from the average of the other data set’s observations.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="paired_or_not_1" data-number="7.17" id="paired_or_not_1">
+
+<p><span class="eoce-num">7.17</span> <strong class="eoce-title">Paired or not? Part I.</strong> In each of the following scenarios, determine if the data are paired.</p>
+<ol class="parts" type="a">
+<li><p>Compare pre- (beginning of semester) and post-test (end of semester) scores of students.</p></li>
+<li><p>Assess gender-related salary gap by comparing salaries of randomly sampled men and women.</p></li>
+<li><p>Compare artery thicknesses at the beginning of a study and after 2 years of taking Vitamin E for the same group of patients.</p></li>
+<li><p>Assess effectiveness of a diet regimen by comparing the before and after weights of subjects.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Since it’s the same students at the beginning and the end of the semester, there is a pairing between the datasets, for a given student their beginning and end of semester grades are dependent. (b) Since the subjects were sampled randomly, each observation in the men’s group does not have a special correspondence with exactly one observation in the other (women’s) group. (c) Since it’s the same subjects at the beginning and the end of the study, there is a pairing between the datasets, for a subject student their beginning and end of semester artery thickness are dependent. (d) Since it’s the same subjects at the beginning and the end of the study, there is a pairing between the datasets, for a subject student their beginning and end of semester weights are dependent.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="paired_or_not_2" data-number="7.18" id="paired_or_not_2">
+
+<p><span class="eoce-num">7.18</span> <strong class="eoce-title">Paired or not? Part II.</strong> In each of the following scenarios, determine if the data are paired.</p>
+<ol class="parts" type="a">
+<li><p>We would like to know if Intel’s stock and Southwest Airlines’ stock have similar rates of return. To find out, we take a random sample of 50 days, and record Intel’s and Southwest’s stock on those same days.</p></li>
+<li><p>We randomly sample 50 items from Target stores and note the price for each. Then we visit Walmart and collect the price for each of those same 50 items.</p></li>
+<li><p>A school board would like to determine whether there is a difference in average SAT scores for students at one high school versus another high school in the district. To check, they take a simple random sample of 100 students from each high school.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="global_warming_v2_1" data-number="7.19" id="global_warming_v2_1">
+
+<p><span class="eoce-num">7.19</span> <strong class="eoce-title">Global warming, Part I.</strong> Let’s consider a limited set of climate data, examining temperature differences in 1948 vs 2018. We sampled 197 locations from the National Oceanic and Atmospheric Administration’s (NOAA) historical data, where the data was available for both years of interest. We want to know: were there more days with temperatures exceeding 90°F in 2018 or in 1948? The difference in number of days exceeding 90°F (number of days in 2018 - number of days in 1948) was calculated for each of the 197 locations. The average of these differences was 2.9 days with a standard deviation of 17.2 days. We are interested in determining whether these data provide strong evidence that there were more days in 2018 that exceeded 90°F from NOAA’s weather stations.</p>
+<ol class="parts" type="a">
+<li><p>Is there a relationship between the observations collected in 1948 and 2018? Or are the observations in the two groups independent? Explain.</p></li>
+<li><p>Write hypotheses for this research in symbols and in words.</p></li>
+<li><p>Check the conditions required to complete this test. A histogram of the differences is given to the right.</p></li>
+<li><p>Calculate the test statistic and find the p-value.</p></li>
+<li><p>Use <span class="math inline">\(\alpha = 0.05\)</span> to evaluate the test, and interpret your conclusion in context.</p></li>
+<li><p>What type of error might we have made? Explain in context what the error means.</p></li>
+<li><p>Based on the results of this hypothesis test, would you expect a confidence interval for the average difference between the number of days exceeding 90°F from 1948 and 2018 to include 0? Explain your reasoning.</p></li>
+</ol>
+
+<p><img alt='A histogram is shown for "Differences in Number of Days", which has bins between -70 and 60, where the bin width is 10. There is a prominent peak around zero, where much of the data lies between -40 and positive 40. The non-zero bins beyond this range are -70 to -60 has a bin height of 1, the 40 to 50 bin has a bin height of 2, and the 50 to 60 bin has a bin height of 1.' class="oi-figure" src="figures/global_warming_v2_1_diffs.svg" style="max-width:100%"/></p>
+<p class="source"><span class="source-label">Source:</span> NOAA, <a href="https://www.openintro.org/redirect.php?go=textbook-noaa_1948_2018">www.ncdc.noaa.gov/cdo-web/datasets</a>, April 24, 2019.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) For each observation in one data set, there is exactly one specially corresponding observation in the other data set for the same geographic location. The data are paired. (b) <span class="math inline">\(H_0: \mu_{\text{diff}} = 0\)</span> (There is no difference in average number of days exceeding 90°F in 1948 and 2018 for NOAA stations.) <span class="math inline">\(H_A: \mu_{\text{diff}} \neq 0\)</span> (There is a difference.) (c) Locations were randomly sampled, so independence is reasonable. The sample size is at least 30, so we’re just looking for particularly extreme outliers: none are present (the observation off left in the histogram would be considered a clear outlier, but not a particularly extreme one). Therefore, the conditions are satisfied. (d) <span class="math inline">\(SE = 17.2 / \sqrt{197} = 1.23\)</span>. <span class="math inline">\(T = \frac{2.9 - 0}{1.23} = 2.36\)</span> with degrees of freedom <span class="math inline">\(df = 197 - 1 = 196\)</span>. This leads to a one-tail area of 0.0096 and a p-value of about 0.019. (e) Since the p-value is less than 0.05, we reject <span class="math inline">\(H_0\)</span>. The data provide strong evidence that NOAA stations observed more 90°F days in 2018 than in 1948. (f) Type 1 Error, since we may have incorrectly rejected <span class="math inline">\(H_0\)</span>. This error would mean that NOAA stations did not actually observe a decrease, but the sample we took just so happened to make it appear that this was the case. (g) No, since we rejected <span class="math inline">\(H_0\)</span>, which had a null value of 0.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="hs_beyond_1" data-number="7.20" id="hs_beyond_1">
+
+<p><span class="eoce-num">7.20</span> <strong class="eoce-title">High School and Beyond, Part I.</strong> The National Center of Education Statistics conducted a survey of high school seniors, collecting test data on reading, writing, and several other subjects. Here we examine a simple random sample of 200 students from this survey. Side-by-side box plots of reading and writing scores as well as a histogram of the differences in scores are shown below.</p>
+<div class="center">
+<p><img alt='A side-by-side box plot with dot plots also overlaid for each box plot. There are two categories shown, "read" and "write", for values ranging from about 27 to 77. The box portion of each distribution is nearly identical, ranging from about 45 to 60. The median of "read" is about 49 while the median of "write" is about 53. The whiskers for "read" extend down to about 27 and up to 77, while the whiskers for "write" extend down to about 32 and up to about 67. No points are shown beyond the whiskers for either box plot.' class="oi-figure" src="figures/hs_beyond_read_write_box.svg" style="width:44%"/> <img alt='A histogram is shown for "Difference in scores (read minus write)", which is centered at approximately zero and is roughly bell-shaped with values ranging from -25 to positive 25.' class="oi-figure" src="figures/hs_beyond_diff_hist.svg" style="width:54%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>Is there a clear difference in the average reading and writing scores?</p></li>
+<li><p>Are the reading and writing scores of each student independent of each other?</p></li>
+<li><p>Create hypotheses appropriate for the following research question: is there an evident difference in the average scores of students in the reading and writing exam?</p></li>
+<li><p>Check the conditions required to complete this test.</p></li>
+<li><p>The average observed difference in scores is <span class="math inline">\(\bar{x}_{read-write} = -0.545\)</span>, and the standard deviation of the differences is 8.887 points. Do these data provide convincing evidence of a difference between the average scores on the two exams?</p></li>
+<li><p>What type of error might we have made? Explain what the error means in the context of the application.</p></li>
+<li><p>Based on the results of this hypothesis test, would you expect a confidence interval for the average difference between the reading and writing scores to include 0? Explain your reasoning.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="global_warming_v2_2" data-number="7.21" id="global_warming_v2_2">
+
+<p><span class="eoce-num">7.21</span> <strong class="eoce-title">Global warming, Part II.</strong> We considered the change in the number of days exceeding 90°F from 1948 and 2018 at 197 randomly sampled locations from the NOAA database in Exercise <a class="xref" href="#global_warming_v2_1">7.19</a>. The mean and standard deviation of the reported differences are 2.9 days and 17.2 days.</p>
+<ol class="parts" type="a">
+<li><p>Calculate a 90% confidence interval for the average difference between number of days exceeding 90°F between 1948 and 2018. We’ve already checked the conditions for you.</p></li>
+<li><p>Interpret the interval in context.</p></li>
+<li><p>Does the confidence interval provide convincing evidence that there were more days exceeding 90°F in 2018 than in 1948 at NOAA stations? Explain.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(SE = 1.23\)</span> and <span class="math inline">\(t^{\star} = 1.65\)</span>. <span class="math inline">\(2.9 \pm 1.65 \times 1.23 \to (0.87, 4.93)\)</span>.<br/>
+(b) We are 90% confident that there was an increase of 0.87 to 4.93 in the average number of days that hit 90°F in 2018 relative to 1948 for NOAA stations.<br/>
+(c) Yes, since the interval lies entirely above 0.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="hs_beyond_2" data-number="7.22" id="hs_beyond_2">
+
+<p><span class="eoce-num">7.22</span> <strong class="eoce-title">High school and beyond, Part II.</strong> We considered the differences between the reading and writing scores of a random sample of 200 students who took the High School and Beyond Survey in Exercise <a class="xref" href="#hs_beyond_1">7.20</a>. The mean and standard deviation of the differences are <span class="math inline">\(\bar{x}_{read-write} = -0.545\)</span> and 8.887 points.</p>
+<ol class="parts" type="a">
+<li><p>Calculate a 95% confidence interval for the average difference between the reading and writing scores of all students.</p></li>
+<li><p>Interpret this interval in context.</p></li>
+<li><p>Does the confidence interval provide convincing evidence that there is a real difference in the average scores? Explain.</p></li>
+</ol>
+</div>
+
+</main>
+<nav class="pager"><a href="7-1-one-sample-means-with-the-t-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 7 contents</a><a href="../../index.html">Book contents</a></span><a href="7-3-difference-of-two-means.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

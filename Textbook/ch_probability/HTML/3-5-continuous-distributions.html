@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.5 Continuous distributions</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 3: Probability</span></header>
+<nav class="pager"><a href="3-4-random-variables.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 3 contents</a><a href="../../index.html">Book contents</a></span><a href="3-6-chapter-exercises.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">3.5</span> Continuous distributions</h1>
+<p><span class="anchor" id="contDist"></span></p>
+<p>So far in this chapter we’ve discussed cases where the outcome of a variable is discrete. In this section, we consider a context where the outcome is a continuous numerical variable.</p>
+<div class="box example" data-number="3.71"><p class="box-title">Example 3.71</p><div class="prompt">
+
+<p>Figure <a class="xref" href="#fdicHistograms">3.24</a> shows a few different hollow histograms for the heights of US adults. How does changing the number of bins allow you to make different interpretations of the data?</p>
+</div><div class="solution">
+<p><span class="anchor" id="usHeights"></span>Adding more bins provides greater detail. This sample is extremely large, which is why much smaller bins still work well. Usually we do not use so many bins with smaller sample sizes since small counts per bin mean the bin heights are very volatile.</p>
+</div>
+</div>
+<figure id="fdicHistograms">
+<p><img alt="Four hollow histograms are shown for the US adult heights in centimeters with varying bin widths. The difference in appears will first be discussed, and then the shape of the last, most detailed histogram will be given. The first histogram has about 6 bins with values that appear to be non-zero, so the outline is very boxy. The second histogram has about 12 non-zero bins, and appears a bit more continuous and less boxy than the first histogram. The third histogram has about 25 non-zero bins, and the hollow histogram outline is starting to look somewhat smoother. The last histogram has about 50 bins, and due to the large number of bins, the distribution looks quite smooth, in that no steps from one bin to the next is a substantial jump or drop in height. Next, this last histogram is described: The bin heights are about zero until 147, then they steadily climb up to about 155 before steeply climbing a little until 157 and then steadily climb to a peak at about 165. From here the histogram declines about 10% from its peak at 170, at which point the decline is more gradual until about 183, at which point it descends rapidly until about 187 where it begins to descend more slowly as it approaches 0. At about 200, the bin heights have essentially hit zero and stay there." class="oi-figure" src="figures/fdicHistograms.svg" style="max-width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.24.</span> Four hollow histograms of US adults heights with varying bin widths.</figcaption>
+</figure>
+<div class="box example" data-number="3.72"><p class="box-title">Example 3.72</p><div class="prompt">
+
+<p>What proportion of the sample is between <code>180</code> cm and <code>185</code> cm tall (about 5’11" to 6’1")?</p>
+</div><div class="solution">
+<p><span class="anchor" id="contDistProb"></span> We can add up the heights of the bins in the range <code>180</code> cm and <code>185</code> and divide by the sample size. For instance, this can be done with the two shaded bins shown in Figure <a class="xref" href="#usHeightsHist180185">3.25</a>. The two bins in this region have counts of 195,307 and 156,239 people, resulting in the following estimate of the probability: <span class="math display">\[\begin{aligned}
+\frac{195307 + 156239}{\text{3,000,000}} = 0.1172
+\end{aligned}\]</span> This fraction is the same as the proportion of the histogram’s area that falls in the range <code>180</code> to <code>185</code> cm.</p>
+</div>
+</div>
+<figure id="usHeightsHist180185">
+<p><img alt="A histogram for heights is shown, with the two histogram bins between 180 and 185 centimeters are shaded, representing the individuals with heights between 180 and 185 centimeters." class="oi-figure" src="figures/usHeightsHist180185.svg" style="width:90%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.25.</span> A histogram with bin sizes of 2.5 cm. The shaded region represents individuals with heights between <code>180</code> and <code>185</code> cm.</figcaption>
+</figure>
+<h2 id="section-3.5.1"><span class="sec-num">3.5.1</span> From histograms to continuous distributions</h2>
+<p>Examine the transition from a boxy hollow histogram in the top-left of Figure <a class="xref" href="#fdicHistograms">3.24</a> to the much smoother plot in the lower-right. In this last plot, the bins are so slim that the hollow histogram is starting to resemble a smooth curve. This suggests the population height as a <em>continuous</em> numerical variable might best be explained by a curve that represents the outline of extremely slim bins.</p>
+<p>This smooth curve represents a <strong>probability density function</strong> (also called a <strong>density</strong> or <strong>distribution</strong>), and such a curve is shown in Figure <a class="xref" href="#fdicHeightContDist">3.26</a> overlaid on a histogram of the sample. A density has a special property: the total area under the density’s curve is 1.</p>
+<figure id="fdicHeightContDist">
+<p><img alt='A histogram for heights of US adults is shown with an overlaid continuous line along the heights of the bins. This continuous line is smooth and would represent what a hollow histogram would look like if we had infinite data and the bin width was so small that the boxy outline of the histogram looks continuous. This is called a "continuous probability density".' class="oi-figure" src="figures/fdicHeightContDist.svg" style="width:90%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.26.</span> The continuous probability distribution of heights for US adults.</figcaption>
+</figure>
+<h2 id="section-3.5.2"><span class="sec-num">3.5.2</span> Probabilities from continuous distributions</h2>
+<p>We computed the proportion of individuals with heights <code>180</code> to <code>185</code> cm in Example <a class="xref" href="#contDistProb">3.72</a> as a fraction: <span class="math display">\[\begin{aligned}
+\frac{\text{number of people between \texttt{180} and \texttt{185}}}{\text{total sample size}}
+\end{aligned}\]</span> We found the number of people with heights between <code>180</code> and <code>185</code> cm by determining the fraction of the histogram’s area in this region. Similarly, we can use the area in the shaded region under the curve to find a probability (with the help of a computer): <span class="math display">\[\begin{aligned}
+P(\text{\texttt{height} between \texttt{180} and \texttt{185}})
+    = \text{area between \texttt{180} and \texttt{185}}
+    = 0.1157
+\end{aligned}\]</span> The probability that a randomly selected person is between <code>180</code> and <code>185</code> cm is 0.1157. This is very close to the estimate from Example <a class="xref" href="#contDistProb">3.72</a>: 0.1172.</p>
+<figure id="fdicHeightContDistFilled">
+<p><img alt="A density curve for heights is shown, with the region between 180 and 185 centimeters being shaded." class="oi-figure" src="figures/fdicHeightContDistFilled.svg" style="width:70%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.27.</span> Density for heights in the US adult population with the area between 180 and 185 cm shaded. Compare this plot with Figure <a class="xref" href="#usHeightsHist180185">3.25</a>.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="3.73"><p class="box-title">Guided Practice 3.73</p>
+
+<p>Three US adults are randomly selected. The probability a single adult is between <code>180</code> and <code>185</code> cm is 0.1157.</p>
+<ol>
+<li><p>What is the probability that all three are between <code>180</code> and <code>185</code> cm tall?</p></li>
+<li><p>What is the probability that none are between <code>180</code> and <code>185</code> cm?</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>Brief answers: (a) <span class="math inline">\(0.1157 \times 0.1157 \times 0.1157 = 0.0015\)</span>. (b) <span class="math inline">\((1-0.1157)^3 = 0.692\)</span></p>
+</details>
+</div>
+<div class="box example" data-number="3.74"><p class="box-title">Example 3.74</p><div class="prompt">
+
+<p>What is the probability that a randomly selected person is <strong>exactly</strong> <code>180</code> cm? Assume you can measure perfectly.</p>
+</div><div class="solution">
+<p><span class="anchor" id="probabilityOfExactly180cm"></span> This probability is zero. A person might be close to <code>180</code> cm, but not exactly <code>180</code> cm tall. This also makes sense with the definition of probability as area; there is no area captured between <code>180</code> cm and <code>180</code> cm.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="3.75"><p class="box-title">Guided Practice 3.75</p>
+
+<p>Suppose a person’s height is rounded to the nearest centimeter. Is there a chance that a random person’s <strong>measured</strong> height will be <code>180</code> cm?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>This has positive probability. Anyone between <code>179.5</code> cm and <code>180.5</code> cm will have a <em>measured</em> height of <code>180</code> cm. This is probably a more realistic scenario to encounter in practice versus Example <a class="xref" href="#probabilityOfExactly180cm">3.74</a>.</p>
+</details>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="cat_weights" data-number="3.37" id="cat_weights">
+
+<p><span class="eoce-num">3.37</span> <strong class="eoce-title">Cat weights.</strong> The histogram shown below represents the weights (in kg) of 47 female and 97 male cats.<br/>
+</p>
+<ol class="parts" type="a">
+<li><p>What fraction of these cats weigh less than 2.5 kg?</p></li>
+<li><p>What fraction of these cats weigh between 2.5 and 2.75 kg?</p></li>
+<li><p>What fraction of these cats weigh between 2.75 and 3.5 kg?</p></li>
+</ol>
+<p><span class="math inline">\(\:\)</span></p>
+<div class="center">
+<p><img alt="A histogram of cat body weights in kilograms is shown. The weight range is from 2.0 to 4.0, and each histogram bin has a width of 0.25. The eight bin heights, from left to right, are 29, 32, 21, 26, 12, 15, 5, and 4." class="oi-figure" src="figures/cat_weights.svg" style="width:48%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> Venables, W. N., and B. D. Ripley. 2002. <em>Modern Applied Statistics
+with s</em>. Fourth Edition. New York: Springer. <a href="https://www.openintro.org/redirect.php?go=textbook-modern_applied_stat_with_s">www.stats.ox.ac.uk/pub/MASS4</a></p><details class="solution"><summary>Show solution</summary>
+<p>Approximate answers are OK.<br/>
+(a) <span class="math inline">\((29+32)/144 = 0.42\)</span>. (b) <span class="math inline">\(21/144 = 0.15\)</span>. (c) <span class="math inline">\((26+12+15)/144 = 0.37\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="income_gender" data-number="3.38" id="income_gender">
+
+<p><span class="eoce-num">3.38</span> <strong class="eoce-title">Income and gender.</strong> The relative frequency table below displays the distribution of annual total personal income (in 2009 inflation-adjusted dollars) for a representative sample of 96,420,486 Americans. These data come from the American Community Survey for 2005-2009. This sample is comprised of 59% males and 41% females.<br/>
+</p>
+<ol class="parts" type="a">
+<li><p>Describe the distribution of total personal income.</p></li>
+<li><p>What is the probability that a randomly chosen US resident makes less than $50,000 per year?</p></li>
+<li><p>What is the probability that a randomly chosen US resident makes less than $50,000 per year and is female? Note any assumptions you make.</p></li>
+<li><p>The same data source indicates that 71.8% of females make less than $50,000 per year. Use this value to determine whether or not the assumption you made in part (c) is valid.</p></li>
+</ol>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><em>Income</em></th>
+<th style="text-align: right;"><em>Total</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">$1 to $9,999 or loss</td>
+<td style="text-align: right;">2.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">$10,000 to $14,999</td>
+<td style="text-align: right;">4.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">$15,000 to $24,999</td>
+<td style="text-align: right;">15.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">$25,000 to $34,999</td>
+<td style="text-align: right;">18.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">$35,000 to $49,999</td>
+<td style="text-align: right;">21.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">$50,000 to $64,999</td>
+<td style="text-align: right;">13.9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">$65,000 to $74,999</td>
+<td style="text-align: right;">5.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">$75,000 to $99,999</td>
+<td style="text-align: right;">8.4%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">$100,000 or more</td>
+<td style="text-align: right;">9.7%</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p class="source"><span class="source-label">Source:</span> U.S. Census Bureau, <a href="https://www.openintro.org/redirect.php?go=textbook-acd2005_9">2005-2009 American Community Survey</a></p></div>
+
+</main>
+<nav class="pager"><a href="3-4-random-variables.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 3 contents</a><a href="../../index.html">Book contents</a></span><a href="3-6-chapter-exercises.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

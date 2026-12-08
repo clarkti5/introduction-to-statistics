@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.1 Normal distribution</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 4: Distributions of random variables</span></header>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><a href="4-2-geometric-distribution.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">4.1</span> Normal distribution</h1>
+<p><span class="anchor" id="normalDist"></span></p>
+<p>Among all the distributions we see in practice, one is overwhelmingly the most common. The symmetric, unimodal, bell curve is ubiquitous throughout statistics. Indeed it is so common, that people often know it as the <strong>normal curve</strong> or <strong>normal distribution</strong>,<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a> shown in Figure <a class="xref" href="#simpleNormal">4.1</a>. Variables such as SAT scores and heights of US adult males closely follow the normal distribution.</p>
+<figure id="simpleNormal">
+<p><img alt="A bell-shaped curve that is symmetric about its center is shown. This is the normal distribution. From the left, the curve starts low, grad lifting off the horizontal axis before more steeply rising, before it starts to rise more slowly and flattens at its peak. From the peak, it starts to decrease slowly and then more steeply, before gradually flattening out as it approaches the horizontal axis. This is the bell-shaped normal distribution, an it is the shape of many distributions we will encounter throughout this book. In general, going forward, this bell-shaped distribution shape should be remembered whenever the normal distribution is discussed." class="oi-figure" src="figures/simpleNormal.svg" style="width:50%"/></p>
+
+<figcaption><span class="fig-num">Figure 4.1.</span> A normal curve.</figcaption>
+</figure>
+<div class="box onebox">
+<p class="box-title">Normal distribution facts</p>
+<p>Many variables are nearly normal, but none are exactly normal. Thus the normal distribution, while not perfect for any single problem, is very useful for a variety of problems. We will use it in data exploration and to solve important problems in statistics.</p>
+</div>
+<h2 id="section-4.1.1"><span class="sec-num">4.1.1</span> Normal distribution model</h2>
+<p>The <strong>normal distribution</strong> always describes a symmetric, unimodal, bell-shaped curve. However, these curves can look different depending on the details of the model. Specifically, the normal distribution model can be adjusted using two parameters: mean and standard deviation. As you can probably guess, changing the mean shifts the bell curve to the left or right, while changing the standard deviation stretches or constricts the curve. Figure <a class="xref" href="#twoSampleNormals">4.2</a> shows the normal distribution with mean <span class="math inline">\(0\)</span> and standard deviation <span class="math inline">\(1\)</span> in the left panel and the normal distributions with mean <span class="math inline">\(19\)</span> and standard deviation <span class="math inline">\(4\)</span> in the right panel. Figure <a class="xref" href="#twoSampleNormalsStacked">4.3</a> shows these distributions on the same axis.</p>
+<figure id="twoSampleNormals">
+<p><img alt="Two normal distributions are shown. The first has a center of 0 and a standard deviation of 1, where the two tails of the normal distribution curve are essentially indistinguishable from a height of 0 for values less than -3 or larger than positive 3. The second normal distribution is centered at 19 and has a standard deviation of 4, where the height of the distribution is indistinguishable from 0 when it is more than 3 standard deviations from the mean." class="oi-figure" src="figures/twoSampleNormals.svg" style="width:70%"/></p>
+
+<figcaption><span class="fig-num">Figure 4.2.</span> Both curves represent the normal distribution. However, they differ in their center and spread.</figcaption>
+</figure>
+<figure id="twoSampleNormalsStacked">
+<p><img alt="Two normal distributions are shown on the same plot. The first has a mean of 0 and a standard deviation of 1. The second has a mean of 19 and a standard deviation of 4. One important property visible in the plot is, because distributions are required to have an area of 1, the normal distribution with a standard deviation of 1 appears much narrower and but also much taller than the second distribution that has a standard deviation of 4." class="oi-figure" src="figures/twoSampleNormalsStacked.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 4.3.</span> The normal distributions shown in Figure <a class="xref" href="#twoSampleNormals">4.2</a> but plotted together and on the same scale.</figcaption>
+</figure>
+<p>If a normal distribution has mean <span class="math inline">\(\mu\)</span> and standard deviation <span class="math inline">\(\sigma\)</span>, we may write the distribution as <span class="math inline">\(N(\mu, \sigma)\)</span>. The two distributions in Figure <a class="xref" href="#twoSampleNormalsStacked">4.3</a> may be written as <span class="math display">\[\begin{aligned}
+N(\mu=0,\sigma=1)
+  \quad \text{and} \quad
+  N(\mu=19,\sigma=4)
+\end{aligned}\]</span> Because the mean and standard deviation describe a normal distribution exactly, they are called the distribution’s <strong>parameters</strong>. The normal distribution with mean <span class="math inline">\(\mu = 0\)</span> and standard deviation <span class="math inline">\(\sigma = 1\)</span> is called the <strong>standard normal distribution</strong>.</p>
+<div class="box guided-practice" data-number="4.1"><p class="box-title">Guided Practice 4.1</p>
+
+<p>Write down the short-hand for a normal distribution with<br/>
+(a) mean 5 and standard deviation 3,<br/>
+(b) mean -100 and standard deviation 10, and<br/>
+(c) mean 2 and standard deviation 9.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) <span class="math inline">\(N(\mu=5,\sigma=3)\)</span>. (b) <span class="math inline">\(N(\mu=-100, \sigma=10)\)</span>. (c) <span class="math inline">\(N(\mu=2, \sigma=9)\)</span>.</p>
+</details>
+</div>
+<h2 id="section-4.1.2"><span class="sec-num">4.1.2</span> Standardizing with Z-scores</h2>
+<p>We often want to put data onto a standardized scale, which can make comparisons more reasonable.</p>
+<div class="box example" data-number="4.2"><p class="box-title">Example 4.2</p><div class="prompt">
+
+<p>Table <a class="xref" href="#satACTstats">4.4</a> shows the mean and standard deviation for total scores on the SAT and ACT. The distribution of SAT and ACT scores are both nearly normal. Suppose Ann scored 1300 on her SAT and Tom scored 24 on his ACT. Who performed better?</p>
+</div><div class="solution">
+<p><span class="anchor" id="actSAT"></span>We use the standard deviation as a guide. Ann is 1 standard deviation above average on the SAT: <span class="math inline">\(1100{} + 200{} = 1300{}\)</span>. Tom is 0.5 standard deviations above the mean on the ACT: <span class="math inline">\(21{} + 0.5{} \times 6{} = 24{}\)</span>. In Figure <a class="xref" href="#satActNormals">4.5</a>, we can see that Ann tends to do better with respect to everyone else than Tom did, so her score was better.</p>
+</div>
+</div>
+<figure id="satACTstats">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">SAT</th>
+<th style="text-align: right;">ACT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">1100</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 4.4.</span> Mean and standard deviation for the SAT and ACT.</figcaption>
+</figure>
+<figure id="satActNormals">
+<p><img alt="Ann's and Tom's scores shown against the SAT and ACT distributions, which are each shown as normal distributions. The SAT distribution has a mean of 1100 and a standard deviation of 200, while the ACT distribution has a mean of 21 and standard deviation of 6. Ann's score is 1300 for the SAT, and Tom's score is 24 for the ACT. Based on their positioning in their respective plots, it is evident that Ann has a higher relative value for her SAT distribution than Tom has for his ACT score." class="oi-figure" src="figures/satActNormals.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 4.5.</span> Ann’s and Tom’s scores shown against the SAT and ACT distributions.</figcaption>
+</figure>
+<p>Example <a class="xref" href="#actSAT">4.2</a> used a standardization technique called a Z-score, a method most commonly employed for nearly normal observations but that may be used with any distribution. The <strong>Z-score</strong> of an observation is defined as the number of standard deviations it falls above or below the mean. If the observation is one standard deviation above the mean, its Z-score is 1. If it is 1.5 standard deviations <em>below</em> the mean, then its Z-score is -1.5. If <span class="math inline">\(x\)</span> is an observation from a distribution <span class="math inline">\(N(\mu, \sigma)\)</span>, we define the Z-score mathematically as <span class="math display">\[\begin{aligned}
+Z = \frac{x - \mu}{\sigma}
+\end{aligned}\]</span> Using <span class="math inline">\(\mu_{SAT} = 1100{}\)</span>, <span class="math inline">\(\sigma_{SAT} = 200{}\)</span>, and <span class="math inline">\(x_{_{\text{Ann}}} = 1300{}\)</span>, we find Ann’s Z-score: <span class="math display">\[\begin{aligned}
+Z_{_{\text{Ann}}}
+  = \frac{x_{_{\text{Ann}}} - \mu_{_{\text{SAT}}}}
+      {\sigma_{_{\text{SAT}}}}
+  = \frac{1300{} - 1100{}}{200{}}
+  = 1{}
+\end{aligned}\]</span></p>
+<div class="box onebox">
+<p class="box-title">The Z-score</p>
+<p>The Z-score of an observation is the number of standard deviations it falls above or below the mean. We compute the Z-score for an observation <span class="math inline">\(x\)</span> that follows a distribution with mean <span class="math inline">\(\mu\)</span> and standard deviation <span class="math inline">\(\sigma\)</span> using <span class="math display">\[\begin{aligned}
+  Z = \frac{x - \mu}{\sigma}
+  
+\end{aligned}\]</span></p>
+</div>
+<div class="box guided-practice" data-number="4.3"><p class="box-title">Guided Practice 4.3</p>
+
+<p>Use Tom’s ACT score, 24, along with the ACT mean and standard deviation to find his Z-score.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(Z_{Tom}
+  = \frac{x_{\text{Tom}} - \mu_{\text{ACT}}}
+      {\sigma_{\text{ACT}}}
+  = \frac{24{} - 21{}}{6{}}
+  = 0.5{}\)</span></p>
+</details>
+</div>
+<p>Observations above the mean always have positive Z-scores, while those below the mean always have negative Z-scores. If an observation is equal to the mean, such as an SAT score of 1100, then the Z-score is <span class="math inline">\(0\)</span>.</p>
+<div class="box guided-practice" data-number="4.4"><p class="box-title">Guided Practice 4.4</p>
+
+<p>Let <span class="math inline">\(X\)</span> represent a random variable from <span class="math inline">\(N(\mu=3, \sigma=2)\)</span>, and suppose we observe <span class="math inline">\(x=5.19\)</span>.<br/>
+(a) Find the Z-score of <span class="math inline">\(x\)</span>.<br/>
+(b) Use the Z-score to determine how many standard deviations above or below the mean <span class="math inline">\(x\)</span> falls.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) Its Z-score is given by <span class="math inline">\(Z
+      = \frac{x-\mu}{\sigma}
+      = \frac{5.19 - 3}{2}
+      = 2.19/2
+      = 1.095\)</span>. (b) The observation <span class="math inline">\(x\)</span> is 1.095 standard deviations <em>above</em> the mean. We know it must be above the mean since <span class="math inline">\(Z\)</span> is positive.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="4.5" id="headLZScore"><p class="box-title">Guided Practice 4.5</p>
+
+<p> Head lengths of brushtail possums follow a normal distribution with mean 92.6 mm and standard deviation 3.6 mm. Compute the Z-scores for possums with head lengths of 95.4 mm and 85.8 mm.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>For <span class="math inline">\(x_1=95.4\)</span> mm: <span class="math inline">\(Z_1
+      = \frac{x_1 - \mu}{\sigma}
+      = \frac{95.4 - 92.6}{3.6}
+      = 0.78\)</span>. For <span class="math inline">\(x_2=85.8\)</span> mm: <span class="math inline">\(Z_2 = \frac{85.8 - 92.6}{3.6} = -1.89\)</span>.</p>
+</details>
+</div>
+<p>We can use Z-scores to roughly identify which observations are more unusual than others. An observation <span class="math inline">\(x_1\)</span> is said to be more unusual than another observation <span class="math inline">\(x_2\)</span> if the absolute value of its Z-score is larger than the absolute value of the other observation’s Z-score: <span class="math inline">\(|Z_1| &gt; |Z_2|\)</span>. This technique is especially insightful when a distribution is symmetric.</p>
+<div class="box guided-practice" data-number="4.6"><p class="box-title">Guided Practice 4.6</p>
+
+<p>Which of the observations in Guided Practice <a class="xref" href="#headLZScore">4.5</a> is more unusual?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Because the <em>absolute value</em> of Z-score for the second observation is larger than that of the first, the second observation has a more unusual head length.</p>
+</details>
+</div>
+<h2 id="section-4.1.3"><span class="sec-num">4.1.3</span> Finding tail areas</h2>
+<p>It’s very useful in statistics to be able to identify tail areas of distributions. For instance, what fraction of people have an SAT score below Ann’s score of 1300? This is the same as the <strong>percentile</strong> Ann is at, which is the percentage of cases that have lower scores than Ann. We can visualize such a tail area like the curve and shading shown in Figure <a class="xref" href="#satBelow1300">4.6</a>.</p>
+<figure id="satBelow1300">
+<p><img alt="A normal distribution is shown with a mean of 1100 and a standard deviation of 200. The distribution is shaded to the left of the value 1300, meaning the area bound by the horizontal axis, the bell-shaped curve (up to the horizontal value of 1300) and a vertical line at 1300 is shaded." class="oi-figure" src="figures/satBelow1300.svg" style="width:45%"/></p>
+
+<figcaption><span class="fig-num">Figure 4.6.</span> The area to the left of <span class="math inline">\(Z\)</span> represents the fraction of people who scored lower than Ann.</figcaption>
+</figure>
+<p>There are many techniques for doing this, and we’ll discuss three of the options.</p>
+<ol>
+<li><p>The most common approach in practice is to use statistical software. For example, in the program <strong>R</strong>, we could find the area shown in Figure <a class="xref" href="#satBelow1300">4.6</a> using the following command, which takes in the Z-score and returns the lower tail area:<br/>
+<code>&gt; pnorm(1)</code><br/>
+<code>[1] 0.8413447</code><br/>
+According to this calculation, the region shaded that is below 1300 represents the proportion 0.841 (84.1%) of SAT test takers who had Z-scores below <span class="math inline">\(Z = 1\)</span>. More generally, we can also specify the cutoff explicitly if we also note the mean and standard deviation:<br/>
+<code>&gt; pnorm(1300, mean = 1100, sd = 200)</code><br/>
+<code>[1] 0.8413447</code></p>
+<p>There are many other software options, such as Python or SAS; even spreadsheet programs such as Excel and Google Sheets support these calculations.</p></li>
+<li><p>A common strategy in classrooms is to use a graphing calculator, such as a TI or Casio calculator. These calculators require a series of button presses that are less concisely described. You can find instructions on using these calculators for finding tail areas of a normal distribution in the OpenIntro video library:</p>
+<div class="center">
+<p><a href="https://www.openintro.org/redirect.php?go=textbook-openintro_videos">www.openintro.org/videos</a></p>
+</div></li>
+<li><p>The last option for finding tail areas is to use what’s called a <strong>probability table</strong>; these are occasionally used in classrooms but rarely in practice. Appendix C.1 contains such a table and a guide for how to use it.</p></li>
+</ol>
+<p>We will solve normal distribution problems in this section by always first finding the Z-score. The reason is that we will encounter close parallels called test statistics beginning in Chapter <a class="xref" href="../../ch_foundations_for_inf/HTML/index.html">5</a>; these are, in many instances, an equivalent of a Z-score.</p>
+<h2 id="section-4.1.4"><span class="anchor" id="normal_probability_examples"></span><span class="sec-num">4.1.4</span> Normal probability examples</h2>
+
+<p>Cumulative SAT scores are approximated well by a normal model, <span class="math inline">\(N(\mu = 1100{}, \sigma = 200{})\)</span>.</p>
+<div class="box example" data-number="4.7"><p class="box-title">Example 4.7</p><div class="prompt">
+
+<p>Shannon is a randomly selected SAT taker, and nothing is known about Shannon’s SAT aptitude. What is the probability Shannon scores at least 1190 on her SATs?</p>
+</div><div class="solution">
+<p><span class="anchor" id="satAbove1190Exam"></span>First, always draw and label a picture of the normal distribution. (Drawings need not be exact to be useful.) We are interested in the chance she scores above 1190, so we shade this upper tail:</p>
+<div class="center">
+<p><img alt="A normal distribution with a mean of 1100 and standard deviation of 200 has the area below the distribution shaded for horizontal values larger than 1300." class="oi-figure" src="figures/satAbove1190.svg" style="width:40%"/></p>
+</div>
+<p>The picture shows the mean and the values at 2 standard deviations above and below the mean. The simplest way to find the shaded area under the curve makes use of the Z-score of the cutoff value. With <span class="math inline">\(\mu = 1100{}\)</span>, <span class="math inline">\(\sigma = 200{}\)</span>, and the cutoff value <span class="math inline">\(x = 1190{}\)</span>, the Z-score is computed as <span class="math display">\[\begin{aligned}
+  Z = \frac{x - \mu}{\sigma}
+    = \frac{1190{} - 1100{}}{200{}}
+    = \frac{90}{200{}}
+    = 0.45{}
+  
+\end{aligned}\]</span> Using statistical software (or another preferred method), we can find the area left of <span class="math inline">\(Z = 0.45{}\)</span> as 0.6736. To find the area <em>above</em> <span class="math inline">\(Z = 0.45{}\)</span>, we compute one minus the area of the lower tail:</p>
+<div class="center">
+<p><img alt='A full shaded normal distribution is shown, then a "minus" sign, then a normal distribution with most of its region shaded up to a little above the mean, then an equals sign, and then a normal distribution with an area in the upper tail shaded. Above those images is the text "1.0000 minus 0.6736 equals 0.3264". This visualization is intended to show how we can think of finding an upper tail of the normal distribution as taking the entire area below the distribution (which has a value of 1) and subtracting a portion of the area to the left to get an area to the right.' class="oi-figure" src="figures/subtractingArea.svg" style="width:40%"/></p>
+</div>
+<p>The probability Shannon scores at least 1190 on the SAT is 0.3264.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Always draw a picture first, and find the Z-score second</p>
+<p>For any normal probability situation, <em>always always always</em> draw and label the normal curve and shade the area of interest first. The picture will provide an estimate of the probability. After drawing a figure to represent the situation, identify the Z-score for the value of interest.</p>
+</div>
+<div class="box guided-practice" data-number="4.8"><p class="box-title">Guided Practice 4.8</p>
+
+<p>If the probability of Shannon scoring at least 1190 is 0.3264, then what is the probability she scores less than 1190? Draw the normal curve representing this exercise, shading the lower region instead of the upper one.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We found this probability in Example <a class="xref" href="#satAbove1190Exam">4.7</a>: 0.6736.<br/>
+<img alt="A normal distribution with mean 1100 and standard deviation 200 is shaded from the left up to a vertical line a little above the distribution mean." class="oi-figure" src="figures/subtracted.svg" style="width:35%"/></p>
+</details>
+</div>
+<div class="box example" data-number="4.9"><p class="box-title">Example 4.9</p><div class="prompt">
+
+<p>Edward earned a 1030 on his SAT. What is his percentile?</p>
+</div><div class="solution">
+<p><span class="anchor" id="edwardSatBelow1030"></span>First, a picture is needed. Edward’s percentile is the proportion of people who do not get as high as a 1030. These are the scores to the left of 1030.</p>
+<div class="center">
+<p><img alt='A normal distribution with mean 1100 and standard deviation 200 is shaded from the left up to a vertical line a little below the distribution mean. This area is labeled as "40% (0.40)".' class="oi-figure" src="figures/satBelow1030.svg" style="width:30%"/></p>
+</div>
+<p>Identifying the mean <span class="math inline">\(\mu=1100{}\)</span>, the standard deviation <span class="math inline">\(\sigma=200{}\)</span>, and the cutoff for the tail area <span class="math inline">\(x=1030{}\)</span> makes it easy to compute the Z-score: <span class="math display">\[\begin{aligned}
+Z
+  = \frac{x - \mu}{\sigma}
+  = \frac{1030{} - 1100{}}{200{}}
+  = -0.35{}
+\end{aligned}\]</span> Using statistical software, we get a tail area of 0.3632. Edward is at the <span class="math inline">\(36^{th}\)</span> percentile.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="4.10"><p class="box-title">Guided Practice 4.10</p>
+
+<p>Use the results of Example <a class="xref" href="#edwardSatBelow1030">4.9</a> to compute the proportion of SAT takers who did better than Edward. Also draw a new picture.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>If Edward did better than 36% of SAT takers, then about 64% must have done better than him.<br/>
+<img alt="" class="oi-figure" src="figures/satAbove1030.svg" style="width:25%"/></p>
+</details>
+</div>
+<div class="box onebox">
+<p class="box-title">Finding areas to the right</p>
+<p>Many software programs return the area to the left when given a Z-score. If you would like the area to the right, first find the area to the left and then subtract this amount from one.</p>
+</div>
+<div class="box guided-practice" data-number="4.11"><p class="box-title">Guided Practice 4.11</p>
+
+<p>Stuart earned an SAT score of 1500. Draw a picture for each part.<br/>
+(a) What is his percentile?<br/>
+(b) What percent of SAT takers did better than Stuart?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We leave the drawings to you. (a) <span class="math inline">\(Z = \frac{1500{} - 1100{}}{200{}}
+         = 2{}
+         \to 0.9772\)</span>. (b) <span class="math inline">\(1 - 0.9772 = 0.0228\)</span>.</p>
+</details>
+</div>
+<p>Based on a sample of 100 men, the heights of male adults in the US is nearly normal with mean 70.0” and standard deviation 3.3”.</p>
+<div class="box guided-practice" data-number="4.12"><p class="box-title">Guided Practice 4.12</p>
+
+<p>Mike is 5’7” and Jose is 6’4”, and they both live in the US.<br/>
+(a) What is Mike’s height percentile?<br/>
+(b) What is Jose’s height percentile?<br/>
+Also draw one picture for each part.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>First put the heights into inches: 67 and 76 inches. Figures are shown below.<br/>
+(a) <span class="math inline">\(Z_{\text{Mike}} = \frac{67 - 70}{3.3} = -0.91\ \to\ 0.1814\)</span>. (b) <span class="math inline">\(Z_{\text{Jose}} = \frac{76 - 70}{3.3} = 1.82\ \to\ 0.9656\)</span>.<br/>
+<img alt='Two plots are shown. The first plot is labeled "Mike" and shows a normal distribution with a mean of 70 and the left tail below 67 is shaded. The second plot is labeled "Jose" and shows a normal distribution with a mean of 70 and a large portion of the normal distribution up to the value 76 shaded.' class="oi-figure" src="figures/mikeAndJosePercentiles.svg" style="width:45%"/></p>
+</details>
+</div>
+<p>The last several problems have focused on finding the percentile (lower tail) or the upper tail for a particular observation. What if you would like to know the observation corresponding to a particular percentile?</p>
+<div class="box example" data-number="4.13"><p class="box-title">Example 4.13</p><div class="prompt">
+
+<p>Erik’s height is at the <span class="math inline">\(40^{th}\)</span> percentile. How tall is he?</p>
+</div><div class="solution">
+<p><span class="anchor" id="normalExam40Perc"></span> As always, first draw the picture.</p>
+<div class="center">
+<p><img alt="" class="oi-figure" src="figures/height40Perc.svg" style="width:30%"/></p>
+</div>
+<p>In this case, the lower tail probability is known (0.40), which can be shaded on the diagram. We want to find the observation that corresponds to this value. As a first step in this direction, we determine the Z-score associated with the <span class="math inline">\(40^{th}\)</span> percentile. Using software, we can obtain the corresponding Z-score of about -0.25.</p>
+<p>Knowing <span class="math inline">\(Z_{Erik} = -0.25\)</span> and the population parameters <span class="math inline">\(\mu = 70\)</span> and <span class="math inline">\(\sigma = 3.3\)</span> inches, the Z-score formula can be set up to determine Erik’s unknown height, labeled <span class="math inline">\(x_{_{\text{Erik}}}\)</span>: <span class="math display">\[\begin{aligned}
+  -0.25
+    = Z_{_{\text{Erik}}}
+    = \frac{x_{_{\text{Erik}}} - \mu}{\sigma}
+    = \frac{x_{_{\text{Erik}}} - 70}{3.3}
+  
+\end{aligned}\]</span> Solving for <span class="math inline">\(x_{_{\text{Erik}}}\)</span> yields a height of 69.18 inches. That is, Erik is about 5’9”.</p>
+</div>
+</div>
+<div class="box example" data-number="4.14"><p class="box-title">Example 4.14</p><div class="prompt">
+
+<p>What is the adult male height at the <span class="math inline">\(82^{nd}\)</span> percentile?</p>
+</div><div class="solution">
+<p>Again, we draw the figure first.</p>
+<div class="center">
+<p><img alt='A normal distribution with mean 70 and standard deviation 3.3 is shaded from the left up to a vertical line a bit above the distribution mean. The shaded area to the left of the vertical line is labeled as "82% (0.82)" and the upper, unshaded tail is labeled "18% (0.18)".' class="oi-figure" src="figures/height82Perc.svg" style="width:28%"/></p>
+</div>
+<p>Next, we want to find the Z-score at the <span class="math inline">\(82^{nd}\)</span> percentile, which will be a positive value and can be found using software as <span class="math inline">\(Z = 0.92\)</span>. Finally, the height <span class="math inline">\(x\)</span> is found using the Z-score formula with the known mean <span class="math inline">\(\mu\)</span>, standard deviation <span class="math inline">\(\sigma\)</span>, and Z-score <span class="math inline">\(Z = 0.92\)</span>: <span class="math display">\[\begin{aligned}
+  0.92 = Z = \frac{x-\mu}{\sigma} = \frac{x - 70}{3.3}
+  
+\end{aligned}\]</span> This yields 73.04 inches or about 6’1” as the height at the <span class="math inline">\(82^{nd}\)</span> percentile.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="4.15"><p class="box-title">Guided Practice 4.15</p>
+
+<p>The SAT scores follow <span class="math inline">\(N(1100{}, 200{})\)</span>.<br/>
+(a) What is the <span class="math inline">\(95^{th}\)</span> percentile for SAT scores?<br/>
+(b) What is the <span class="math inline">\(97.5^{th}\)</span> percentile for SAT scores?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Short answers: (a) <span class="math inline">\(Z_{95} = 1.6449 \to 1429\)</span> SAT score. (b) <span class="math inline">\(Z_{97.5} = 1.96 \to 1492\)</span> SAT score.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="4.16" id="more74Less69"><p class="box-title">Guided Practice 4.16</p>
+
+<p> Adult male heights follow <span class="math inline">\(N(70.0\)</span>”<span class="math inline">\(, 3.3\)</span>”<span class="math inline">\()\)</span>.<br/>
+(a) What is the probability that a randomly selected male adult is at least 6’2” (74 inches)?<br/>
+(b) What is the probability that a male adult is shorter than 5’9” (69 inches)?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Short answers: (a) <span class="math inline">\(Z = 1.21 \to 0.8869\)</span>, then subtract this value from 1 to get 0.1131. (b) <span class="math inline">\(Z = -0.30 \to 0.3821\)</span>.</p>
+</details>
+</div>
+<div class="box example" data-number="4.17"><p class="box-title">Example 4.17</p><div class="prompt">
+
+<p>What is the probability that a random adult male is between 5’9” and 6’2”?</p>
+</div><div class="solution">
+<p>These heights correspond to 69 inches and 74 inches. First, draw the figure. The area of interest is no longer an upper or lower tail.</p>
+<div class="center">
+<p><img alt="A normal distribution is shown with mean 70 and standard deviation 3.3. An area from just below the mean (69) up to a value further into the right tail (74) is shaded." class="oi-figure" src="figures/between59And62.svg" style="width:35%"/></p>
+</div>
+<p>The total area under the curve is 1. If we find the area of the two tails that are not shaded (from Guided Practice <a class="xref" href="#more74Less69">4.16</a>, these areas are <span class="math inline">\(0.3821\)</span> and <span class="math inline">\(0.1131\)</span>), then we can find the middle area:</p>
+<div class="center">
+<p><img alt="A plot is shown where we take the full distribution (1.0000), subtract off a lower tail (0.3821) and a small upper tail (0.1131), leaving a normal distribution with just a segment shaded, from just below the mean to a modest amount above the mean, and this last shaded area is labeled 0.5048." class="oi-figure" src="figures/subtracting2Areas.svg" style="width:55%"/></p>
+</div>
+<p>That is, the probability of being between 5’9” and 6’2” is 0.5048.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="4.18"><p class="box-title">Guided Practice 4.18</p>
+
+<p>SAT scores follow <span class="math inline">\(N(1100{}, 200{})\)</span>. What percent of SAT takers get between 1100 and 1400?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>This is an abbreviated solution. (Be sure to draw a figure!) First find the percent who get below 1100 and the percent that get above 1400: <span class="math inline">\(Z_{1100{}} = 0.00 \to 0.5000\)</span> (area below), <span class="math inline">\(Z_{1400} = 1.5 \to 0.0668\)</span> (area above). Final answer: <span class="math inline">\(1.0000 - 0.5000 - 0.0668 = 0.4332\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="4.19"><p class="box-title">Guided Practice 4.19</p>
+
+<p>Adult male heights follow <span class="math inline">\(N(70.0\)</span>”<span class="math inline">\(, 3.3\)</span>”<span class="math inline">\()\)</span>. What percent of adult males are between 5’5” and 5’7”?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>5’5” is 65 inches (<span class="math inline">\(Z = -1.52\)</span>). 5’7” is 67 inches (<span class="math inline">\(Z = -0.91\)</span>). Numerical solution: <span class="math inline">\(1.000 - 0.0643 - 0.8186 = 0.1171\)</span>, i.e. 11.71%.</p>
+</details>
+</div>
+<h2 id="section-4.1.5"><span class="sec-num">4.1.5</span> 68-95-99.7 rule</h2>
+<p>Here, we present a useful rule of thumb for the probability of falling within 1, 2, and 3 standard deviations of the mean in the normal distribution. This will be useful in a wide range of practical settings, especially when trying to make a quick estimate without a calculator or Z-table.</p>
+<figure id="6895997">
+<p><img alt="A normal distribution is shown. The central region, from one standard deviation below the mean to one standard deviation above the mean, is shaded blue and is labeled with a value of 68%. The region further out to two standard deviations below the mean to two standard deviations above the mean is shaded green (besides the portion shaded blue) and is labeled with a value of 95%. The region further out to three standard deviations below the mean to three standard deviations above the mean is shaded yellow (besides the portions shaded green or blue) and is labeled with a value of 99.7%. Those percentages -- 68%, 95%, and 99.7% -- represent the portions of the area below a normal distribution within 1, 2, and 3 standard deviations of the mean." class="oi-figure" src="figures/6895997.svg" style="width:63%"/></p>
+
+<figcaption><span class="fig-num">Figure 4.7.</span> Probabilities for falling within 1, 2, and 3 standard deviations of the mean in a normal distribution.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="4.20"><p class="box-title">Guided Practice 4.20</p>
+
+<p>Use software, a calculator, or a probability table to confirm that about 68%, 95%, and 99.7% of observations fall within 1, 2, and 3, standard deviations of the mean in the normal distribution, respectively. For instance, first find the area that falls between <span class="math inline">\(Z=-1\)</span> and <span class="math inline">\(Z=1\)</span>, which should have an area of about 0.68. Similarly there should be an area of about 0.95 between <span class="math inline">\(Z=-2\)</span> and <span class="math inline">\(Z=2\)</span>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>First draw the pictures. Using software, we get 0.6827 within 1 standard deviation, 0.9545 within 2 standard deviations, and 0.9973 within 3 standard deviations.</p>
+</details>
+</div>
+<p>It is possible for a normal random variable to fall 4, 5, or even more standard deviations from the mean. However, these occurrences are very rare if the data are nearly normal. The probability of being further than 4 standard deviations from the mean is about 1-in-15,000. For 5 and 6 standard deviations, it is about 1-in-2 million and 1-in-500 million, respectively.</p>
+<div class="box guided-practice" data-number="4.21"><p class="box-title">Guided Practice 4.21</p>
+
+<p>SAT scores closely follow the normal model with mean <span class="math inline">\(\mu = 1100{}\)</span> and standard deviation <span class="math inline">\(\sigma = 200{}\)</span>.<br/>
+(a) About what percent of test takers score 700 to 1500?<br/>
+(b) What percent score between 1100 and 1500?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) 700 and 1500 represent two standard deviations below and above the mean, which means about 95% of test takers will score between 700 and 1500. (b) We found that 700 to 1500 represents about 95% of test takers. These test takers would be evenly split by the center of the distribution, 1100, so <span class="math inline">\(\frac{95\%}{2} = 47.5\%\)</span> of all test takers score between 1100 and 1500.</p>
+</details>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="area_under_curve_1" data-number="4.1" id="area_under_curve_1">
+
+<p><span class="eoce-num">4.1</span> <strong class="eoce-title">Area under the curve, Part I.</strong> What percent of a standard normal distribution <span class="math inline">\(N(\mu=0, \sigma=1)\)</span> is found in each region? Be sure to draw a graph.</p>
+<ol class="parts" type="a">
+<li><p><span class="math inline">\(Z &lt; -1.35\)</span></p></li>
+<li><p><span class="math inline">\(Z &gt; 1.48\)</span></p></li>
+<li><p><span class="math inline">\(-0.4 &lt; Z &lt; 1.5\)</span></p></li>
+<li><p><span class="math inline">\(|Z| &gt; 2\)</span></p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) 8.85%. (b) 6.94%. (c) 58.86%. (d) 4.56%.<br/>
+<img alt="A normal distribution centered at 0 where a smaller left tail of the distribution has been shaded at and below a location labeled -1.35." class="oi-figure" src="figures/zltNeg.svg" style="width:23%"/> <img alt="A normal distribution centered at 0 where a smaller right tail of the distribution has been shaded at and above a location labeled 1.48." class="oi-figure" src="figures/zgtPos.svg" style="width:23%"/> <img alt="A normal distribution centered at 0 where a central region has been shaded. The region that remains unshaded is a large left tail up to just below the mean and a small right tail also remains unshaded." class="oi-figure" src="figures/zBet.svg" style="width:23%"/> <img alt="A normal distribution centered at zero where the two tails below a value of -2 and above a value of 2 have been shaded." class="oi-figure" src="figures/zgtAbs.svg" style="width:23%"/></p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="area_under_curve_2" data-number="4.2" id="area_under_curve_2">
+
+<p><span class="eoce-num">4.2</span> <strong class="eoce-title">Area under the curve, Part II.</strong> What percent of a standard normal distribution <span class="math inline">\(N(\mu=0, \sigma=1)\)</span> is found in each region? Be sure to draw a graph.</p>
+<ol class="parts" type="a">
+<li><p><span class="math inline">\(Z &gt; -1.13\)</span></p></li>
+<li><p><span class="math inline">\(Z &lt; 0.18\)</span></p></li>
+<li><p><span class="math inline">\(Z &gt; 8\)</span></p></li>
+<li><p><span class="math inline">\(|Z| &lt; 0.5\)</span></p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="GRE_intro" data-number="4.3" id="GRE_intro">
+
+<p><span class="eoce-num">4.3</span> <strong class="eoce-title">GRE scores, Part I.</strong> Sophia who took the Graduate Record Examination (GRE) scored 160 on the Verbal Reasoning section and 157 on the Quantitative Reasoning section. The mean score for Verbal Reasoning section for all test takers was 151 with a standard deviation of 7, and the mean score for the Quantitative Reasoning was 153 with a standard deviation of 7.67. Suppose that both distributions are nearly normal.</p>
+<ol class="parts" type="a">
+<li><p>Write down the short-hand for these two normal distributions.</p></li>
+<li><p>What is Sophia’s Z-score on the Verbal Reasoning section? On the Quantitative Reasoning section? Draw a standard normal distribution curve and mark these two Z-scores.</p></li>
+<li><p>What do these Z-scores tell you?</p></li>
+<li><p>Relative to others, which section did she do better on?</p></li>
+<li><p>Find her percentile scores for the two exams.</p></li>
+<li><p>What percent of the test takers did better than her on the Verbal Reasoning section? On the Quantitative Reasoning section?</p></li>
+<li><p>Explain why simply comparing raw scores from the two sections could lead to an incorrect conclusion as to which section a student did better on.</p></li>
+<li><p>If the distributions of the scores on these exams are not nearly normal, would your answers to parts (b) - (f) change? Explain your reasoning.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Verbal: <span class="math inline">\(N(\mu = 151, \sigma = 7)\)</span>, Quant: <span class="math inline">\(N(\mu = 153, \sigma = 7.67)\)</span>. (b) <span class="math inline">\(Z_{VR} = 1.29\)</span>, <span class="math inline">\(Z_{QR} = 0.52\)</span>.<br/>
+<img alt='A normal distribution is shown along with 2 vertical lines specially marked. One is a little above the mean of the normal distribution at Z equals 0.52 and is labeled "QR". The second is a bit further above the mean at Z equals 1.29 and is labeled "VR"' class="oi-figure" src="figures/GRE_intro.svg" style="width:30%"/><br/>
+(c) She scored 1.29 standard deviations above the mean on the Verbal Reasoning section and 0.52 standard deviations above the mean on the Quantitative Reasoning section. (d) She did better on the Verbal Reasoning section since her Z-score on that section was higher. (e) <span class="math inline">\(Perc_{VR} = 0.9007 \approx 90\%\)</span>, <span class="math inline">\(Perc_{QR} = 0.6990 \approx 70\%\)</span>. (f) <span class="math inline">\(100\% - 90\% = 10\%\)</span> did better than her on VR, and <span class="math inline">\(100\% - 70\% = 30\%\)</span> did better than her on QR. (g) We cannot compare the raw scores since they are on different scales. Comparing her percentile scores is more appropriate when comparing her performance to others. (h) Answer to part (b) would not change as Z-scores can be calculated for distributions that are not normal. However, we could not answer parts (d)-(f) since we cannot use the normal probability table to calculate probabilities and percentiles without a normal model.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="triathlon_times_intro" data-number="4.4" id="triathlon_times_intro">
+
+<p><span class="eoce-num">4.4</span> <strong class="eoce-title">Triathlon times, Part I.</strong> In triathlons, it is common for racers to be placed into age and gender groups. Friends Leo and Mary both completed the Hermosa Beach Triathlon, where Leo competed in the <em>Men, Ages 30 - 34</em> group while Mary competed in the <em>Women, Ages 25 - 29</em> group. Leo completed the race in 1:22:28 (4948 seconds), while Mary completed the race in 1:31:53 (5513 seconds). Obviously Leo finished faster, but they are curious about how they did within their respective groups. Can you help them? Here is some information on the performance of their groups:</p>
+<ul>
+<li><p>The finishing times of the <em>Men, Ages 30 - 34</em> group has a mean of 4313 seconds with a standard deviation of 583 seconds.</p></li>
+<li><p>The finishing times of the <em>Women, Ages 25 - 29</em> group has a mean of 5261 seconds with a standard deviation of 807 seconds.</p></li>
+<li><p>The distributions of finishing times for both groups are approximately Normal.</p></li>
+</ul>
+<p>Remember: a better performance corresponds to a faster finish.</p>
+<ol class="parts" type="a">
+<li><p>Write down the short-hand for these two normal distributions.</p></li>
+<li><p>What are the Z-scores for Leo’s and Mary’s finishing times? What do these Z-scores tell you?</p></li>
+<li><p>Did Leo or Mary rank better in their respective groups? Explain your reasoning.</p></li>
+<li><p>What percent of the triathletes did Leo finish faster than in his group?</p></li>
+<li><p>What percent of the triathletes did Mary finish faster than in her group?</p></li>
+<li><p>If the distributions of finishing times are not nearly normal, would your answers to parts (b) - (e) change? Explain your reasoning.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="GRE_cutoffs" data-number="4.5" id="GRE_cutoffs">
+
+<p><span class="eoce-num">4.5</span> <strong class="eoce-title">GRE scores, Part II.</strong> In Exercise <a class="xref" href="#GRE_intro">4.3</a> we saw two distributions for GRE scores: <span class="math inline">\(N(\mu=151, \sigma=7)\)</span> for the verbal part of the exam and <span class="math inline">\(N(\mu=153, \sigma=7.67)\)</span> for the quantitative part. Use this information to compute each of the following:</p>
+<ol class="parts" type="a">
+<li><p>The score of a student who scored in the <span class="math inline">\(80^{th}\)</span> percentile on the Quantitative Reasoning section.</p></li>
+<li><p>The score of a student who scored worse than 70% of the test takers in the Verbal Reasoning section.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(Z = 0.84\)</span>, which corresponds to approximately 159 on QR. (b) <span class="math inline">\(Z = -0.52\)</span>, which corresponds to approximately 147 on VR.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="triathlon_times_cutoffs" data-number="4.6" id="triathlon_times_cutoffs">
+
+<p><span class="eoce-num">4.6</span> <strong class="eoce-title">Triathlon times, Part II.</strong> In Exercise <a class="xref" href="#triathlon_times_intro">4.4</a> we saw two distributions for triathlon times: <span class="math inline">\(N(\mu=4313, \sigma=583)\)</span> for <em>Men, Ages 30 - 34</em> and <span class="math inline">\(N(\mu=5261, \sigma=807)\)</span> for the <em>Women, Ages 25 - 29</em> group. Times are listed in seconds. Use this information to compute each of the following:</p>
+<ol class="parts" type="a">
+<li><p>The cutoff time for the fastest 5% of athletes in the men’s group, i.e. those who took the shortest 5% of time to finish.</p></li>
+<li><p>The cutoff time for the slowest 10% of athletes in the women’s group.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="la_weather_intro" data-number="4.7" id="la_weather_intro">
+
+<p><span class="eoce-num">4.7</span> <strong class="eoce-title">LA weather, Part I.</strong> The average daily high temperature in June in LA is 77° F with a standard deviation of 5° F. Suppose that the temperatures in June closely follow a normal distribution.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability of observing an 83° F temperature or higher in LA during a randomly chosen day in June?</p></li>
+<li><p>How cool are the coldest 10% of the days (days with lowest high temperature) during June in LA?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(Z = 1.2\)</span>, <span class="math inline">\(P(Z &gt; 1.2) = 0.1151\)</span>.<br/>
+(b) <span class="math inline">\(Z= -1.28 \to 70.6°\)</span>F or colder.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="CAPM" data-number="4.8" id="CAPM">
+
+<p><span class="eoce-num">4.8</span> <strong class="eoce-title">CAPM.</strong> The Capital Asset Pricing Model (CAPM) is a financial model that assumes returns on a portfolio are normally distributed. Suppose a portfolio has an average annual return of 14.7% (i.e. an average gain of 14.7%) with a standard deviation of 33%. A return of 0% means the value of the portfolio doesn’t change, a negative return means that the portfolio loses money, and a positive return means that the portfolio gains money.</p>
+<ol class="parts" type="a">
+<li><p>What percent of years does this portfolio lose money, i.e. have a return less than 0%?</p></li>
+<li><p>What is the cutoff for the highest 15% of annual returns with this portfolio?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="la_weather_unit_change" data-number="4.9" id="la_weather_unit_change">
+
+<p><span class="eoce-num">4.9</span> <strong class="eoce-title">LA weather, Part II.</strong> Exercise <a class="xref" href="#la_weather_intro">4.7</a> states that average daily high temperature in June in LA is 77° F with a standard deviation of 5° F, and it can be assumed that they to follow a normal distribution. We use the following equation to convert ° F (Fahrenheit) to ° C (Celsius): <span class="math display">\[C = (F - 32) \times \frac{5}{9}.\]</span></p>
+<ol class="parts" type="a">
+<li><p>Write the probability model for the distribution of temperature in ° C in June in LA.</p></li>
+<li><p>What is the probability of observing a 28° C (which roughly corresponds to 83° F) temperature or higher in June in LA? Calculate using the ° C model from part (a).</p></li>
+<li><p>Did you get the same answer or different answers in part (b) of this question and part (a) of Exercise <a class="xref" href="#la_weather_intro">4.7</a>? Are you surprised? Explain.</p></li>
+<li><p>Estimate the IQR of the temperatures (in ° C) in June in LA.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(N(25, 2.78)\)</span>. (b) <span class="math inline">\(Z = 1.08\)</span>, <span class="math inline">\(P(Z &gt; 1.08) = 0.1401\)</span>. (c) The answers are very close because only the units were changed. (The only reason why they differ at all because 28° C is 82.4° F, not precisely 83° F.) (d) Since <span class="math inline">\(IQR = Q3 - Q1\)</span>, we first need to find <span class="math inline">\(Q3\)</span> and <span class="math inline">\(Q1\)</span> and take the difference between the two. Remember that <span class="math inline">\(Q3\)</span> is the <span class="math inline">\(75^{th}\)</span> and <span class="math inline">\(Q1\)</span> is the <span class="math inline">\(25^{th}\)</span> percentile of a distribution. Q1 = 23.13, Q3 = 26.86, IQR = 26. 86 - 23.13 = 3.73.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="find_sd_cholesterol" data-number="4.10" id="find_sd_cholesterol">
+
+<p><span class="eoce-num">4.10</span> <strong class="eoce-title">Find the SD.</strong> Cholesterol levels for women aged 20 to 34 follow an approximately normal distribution with mean 185 milligrams per deciliter (mg/dl). Women with cholesterol levels above 220 mg/dl are considered to have high cholesterol and about 18.5% of women fall into this category. What is the standard deviation of the distribution of cholesterol levels for women aged 20 to 34?</p>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>It is also introduced as the Gaussian distribution after Frederic Gauss, the first person to formalize its mathematical expression.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><a href="4-2-geometric-distribution.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

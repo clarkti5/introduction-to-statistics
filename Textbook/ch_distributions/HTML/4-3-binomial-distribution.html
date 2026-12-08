@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.3 Binomial distribution</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 4: Distributions of random variables</span></header>
+<nav class="pager"><a href="4-2-geometric-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><a href="4-4-negative-binomial-distribution.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">4.3</span> Binomial distribution</h1>
+<p><span class="anchor" id="binomialModel"></span></p>
+<p>The <strong>binomial distribution</strong> is used to describe the number of successes in a fixed number of trials. This is different from the geometric distribution, which described the number of trials we must wait before we observe a success.</p>
+<h2 id="section-4.3.1"><span class="sec-num">4.3.1</span> The binomial distribution</h2>
+<p>Let’s again imagine ourselves back at the insurance agency where 70% of individuals do not exceed their deductible.</p>
+<div class="box example" data-number="4.28"><p class="box-title">Example 4.28</p><div class="prompt">
+
+<p>Suppose the insurance agency is considering a random sample of four individuals they insure. What is the chance exactly one of them will exceed the deductible and the other three will not? Let’s call the four people Ariana (<span class="math inline">\(A\)</span>), Brittany (<span class="math inline">\(B\)</span>), Carlton (<span class="math inline">\(C\)</span>), and Damian (<span class="math inline">\(D\)</span>) for convenience.</p>
+</div><div class="solution">
+<p><span class="anchor" id="insureOneOfFourExceedsDeductible"></span>Let’s consider a scenario where one person exceeds the deductible: <span class="math display">\[\begin{aligned}
+  &amp;P(A=\text{\texttt{exceed}{}},
+      \text{ }B=\text{\texttt{not}{}},
+      \text{ }C=\text{\texttt{not}{}},
+      \text{ }D=\text{\texttt{not}{}}) \\
+    &amp;\quad = P(A=\text{\texttt{exceed}{}})\ 
+        P(B=\text{\texttt{not}{}})\ 
+        P(C=\text{\texttt{not}{}})\ 
+        P(D=\text{\texttt{not}{}}) \\
+    &amp;\quad =  (0.3{})
+        (0.7{})
+        (0.7{})
+        (0.7{}) \\
+    &amp;\quad = (0.7{})^3 (0.3{})^1 \\
+    &amp;\quad = 0.103{}
+  
+\end{aligned}\]</span> But there are three other scenarios: Brittany, Carlton, or Damian could have been the one to exceed the deductible. In each of these cases, the probability is again <span class="math inline">\((0.7{})^3 (0.3{})^1\)</span>. These four scenarios exhaust all the possible ways that exactly one of these four people could have exceeded the deductible, so the total probability is <span class="math inline">\(4 \times (0.7{})^3 (0.3{})^1
+      = 0.412{}\)</span>.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="4.29"><p class="box-title">Guided Practice 4.29</p>
+
+<p>Verify that the scenario where Brittany is the only one to exceed the deductible has probability <span class="math inline">\((0.7{})^3 (0.3{})^1\)</span>. </p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(P(A=\text{\texttt{not}{}},
+      \text{ }B=\text{\texttt{exceed}{}},
+      \text{ }C=\text{\texttt{not}{}},
+      \text{ }D=\text{\texttt{not}{}})
+    = (0.7{})(0.3{})
+        (0.7{})(0.7{})
+    = (0.7{})^3 (0.3{})^1\)</span>.</p>
+</details>
+</div>
+<p>The scenario outlined in Example <a class="xref" href="#insureOneOfFourExceedsDeductible">4.28</a> is an example of a binomial distribution scenario. The <strong>binomial distribution</strong> describes the probability of having exactly <span class="math inline">\(k\)</span> successes in <span class="math inline">\(n\)</span> independent Bernoulli trials with probability of a success <span class="math inline">\(p\)</span> (in Example <a class="xref" href="#insureOneOfFourExceedsDeductible">4.28</a>, <span class="math inline">\(n=4\)</span>, <span class="math inline">\(k=3\)</span>, <span class="math inline">\(p=0.7{}\)</span>). We would like to determine the probabilities associated with the binomial distribution more generally, i.e. we want a formula where we can use <span class="math inline">\(n\)</span>, <span class="math inline">\(k\)</span>, and <span class="math inline">\(p\)</span> to obtain the probability. To do this, we reexamine each part of Example <a class="xref" href="#insureOneOfFourExceedsDeductible">4.28</a>.</p>
+<p>There were four individuals who could have been the one to exceed the deductible, and each of these four scenarios had the same probability. Thus, we could identify the final probability as <span class="math display">\[\begin{aligned}
+\times P(\text{single scenario})
+\end{aligned}\]</span> The first component of this equation is the number of ways to arrange the <span class="math inline">\(k=3\)</span> successes among the <span class="math inline">\(n=4\)</span> trials. The second component is the probability of any of the four (equally probable) scenarios.</p>
+<p>Consider <span class="math inline">\(P(\)</span>single scenario<span class="math inline">\()\)</span> under the general case of <span class="math inline">\(k\)</span> successes and <span class="math inline">\(n-k\)</span> failures in the <span class="math inline">\(n\)</span> trials. In any such scenario, we apply the Multiplication Rule for independent events: <span class="math display">\[\begin{aligned}
+p^k (1 - p)^{n - k}
+\end{aligned}\]</span> This is our general formula for <span class="math inline">\(P(\)</span>single scenario<span class="math inline">\()\)</span>.</p>
+<p>Secondly, we introduce a general formula for the number of ways to choose <span class="math inline">\(k\)</span> successes in <span class="math inline">\(n\)</span> trials, i.e. arrange <span class="math inline">\(k\)</span> successes and <span class="math inline">\(n - k\)</span> failures: <span class="math display">\[\begin{aligned}
+{n\choose k} = \frac{n!}{k! (n - k)!}
+\end{aligned}\]</span> The quantity <span class="math inline">\({n\choose k}\)</span> is read <strong>n choose k</strong>.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a> The exclamation point notation (e.g. <span class="math inline">\(k!\)</span>) denotes a <strong>factorial</strong> expression.<span class="anchor" id="factorial_defined"></span> <span class="math display">\[\begin{aligned}
+&amp; 0! = 1 \\
+&amp; 1! = 1 \\
+&amp; 2! = 2\times1 = 2 \\
+&amp; 3! = 3\times2\times1 = 6 \\
+&amp; 4! = 4\times3\times2\times1 = 24 \\
+&amp; \vdots \\
+&amp; n! = n\times(n-1)\times...\times3\times2\times1
+\end{aligned}\]</span> Using the formula, we can compute the number of ways to choose <span class="math inline">\(k = 3\)</span> successes in <span class="math inline">\(n = 4\)</span> trials: <span class="math display">\[\begin{aligned}
+{4 \choose 3} = \frac{4!}{3!(4-3)!}
+  = \frac{4!}{3!1!} 
+  = \frac{4\times3\times2\times1}{(3\times2\times1) (1)}
+  = 4
+\end{aligned}\]</span> This result is exactly what we found by carefully thinking of each possible scenario in Example <a class="xref" href="#insureOneOfFourExceedsDeductible">4.28</a>.</p>
+<p>Substituting <span class="math inline">\(n\)</span> choose <span class="math inline">\(k\)</span> for the number of scenarios and <span class="math inline">\(p^k(1-p)^{n-k}\)</span> for the single scenario probability yields the general binomial formula.</p>
+<div class="box onebox">
+<p class="box-title">Binomial distribution</p>
+<p>Suppose the probability of a single trial being a success is <span class="math inline">\(p\)</span>. Then the probability of observing exactly <span class="math inline">\(k\)</span> successes in <span class="math inline">\(n\)</span> independent trials is given by <span class="math display">\[\begin{aligned}
+  {n\choose k}p^k(1-p)^{n-k} = \frac{n!}{k!(n-k)!}p^k(1-p)^{n-k}
+  
+\end{aligned}\]</span> The mean, variance, and standard deviation of the number of observed successes are <span class="math display">\[\begin{aligned}
+  \mu &amp;= np
+  &amp;\sigma^2 &amp;= np(1-p)
+  &amp;\sigma&amp;= \sqrt{np(1-p)}
+  
+\end{aligned}\]</span></p>
+</div>
+<div class="box onebox" id="isItBinomialTipBox">
+<p class="box-title">Is it binomial? Four conditions to check.</p>
+<p>(1) The trials are independent.<br/>
+(2) The number of trials, <span class="math inline">\(n\)</span>, is fixed.<br/>
+(3) Each trial outcome can be classified as a <em>success</em> or <em>failure</em>.<br/>
+(4) The probability of a success, <span class="math inline">\(p\)</span>, is the same for each trial.</p>
+</div>
+<div class="box example" data-number="4.30"><p class="box-title">Example 4.30</p><div class="prompt">
+
+<p>What is the probability that 3 of 8 randomly selected individuals will have exceeded the insurance deductible, i.e. that 5 of 8 will not exceed the deductible? Recall that 70% of individuals will not exceed the deductible.</p>
+</div><div class="solution">
+<p>We would like to apply the binomial model, so we check the conditions. The number of trials is fixed (<span class="math inline">\(n = 8\)</span>) (condition 2) and each trial outcome can be classified as a success or failure (condition 3). Because the sample is random, the trials are independent (condition 1) and the probability of a success is the same for each trial (condition 4).</p>
+<p>In the outcome of interest, there are <span class="math inline">\(k = 5\)</span> successes in <span class="math inline">\(n = 8\)</span> trials (recall that a success is an individual who does <em>not</em> exceed the deductible), and the probability of a success is <span class="math inline">\(p = 0.7{}\)</span>. So the probability that 5 of 8 will not exceed the deductible and 3 will exceed the deductible is given by <span class="math display">\[\begin{aligned}
+  { 8 \choose 5}(0.7{})^5
+  (1-0.7{})^{8-5}
+    &amp;= \frac{8!}{5!(8-5)!}
+        (0.7{})^5(1-0.7{})^{8-5} \\
+    &amp;= \frac{8!}{5!3!}
+        (0.7{})^5(0.3{})^3
+  
+\end{aligned}\]</span> Dealing with the factorial part: <span class="math display">\[\begin{aligned}
+  \frac{8!}{5!3!}
+    = \frac{8\times7\times6\times5\times4\times3\times2\times1}
+        {(5\times4\times3\times2\times1)(3\times2\times1)}
+    = \frac{8\times7\times6}{3\times2\times1}
+    = 56
+  
+\end{aligned}\]</span> Using <span class="math inline">\((0.7{})^5(0.3{})^3
+    \approx 0.00454{}\)</span>, the final probability is about <span class="math inline">\(56 \times 0.00454{}
+    \approx 0.254{}\)</span>.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Computing binomial probabilities</p>
+<p>The first step in using the binomial model is to check that the model is appropriate. The second step is to identify <span class="math inline">\(n\)</span>, <span class="math inline">\(p\)</span>, and <span class="math inline">\(k\)</span>. As the last stage use software or the formulas to determine the probability, then interpret the results.</p>
+<p>If you must do calculations by hand, it’s often useful to cancel out as many terms as possible in the top and bottom of the binomial coefficient.</p>
+</div>
+<div class="box guided-practice" data-number="4.31"><p class="box-title">Guided Practice 4.31</p>
+
+<p>If we randomly sampled 40 case files from the insurance agency discussed earlier, how many of the cases would you expect to not have exceeded the deductible in a given year? What is the standard deviation of the number that would not have exceeded the deductible?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We are asked to determine the expected number (the mean) and the standard deviation, both of which can be directly computed from the formulas: <span class="math inline">\(\mu = np = 40 \times 0.7{}
+    = 28\)</span> and <span class="math inline">\(\sigma = \sqrt{np(1-p)}
+    = \sqrt{40\times 0.7{}\times 0.3{}}
+    = 2.9{}\)</span>. Because very roughly 95% of observations fall within 2 standard deviations of the mean (see Section <a class="xref" href="../../ch_summarizing_data/HTML/2-1-examining-numerical-data.html#variability">2.1.4</a>), we would probably observe at least 22 but fewer than 34 individuals in our sample who would not exceed the deductible.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="4.32"><p class="box-title">Guided Practice 4.32</p>
+
+<p>The probability that a random smoker will develop a severe lung condition in his or her lifetime is about <span class="math inline">\(0.3\)</span>. If you have 4 friends who smoke, are the conditions for the binomial model satisfied?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>One possible answer: if the friends know each other, then the independence assumption is probably not satisfied. For example, acquaintances may have similar smoking habits, or those friends might make a pact to quit together.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="4.33" id="noMoreThanOneFriendWSevereLungCondition"><p class="box-title">Guided Practice 4.33</p>
+
+<p>Suppose these four friends do not know each other and we can treat them as if they were a random sample from the population. Is the binomial model appropriate? What is the probability that</p>
+<ol class="parts" type="a">
+<li><p>None of them will develop a severe lung condition?</p></li>
+<li><p>One will develop a severe lung condition?</p></li>
+<li><p>That no more than one will develop a severe lung condition?</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>To check if the binomial model is appropriate, we must verify the conditions. (i) Since we are supposing we can treat the friends as a random sample, they are independent. (ii) We have a fixed number of trials (<span class="math inline">\(n=4\)</span>). (iii) Each outcome is a success or failure. (iv) The probability of a success is the same for each trials since the individuals are like a random sample (<span class="math inline">\(p=0.3\)</span> if we say a “success” is someone getting a lung condition, a morbid choice). Compute parts (a) and (b) using the binomial formula: <span class="math inline">\(P(0)
+    = {4 \choose 0} (0.3)^0 (0.7)^4
+    = 1\times1\times0.7^4
+    = 0.2401\)</span>, <span class="math inline">\(P(1)
+    = {4 \choose 1} (0.3)^1(0.7)^{3}
+    = 0.4116\)</span>. Note: <span class="math inline">\(0!=1\)</span>. Part (c) can be computed as the sum of parts (a) and (b): <span class="math inline">\(P(0) + P(1) = 0.2401 + 0.4116 = 0.6517\)</span>. That is, there is about a 65% chance that no more than one of your four smoking friends will develop a severe lung condition.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="4.34"><p class="box-title">Guided Practice 4.34</p>
+
+<p>What is the probability that at least 2 of your 4 smoking friends will develop a severe lung condition in their lifetimes?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The complement (no more than one will develop a severe lung condition) as computed in Guided Practice <a class="xref" href="#noMoreThanOneFriendWSevereLungCondition">4.33</a> as 0.6517, so we compute one minus this value: 0.3483.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="4.35"><p class="box-title">Guided Practice 4.35</p>
+
+<p>Suppose you have 7 friends who are smokers and they can be treated as a random sample of smokers.</p>
+<ol class="parts" type="a">
+<li><p>How many would you expect to develop a severe lung condition, i.e. what is the mean?</p></li>
+<li><p>What is the probability that at most 2 of your 7 friends will develop a severe lung condition.</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) <span class="math inline">\(\mu=0.3\times7 = 2.1\)</span>. (b) <span class="math inline">\(P(\)</span>0, 1, or 2 develop severe lung condition<span class="math inline">\()
+      = P(k=0) + P(k=1)+P(k=2) = 0.6471\)</span>.</p>
+</details>
+</div>
+<p>Next we consider the first term in the binomial probability, <span class="math inline">\(n\)</span> choose <span class="math inline">\(k\)</span> under some special scenarios.</p>
+<div class="box guided-practice" data-number="4.36"><p class="box-title">Guided Practice 4.36</p>
+
+<p>Why is it true that <span class="math inline">\({n \choose 0}=1\)</span> and <span class="math inline">\({n \choose n}=1\)</span> for any number <span class="math inline">\(n\)</span>?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Frame these expressions into words. How many different ways are there to arrange 0 successes and <span class="math inline">\(n\)</span> failures in <span class="math inline">\(n\)</span> trials? (1 way.) How many different ways are there to arrange <span class="math inline">\(n\)</span> successes and 0 failures in <span class="math inline">\(n\)</span> trials? (1 way.)</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="4.37"><p class="box-title">Guided Practice 4.37</p>
+
+<p>How many ways can you arrange one success and <span class="math inline">\(n-1\)</span> failures in <span class="math inline">\(n\)</span> trials? How many ways can you arrange <span class="math inline">\(n-1\)</span> successes and one failure in <span class="math inline">\(n\)</span> trials?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>One success and <span class="math inline">\(n-1\)</span> failures: there are exactly <span class="math inline">\(n\)</span> unique places we can put the success, so there are <span class="math inline">\(n\)</span> ways to arrange one success and <span class="math inline">\(n-1\)</span> failures. A similar argument is used for the second question. Mathematically, we show these results by verifying the following two equations: <span class="math display">\[\begin{aligned}
+  {n \choose 1} = n,
+    \qquad {n \choose n-1} = n
+  
+\end{aligned}\]</span></p>
+</details>
+</div>
+<h2 id="section-4.3.2"><span class="anchor" id="normalApproxBinomialDistSubsection"></span><span class="sec-num">4.3.2</span> Normal approximation to the binomial distribution</h2>
+
+<p>The binomial formula is cumbersome when the sample size (<span class="math inline">\(n\)</span>) is large, particularly when we consider a range of observations. In some cases we may use the normal distribution as an easier and faster way to estimate binomial probabilities.</p>
+<div class="box example" data-number="4.38"><p class="box-title">Example 4.38</p><div class="prompt">
+
+<p>Approximately 15% of the US population smokes cigarettes. A local government believed their community had a lower smoker rate and commissioned a survey of 400 randomly selected individuals. The survey found that only 42 of the 400 participants smoke cigarettes. If the true proportion of smokers in the community was really 15%, what is the probability of observing 42 or fewer smokers in a sample of 400 people?</p>
+</div><div class="solution">
+<p><span class="anchor" id="exactBinomSmokerExSetup"></span>We leave the usual verification that the four conditions for the binomial model are valid as an exercise.</p>
+<p>The question posed is equivalent to asking, what is the probability of observing <span class="math inline">\(k=0\)</span>, 1, 2, ..., or 42 smokers in a sample of <span class="math inline">\(n = 400{}\)</span> when <span class="math inline">\(p=0.15{}\)</span>? We can compute these 43 different probabilities and add them together to find the answer: <span class="math display">\[\begin{aligned}
+  &amp;P(k=0\text{ or }k=1\text{ or }\cdots\text{ or } k=42{}) \\
+    &amp;\qquad = P(k=0) + P(k=1) + \cdots + P(k=42{}) \\
+    &amp;\qquad = 0.0054{}
+  
+\end{aligned}\]</span> If the true proportion of smokers in the community is <span class="math inline">\(p=0.15{}\)</span>, then the probability of observing 42 or fewer smokers in a sample of <span class="math inline">\(n=400{}\)</span> is 0.0054.</p>
+</div>
+</div>
+<p>The computations in Example <a class="xref" href="#exactBinomSmokerExSetup">4.38</a> are tedious and long. In general, we should avoid such work if an alternative method exists that is faster, easier, and still accurate. Recall that calculating probabilities of a range of values is much easier in the normal model. We might wonder, is it reasonable to use the normal model in place of the binomial distribution? Surprisingly, yes, if certain conditions are met.</p>
+<div class="box guided-practice" data-number="4.39"><p class="box-title">Guided Practice 4.39</p>
+
+<p>Here we consider the binomial model when the probability of a success is <span class="math inline">\(p = 0.10\)</span>. Figure <a class="xref" href="#fourBinomialModelsShowingApproxToNormal">4.9</a> shows four hollow histograms for simulated samples from the binomial distribution using four different sample sizes: <span class="math inline">\(n = 10, 30, 100, 300\)</span>. What happens to the shape of the distributions as the sample size increases? What distribution does the last hollow histogram resemble?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The distribution is transformed from a blocky and skewed distribution into one that rather resembles the normal distribution in last hollow histogram.</p>
+</details>
+</div>
+<figure id="fourBinomialModelsShowingApproxToNormal">
+<p><img alt="Four hollow histograms are shown, each in their own plot, based on a probability of p equals 0.10 and sample sizes of n equals 10, 30, 100, and 300. The first plot for n = 10 shows a distribution centered at 1 and is notably right skewed. The second plot for n = 30 shows a distribution centered at about 3, is just a bit right skewed, and is starting to look a little bit like a bell-shaped distribution. The third plot for n = 100 shows a distribution centered at about 10 and that is almost entirely symmetric with just the slightest indication it is right skewed. This third distribution also looks very bell-shaped. The fourth plot for n = 300 shows a distribution centered at about 30 and that is symmetric. This last plot looks very bell-shaped and resembles a normal distribution." class="oi-figure" src="figures/fourBinomialModelsShowingApproxToNormal.svg" style="width:92%"/></p>
+
+<figcaption><span class="fig-num">Figure 4.9.</span> Hollow histograms of samples from the binomial model when <span class="math inline">\(p = 0.10\)</span>. The sample sizes for the four plots are <span class="math inline">\(n = 10\)</span>, 30, 100, and 300, respectively.</figcaption>
+</figure>
+<div class="box onebox">
+<p class="box-title">Normal approximation of the binomial distribution</p>
+<p>The binomial distribution with probability of success <span class="math inline">\(p\)</span> is nearly normal when the sample size <span class="math inline">\(n\)</span> is sufficiently large that <span class="math inline">\(np\)</span> and <span class="math inline">\(n(1-p)\)</span> are both at least 10. The approximate normal distribution has parameters corresponding to the mean and standard deviation of the binomial distribution: <span class="math display">\[\begin{aligned}
+  \mu &amp;= np
+      &amp;\sigma&amp; = \sqrt{np(1 - p)}
+  
+\end{aligned}\]</span></p>
+</div>
+<p>The normal approximation may be used when computing the range of many possible successes. For instance, we may apply the normal distribution to the setting of Example <a class="xref" href="#exactBinomSmokerExSetup">4.38</a>.</p>
+<div class="box example" data-number="4.40"><p class="box-title">Example 4.40</p><div class="prompt">
+
+<p>How can we use the normal approximation to estimate the probability of observing 42 or fewer smokers in a sample of 400, if the true proportion of smokers is <span class="math inline">\(p = 0.15{}\)</span>?</p>
+</div><div class="solution">
+<p><span class="anchor" id="approxNormalForSmokerBinomEx"></span> Showing that the binomial model is reasonable was a suggested exercise in Example <a class="xref" href="#exactBinomSmokerExSetup">4.38</a>. We also verify that both <span class="math inline">\(np\)</span> and <span class="math inline">\(n(1-p)\)</span> are at least 10: <span class="math display">\[\begin{aligned}
+  np &amp;= 400{} \times 0.15{} = 60{}
+  &amp;n (1 - p) &amp;= 400{} \times 0.85{}
+      = 340{}
+  
+\end{aligned}\]</span> With these conditions checked, we may use the normal approximation in place of the binomial distribution using the mean and standard deviation from the binomial model: <span class="math display">\[\begin{aligned}
+  \mu &amp;= np = 60{}
+  &amp;\sigma &amp;= \sqrt{np(1 - p)} = 7.14{}
+  
+\end{aligned}\]</span> We want to find the probability of observing 42 or fewer smokers using this model.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="4.41"><p class="box-title">Guided Practice 4.41</p>
+
+<p>Use the normal model <span class="math inline">\(N(\mu = 60{}, \sigma = 7.14{})\)</span> to estimate the probability of observing 42 or fewer smokers. Your answer should be approximately equal to the solution of Example <a class="xref" href="#exactBinomSmokerExSetup">4.38</a>: 0.0054. </p>
+<details class="answer"><summary>Show answer</summary>
+<p>Compute the Z-score first: <span class="math inline">\(Z = \frac{42{} - 60{}}{7.14{}} = -2.52{}\)</span>. The corresponding left tail area is 0.0059.</p>
+</details>
+</div>
+<h2 id="section-4.3.3"><span class="sec-num">4.3.3</span> The normal approximation breaks down on small intervals</h2>
+<p>The normal approximation to the binomial distribution tends to perform poorly when estimating the probability of a small range of counts, even when the conditions are met.</p>
+<p>Suppose we wanted to compute the probability of observing 49, 50, or 51 smokers in 400 when <span class="math inline">\(p = 0.15{}\)</span>. With such a large sample, we might be tempted to apply the normal approximation and use the range 49 to 51. However, we would find that the binomial solution and the normal approximation notably differ: <span class="math display">\[\begin{aligned}
+\text{Binomial:}&amp;\ 0.0649{}
+&amp;\text{Normal:}&amp;\ 0.0421{}
+\end{aligned}\]</span> We can identify the cause of this discrepancy using Figure <a class="xref" href="#normApproxToBinomFail">4.10</a>, which shows the areas representing the binomial probability (outlined) and normal approximation (shaded). Notice that the width of the area under the normal distribution is 0.5 units too slim on both sides of the interval.</p>
+<figure id="normApproxToBinomFail">
+<p><img alt="A normal distribution centered at 60 with a standard deviation of about 7 is shown. (The determination that the standard deviation is about 7 was based on the normal distribution being very close to 0 a distance of about 20 from the mean, and this happens about 3 standard deviations from the mean.) A region of this distribution is shaded from 49 to 51. Additionally, a red outlined area is boxed out between 48.5 and 51.5 that represents the exact binomial distribution." class="oi-figure" src="figures/normApproxToBinomFail.svg" style="width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 4.10.</span> A normal curve with the area between 49 and 51 shaded. The outlined area represents the exact binomial probability.</figcaption>
+</figure>
+<div class="box onebox">
+<p class="box-title">Improving the normal approximation for the binomial distribution</p>
+<p>The normal approximation to the binomial distribution for intervals of values is usually improved if cutoff values are modified slightly. The cutoff values for the lower end of a shaded region should be reduced by 0.5, and the cutoff value for the upper end should be increased by 0.5.</p>
+</div>
+<p>The tip to add extra area when applying the normal approximation is most often useful when examining a range of observations. In the example above, the revised normal distribution estimate is 0.0633, much closer to the exact value of 0.0649. While it is possible to also apply this correction when computing a tail area, the benefit of the modification usually disappears since the total interval is typically quite wide.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="underage_drinking_intro" data-number="4.17" id="underage_drinking_intro">
+
+<p><span class="eoce-num">4.17</span> <strong class="eoce-title">Underage drinking, Part I.</strong> Data collected by the Substance Abuse and Mental Health Services Administration (SAMSHA) suggests that 69.7% of 18-20 year olds consumed alcoholic beverages in any given year.</p>
+<ol class="parts" type="a">
+<li><p>Suppose a random sample of ten 18-20 year olds is taken. Is the use of the binomial distribution appropriate for calculating the probability that exactly six consumed alcoholic beverages? Explain.</p></li>
+<li><p>Calculate the probability that exactly 6 out of 10 randomly sampled 18- 20 year olds consumed an alcoholic drink.</p></li>
+<li><p>What is the probability that exactly four out of ten 18-20 year olds have <em>not</em> consumed an alcoholic beverage?</p></li>
+<li><p>What is the probability that at most 2 out of 5 randomly sampled 18-20 year olds have consumed alcoholic beverages?</p></li>
+<li><p>What is the probability that at least 1 out of 5 randomly sampled 18-20 year olds have consumed alcoholic beverages?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> SAMHSA, Office of Applied Studies, <a href="https://www.openintro.org/redirect.php?go=textbook-SAMHSA_2007_8">National Survey on Drug Use and Health, 2007 and 2008</a>.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) Binomial conditions are met: (1) Independent trials: In a random sample, whether or not one 18-20 year old has consumed alcohol does not depend on whether or not another one has. (2) Fixed number of trials: <span class="math inline">\(n = 10\)</span>. (3) Only two outcomes at each trial: Consumed or did not consume alcohol. (4) Probability of a success is the same for each trial: <span class="math inline">\(p = 0.697\)</span>. (b) 0.203. (c) 0.203. (d) 0.167. (e) 0.997.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="chicken_pox_intro" data-number="4.18" id="chicken_pox_intro">
+
+<p><span class="eoce-num">4.18</span> <strong class="eoce-title">Chickenpox, Part I.</strong> Boston Children’s Hospital estimates that 90% of Americans have had chickenpox by the time they reach adulthood.</p>
+<ol class="parts" type="a">
+<li><p>Suppose we take a random sample of 100 American adults. Is the use of the binomial distribution appropriate for calculating the probability that exactly 97 out of 100 randomly sampled American adults had chickenpox during childhood? Explain.</p></li>
+<li><p>Calculate the probability that exactly 97 out of 100 randomly sampled American adults had chickenpox during childhood.</p></li>
+<li><p>What is the probability that exactly 3 out of a new sample of 100 American adults have <em>not</em> had chickenpox in their childhood?</p></li>
+<li><p>What is the probability that at least 1 out of 10 randomly sampled American adults have had chickenpox?</p></li>
+<li><p>What is the probability that at most 3 out of 10 randomly sampled American adults have <em>not</em> had chickenpox?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Boston Children’s Hospital, <a href="https://www.openintro.org/redirect.php?go=textbook-bostonchildrenshospital_chickenpox_vaccine">Chickenpox summary page</a>, referenced April 29, 2021.</p></div>
+<div class="eoce" data-has-solution="true" data-label="underage_drinking_normal_approx" data-number="4.19" id="underage_drinking_normal_approx">
+
+<p><span class="eoce-num">4.19</span> <strong class="eoce-title">Underage drinking, Part II.</strong> We learned in Exercise <a class="xref" href="#underage_drinking_intro">4.17</a> that about 70% of 18-20 year olds consumed alcoholic beverages in any given year. We now consider a random sample of fifty 18-20 year olds.</p>
+<ol class="parts" type="a">
+<li><p>How many people would you expect to have consumed alcoholic beverages? And with what standard deviation?</p></li>
+<li><p>Would you be surprised if there were 45 or more people who have consumed alcoholic beverages?</p></li>
+<li><p>What is the probability that 45 or more people in this sample have consumed alcoholic beverages? How does this probability relate to your answer to part (b)?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(\mu = 35\)</span>, <span class="math inline">\(\sigma = 3.24\)</span> (b) <span class="math inline">\(Z = \frac{45 - 35}{3.24} = 3.09\)</span>. 45 is more than 3 standard deviations away from the mean, we can assume that it is an unusual observation. Therefore yes, we would be surprised. (c) Using the normal approximation, 0.0010. With 0.5 correction, 0.0017.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="chicken_pox_normal_approx" data-number="4.20" id="chicken_pox_normal_approx">
+
+<p><span class="eoce-num">4.20</span> <strong class="eoce-title">Chickenpox, Part II.</strong> We learned in Exercise <a class="xref" href="#chicken_pox_intro">4.18</a> that about 90% of American adults had chickenpox before adulthood. We now consider a random sample of 120 American adults.</p>
+<ol class="parts" type="a">
+<li><p>How many people in this sample would you expect to have had chickenpox in their childhood? And with what standard deviation?</p></li>
+<li><p>Would you be surprised if there were 105 people who have had chickenpox in their childhood?</p></li>
+<li><p>What is the probability that 105 or fewer people in this sample have had chickenpox in their childhood? How does this probability relate to your answer to part (b)?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="dreidel" data-number="4.21" id="dreidel">
+
+<p><span class="eoce-num">4.21</span> <strong class="eoce-title">Game of dreidel.</strong> A dreidel is a four-sided spinning top with the Hebrew letters <em>nun</em>, <em>gimel</em>, <em>hei</em>, and <em>shin</em>, one on each side. Each side is equally likely to come up in a single spin of the dreidel. Suppose you spin a dreidel three times. Calculate the probability of getting</p>
+<ol class="parts" type="a">
+<li><p>at least one <em>nun</em>?</p></li>
+<li><p>exactly 2 <em>nun</em>s?</p></li>
+<li><p>exactly 1 <em>hei</em>?</p></li>
+<li><p>at most 2 <em>gimel</em>s?</p></li>
+</ol>
+
+<p><img alt="An image of two wooden dreidels." class="oi-figure" src="figures/dreidel.jpg" style="width:23.75%"/></p>
+<p><span> Photo by Staccabees, cropped<br/>
+(<a href="https://www.openintro.org/redirect.php?go=textbook-flickr_staccabees_dreidels">http://flic.kr/p/7gLZTf</a>)<br/>
+<a href="https://www.openintro.org/redirect.php?go=textbook-CC_BY_2">CC BY 2.0 license</a></span><br/>
+</p>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(1-0.75^3 = 0.5781\)</span>. (b) 0.1406. (c) 0.4219. (d) <span class="math inline">\(1-0.25^3=0.9844\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="arachnophobia" data-number="4.22" id="arachnophobia">
+
+<p><span class="eoce-num">4.22</span> <strong class="eoce-title">Arachnophobia.</strong> A Gallup Poll found that 7% of teenagers (ages 13 to 17) suffer from arachnophobia and are extremely afraid of spiders. At a summer camp there are 10 teenagers sleeping in each tent. Assume that these 10 teenagers are independent of each other.</p>
+<ol class="parts" type="a">
+<li><p>Calculate the probability that at least one of them suffers from arachnophobia.</p></li>
+<li><p>Calculate the probability that exactly 2 of them suffer from arachnophobia.</p></li>
+<li><p>Calculate the probability that at most 1 of them suffers from arachnophobia.</p></li>
+<li><p>If the camp counselor wants to make sure no more than 1 teenager in each tent is afraid of spiders, does it seem reasonable for him to randomly assign teenagers to tents?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Gallup Poll, <a href="https://www.openintro.org/redirect.php?go=textbook-frightens_youth_2005">What Frightens America’s Youth?</a>, March 29, 2005.</p></div>
+<div class="eoce" data-has-solution="true" data-label="eye_color_binomial" data-number="4.23" id="eye_color_binomial">
+
+<p><span class="eoce-num">4.23</span> <strong class="eoce-title">Eye color, Part II.</strong> Exercise <a class="xref" href="4-2-geometric-distribution.html#eye_color_geometric">4.13</a> introduces a husband and wife with brown eyes who have 0.75 probability of having children with brown eyes, 0.125 probability of having children with blue eyes, and 0.125 probability of having children with green eyes.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability that their first child will have green eyes and the second will not?</p></li>
+<li><p>What is the probability that exactly one of their two children will have green eyes?</p></li>
+<li><p>If they have six children, what is the probability that exactly two will have green eyes?</p></li>
+<li><p>If they have six children, what is the probability that at least one will have green eyes?</p></li>
+<li><p>What is the probability that the first green eyed child will be the <span class="math inline">\(4^{th}\)</span> child?</p></li>
+<li><p>Would it be considered unusual if only 2 out of their 6 children had brown eyes?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Geometric distribution: 0.109. (b) Binomial: 0.219. (c) Binomial: 0.137. (d) <span class="math inline">\(1-0.875^6=0.551\)</span>. (e) Geometric: 0.084. (f) Using a binomial distribution with <span class="math inline">\(n = 6\)</span> and <span class="math inline">\(p=0.75\)</span>, we see that <span class="math inline">\(\mu=4.5\)</span>, <span class="math inline">\(\sigma=1.06\)</span>, and <span class="math inline">\(Z = 2.36\)</span>. Since this is not within 2 SD, it may be considered unusual.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="sickle_cell_anemia" data-number="4.24" id="sickle_cell_anemia">
+
+<p><span class="eoce-num">4.24</span> <strong class="eoce-title">Sickle cell anemia.</strong> Sickle cell anemia is a genetic blood disorder where red blood cells lose their flexibility and assume an abnormal, rigid, “sickle" shape, which results in a risk of various complications. If both parents are carriers of the disease, then a child has a 25% chance of having the disease, 50% chance of being a carrier, and 25% chance of neither having the disease nor being a carrier. If two parents who are carriers of the disease have 3 children, what is the probability that</p>
+<ol class="parts" type="a">
+<li><p>two will have the disease?</p></li>
+<li><p>none will have the disease?</p></li>
+<li><p>at least one will neither have the disease nor be a carrier?</p></li>
+<li><p>the first child with the disease will the be <span class="math inline">\(3^{rd}\)</span> child?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="explore_combinations" data-number="4.25" id="explore_combinations">
+
+<p><span class="eoce-num">4.25</span> <strong class="eoce-title">Exploring permutations.</strong> The formula for the number of ways to arrange <span class="math inline">\(n\)</span> objects is <span class="math inline">\(n! = n\times(n-1)\times \cdots 
+\times 2 \times 1\)</span>. This exercise walks you through the derivation of this formula for a couple of special cases.</p>
+<p>A small company has five employees: Anna, Ben, Carl, Damian, and Eddy. There are five parking spots in a row at the company, none of which are assigned, and each day the employees pull into a random parking spot. That is, all possible orderings of the cars in the row of spots are equally likely.</p>
+<ol class="parts" type="a">
+<li><p>On a given day, what is the probability that the employees park in alphabetical order?</p></li>
+<li><p>If the alphabetical order has an equal chance of occurring relative to all other possible orderings, how many ways must there be to arrange the five cars?</p></li>
+<li><p>Now consider a sample of 8 employees instead. How many possible ways are there to order these 8 employees’ cars?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(\stackrel{Anna}{1/5}\times\stackrel{Ben}{1/4}\times\stackrel{Carl}{1/3}\times\stackrel{Damian}{1/2}\times\stackrel{Eddy}{1/1} = 1/5!=1/120\)</span>. (b) Since the probabilities must add to 1, there must be <span class="math inline">\(5!=120\)</span> possible orderings. (c) <span class="math inline">\(8!=\text{40,320}\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="male_children" data-number="4.26" id="male_children">
+
+<p><span class="eoce-num">4.26</span> <strong class="eoce-title">Male children.</strong> While it is often assumed that the probabilities of having a boy or a girl are the same, the actual probability of having a boy is slightly higher at 0.51. Suppose a couple plans to have 3 kids.</p>
+<ol class="parts" type="a">
+<li><p>Use the binomial model to calculate the probability that two of them will be boys.</p></li>
+<li><p>Write out all possible orderings of 3 children, 2 of whom are boys. Use these scenarios to calculate the same probability from part (a) but using the addition rule for disjoint outcomes. Confirm that your answers from parts (a) and (b) match.</p></li>
+<li><p>If we wanted to calculate the probability that a couple who plans to have 8 kids will have 3 boys, briefly describe why the approach from part (b) would be more tedious than the approach from part (a).</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>Other notation for <span class="math inline">\(n\)</span> choose <span class="math inline">\(k\)</span> includes <span class="math inline">\(_nC_k\)</span>, <span class="math inline">\(C_n^k\)</span>, and <span class="math inline">\(C(n,k)\)</span>.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="4-2-geometric-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><a href="4-4-negative-binomial-distribution.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.3 Types of outliers in linear regression</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 8: Introduction to linear regression</span></header>
+<nav class="pager"><a href="8-2-least-squares-regression.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 8 contents</a><a href="../../index.html">Book contents</a></span><a href="8-4-inference-for-linear-regression.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">8.3</span> Types of outliers in linear regression</h1>
+<p><span class="anchor" id="typesOfOutliersInLinearRegression"></span></p>
+<p>In this section, we identify criteria for determining which outliers are important and influential. Outliers in regression are observations that fall far from the cloud of points. These points are especially important because they can have a strong influence on the least squares line.</p>
+<div class="box example" data-number="8.17"><p class="box-title">Example 8.17</p><div class="prompt">
+
+<p>There are six plots shown in Figure <a class="xref" href="#outlierPlots">8.18</a> along with the least squares line and residual plots. For each scatterplot and residual plot pair, identify the outliers and note how they influence the least squares line. Recall that an outlier is any point that doesn’t appear to belong with the vast majority of the other points.</p>
+</div><div class="solution">
+<p><span class="anchor" id="outlierPlotsExample"></span></p>
+<ul>
+<li><p>There is one outlier far from the other points, though it only appears to slightly influence the line.</p></li>
+<li><p>There is one outlier on the right, though it is quite close to the least squares line, which suggests it wasn’t very influential.</p></li>
+<li><p>There is one point far away from the cloud, and this outlier appears to pull the least squares line up on the right; examine how the line around the primary cloud doesn’t appear to fit very well.</p></li>
+<li><p>There is a primary cloud and then a small secondary cloud of four outliers. The secondary cloud appears to be influencing the line somewhat strongly, making the least square line fit poorly almost everywhere. There might be an interesting explanation for the dual clouds, which is something that could be investigated.</p></li>
+<li><p>There is no obvious trend in the main cloud of points and the outlier on the right appears to largely control the slope of the least squares line.</p></li>
+<li><p>There is one outlier far from the cloud. However, it falls quite close to the least squares line and does not appear to be very influential.</p></li>
+</ul>
+</div>
+</div>
+<figure id="outlierPlots">
+<p><img alt='Six scatterplots, each with a least squares line and residual plot. All data sets have at least one outlier. (1) A clear positive upward trend is evident in the points with a regression line overlaying these points, but one point is shown deviating substantially from the line about one-third of the way from the left side of the plot and far below the other points. (2) A slight downward trend is evident in the points on the left half of the plot with a regression line overlaying these points and extending to a single point on the far right of the plot that is also very close to the regression line. (3) A positive upward trend is evident for points shown on the left two-thirds of the plot with a regression line overlaying these points, but a single point is shown on the far right and lying substantially above the line. This one point appears to be "pulling" the regression line up on the right, making the line fit the rest of the data less well. (4) Most of the data is shown in the left two-thirds of the plot with a clear downward, linear trend. A cluster of 4 points is shown on the far right but deviating notably above the trend of the other points. The regression line fit to the data shows it largely "trying" to fit the bulk of the data on the left but being "pulled" upward on the right towards the cluster of points deviating from the linear trend. (5) A large cluster of points is shown on the far bottom-left, and there is no apparent trend in this large cluster. A single point is shown on the far upper-right. A regression line is fit to the data with a line extending from the cluster on the bottom-left and trending upwards near the single point on the upper right. (6) A clear downward trend is evident in the points on the right two-thirds of the plot with a regression line overlaying these points and extending to a single point on the far left of the plot that is also very close to the regression line.' class="oi-figure" src="figures/outlierPlots.svg" style="max-width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 8.18.</span> Six plots, each with a least squares line and residual plot. All data sets have at least one outlier.</figcaption>
+</figure>
+<p>Examine the residual plots in Figure <a class="xref" href="#outlierPlots">8.18</a>. You will probably find that there is some trend in the main clouds of (3) and (4). In these cases, the outliers influenced the slope of the least squares lines. In (5), data with no clear trend were assigned a line with a large trend simply due to one outlier (!).</p>
+<div class="box onebox">
+<p class="box-title">Leverage</p>
+<p>Points that fall horizontally away from the center of the cloud tend to pull harder on the line, so we call them points with <strong>high leverage</strong>.</p>
+</div>
+<p>Points that fall horizontally far from the line are points of high leverage; these points can strongly influence the slope of the least squares line. If one of these high leverage points does appear to actually invoke its influence on the slope of the line – as in cases (3), (4), and (5) of Example <a class="xref" href="#outlierPlotsExample">8.17</a> – then we call it an <strong>influential point</strong>. Usually we can say a point is influential if, had we fitted the line without it, the influential point would have been unusually far from the least squares line.</p>
+<p>It is tempting to remove outliers. Don’t do this without a very good reason. Models that ignore exceptional (and interesting) cases often perform poorly. For instance, if a financial firm ignored the largest market swings – the “outliers” – they would soon go bankrupt by making poorly thought-out investments.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="outliers_1" data-number="8.27" id="outliers_1">
+
+<p><span class="eoce-num">8.27</span> <strong class="eoce-title">Outliers, Part I.</strong> Identify the outliers in the scatterplots shown below, and determine what type of outliers they are. Explain your reasoning.</p>
+<div class="center">
+<p><img alt="Most of the data is shown in the left third of the plot with a clear downward, linear trend extending from from the upper-left corner of the plot and to the bottom of the plot only a third of the way from the left side of the plot. A single point is shown on the bottom-right of the plot. A regression line is fit to the data, but it does not fit the bulk of the data well: On the furthest left portion, the line is below the points, crosses over the trend of the bulk of the data, then lies above the remainder of the bulk of the data. If it were shown fully, it would extend well below the single point on the bottom-right." class="oi-figure" src="figures/outliers_1_influential.svg" style="width:32%"/> <img alt="A clear downward trend is evident in the points on the left third of the plot with a regression line overlaying these points and extending to a single point on the far bottom right of the plot that is also almost exactly on the regression line." class="oi-figure" src="figures/outliers_2_leverage.svg" style="width:32%"/> <img alt="A downward trend is evident in the bulk of the points with an overlaid regression line. A single point is shown far above the regression line at the center-top of the plot." class="oi-figure" src="figures/outliers_3_outlier.svg" style="width:32%"/></p>
+</div>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) There is an outlier in the bottom right. Since it is far from the center of the data, it is a point with high leverage. It is also an influential point since, without that observation, the regression line would have a very different slope.<br/>
+(b) There is an outlier in the bottom right. Since it is far from the center of the data, it is a point with high leverage. However, it does not appear to be affecting the line much, so it is not an influential point.<br/>
+(c) The observation is in the center of the data (in the x-axis direction), so this point does <em>not</em> have high leverage. This means the point won’t have much effect on the slope of the line and so is not an influential point.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="outliers_2" data-number="8.28" id="outliers_2">
+
+<p><span class="eoce-num">8.28</span> <strong class="eoce-title">Outliers, Part II.</strong> Identify the outliers in the scatterplots shown below and determine what type of outliers they are. Explain your reasoning.</p>
+<div class="center">
+<p><img alt="Most of the data is shown in the right half of the plot with a clear upward, linear trend extending from from the bottom-center and extending to the upper-right corner of the plot. A single point is shown on the upper-left of the plot. A regression line is fit to the data, but it does not fit the bulk of the data well: Focusing first on the bulk of points at the bottom center of the plot, the regression line is well above these points, crosses over the trend of the bulk of the data about 25% from the right of the plot, then lies below the remainder of the bulk of the data in the upper-right. If it were shown fully, the regression line would extend well below the single point on the upper-left." class="oi-figure" src="figures/outliers_1_influential.svg" style="width:32%"/> <img alt='A clear upward trend is evident in the points on the right half of the plot with a regression line approximately overlaying these points and extending towards a single point on the far bottom left of the plot, but the regression line is notably higher than this single point, which would have by far the largest residual (in absolute value) of all other points shown in the plot. Close inspection of the regression line fit over the bulk of points, it appears to be partially misfitting that data, "pulled" down on the left side.' class="oi-figure" src="figures/outliers_2_influential.svg" style="width:32%"/> <img alt="An upper trend is evident in the bulk of the points with an overlaid regression line. A single point is shown far above the regression line at the center-top of the plot." class="oi-figure" src="figures/outliers_3_outlier.svg" style="width:32%"/></p>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="urban_homeowners_outlier" data-number="8.29" id="urban_homeowners_outlier">
+
+<p><span class="eoce-num">8.29</span> <strong class="eoce-title">Urban homeowners, Part I.</strong> The scatterplot below shows the percent of families who own their home vs. the percent of the population living in urban areas. There are 52 observations, each corresponding to a state in the US. Puerto Rico and District of Columbia are also included.</p>
+<ol class="parts" type="a">
+<li><p>Describe the relationship between the percent of families who own their home and the percent of the population living in urban areas.</p></li>
+<li><p>The outlier at the bottom right corner is District of Columbia, where 100% of the population is considered urban. What type of an outlier is this observation?</p></li>
+</ol>
+<p><span class="math inline">\(\:\)</span><br/>
+<img alt='A scatterplot is shown with about 50 points. The horizontal axis is for "Percent Urban Population" and has values ranging from 40% to 100%. The vertical axis is for "Percent Own Their Home" with values ranging from about 40% to about 75%. About 10 points have Urban Population with values smaller than 60%, and these have Homeownership rates between 65% and 75%, with most of those points above 70%. About 20 points have Urban Population with values between 60% and 70%, and these have Homeownership rates between 62% and 75%. About 20 points have Urban Population with values greater than 70%, and these have Homeownership rates between 55% and 73%, with one exception of a point with 100% urban population that has a homeownership rate of about 43%.' class="oi-figure" src="figures/urban_homeowners_outlier.svg" style="width:95%"/></p>
+<p class="source"><span class="source-label">Source:</span> United States Census Bureau, <a href="https://www.openintro.org/redirect.php?go=textbook-census_urban_rural_2010">2010 Census Urban and Rural Classification and Urban Area Criteria</a> and <a href="https://www.openintro.org/redirect.php?go=textbook-housing_char_2010">Housing Characteristics: 2010</a>.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) There is a negative, moderate-to-strong, somewhat linear relationship between percent of families who own their home and the percent of the population living in urban areas in 2010. There is one outlier: a state where 100% of the population is urban. The variability in the percent of homeownership also increases as we move from left to right in the plot. (b) The outlier is located in the bottom right corner, horizontally far from the center of the other points, so it is a point with high leverage. It is an influential point since excluding this point from the analysis would greatly affect the slope of the regression line.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="crawling_babies_outlier" data-number="8.30" id="crawling_babies_outlier">
+
+<p><span class="eoce-num">8.30</span> <strong class="eoce-title">Crawling babies, Part II.</strong> Exercise <a class="xref" href="8-1-fitting-a-line-residuals-and-correlation.html#crawling_babies_corr_units">8.12</a> introduces data on the average monthly temperature during the month babies first try to crawl (about 6 months after birth) and the average first crawling age for babies born in a given month. A scatterplot of these two variables reveals a potential outlying month when the average temperature is about 53° F and average crawling age is about 28.5 weeks. Does this point have high leverage? Is it an influential point?</p>
+</div>
+
+</main>
+<nav class="pager"><a href="8-2-least-squares-regression.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 8 contents</a><a href="../../index.html">Book contents</a></span><a href="8-4-inference-for-linear-regression.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

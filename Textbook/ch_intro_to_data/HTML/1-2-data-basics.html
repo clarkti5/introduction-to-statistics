@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.2 Data basics</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 1: Introduction to data</span></header>
+<nav class="pager"><a href="1-1-case-study-using-stents-to-prevent-strokes.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 1 contents</a><a href="../../index.html">Book contents</a></span><a href="1-3-sampling-principles-and-strategies.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">1.2</span> Data basics</h1>
+<p><span class="anchor" id="dataBasics"></span></p>
+<p>Effective organization and description of data is a first step in most analyses. This section introduces the <em>data matrix</em> for organizing data as well as some terminology about different forms of data that will be used throughout this book.</p>
+<h2 id="section-1.2.1"><span class="sec-num">1.2.1</span> Observations, variables, and data matrices</h2>
+<p>Figure <a class="xref" href="#loan50DF">1.3</a> displays rows 1, 2, 3, and 50 of a data set for 50 randomly sampled loans offered through Lending Club, which is a peer-to-peer lending company. These observations will be referred to as the <code>loan50</code> data set.</p>
+<p>Each row in the table represents a single loan. The formal name for a row is a <strong>case</strong> or <strong>observational unit</strong>. The columns represent characteristics, called <strong>variables</strong>, for each of the loans. For example, the first row represents a loan of $22,000 with an interest rate of 10.90%, where the borrower is based in New Jersey (NJ) and has an income of $59,000.</p>
+<div class="box guided-practice" data-number="1.2"><p class="box-title">Guided Practice 1.2</p>
+
+<p>What is the grade of the first loan in Figure <a class="xref" href="#loan50DF">1.3</a>? And what is the home ownership status of the borrower for that first loan? For these Guided Practice questions, you can check your answer in the footnote.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The loan’s grade is B, and the borrower rents their residence.</p>
+</details>
+</div>
+<p>In practice, it is especially important to ask clarifying questions to ensure important aspects of the data are understood. For instance, it is always important to be sure we know what each variable means and the units of measurement. Descriptions of the <code>loan50</code> variables are given in Figure <a class="xref" href="#loan50Variables">1.4</a>.</p>
+<figure id="loan50DF">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;"><code>loan_amount</code></th>
+<th style="text-align: center;"><code>interest_rate</code></th>
+<th style="text-align: center;"><code>term</code></th>
+<th style="text-align: center;"><code>grade</code></th>
+<th style="text-align: center;"><code>state</code></th>
+<th style="text-align: center;"><code>total_income</code></th>
+<th style="text-align: center;"><code>homeownership</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">22000</td>
+<td style="text-align: center;">10.90</td>
+<td style="text-align: center;">60.00</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">NJ</td>
+<td style="text-align: center;">59000.00</td>
+<td style="text-align: center;">rent</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">6000</td>
+<td style="text-align: center;">9.92</td>
+<td style="text-align: center;">36.00</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">CA</td>
+<td style="text-align: center;">60000.00</td>
+<td style="text-align: center;">rent</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">25000</td>
+<td style="text-align: center;">26.30</td>
+<td style="text-align: center;">36.00</td>
+<td style="text-align: center;">E</td>
+<td style="text-align: center;">SC</td>
+<td style="text-align: center;">75000.00</td>
+<td style="text-align: center;">mortgage</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">15000</td>
+<td style="text-align: center;">6.08</td>
+<td style="text-align: center;">36.00</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">TX</td>
+<td style="text-align: center;">77500.00</td>
+<td style="text-align: center;">mortgage</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 1.3.</span> Four rows from the <code>loan50</code> data matrix.</figcaption>
+</figure>
+<figure id="loan50Variables">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span><strong>variable</strong></span></th>
+<th style="text-align: left;"><span><strong>description</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>loan_amount</code></td>
+<td style="text-align: left;">Amount of the loan received, in US dollars.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>interest_rate</code></td>
+<td style="text-align: left;">Interest rate on the loan, in an annual percentage.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>term</code></td>
+<td style="text-align: left;">The length of the loan, which is always set as a whole number of months.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>grade</code></td>
+<td style="text-align: left;">Loan grade, which takes values A through G and represents the quality of the loan and its likelihood of being repaid.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>state</code></td>
+<td style="text-align: left;">US state where the borrower resides.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>total_income</code></td>
+<td style="text-align: left;">Borrower’s total income, including any second income, in US dollars.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>homeownership</code></td>
+<td style="text-align: left;">Indicates whether the person owns, owns but has a mortgage, or rents.</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 1.4.</span> Variables and their descriptions for the <code>loan50</code> data set.</figcaption>
+</figure>
+<p>The data in Figure <a class="xref" href="#loan50DF">1.3</a> represent a <strong>data matrix</strong>, which is a convenient and common way to organize data, especially if collecting data in a spreadsheet. Each row of a data matrix corresponds to a unique case (observational unit), and each column corresponds to a variable.</p>
+<p>When recording data, use a data matrix unless you have a very good reason to use a different structure. This structure allows new cases to be added as rows or new variables as new columns.</p>
+<div class="box guided-practice" data-number="1.3"><p class="box-title">Guided Practice 1.3</p>
+
+<p>The grades for assignments, quizzes, and exams in a course are often recorded in a gradebook that takes the form of a data matrix. How might you organize grade data using a data matrix?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>There are multiple strategies that can be followed. One common strategy is to have each student represented by a row, and then add a column for each assignment, quiz, or exam. Under this setup, it is easy to review a single line to understand a student’s grade history. There should also be columns to include student information, such as one column to list student names.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="1.4" id="desc_county_as_data_matrix"><p class="box-title">Guided Practice 1.4</p>
+
+<p>We consider data for 3,142 counties in the United States, which includes each county’s name, the state where it resides, its population in 2017, how its population changed from 2010 to 2017, poverty rate, and six additional characteristics. How might these data be organized in a data matrix?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Each county may be viewed as a case, and there are eleven pieces of information recorded for each case. A table with 3,142 rows and 11 columns could hold these data, where each row represents a county and each column represents a particular piece of information.</p>
+</details>
+</div>
+<p>The data described in Guided Practice <a class="xref" href="#desc_county_as_data_matrix">1.4</a> represents the <code>county</code> data set, which is shown as a data matrix in Figure <a class="xref" href="#countyDF">1.5</a>. The variables are summarized in Figure <a class="xref" href="#countyVariables">1.6</a>.</p>
+<figure id="countyDF">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;"><code>name</code></th>
+<th style="text-align: center;"><code>state</code></th>
+<th style="text-align: center;"><code>pop</code></th>
+<th style="text-align: center;"><code>pop_change</code></th>
+<th style="text-align: center;"><code>poverty</code></th>
+<th style="text-align: center;"><code>homeownership</code></th>
+<th style="text-align: center;"><code>multi_unit</code></th>
+<th style="text-align: center;"><code>unemp_rate</code></th>
+<th style="text-align: center;"><code>metro</code></th>
+<th style="text-align: center;"><code>median_edu</code></th>
+<th style="text-align: center;"><code>median_hh_income</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">Autauga</td>
+<td style="text-align: center;">Alabama</td>
+<td style="text-align: center;">55504</td>
+<td style="text-align: center;">1.48</td>
+<td style="text-align: center;">13.7</td>
+<td style="text-align: center;">77.5</td>
+<td style="text-align: center;">7.2</td>
+<td style="text-align: center;">3.86</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">some_college</td>
+<td style="text-align: center;">55317</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">Baldwin</td>
+<td style="text-align: center;">Alabama</td>
+<td style="text-align: center;">212628</td>
+<td style="text-align: center;">9.19</td>
+<td style="text-align: center;">11.8</td>
+<td style="text-align: center;">76.7</td>
+<td style="text-align: center;">22.6</td>
+<td style="text-align: center;">3.99</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">some_college</td>
+<td style="text-align: center;">52562</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">Barbour</td>
+<td style="text-align: center;">Alabama</td>
+<td style="text-align: center;">25270</td>
+<td style="text-align: center;">-6.22</td>
+<td style="text-align: center;">27.2</td>
+<td style="text-align: center;">68.0</td>
+<td style="text-align: center;">11.1</td>
+<td style="text-align: center;">5.90</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">hs_diploma</td>
+<td style="text-align: center;">33368</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">Bibb</td>
+<td style="text-align: center;">Alabama</td>
+<td style="text-align: center;">22668</td>
+<td style="text-align: center;">0.73</td>
+<td style="text-align: center;">15.2</td>
+<td style="text-align: center;">82.9</td>
+<td style="text-align: center;">6.6</td>
+<td style="text-align: center;">4.39</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">hs_diploma</td>
+<td style="text-align: center;">43404</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">Blount</td>
+<td style="text-align: center;">Alabama</td>
+<td style="text-align: center;">58013</td>
+<td style="text-align: center;">0.68</td>
+<td style="text-align: center;">15.6</td>
+<td style="text-align: center;">82.0</td>
+<td style="text-align: center;">3.7</td>
+<td style="text-align: center;">4.02</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">hs_diploma</td>
+<td style="text-align: center;">47412</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">Bullock</td>
+<td style="text-align: center;">Alabama</td>
+<td style="text-align: center;">10309</td>
+<td style="text-align: center;">-2.28</td>
+<td style="text-align: center;">28.5</td>
+<td style="text-align: center;">76.9</td>
+<td style="text-align: center;">9.9</td>
+<td style="text-align: center;">4.93</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">hs_diploma</td>
+<td style="text-align: center;">29655</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">Butler</td>
+<td style="text-align: center;">Alabama</td>
+<td style="text-align: center;">19825</td>
+<td style="text-align: center;">-2.69</td>
+<td style="text-align: center;">24.4</td>
+<td style="text-align: center;">69.0</td>
+<td style="text-align: center;">13.7</td>
+<td style="text-align: center;">5.49</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">hs_diploma</td>
+<td style="text-align: center;">36326</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">Calhoun</td>
+<td style="text-align: center;">Alabama</td>
+<td style="text-align: center;">114728</td>
+<td style="text-align: center;">-1.51</td>
+<td style="text-align: center;">18.6</td>
+<td style="text-align: center;">70.7</td>
+<td style="text-align: center;">14.3</td>
+<td style="text-align: center;">4.93</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">some_college</td>
+<td style="text-align: center;">43686</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">Chambers</td>
+<td style="text-align: center;">Alabama</td>
+<td style="text-align: center;">33713</td>
+<td style="text-align: center;">-1.20</td>
+<td style="text-align: center;">18.8</td>
+<td style="text-align: center;">71.4</td>
+<td style="text-align: center;">8.7</td>
+<td style="text-align: center;">4.08</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">hs_diploma</td>
+<td style="text-align: center;">37342</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">Cherokee</td>
+<td style="text-align: center;">Alabama</td>
+<td style="text-align: center;">25857</td>
+<td style="text-align: center;">-0.60</td>
+<td style="text-align: center;">16.1</td>
+<td style="text-align: center;">77.5</td>
+<td style="text-align: center;">4.3</td>
+<td style="text-align: center;">4.05</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">hs_diploma</td>
+<td style="text-align: center;">40041</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3142</td>
+<td style="text-align: center;">Weston</td>
+<td style="text-align: center;">Wyoming</td>
+<td style="text-align: center;">6927</td>
+<td style="text-align: center;">-2.93</td>
+<td style="text-align: center;">14.4</td>
+<td style="text-align: center;">77.9</td>
+<td style="text-align: center;">6.5</td>
+<td style="text-align: center;">3.98</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">some_college</td>
+<td style="text-align: center;">59605</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 1.5.</span> Eleven rows from the <code>county</code> data set.</figcaption>
+</figure>
+<figure id="countyVariables">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span><strong>variable</strong></span></th>
+<th style="text-align: left;"><span><strong>description</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;">County name.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>state</code></td>
+<td style="text-align: left;">State where the county resides, or the District of Columbia.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>pop</code></td>
+<td style="text-align: left;">Population in 2017.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>pop_change</code></td>
+<td style="text-align: left;">Percent change in the population from 2010 to 2017. For example, the value <code>1.48</code> in the first row means the population for this county increased by 1.48% from 2010 to 2017.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>poverty</code></td>
+<td style="text-align: left;">Percent of the population in poverty.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>homeownership</code></td>
+<td style="text-align: left;">Percent of the population that lives in their own home or lives with the owner, e.g. children living with parents who own the home.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>multi_unit</code></td>
+<td style="text-align: left;">Percent of living units that are in multi-unit structures, e.g. apartments.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>unemp_rate</code></td>
+<td style="text-align: left;">Unemployment rate as a percent.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>metro</code></td>
+<td style="text-align: left;">Whether the county contains a metropolitan area.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>median_edu</code></td>
+<td style="text-align: left;">Median education level, which can take a value among <code>below_hs</code>, <code>hs_diploma</code>, <code>some_college</code>, and <code>bachelors</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>median_hh_income</code></td>
+<td style="text-align: left;">Median household income for the county, where a household’s income equals the total income of its occupants who are 15 years or older.</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 1.6.</span> Variables and their descriptions for the <code>county</code> data set.</figcaption>
+</figure>
+<h2 id="section-1.2.2"><span class="anchor" id="variableTypes"></span><span class="sec-num">1.2.2</span> Types of variables</h2>
+
+<p>Examine the <code>unemp_rate</code>, <code>pop</code>, <code>state</code>, and <code>median_edu</code> variables in the <code>county</code> data set. Each of these variables is inherently different from the other three, yet some share certain characteristics.</p>
+<p>First consider <code>unemp_rate</code>, which is said to be a <strong>numerical</strong> variable since it can take a wide range of numerical values, and it is sensible to add, subtract, or take averages with those values. On the other hand, we would not classify a variable reporting telephone area codes as numerical since the average, sum, and difference of area codes doesn’t have any clear meaning.</p>
+<p>The <code>pop</code> variable is also numerical, although it seems to be a little different than <code>unemp_rate</code>. This variable of the population count can only take whole non-negative numbers (<code>0</code>, <code>1</code>, <code>2</code>, ...). For this reason, the population variable is said to be <strong>discrete</strong> since it can only take numerical values with jumps. On the other hand, the unemployment rate variable is said to be <strong>continuous</strong>.</p>
+<p>The variable <code>state</code> can take up to 51 values after accounting for Washington, DC: <code>AL</code>, <code>AK</code>, ..., and <code>WY</code>. Because the responses themselves are categories, <code>state</code> is called a <strong>categorical</strong> variable, and the possible values are called the variable’s <strong>levels</strong>.</p>
+<p>Finally, consider the <code>median_edu</code> variable, which describes the median education level of county residents and takes values <code>below_hs</code>, <code>hs_diploma</code>, <code>some_college</code>, or <code>bachelors</code> in each county. This variable seems to be a hybrid: it is a categorical variable but the levels have a natural ordering. A variable with these properties is called an <strong>ordinal</strong> variable, while a regular categorical variable without this type of special ordering is called a <strong>nominal</strong> variable. To simplify analyses, any ordinal variable in this book will be treated as a nominal (unordered) categorical variable.</p>
+<figure id="variables">
+<p><img alt='Breakdown of variables into their respective types, showing "all variables" breaking down into "numeric" and "categorical". Then "numeric" is divided into "continuous" and "discrete", and "categorical" is broken down into "nominal (unordered categorical)" and "ordinal (ordered categorical)" variables.' class="oi-figure" src="figures/variables.svg" style="width:57%"/></p>
+
+<figcaption><span class="fig-num">Figure 1.7.</span> Breakdown of variables into their respective types.</figcaption>
+</figure>
+<div class="box example" data-number="1.5"><p class="box-title">Example 1.5</p><div class="prompt">
+
+<p>Data were collected about students in a statistics course. Three variables were recorded for each student: number of siblings, student height, and whether the student had previously taken a statistics course. Classify each of the variables as continuous numerical, discrete numerical, or categorical.</p>
+</div><div class="solution">
+<p>The number of siblings and student height represent numerical variables. Because the number of siblings is a count, it is discrete. Height varies continuously, so it is a continuous numerical variable. The last variable classifies students into two categories – those who have and those who have not taken a statistics course – which makes this variable categorical.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="1.6"><p class="box-title">Guided Practice 1.6</p>
+
+<p>An experiment is evaluating the effectiveness of a new drug in treating migraines. A <code>group</code> variable is used to indicate the experiment group for each patient: treatment or control. The <code>num_migraines</code> variable represents the number of migraines the patient experienced during a 3-month period. Classify each variable as either numerical or categorical.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The <code>group</code> variable can take just one of two group names, making it categorical. The <code>num_migraines</code> variable describes a count of the number of migraines, which is an outcome where basic arithmetic is sensible, which means this is numerical outcome; more specifically, since it represents a count, <code>num_migraines</code> is a discrete numerical variable.</p>
+</details>
+</div>
+<h2 id="section-1.2.3"><span class="anchor" id="variableRelations"></span><span class="sec-num">1.2.3</span> Relationships between variables</h2>
+
+<p>Many analyses are motivated by a researcher looking for a relationship between two or more variables. A social scientist may like to answer some of the following questions:</p>
+<ol>
+<li><p><span class="anchor" id="ownershipMultiUnitQuestion"></span> If homeownership is lower than the national average in one county, will the percent of multi-unit structures in that county tend to be above or below the national average?</p></li>
+<li><p><span class="anchor" id="pop_change_v_median_hh_income_question"></span></p>
+<p>Does a higher than average increase in county population tend to correspond to counties with higher or lower median household incomes?</p></li>
+<li><p><span class="anchor" id="isAverageIncomeAssociatedWithSmokingBans"></span> How useful a predictor is median education level for the median household income for US counties?</p></li>
+</ol>
+<p>To answer these questions, data must be collected, such as the <code>county</code> data set shown in Figure <a class="xref" href="#countyDF">1.5</a>. Examining summary statistics could provide insights for each of the three questions about counties. Additionally, graphs can be used to visually explore data.</p>
+<p>Scatterplots are one type of graph used to study the relationship between two numerical variables. Figure <a class="xref" href="#multiunitsVsOwnership">1.8</a> compares the variables <code>homeownership</code> and <code>multi_unit</code>, which is the percent of units in multi-unit structures (e.g. apartments, condos). Each point on the plot represents a single county. For instance, the highlighted dot corresponds to County 413 in the <code>county</code> data set: Chattahoochee County, Georgia, which has 39.4% of units in multi-unit structures and a homeownership rate of 31.3%. The scatterplot suggests a relationship between the two variables: counties with a higher rate of multi-units tend to have lower homeownership rates. We might brainstorm as to why this relationship exists and investigate each idea to determine which are the most reasonable explanations.</p>
+<figure id="multiunitsVsOwnership">
+<p><img alt="Scatterplot of thousands of counties with the percent of multiunit structures in each county shown on the horizontal axis and homeownership rate shown on the vertical axis. The data range from 0% to almost 100% for both variables. In general, the points are much more concentrated in the upper left corner of the graph and then trend downward for observations further to the right while also becoming more sparse. One point is annotated at the location (39.4%, 31.3.%)." class="oi-figure" src="figures/multiunitsVsOwnership.png" style="width:79%"/></p>
+
+<figcaption><span class="fig-num">Figure 1.8.</span> A scatterplot of homeownership versus the percent of units that are in multi-unit structures for US counties. The highlighted dot represents Chattahoochee County, Georgia, which has a multi-unit rate of 39.4% and a homeownership rate of 31.3%.</figcaption>
+</figure>
+<p>The multi-unit and homeownership rates are said to be associated because the plot shows a discernible pattern. When two variables show some connection with one another, they are called <strong>associated</strong> variables. Associated variables can also be called <strong>dependent</strong> variables and vice-versa.</p>
+<div class="box guided-practice" data-number="1.7"><p class="box-title">Guided Practice 1.7</p>
+
+<p>Examine the variables in the <code>loan50</code> data set, which are described in Figure <a class="xref" href="#loan50Variables">1.4</a>. Create two questions about possible relationships between variables in <code>loan50</code> that are of interest to you.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Two example questions: (1) What is the relationship between loan amount and total income? (2) If someone’s income is above the average, will their interest rate tend to be above or below the average?</p>
+</details>
+</div>
+<div class="box example" data-number="1.8"><p class="box-title">Example 1.8</p><div class="prompt">
+
+<p>This example examines the relationship between a county’s population change from 2010 to 2017 and median household income, which is visualized as a scatterplot in Figure <a class="xref" href="#pop_change_v_med_income">1.9</a>. Are these variables associated?</p>
+</div><div class="solution">
+<p>The larger the median household income for a county, the higher the population growth observed for the county. While this trend isn’t true for every county, the trend in the plot is evident. Since there is some relationship between the variables, they are associated.</p>
+</div>
+</div>
+<figure id="pop_change_v_med_income">
+<p><img alt="Scatterplot of thousands of counties with the median household income along the horizontal axis (data ranging from $0 to $120,000) and population change over 7 years (data ranging from about -15% to 25%). There is a cloud of points centered around ($45,000, -1%), and the points show a slight trend upwards while also becoming more sparse and volatile for observations corresponding to higher median incomes. One point is annotated at the location ($22,736, -3.63%)." class="oi-figure" src="figures/pop_change_v_med_income.png" style="width:90%"/></p>
+
+<figcaption><span class="fig-num">Figure 1.9.</span> A scatterplot showing <code>pop_change</code> against <code>median_hh_income</code>. Owsley County of Kentucky, is highlighted, which lost 3.63% of its population from 2010 to 2017 and had median household income of $22,736.</figcaption>
+</figure>
+<p>Because there is a downward trend in Figure <a class="xref" href="#multiunitsVsOwnership">1.8</a> – counties with more units in multi-unit structures are associated with lower homeownership – these variables are said to be <strong>negatively associated</strong>. A <strong>positive association</strong> is shown in the relationship between the <code>median_hh_income</code> and <code>pop_change</code> in Figure <a class="xref" href="#pop_change_v_med_income">1.9</a>, where counties with higher median household income tend to have higher rates of population growth.</p>
+<p>If two variables are not associated, then they are said to be <strong>independent</strong>. That is, two variables are independent if there is no evident relationship between the two.</p>
+<div class="box onebox">
+<p class="box-title">Associated or independent, not both</p>
+<p>A pair of variables are either related in some way (associated) or not (independent). No pair of variables is both associated and independent.</p>
+</div>
+<h2 id="section-1.2.4"><span class="anchor" id="explanatoryAndResponse"></span><span class="sec-num">1.2.4</span> Explanatory and response variables</h2>
+
+<p>When we ask questions about the relationship between two variables, we sometimes also want to determine if the change in one variable causes a change in the other. Consider the following rephrasing of an earlier question about the <code>county</code> data set:</p>
+<blockquote>
+<p><em>If there is an increase in the median household income in a county, does this drive an increase in its population?</em></p>
+</blockquote>
+<p>In this question, we are asking whether one variable affects another. If this is our underlying belief, then <em>median household income</em> is the <strong>explanatory</strong> variable and the <em>population change</em> is the <strong>response</strong> variable in the hypothesized relationship.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="box onebox">
+<p class="box-title">Explanatory and response variables</p>
+<p>When we suspect one variable might causally affect another, we label the first variable the explanatory variable and the second the response variable.</p>
+<p><img alt='Simple graphic shown the words "explanatory variable" pointing to "response variable", where the words "might affect" appear above the arrow.' class="oi-figure" src="figures/expResp.svg" style="width:53%"/></p>
+<p>For many pairs of variables, there is no hypothesized relationship, and these labels would not be applied to either variable in such cases.</p>
+</div>
+<p>Bear in mind that the act of labeling the variables in this way does nothing to guarantee that a causal relationship exists. A formal evaluation to check whether one variable causes a change in another requires an experiment.</p>
+<h2 id="section-1.2.5"><span class="sec-num">1.2.5</span> Introducing observational studies and experiments</h2>
+<p>There are two primary types of data collection: observational studies and experiments.</p>
+<p>Researchers perform an <strong>observational study</strong> when they collect data in a way that does not directly interfere with how the data arise. For instance, researchers may collect information via surveys, review medical or company records, or follow a <strong>cohort</strong> of many similar individuals to form hypotheses about why certain diseases might develop. In each of these situations, researchers merely observe the data that arise. In general, observational studies can provide evidence of a naturally occurring association between variables, but they cannot by themselves show a causal connection.</p>
+<p>When researchers want to investigate the possibility of a causal connection, they conduct an <strong>experiment</strong>. Usually there will be both an explanatory and a response variable. For instance, we may suspect administering a drug will reduce mortality in heart attack patients over the following year. To check if there really is a causal connection between the explanatory variable and the response, researchers will collect a sample of individuals and split them into groups. The individuals in each group are <em>assigned</em> a treatment. When individuals are randomly assigned to a group, the experiment is called a <strong>randomized experiment</strong>. For example, each heart attack patient in the drug trial could be randomly assigned, perhaps by flipping a coin, into one of two groups: the first group receives a <strong>placebo</strong> (fake treatment) and the second group receives the drug. See the case study in Section <a class="xref" href="1-1-case-study-using-stents-to-prevent-strokes.html#basicExampleOfStentsAndStrokes">1.1</a> for another example of an experiment, though that study did not employ a placebo.</p>
+<div class="box onebox">
+<p class="box-title">Association <span class="math inline">\(\neq\)</span> Causation</p>
+<p>In general, association does not imply causation, and causation can only be inferred from a randomized experiment.</p>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="study_components_airpoll" data-number="1.3" id="study_components_airpoll">
+
+<p><span class="eoce-num">1.3</span> <strong class="eoce-title">Air pollution and birth outcomes, study components.</strong> Researchers collected data to examine the relationship between air pollutants and preterm births in Southern California. During the study air pollution levels were measured by air quality monitoring stations. Specifically, levels of carbon monoxide were recorded in parts per million, nitrogen dioxide and ozone in parts per hundred million, and coarse particulate matter (PM<span class="math inline">\(_{10}\)</span>) in <span class="math inline">\(\mu g/m^3\)</span>. Length of gestation data were collected on 143,196 births between the years 1989 and 1993, and air pollution exposure during gestation was calculated for each birth. The analysis suggested that increased ambient PM<span class="math inline">\(_{10}\)</span> and, to a lesser degree, CO concentrations may be associated with the occurrence of preterm births.</p>
+<ol class="parts" type="a">
+<li><p>Identify the main research question of the study.</p></li>
+<li><p>Who are the subjects in this study, and how many are included?</p></li>
+<li><p>What are the variables in the study? Identify each variable as numerical or categorical. If numerical, state whether the variable is discrete or continuous. If categorical, state whether the variable is ordinal.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Ritz, B., F. Yu, G. Chapa, and S. Fruin. 2000. <em>Epidemiology</em> 11
+(5): 502–11.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) “Is there an association between air pollution exposure and preterm births?" (b) 143,196 births in Southern California between 1989 and 1993. (c) Measurements of carbon monoxide, nitrogen dioxide, ozone, and particulate matter less than 10<span class="math inline">\(\mu g/m^3\)</span> (PM<span class="math inline">\(_{10}\)</span>) collected at air-quality-monitoring stations as well as length of gestation. Continuous numerical variables.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="study_components_buteyko" data-number="1.4" id="study_components_buteyko">
+
+<p><span class="eoce-num">1.4</span> <strong class="eoce-title">Buteyko method, study components.</strong> The Buteyko method is a shallow breathing technique developed by Konstantin Buteyko, a Russian doctor, in 1952. Anecdotal evidence suggests that the Buteyko method can reduce asthma symptoms and improve quality of life. In a scientific study to determine the effectiveness of this method, researchers recruited 600 asthma patients aged 18-69 who relied on medication for asthma treatment. These patients were randomly split into two research groups: one practiced the Buteyko method and the other did not. Patients were scored on quality of life, activity, asthma symptoms, and medication reduction on a scale from 0 to 10. On average, the participants in the Buteyko group experienced a significant reduction in asthma symptoms and an improvement in quality of life.</p>
+<ol class="parts" type="a">
+<li><p>Identify the main research question of the study.</p></li>
+<li><p>Who are the subjects in this study, and how many are included?</p></li>
+<li><p>What are the variables in the study? Identify each variable as numerical or categorical. If numerical, state whether the variable is discrete or continuous. If categorical, state whether the variable is ordinal.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> McGowan, J. 2003. <span>“<span class="nocase">Health Education: Does the
+Buteyko Institute Method make a difference?</span>”</span>
+<em>Thorax</em> 58.</p></div>
+<div class="eoce" data-has-solution="true" data-label="study_components_cheaters" data-number="1.5" id="study_components_cheaters">
+
+<p><span class="eoce-num">1.5</span> <strong class="eoce-title">Cheaters, study components.</strong> Researchers studying the relationship between honesty, age and self-control conducted an experiment on 160 children between the ages of 5 and 15. Participants reported their age, sex, and whether they were an only child or not. The researchers asked each child to toss a fair coin in private and to record the outcome (white or black) on a paper sheet, and said they would only reward children who report white. The study’s findings can be summarized as follows: “Half the students were explicitly told not to cheat and the others were not given any explicit instructions. In the no instruction group probability of cheating was found to be uniform across groups based on child’s characteristics. In the group that was explicitly told to not cheat, girls were less likely to cheat, and while rate of cheating didn’t vary by age for boys, it decreased with age for girls.”</p>
+<ol class="parts" type="a">
+<li><p>Identify the main research question of the study.</p></li>
+<li><p>Who are the subjects in this study, and how many are included?</p></li>
+<li><p>How many variables were recorded for each subject in the study in order to conclude these findings? State the variables and their types.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Bucciol, Alessandro, and Marco Piovesan. 2011. <em>Journal of Economic
+Psychology</em> 32 (1): 73–78.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) “Does explicitly telling children not to cheat affect their likelihood to cheat?". (b) 160 children between the ages of 5 and 15. (c) Four variables: (1) age (numerical, continuous), (2) sex (categorical), (3) whether they were an only child or not (categorical), (4) whether they cheated or not (categorical).</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="study_components_stealers" data-number="1.6" id="study_components_stealers">
+
+<p><span class="eoce-num">1.6</span> <strong class="eoce-title">Stealers, study components.</strong> In a study of the relationship between socio-economic class and unethical behavior, 129 University of California undergraduates at Berkeley were asked to identify themselves as having low or high social-class by comparing themselves to others with the most (least) money, most (least) education, and most (least) respected jobs. They were also presented with a jar of individually wrapped candies and informed that the candies were for children in a nearby laboratory, but that they could take some if they wanted. After completing some unrelated tasks, participants reported the number of candies they had taken.</p>
+<ol class="parts" type="a">
+<li><p>Identify the main research question of the study.</p></li>
+<li><p>Who are the subjects in this study, and how many are included?</p></li>
+<li><p>The study found that students who were identified as upper-class took more candy than others. How many variables were recorded for each subject in the study in order to conclude these findings? State the variables and their types.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Piff, P. K., D. M. Stancato, S. Côté, R. Mendoza-Denton, and D. Keltner.
+2012. <span>“Higher Social Class Predicts Increased Unethical
+Behavior.”</span> <em>Proceedings of the National Academy of
+Sciences</em>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="migraine_and_acupuncture_exp_resp" data-number="1.7" id="migraine_and_acupuncture_exp_resp">
+
+<p><span class="eoce-num">1.7</span> <strong class="eoce-title">Migraine and acupuncture, Part II.</strong> Exercise <a class="xref" href="1-1-case-study-using-stents-to-prevent-strokes.html#migraine_and_acupuncture_intro">1.1</a> introduced a study exploring whether acupuncture had any effect on migraines. Researchers conducted a randomized controlled study where patients were randomly assigned to one of two groups: treatment or control. The patients in the treatment group received acupuncture that was specifically designed to treat migraines. The patients in the control group received placebo acupuncture (needle insertion at non-acupoint locations). 24 hours after patients received acupuncture, they were asked if they were pain free. What are the explanatory and response variables in this study?</p>
+<details class="solution"><summary>Show solution</summary>
+<p>Explanatory: acupuncture or not. Response: if the patient was pain free or not.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="sinusitis_and_antibiotics_exp_resp" data-number="1.8" id="sinusitis_and_antibiotics_exp_resp">
+
+<p><span class="eoce-num">1.8</span> <strong class="eoce-title">Sinusitis and antibiotics, Part II.</strong> Exercise <a class="xref" href="1-1-case-study-using-stents-to-prevent-strokes.html#sinusitis_and_antibiotics_intro">1.2</a> introduced a study exploring the effect of antibiotic treatment for acute sinusitis. Study participants either received either a 10-day course of an antibiotic (treatment) or a placebo similar in appearance and taste (control). At the end of the 10-day period, patients were asked if they experienced improvement in symptoms. What are the explanatory and response variables in this study?</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="fisher_irises" data-number="1.9" id="fisher_irises">
+
+<p><span class="eoce-num">1.9</span> <strong class="eoce-title">Fisher’s irises.</strong> Sir Ronald Aylmer Fisher was an English statistician, evolutionary biologist, and geneticist who worked on a data set that contained sepal length and width, and petal length and width from three species of iris flowers (<em>setosa</em>, <em>versicolor</em> and <em>virginica</em>). There were 50 flowers from each species in the data set.<br/>
+</p>
+<ol class="parts" type="a">
+<li><p>How many cases were included in the data?</p></li>
+<li><p>How many numerical variables are included in the data? Indicate what they are, and if they are continuous or discrete.</p></li>
+<li><p>How many categorical variables are included in the data, and what are they? List the corresponding levels (categories).</p></li>
+</ol>
+
+<div class="center">
+<p><img alt="Photo of a purple iris flower." class="oi-figure" src="figures/irisversicolor.jpg" style="width:20%"/></p>
+</div>
+
+<p><span> Photo by Ryan Claussen (<a href="https://www.openintro.org/redirect.php?go=textbook-flickr_ryan_claussen_iris_picture">http://flic.kr/p/6QTcuX</a>) <a href="https://www.openintro.org/redirect.php?go=textbook-CC_BY_SA_2">CC BY-SA 2.0 license</a></span></p>
+<p class="source"><span class="source-label">Source:</span> Fisher, R. A. 1936. <em>Annals of Eugenics</em> 7: 179–88.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(50 \times 3 = 150\)</span>. (b) Four continuous numerical variables: sepal length, sepal width, petal length, and petal width. (c) One categorical variable, species, with three levels: <em>setosa</em>, <em>versicolor</em>, and <em>virginica</em>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="smoking_habits_UK_datamatrix" data-number="1.10" id="smoking_habits_UK_datamatrix">
+
+<p><span class="eoce-num">1.10</span> <strong class="eoce-title">Smoking habits of UK residents.</strong> A survey was conducted to study the smoking habits of UK residents. Below is a data matrix displaying a portion of the data collected in this survey. Note that “£" stands for British Pounds Sterling, “cig" stands for cigarettes, and “N/A” refers to a missing component of the data.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">sex</th>
+<th style="text-align: center;">age</th>
+<th style="text-align: center;">marital</th>
+<th style="text-align: center;">grossIncome</th>
+<th style="text-align: center;">smoke</th>
+<th style="text-align: center;">amtWeekends</th>
+<th style="text-align: center;">amtWeekdays</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">Female</td>
+<td style="text-align: center;">42</td>
+<td style="text-align: center;">Single</td>
+<td style="text-align: center;">Under £2,600</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">12 cig/day</td>
+<td style="text-align: center;">12 cig/day</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: center;">Male</td>
+<td style="text-align: center;">44</td>
+<td style="text-align: center;">Single</td>
+<td style="text-align: center;">£10,400 to £15,600</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">N/A</td>
+<td style="text-align: center;">N/A</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: center;">Male</td>
+<td style="text-align: center;">53</td>
+<td style="text-align: center;">Married</td>
+<td style="text-align: center;">Above £36,400</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">6 cig/day</td>
+<td style="text-align: center;">6 cig/day</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1691</td>
+<td style="text-align: center;">Male</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">Single</td>
+<td style="text-align: center;">£2,600 to £5,200</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">8 cig/day</td>
+<td style="text-align: center;">8 cig/day</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What does each row of the data matrix represent?</p></li>
+<li><p>How many participants were included in the survey?</p></li>
+<li><p>Indicate whether each variable in the study is numerical or categorical. If numerical, identify as continuous or discrete. If categorical, indicate if the variable is ordinal.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> National STEM Centre, <a href="https://www.openintro.org/redirect.php?go=textbook-Stats4Schools_smoking">Large Datasets from stats4schools</a>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="US Airports" data-number="1.11" id="US-Airports">
+
+<p><span class="eoce-num">1.11</span> <strong class="eoce-title">US Airports.</strong> The visualization below shows the geographical distribution of airports in the contiguous United States and Washington, DC. This visualization was constructed based on a dataset where each observation is an airport.</p>
+<div class="center">
+<p><img alt='Four copies of a map of the United States are shown in a 2-by-2 grid. For each map, the axis labels are longitude (130 degrees west to 60 degrees west) and latitude (20 degrees north to 50 degrees north). The first column of plots is labeled "private use" and the second column "public use". The first row of plots is labeled "privately owned" and the second is labeled "publicly owned". Points are shown on each of the four plots, where each point represents an airport. There appear to be many thousands of points shown in the upper-left map (private use, privately owned) and the lower-right map (public use, publicly owned), while there are relatively fewer points -- even if still numbering in the hundreds or low thousands -- in the other two plots. In all plots, there is a greater density of points shown in the Middle and Eastern portions of the United States, with a more sparse number of points over the mountain and desert areas, and then a higher concentration of points again around the states bordered by the Pacific Ocean, especially near large cities.' class="oi-figure" src="figures/airports.png" style="width:90%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>List the variables used in creating this visualization.</p></li>
+<li><p>Indicate whether each variable in the study is numerical or categorical. If numerical, identify as continuous or discrete. If categorical, indicate if the variable is ordinal.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Federal Aviation Administration, <a href="https://www.openintro.org/redirect.php?go=textbook-FAA_airports">www.faa.gov/airports/airport_safety/airportdata_5010</a>.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) Airport ownership status (public/private), airport usage status (public/private), latitude, and longitude. (b) Airport ownership status: categorical, not ordinal. Airport usage status: categorical, not ordinal. Latitude: numerical, continuous. Longitude: numerical, continuous.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="unvotes" data-number="1.12" id="unvotes">
+
+<p><span class="eoce-num">1.12</span> <strong class="eoce-title">UN Votes.</strong> The visualization below shows voting patterns in the United States, Canada, and Mexico in the United Nations General Assembly on a variety of issues. Specifically, for a given year between 1946 and 2015, it displays the percentage of roll calls in which the country voted yes for each issue. This visualization was constructed based on a dataset where each observation is a country/year pair.</p>
+<div class="center">
+<p><img alt='A grid of scatter plots with overlaid trend lines for each of three groups of points (colored green, blue, and red) per plot is shown. The grid of plots has 2 rows and 3 columns, and the plots in this description will be referenced by number, where the numbering runs from 1 to 3 in the first row and 4 to 6 in the second row. For all plots, the horizontal axis is for "year" (about 1945 to about 2018) and the vertical axis is for "percent yes" with values ranging from 0% to 100%. Each of the six plots summarizes voting patterns in response to a different topic at the UN General Assembly and for the countries Canada (blue), Mexico (green), and the United States (red). Each plot has points and flexible (nonlinear) trend lines fit to those points. In all cases except Plot 2 for "Colonialism", the points (data) are relatively sparse in 1940 to 1960 relative to later years. Plot 1 represents "Arms control and disarmament", which for all countries starts out low, between 0% and 25%, and then quickly rises by 1960 to between 25% to 95%, where the US remains the lowest (hovering around 25% to 40%), Canada a bit higher between 50% to 70%, and Mexico the highest and typically between 85% to 100%. Plot 2 is labeled "Colonialism", and the trend lines start out between 50% to 80%, with the US then descending close to 0% by 1980, while Canada fluctuates between 25% to 60% over the duration, and Mexico rises to close to 100% by 1980. Plot 3 represents "Economic development", where the three countries al start near 25% to 40%, with the US declining to about 5% by 1990 before rising up to 20%, Canada descending to about 25% by 1985 before rising to 50% by 2000 before descending again to 25%, and Mexico rising to about 100% by 1980 before descending to about 85%. Plot 4 represents "Human rights", with all countries being clustered near 65% in 1945, then the US descends to 25% by 1975 and fluctuates between 10% and 30% for the rest of the time, Canada slowly descends over time to about 15%, and Mexico rises to close to 100% by 1985 and then descends slowly to about 80%. Plot 5 represents "Nuclear weapons and materials", with all countries starting near 0% in 1945, with the US then rising a bit but generally fluctuating between 15% to 40%, Canada rising to about 60% by 1965 before descending to and fluctuating around 40% to 50%, and Mexico rising rapidly to about 90% by 1970 then approaching 100% over time. Plot 6 represents the "Palestinian conflict", where the countries all start between 50% to 75%, with the US declining steadily to about 10% by 1985 and then approaching 5% after that, Canada declines a bit to about 35% in 1970 before rising to about 70% in 2000 and then descending rapidly to close to 0%, and Mexico gradually increases to about 95% in 1985 and then holds roughly steady.' class="oi-figure" src="figures/unvotes.png" style="width:90%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>List the variables used in creating this visualization.</p></li>
+<li><p>Indicate whether each variable in the study is numerical or categorical. If numerical, identify as continuous or discrete. If categorical, indicate if the variable is ordinal.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Robinson, David. 2017. <em>Unvotes: United Nations General Assembly
+Voting Data</em>. <a href="https://CRAN.R-project.org/package=unvotes">https://CRAN.R-project.org/package=unvotes</a>. R package version 0.2.0</p></div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>Sometimes the explanatory variable is called the <strong>independent</strong> variable and the response variable is called the <strong>dependent</strong> variable. However, this becomes confusing since a <em>pair</em> of variables might be independent or dependent, so we avoid this language.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="1-1-case-study-using-stents-to-prevent-strokes.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 1 contents</a><a href="../../index.html">Book contents</a></span><a href="1-3-sampling-principles-and-strategies.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

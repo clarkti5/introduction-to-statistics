@@ -1,0 +1,20 @@
+{
+ "pages": [
+  "index.html",
+  "4-1-normal-distribution.html",
+  "4-2-geometric-distribution.html",
+  "4-3-binomial-distribution.html",
+  "4-4-negative-binomial-distribution.html",
+  "4-5-poisson-distribution.html",
+  "4-6-chapter-exercises.html"
+ ],
+ "counts": {
+  "sections": 5,
+  "figures": 12,
+  "gp_examples": 50,
+  "eoce": 48
+ },
+ "solutions": 24,
+ "figures": 26,
+ "warnings": []
+}

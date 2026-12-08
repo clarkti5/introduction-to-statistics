@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.3 Checking model conditions using graphs</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 9: Multiple and logistic regression</span></header>
+<nav class="pager"><a href="9-2-model-selection.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 9 contents</a><a href="../../index.html">Book contents</a></span><a href="9-4-multiple-regression-case-study-mario-kart.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">9.3</span> Checking model conditions using graphs</h1>
+<p><span class="anchor" id="multipleRegressionModelAssumptions"></span></p>
+<p>Multiple regression methods using the model <span class="math display">\[\begin{aligned}
+\hat{y} &amp;= \beta_0 + \beta_1x_1 + \beta_2x_2 + \cdots + \beta_kx_k
+\end{aligned}\]</span> generally depend on the following four conditions:</p>
+<ol>
+<li><p>the residuals of the model are nearly normal (less important for larger data sets),</p></li>
+<li><p>the variability of the residuals is nearly constant,</p></li>
+<li><p>the residuals are independent, and</p></li>
+<li><p>each variable is linearly related to the outcome.</p></li>
+</ol>
+<h2 id="section-9.3.1"><span class="anchor" id="diagnostic_plots_subsection"></span><span class="sec-num">9.3.1</span> Diagnostic plots</h2>
+
+<p><strong>Diagnostic plots</strong> can be used to check each of these conditions. We will consider the model from the Lending Club loans data, and check whether there are any notable concerns: <span class="math display">\[\begin{aligned}
+\widehat{rate} &amp;= \ 1.921
+    + 0.974 \times \texttt{income\_ver}_{\texttt{source\_only}}
+    + 2.535 \times \texttt{income\_ver}_{\texttt{verified}} \\
+  &amp;\qquad
+    + 0.021 \times \texttt{debt\_to\_income}
+    + 4.896 \times \texttt{credit\_util}
+    + 0.387 \times \texttt{bankruptcy} \\
+  &amp;\qquad
+    + 0.154 \times \texttt{term}
+    + 0.228 \times \texttt{credit\_check}
+\end{aligned}\]</span></p>
+<dl>
+<dt>Check for outliers.</dt>
+<dd>
+<p>In theory, the distribution of the residuals should be nearly normal; in practice, normality can be relaxed for most applications. Instead, we examine a histogram of the residuals to check if there are any outliers: Figure <a class="xref" href="#loansDiagNormalHistogram">9.8</a> is a histogram of these outliers. Since this is a very large data set, only particularly extreme observations would be a concern in this particular case. There are no extreme observations that might cause a concern.</p>
+<p>If we intended to construct what are called <strong>prediction intervals</strong> for future observations, we would be more strict and require the residuals to be nearly normal. Prediction intervals are further discussed in an online extra on the OpenIntro website:</p>
+<div class="center">
+<p><a href="https://www.openintro.org/redirect.php?go=stat_extra_linear_regression_supp">www.openintro.org/d?id=stat_extra_linear_regression_supp</a></p>
+</div>
+<figure id="loansDiagNormalHistogram">
+<p><img alt='A histogram is shown for "Debt to Income" ratio, where values range from 0 to over 400. The data is extremely right skewed, where about 60% of the data is in the 0 to 20 bin, about 38% is in the 20 to 40 bin, 2% in the 40 to 60 bin, about half a percent in the 60 to 80 bin. All other bins are sufficiently small as to be indecipherable from a height of 0.' class="oi-figure" src="figures/loansDiagNormalHistogram.svg" style="width:75%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.8.</span> A histogram of the residuals.</figcaption>
+</figure>
+</dd>
+<dt>Absolute values of residuals against fitted values.</dt>
+<dd>
+<p>A plot of the absolute value of the residuals against their corresponding fitted values (<span class="math inline">\(\hat{y}_i\)</span>) is shown in Figure <a class="xref" href="#loansDiagEvsAbsF">9.9</a>. This plot is helpful to check the condition that the variance of the residuals is approximately constant, and a smoothed line has been added to represent the approximate trend in this plot. There is more evident variability for fitted values that are larger, which we’ll discuss further.</p>
+<figure id="loansDiagEvsAbsF">
+<p><img alt="" class="oi-figure" src="figures/loansDiagEvsAbsF.png" style="width:70%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.9.</span> Comparing the absolute value of the residuals against the fitted values (<span class="math inline">\(\hat{y}_i\)</span>) is helpful in identifying deviations from the constant variance assumption.</figcaption>
+</figure>
+</dd>
+<dt>Residuals in order of their data collection.</dt>
+<dd>
+<p>This type of plot can be helpful when observations were collected in a sequence. Such a plot is helpful in identifying any connection between cases that are close to one another. The loans in this data set were issued over a 3 month period, and the month the loan was issued was not found to be important, suggesting this is not a concern for this data set. In cases where a data set does show some pattern for this check, <strong>time series</strong> methods may be useful.</p>
+</dd>
+<dt>Residuals against each predictor variable.</dt>
+<dd>
+<p>We consider a plot of the residuals against each of the predictors in Figure <a class="xref" href="#loansDiagEvsVariables">9.10</a>. For those instances where there are only 2-3 groups, box plots are shown. For the numerical outcomes, a smoothed line has been fit to the data to make it easier to review. Ultimately, we are looking for any notable change in variability between groups or pattern in the data.</p>
+<p>Here are the things of importance from these plots:</p>
+<ul>
+<li><p>There is some minor differences in variability between the verified income groups.</p></li>
+<li><p>There is a very clear pattern for the debt-to-income variable. What also stands out is that this variable is very strongly right skewed: there are few observations with very high debt-to-income ratios.</p></li>
+<li><p>The downward curve on the right side of the credit utilization and credit check plots suggests some minor misfitting for those larger values.</p></li>
+</ul>
+<figure id="loansDiagEvsVariables">
+<p><img alt="" class="oi-figure" src="figures/loansDiagEvsVariables_1.png" style="max-width:100%"/> <img alt="" class="oi-figure" src="figures/loansDiagEvsVariables_2.png" style="max-width:100%"/> <img alt="" class="oi-figure" src="figures/loansDiagEvsVariables_3.png" style="max-width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.10.</span> Diagnostic plots for residuals against each of the predictors. For the box plots, we’re looking for notable differences in variability. For numerical predictors, we also check for trends or other structure in the data.</figcaption>
+</figure>
+</dd>
+</dl>
+<p>Having reviewed the diagnostic plots, there are two options. The first option is to, if we’re not concerned about the issues observed, use this as the final model; if going this route, it is important to still note any abnormalities observed in the diagnostics. The second option is to try to improve the model, which is what we’ll try to do with this particular model fit.</p>
+<h2 id="section-9.3.2"><span class="sec-num">9.3.2</span> Options for improving the model fit</h2>
+<p>There are several options for improvement of a model, including transforming variables, seeking out additional variables to fill model gaps, or using more advanced methods that would account for challenges around inconsistent variability or nonlinear relationships between predictors and the outcome.</p>
+<p>The main concern for the initial model is that there is a notable nonlinear relationship between the debt-to-income variable observed in Figure <a class="xref" href="#loansDiagEvsVariables">9.10</a>. To resolve this issue, we’re going to consider a couple strategies for adjusting the relationship between the predictor variable and the outcome.</p>
+<p>Let’s start by taking a look at a histogram of <code>debt_to_income</code> in Figure <a class="xref" href="#loansDebtToIncomeHist">9.11</a>. The variable is extremely skewed, and upper values will have a lot of leverage on the fit. Below are several options:</p>
+<ul>
+<li><p>log transformation (<span class="math inline">\(\log{x}\)</span>),</p></li>
+<li><p>square root transformation (<span class="math inline">\(\sqrt{x}\)</span>),</p></li>
+<li><p>inverse transformation (<span class="math inline">\(1 / x\)</span>),</p></li>
+<li><p>truncation (cap the max value possible)</p></li>
+</ul>
+<p>If we inspected the data more closely, we’d observe some instances where the variable takes a value of 0, and since <span class="math inline">\(\log(0)\)</span> and <span class="math inline">\(1 / x\)</span> are undefined when <span class="math inline">\(x = 0\)</span>, we’ll exclude these transformations from further consideration.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a> A square root transformation is valid for all values the variable takes, and truncating some of the larger observations is also a valid approach. We’ll consider both of these approaches.</p>
+<figure id="loansDebtToIncomeHist">
+<p><img alt="" class="oi-figure" src="figures/loansDebtToIncomeHist.svg" style="width:62%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.11.</span> Histogram of <code>debt_to_income</code>, where extreme skew is evident.</figcaption>
+</figure>
+<p>To try transforming the variable, we make two new variables representing the transformed versions:</p>
+<dl>
+<dt>Square root.</dt>
+<dd>
+<p>We create a new variable, <code>sqrt_debt_to_income</code>, where all the values are simply the square roots of the values in <code>debt_to_income</code>, and then refit the model as before. The result is shown in the left panel of Figure <a class="xref" href="#loansDiagEvsTransformDebtToIncome">9.12</a>. The square root pulled in the higher values a bit, but the fit still doesn’t look great since the smoothed line is still wavy.</p>
+</dd>
+<dt>Truncate at 50.</dt>
+<dd>
+<p>We create a new variable, <code>debt_to_income_50</code>, where any values in <code>debt_to_income</code> that are greater than 50 are shrunk to exactly 50. Refitting the model once more, the diagnostic plot for this new variable is shown in the right panel of Figure <a class="xref" href="#loansDiagEvsTransformDebtToIncome">9.12</a>. Here the fit looks much more reasonable, so this appears to be a reasonable approach.</p>
+</dd>
+</dl>
+<p>The downside of using transformations is that it reduces the ease of interpreting the results. Fortunately, since the truncation transformation only affects a relatively small number of cases, the interpretation isn’t dramatically impacted.</p>
+<figure id="loansDiagEvsTransformDebtToIncome">
+<p><img alt='Two residual plots are shown, each with a flexible trend line overlaid. The first residual plot is against the variable "Square root of Debt to Income", which shows relative stability of the trend line with some deviation downwards on the right where there are almost no values and so is less relevant. The second residual plot is against the variable "Debt to Income, truncated at 50", which shows general stability in the trend line throughout the plot.' class="oi-figure" src="figures/loansDiagEvsTransformDebtToIncome.png" style="width:90%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.12.</span> Histogram of <code>debt_to_income</code>, where extreme skew is evident.</figcaption>
+</figure>
+<p>As a next step, we’d evaluate the new model using the truncated version of <code>debt_to_income</code>, we would complete all the same procedures as before. The other two issues noted while inspecting diagnostics in Section <a class="xref" href="#diagnostic_plots_subsection">9.3.1</a> are still present in the updated model. If we choose to report this model, we would want to also discuss these shortcomings to be transparent in our work. Depending on what the model will be used for, we could either try to bring those under control, or we could stop since those issues aren’t severe. Had the non-constant variance been a little more dramatic, it would be a higher priority. Ultimately we decided that the model was reasonable, and we report its final form here: <span class="math display">\[\begin{aligned}
+\widehat{rate} &amp;= \ 1.562
+    + 1.002 \times \texttt{income\_ver}_{\texttt{source\_only}}
+    + 2.436 \times \texttt{income\_ver}_{\texttt{verified}} \\
+  &amp;\qquad
+    + 0.048 \times \texttt{debt\_to\_income\_50}
+    + 4.694 \times \texttt{credit\_util}
+    + 0.394 \times \texttt{bankruptcy} \\
+  &amp;\qquad
+    + 0.153 \times \texttt{term}
+    + 0.223 \times \texttt{credit\_check}
+\end{aligned}\]</span> A sharp eye would notice that the coefficient for <code>debt_to_income_50</code> is more than twice as large as what the coefficient had been for the <code>debt_to_income</code> variable in the earlier model. This suggests those larger values not only were points with high leverage, but they were influential points that were dramatically impacting the coefficient.</p>
+<div class="box onebox">
+<p class="box-title">“All models are wrong, but some are useful”   -George E.P. Box</p>
+<p>The truth is that no model is perfect. However, even imperfect models can be useful. Reporting a flawed model can be reasonable so long as we are clear and report the model’s shortcomings.</p>
+</div>
+<p>Don’t report results when conditions are grossly violated. While there is a little leeway in model conditions, don’t go too far. If model conditions are very clearly violated, consider a new model, even if it means learning more statistical methods or hiring someone who can help. To help you get started, we’ve developed a couple additional sections that you may find on OpenIntro’s website. These sections provide a light introduction to what are called <strong>interaction terms</strong></p>
+<p>and to fitting <strong>nonlinear curves</strong> to data, respectively:</p>
+<div class="center">
+<p><a href="https://www.openintro.org/redirect.php?go=stat_extra_interaction_effects">www.openintro.org/d?file=stat_extra_interaction_effects</a><br/>
+<a href="https://www.openintro.org/redirect.php?go=stat_extra_nonlinear_relationships">www.openintro.org/d?file=stat_extra_nonlinear_relationships</a></p>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="baby_weights_conds" data-number="9.13" id="baby_weights_conds">
+
+<p><span class="eoce-num">9.13</span> <strong class="eoce-title">Baby weights, Part VI.</strong> Exercise <a class="xref" href="9-1-introduction-to-multiple-regression.html#baby_weights_mlr">9.3</a> presents a regression model for predicting the average birth weight of babies based on length of gestation, parity, height, weight, and smoking status of the mother. Determine if the model assumptions are met using the plots below. If not, describe how to proceed with the analysis.</p>
+<div class="center">
+<p><img alt="A histogram of residuals is shown, which has a bell-shaped distribution, is centered at 0, and has a standard deviation of about 12." class="oi-figure" src="figures/baby_weights_conds_normal_hist.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "fitted values". The residuals does not show any pattern for different fitted values.' class="oi-figure" src="figures/baby_weights_conds_abs_res_fitted.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "order of collection". The residuals does not show any pattern across the order of collection variable.' class="oi-figure" src="figures/baby_weights_conds_res_order.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "length of gestation". The residuals does not show any pattern for different lengths of gestation.' class="oi-figure" src="figures/baby_weights_conds_res_gestation.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "parity", which only takes values 0 and 1. The residuals does not show any apparent patterns across the values 0 and 1 of parity.' class="oi-figure" src="figures/baby_weights_conds_res_parity.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "height of mother". The residuals does not show any pattern for different values of "height of mother".' class="oi-figure" src="figures/baby_weights_conds_res_height.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "weight of mother". The residuals does not show any pattern for different values of "weight of mother".' class="oi-figure" src="figures/baby_weights_conds_res_weight.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "smoke", which only takes values 0 and 1. The residuals does not show any pattern for the 0 and 1 values of smoke.' class="oi-figure" src="figures/baby_weights_conds_res_smoke.svg" style="width:40%"/></p>
+</div>
+<details class="solution"><summary>Show solution</summary>
+<p>Nearly normal residuals: With so many observations in the data set, we look for particularly extreme outliers in the histogram and do not see any. variability of residuals: The scatterplot of the residuals versus the fitted values does not show any overall structure. However, values that have very low or very high fitted values appear to also have somewhat larger outliers. In addition, the residuals do appear to have constant variability between the two parity and smoking status groups, though these items are relatively minor.<br/>
+Independent residuals: The scatterplot of residuals versus the order of data collection shows a random scatter, suggesting that there is no apparent structures related to the order the data were collected.<br/>
+Linear relationships between the response variable and numerical explanatory variables: The residuals vs. height and weight of mother are randomly distributed around 0. The residuals vs. length of gestation plot also does not show any clear or strong remaining structures, with the possible exception of very short or long gestations. The rest of the residuals do appear to be randomly distributed around 0.<br/>
+All concerns raised here are relatively mild. There are some outliers, but there is so much data that the influence of such observations will be minor.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="movie_returns_altogether" data-number="9.14" id="movie_returns_altogether">
+
+<p><span class="eoce-num">9.14</span> <strong class="eoce-title">Movie returns, Part I.</strong> A FiveThirtyEight.com article reports that “Horror movies get nowhere near as much draw at the box office as the big-time summer blockbusters or action/adventure movies ... but there’s a huge incentive for studios to continue pushing them out. The return-on-investment potential for horror movies is absurd." To investigate how the return-on-investment compares between genres and how this relationship has changed over time, an introductory statistics student fit a model predicting the ratio of gross revenue of movies from genre and release year for 1,070 movies released between 2000 and 2018. Using the plots given below, determine if this regression model is appropriate for these data.</p>
+<div class="center">
+<p><img alt='A histogram is shown for "Residuals", which take values from about -15 to 100. The shape of the distribution is extremely right-skewed but centered at 0. The bin -15 to -10 represents about 1% of the values. The bin -10 to -5 represents about 1% of the values. The bin -5 to 0 represents about 65% of the values. The bin 0 to 5 represents about 25% of the values. The bin 5 to 10 represents about 2% of the values. The bin 10 to 15 represents about 1% of the values. The remaining bins above 15 have far less than 1% of the data.' class="oi-figure" src="figures/horror_movies_conds_hist_res.svg" style="width:47%"/> <img alt='A scatterplot is shown. The horizontal axis is for "Fitted Values", which takes values between 2.5 and 12. The vertical axis is for "Residuals" and takes values from -15 to about 90, though only about a dozen values have residuals larger than 25. The points are also colored for different genres: Action, Adventure, Comedy, Drama, and Horror. The points for Action, Adventure, Comedy, and Drama are clustered on the left with Fitted Values between 2.5 and 3.5, and the residuals for these points are largely between -5 and 12. The Horror points have Fitted Values between about 11 and 12, with residuals for these points largely between -10 and 25.' class="oi-figure" src="figures/horror_movies_conds_res_genre_fitted.svg" style="width:47%"/><br/>
+<img alt='A dot plot is shown for "residuals", where points are broken up into different genres: Action, Adventure, Comedy, Drama, and Horror. The residuals for Action, Adventure, Comedy, and Drama groups have residuals for these points largely between -5 and 12. The Horror genre residuals are largely between -10 and 25.' class="oi-figure" src="figures/horror_movies_conds_res_genre.svg" style="width:47%"/> <img alt='A scatterplot is shown for "residuals" (vertical axis) against "order of collection" (horizontal axis) from 1 to about 1100. The variability of residuals for the order of collection values from 0 to 600 largely range between -3 and positive 5. The variability of residuals for the order of collection values from 600 to 800 largely range between -5 and positive 10. The variability of residuals for the order of collection values above 800 largely range between -8 and positive 15.' class="oi-figure" src="figures/horror_movies_conds_res_order.svg" style="width:47%"/><br/>
+<img alt='A scatterplot is shown for "residuals" (vertical axis) against "release year" (horizontal axis) from 2010 to 2018. For each year in the range, the residuals largely range between roughly -10 and positive 12.' class="oi-figure" src="figures/horror_movies_conds_res_year.svg" style="width:47%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> FiveThirtyEight, <a href="https://www.openintro.org/redirect.php?go=textbook-fivethirtyeight-scary-movies">Scary Movies Are The Best Investment In Hollywood</a>.</p></div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>There are ways to make them work, but we’ll leave those options to a later course.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="9-2-model-selection.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 9 contents</a><a href="../../index.html">Book contents</a></span><a href="9-4-multiple-regression-case-study-mario-kart.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

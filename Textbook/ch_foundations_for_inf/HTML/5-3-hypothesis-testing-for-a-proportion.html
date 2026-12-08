@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.3 Hypothesis testing for a proportion</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 5: Foundations for inference</span></header>
+<nav class="pager"><a href="5-2-confidence-intervals-for-a-proportion.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 5 contents</a><a href="../../index.html">Book contents</a></span><a href="5-4-chapter-exercises.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">5.3</span> Hypothesis testing for a proportion</h1>
+<p><span class="anchor" id="hypothesisTesting"></span></p>
+<p>The following question comes from a book written by Hans Rosling, Anna Rosling R<span>ö</span>nnlund, and Ola Rosling called <em><a href="https://www.openintro.org/redirect.php?go=amazon_factfulness">Factfulness</a></em>:</p>
+<blockquote>
+<p><em>How many of the world’s 1 year old children today have been vaccinated against some disease:</em></p>
+<ol class="parts" type="a">
+<li><p>20%</p></li>
+<li><p>50%</p></li>
+<li><p>80%</p></li>
+</ol>
+</blockquote>
+<p>Write down what your answer (or guess), and when you’re ready, find the answer in the footnote.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>In this section, we’ll be exploring how people with a 4-year college degree perform on this and other world health questions as we learn about hypothesis tests, which are a framework used to rigorously evaluate competing ideas and claims.</p>
+<h2 id="section-5.3.1"><span class="sec-num">5.3.1</span> Hypothesis testing framework</h2>
+<p>We’re interested in understanding how much people know about world health and development. If we take a multiple choice world health question, then we might like to understand if</p>
+<dl>
+<dt><span class="math inline">\(\mathbf{H_0}\)</span>:</dt>
+<dd>
+<p>People never learn these particular topics and their responses are simply equivalent to random guesses.</p>
+</dd>
+<dt><span class="math inline">\(\mathbf{H_A}\)</span>:</dt>
+<dd>
+<p>People have knowledge that helps them do better than random guessing, or perhaps, they have false knowledge that leads them to actually do worse than random guessing.</p>
+</dd>
+</dl>
+<p>These competing ideas are called <strong>hypotheses</strong>. We call <span class="math inline">\(H_0\)</span> the null hypothesis and <span class="math inline">\(H_A\)</span> the alternative hypothesis. When there is a subscript 0 like in <span class="math inline">\(H_0\)</span>, data scientists pronounce it as “nought” (e.g. <span class="math inline">\(H_0\)</span> is pronounced “H-nought”).</p>
+<div class="box onebox">
+<p class="box-title">Null and alternative hypotheses</p>
+<p>The <strong>null hypothesis (<span class="math inline">\(H_0\)</span>)</strong> often represents a skeptical perspective or a claim to be tested. The <strong>alternative hypothesis (<span class="math inline">\(H_A\)</span>)</strong> represents an alternative claim under consideration and is often represented by a range of possible parameter values.</p>
+<p>Our job as data scientists is to play the role of a skeptic: before we buy into the alternative hypothesis, we need to see strong supporting evidence.</p>
+</div>
+<p>The null hypothesis often represents a skeptical position or a perspective of “no difference”. In our first example, we’ll consider whether the typical person does any different than random guessing on Roslings’ question about infant vaccinations.</p>
+<p>The alternative hypothesis generally represents a new or stronger perspective. In the case of the question about infant vaccinations, it would certainly be interesting to learn whether people do better than random guessing, since that would mean that the typical person knows something about world health statistics. It would also be very interesting if we learned that people do <em>worse</em> than random guessing, which would suggest people believe incorrect information about world health.</p>
+<p>The hypothesis testing framework is a very general tool, and we often use it without a second thought. If a person makes a somewhat unbelievable claim, we are initially skeptical. However, if there is sufficient evidence that supports the claim, we set aside our skepticism and reject the null hypothesis in favor of the alternative. The hallmarks of hypothesis testing are also found in the US court system.</p>
+<div class="box guided-practice" data-number="5.17" id="hypTestCourtExample"><p class="box-title">Guided Practice 5.17</p>
+
+<p> A US court considers two possible claims about a defendant: she is either innocent or guilty. If we set these claims up in a hypothesis framework, which would be the null hypothesis and which the alternative?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The jury considers whether the evidence is so convincing (strong) that there is no reasonable doubt regarding the person’s guilt; in such a case, the jury rejects innocence (the null hypothesis) and concludes the defendant is guilty (alternative hypothesis).</p>
+</details>
+</div>
+<p>Jurors examine the evidence to see whether it convincingly shows a defendant is guilty. Even if the jurors leave unconvinced of guilt beyond a reasonable doubt, this does not mean they believe the defendant is innocent. This is also the case with hypothesis testing: <em>even if we fail to reject the null hypothesis, we typically do not accept the null hypothesis as true</em>. Failing to find strong evidence for the alternative hypothesis is not equivalent to accepting the null hypothesis.</p>
+<p>When considering Roslings’ question about infant vaccination, the null hypothesis represents the notion that the people we will be considering – college-educated adults – are as accurate as random guessing. That is, the proportion <span class="math inline">\(p\)</span> of respondents who pick the correct answer, that 80% of 1 year olds have been vaccinated against some disease, is about 33.3% (or 1-in-3 if wanting to be perfectly precise). The alternative hypothesis is that this proportion is something other than 33.3%. While it’s helpful to write these hypotheses in words, it can be useful to write them using mathematical notation:</p>
+<dl>
+<dt><span class="math inline">\(H_0\)</span>:</dt>
+<dd>
+<p><span class="math inline">\(p = 0.333\)</span></p>
+</dd>
+<dt><span class="math inline">\(H_A\)</span>:</dt>
+<dd>
+<p><span class="math inline">\(p \neq 0.333\)</span></p>
+</dd>
+</dl>
+<p>In this hypothesis setup, we want to make a conclusion about the population parameter <span class="math inline">\(p\)</span>. The value we are comparing the parameter to is called the <strong>null value</strong>, which in this case is 0.333. It’s common to label the null value with the same symbol as the parameter but with a subscript ‘0’. That is, in this case, the null value is <span class="math inline">\(p_0 = 0.333\)</span> (pronounced “p-nought equals 0.333”).</p>
+<div class="box example" data-number="5.18"><p class="box-title">Example 5.18</p><div class="prompt">
+
+<p>It may seem impossible that the proportion of people who get the correct answer is <em>exactly</em> 33.3%. If we don’t believe the null hypothesis, should we simply reject it?</p>
+</div><div class="solution">
+<p>No. While we may not buy into the notion that the proportion is exactly 33.3%, the hypothesis testing framework requires that there be strong evidence before we reject the null hypothesis and conclude something more interesting.</p>
+<p>After all, even if we don’t believe the proportion is <em>exactly</em> 33.3%, that doesn’t really tell us anything useful! We would still be stuck with the original question: do people do better or worse than random guessing on Roslings’ question? Without data that strongly points in one direction or the other, it is both uninteresting and pointless to reject <span class="math inline">\(H_0\)</span>.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="5.19"><p class="box-title">Guided Practice 5.19</p>
+
+<p>Another example of a real-world hypothesis testing situation is evaluating whether a new drug is better or worse than an existing drug at treating a particular disease. What should we use for the null and alternative hypotheses in this case?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The null hypothesis (<span class="math inline">\(H_0\)</span>) in this case is the declaration of <em>no difference</em>: the drugs are equally effective. The alternative hypothesis (<span class="math inline">\(H_A\)</span>) is that the new drug performs differently than the original, i.e. it could perform better or worse.</p>
+</details>
+</div>
+<h2 id="section-5.3.2"><span class="anchor" id="utilizingOurCI"></span><span class="sec-num">5.3.2</span> Testing hypotheses using confidence intervals</h2>
+
+<p>We will use the <code>rosling_responses</code> data set to evaluate the hypothesis test evaluating whether college-educated adults who get the question about infant vaccination correct is different from 33.3%. This data set summarizes the answers of 50 college-educated adults. Of these 50 adults, 24% of respondents got the question correct that 80% of 1 year olds have been vaccinated against some disease.</p>
+<p>Up until now, our discussion has been philosophical. However, now that we have data, we might ask ourselves: does the data provide strong evidence that the proportion of all college-educated adults who would answer this question correctly is different than 33.3%?</p>
+<p>We learned in Section <a class="xref" href="5-1-point-estimates-and-sampling-variability.html#pointEstimates">5.1</a> that there is fluctuation from one sample to another, and it is unlikely that our sample proportion, <span class="math inline">\(\hat{p}\)</span>, will exactly equal <span class="math inline">\(p\)</span>, but we want to make a conclusion about <span class="math inline">\(p\)</span>. We have a nagging concern: is this deviation of 24% from 33.3% simply due to chance, or does the data provide strong evidence that the population proportion is different from 33.3%?</p>
+<p>In Section <a class="xref" href="5-2-confidence-intervals-for-a-proportion.html#confidenceIntervals">5.2</a>, we learned how to quantify the uncertainty in our estimate using confidence intervals. The same method for measuring variability can be useful for the hypothesis test.</p>
+<div class="box example" data-number="5.20"><p class="box-title">Example 5.20</p><div class="prompt">
+
+<p>Check whether it is reasonable to construct a confidence interval for <span class="math inline">\(p\)</span> using the sample data, and if so, construct a 95% confidence interval.</p>
+</div><div class="solution">
+<p>The conditions are met for <span class="math inline">\(\hat{p}\)</span> to be approximately normal: the data come from a simple random sample (satisfies independence), and <span class="math inline">\(n\hat{p} = 12\)</span> and <span class="math inline">\(n(1 - \hat{p}) = 38\)</span> are both at least 10 (success-failure condition).</p>
+<p>To construct the confidence interval, we will need to identify the point estimate (<span class="math inline">\(\hat{p} = 0.24\)</span>), the critical value for the 95% confidence level (<span class="math inline">\(z^{\star} = 1.96\)</span>), and the standard error of <span class="math inline">\(\hat{p}\)</span> (<span class="math inline">\(SE_{\hat{p}} = \sqrt{\hat{p}(1 - \hat{p}) / n} = 0.060\)</span>). With those pieces, the confidence interval for <span class="math inline">\(p\)</span> can be constructed: <span class="math display">\[\begin{aligned}
+    &amp;\hat{p} \pm z^{\star} \times SE_{\hat{p}} \\
+    &amp;0.24 \pm 1.96 \times 0.060 \\
+    &amp;(0.122, 0.358)
+  
+\end{aligned}\]</span> We are 95% confident that the proportion of all college-educated adults to correctly answer this particular question about infant vaccination is between 12.2% and 35.8%.</p>
+</div>
+</div>
+<p>Because the null value in the hypothesis test is <span class="math inline">\(p_0 = 0.333\)</span>, which falls within the range of plausible values from the confidence interval, we cannot say the null value is implausible.<a class="footnote-ref" href="#fn2" id="fnref2" role="doc-noteref"><sup>2</sup></a> That is, the data do not provide sufficient evidence to reject the notion that the performance of college-educated adults was different than random guessing, and we do not reject the null hypothesis, <span class="math inline">\(H_0\)</span>.</p>
+<div class="box example" data-number="5.21"><p class="box-title">Example 5.21</p><div class="prompt">
+
+<p>Explain why we cannot conclude that college-educated adults simply guessed on the infant vaccination question.</p>
+</div><div class="solution">
+<p>While we failed to reject <span class="math inline">\(H_0\)</span>, that does not necessarily mean the null hypothesis is true. Perhaps there was an actual difference, but we were not able to detect it with the relatively small sample of 50.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Double negatives can sometimes be used in statistics</p>
+<p>In many statistical explanations, we use double negatives. For instance, we might say that the null hypothesis is <em>not implausible</em> or we <em>failed to reject</em> the null hypothesis. Double negatives are used to communicate that while we are not rejecting a position, we are also not saying it is correct.</p>
+</div>
+<div class="box guided-practice" data-number="5.22" id="roslingB_hypothesis_setup"><p class="box-title">Guided Practice 5.22</p>
+
+<p>Let’s move onto a second question posed by the Roslings:</p>
+<blockquote>
+<p><em>There are 2 billion children in the world today aged 0-15 years old, how many children will there be in year 2100 according to the United Nations?</em></p>
+<ol class="parts" type="a">
+<li><p>4 billion.</p></li>
+<li><p>3 billion.</p></li>
+<li><p>2 billion.</p></li>
+</ol>
+</blockquote>
+<p>Set up appropriate hypotheses to evaluate whether college-educated adults are better than random guessing on this question. Also, see if you can guess the correct answer before checking the answer in the footnote!</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The appropriate hypotheses are:</p>
+<p><span class="math inline">\(H_0\)</span>: the proportion who get the answer correct is the same as random guessing: 1-in-3, or <span class="math inline">\(p = 0.333\)</span>.</p>
+<p><span class="math inline">\(H_A\)</span>: the proportion who get the answer correct is different than random guessing, <span class="math inline">\(p \neq 0.333\)</span>.</p>
+<p>The correct answer to the question is 2 billion. While the world population is projected to increase, the average age is also expected to rise. That is, the majority of the population growth will happen in older age groups, meaning people are projected to live longer in the future across much of the world.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="5.23" id="roslingB_normality"><p class="box-title">Guided Practice 5.23</p>
+
+<p>This time we took a larger sample of 228 college-educated adults, 34 (14.9%) selected the correct answer to the question in Guided Practice <a class="xref" href="#roslingB_hypothesis_setup">5.22</a>: 2 billion. Can we model the sample proportion using a normal distribution and construct a confidence interval?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We check both conditions, which are satisfied, so it is reasonable to use a normal distribution for <span class="math inline">\(\hat{p}\)</span>:<br/>
+<strong>Independence.</strong> Since the data are from a simple random sample, the observations are independent.<br/>
+<strong>Success-failure.</strong> We’ll use <span class="math inline">\(\hat{p}\)</span> in place of <span class="math inline">\(p\)</span> to check: <span class="math inline">\(n\hat{p} = 34\)</span> and <span class="math inline">\(n(1 - \hat{p}) = 194\)</span>. Both are greater than 10, so the success-failure condition is satisfied.</p>
+</details>
+</div>
+<div class="box example" data-number="5.24"><p class="box-title">Example 5.24</p><div class="prompt">
+
+<p>Compute a 95% confidence interval for the fraction of college-educated adults who answered the children-in-2100 question correctly, and evaluate the hypotheses in Guided Practice <a class="xref" href="#roslingB_hypothesis_setup">5.22</a>.</p>
+</div><div class="solution">
+<p>To compute the standard error, we’ll again use <span class="math inline">\(\hat{p}\)</span> in place of <span class="math inline">\(p\)</span> for the calculation: <span class="math display">\[\begin{aligned}
+  SE_{\hat{p}}
+      = \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}
+      = \sqrt{\frac{0.149{}(1 - 0.149{})}
+          {228{}}}
+      = 0.024{}
+  
+\end{aligned}\]</span> In Guided Practice <a class="xref" href="#roslingB_normality">5.23</a>, we found that <span class="math inline">\(\hat{p}\)</span> can be modeled using a normal distribution, which ensures a 95% confidence interval may be accurately constructed as <span class="math display">\[\begin{aligned}
+  \hat{p}~\pm~z^{\star} \times SE
+  \quad\to\quad
+  0.149{}~\pm~1.96 \times 0.024{}
+  \quad\to\quad
+  (0.103, 0.195)
+  
+\end{aligned}\]</span> Because the null value, <span class="math inline">\(p_0 = 0.333\)</span>, is not in the confidence interval, a population proportion of 0.333 is implausible and we reject the null hypothesis. That is, the data provide statistically significant evidence that the actual proportion of college adults who get the children-in-2100 question correct is different from random guessing. Because the entire 95% confidence interval is below 0.333, we can conclude college-educated adults do <em>worse</em> than random guessing on this question.</p>
+<p>One subtle consideration is that we used a 95% confidence interval. What if we had used a 99% confidence level? Or even a 99.9% confidence level? It’s possible to come to a different conclusion if using a different confidence level. Therefore, when we make a conclusion based on confidence interval, we should also be sure it is clear what confidence level we used.</p>
+</div>
+</div>
+<p>The worse-than-random performance on this last question is not a fluke: there are many such world health questions where people do worse than random guessing. In general, the answers suggest that people tend to be more pessimistic about progress than reality suggests. This topic is discussed in much greater detail in the Roslings’ book, <em><a href="https://www.openintro.org/redirect.php?go=amazon_factfulness">Factfulness</a></em>.</p>
+<h2 id="section-5.3.3"><span class="sec-num">5.3.3</span> Decision errors</h2>
+<p>Hypothesis tests are not flawless: we can make an incorrect decision in a statistical hypothesis test based on the data. For example, in the court system innocent people are sometimes wrongly convicted and the guilty sometimes walk free. One key distinction with statistical hypothesis tests is that we have the tools necessary to probabilistically quantify how often we make errors in our conclusions.</p>
+<p>Recall that there are two competing hypotheses: the null and the alternative. In a hypothesis test, we make a statement about which one might be true, but we might choose incorrectly. There are four possible scenarios, which are summarized in Figure <a class="xref" href="#fourHTScenarios">5.8</a>.</p>
+<figure id="fourHTScenarios">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><strong>Test conclusion</strong></td>
+</tr>
+
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">do not reject <span class="math inline">\(H_0\)</span></td>
+<td style="text-align: center;">reject <span class="math inline">\(H_0\)</span> in favor of <span class="math inline">\(H_A\)</span></td>
+</tr>
+
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(H_0\)</span> true</td>
+<td style="text-align: center;">okay</td>
+<td style="text-align: center;"><strong>Type 1 Error</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span><strong>Truth</strong></span></td>
+<td style="text-align: left;"><span class="math inline">\(H_A\)</span> true</td>
+<td style="text-align: center;"><strong>Type 2 Error</strong></td>
+<td style="text-align: center;">okay</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 5.8.</span> Four different scenarios for hypothesis tests.</figcaption>
+</figure>
+<p>A <strong>Type 1 Error</strong> is rejecting the null hypothesis when <span class="math inline">\(H_0\)</span> is actually true. A <strong>Type 2 Error</strong> is failing to reject the null hypothesis when the alternative is actually true.</p>
+<div class="box guided-practice" data-number="5.25" id="whatAreTheErrorTypesInUSCourts"><p class="box-title">Guided Practice 5.25</p>
+
+<p> In a US court, the defendant is either innocent (<span class="math inline">\(H_0\)</span>) or guilty (<span class="math inline">\(H_A\)</span>). What does a Type 1 Error represent in this context? What does a Type 2 Error represent? Figure <a class="xref" href="#fourHTScenarios">5.8</a> may be useful.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>If the court makes a Type 1 Error, this means the defendant is innocent (<span class="math inline">\(H_0\)</span> true) but wrongly convicted. Note that a Type 1 Error is only possible if we’ve rejected the null hypothesis.</p>
+<p>A Type 2 Error means the court failed to reject <span class="math inline">\(H_0\)</span> (i.e. failed to convict the person) when she was in fact guilty (<span class="math inline">\(H_A\)</span> true). Note that a Type 2 Error is only possible if we have failed to reject the null hypothesis.</p>
+</details>
+</div>
+<div class="box example" data-number="5.26"><p class="box-title">Example 5.26</p><div class="prompt">
+
+<p>How could we reduce the Type 1 Error rate in US courts? What influence would this have on the Type 2 Error rate?</p>
+</div><div class="solution">
+<p><span class="anchor" id="howToReduceType1ErrorsInUSCourts"></span>To lower the Type 1 Error rate, we might raise our standard for conviction from “beyond a reasonable doubt” to “beyond a conceivable doubt” so fewer people would be wrongly convicted. However, this would also make it more difficult to convict the people who are actually guilty, so we would make more Type 2 Errors.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="5.27" id="howToReduceType2ErrorsInUSCourts"><p class="box-title">Guided Practice 5.27</p>
+
+<p> How could we reduce the Type 2 Error rate in US courts? What influence would this have on the Type 1 Error rate?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>To lower the Type 2 Error rate, we want to convict more guilty people. We could lower the standards for conviction from “beyond a reasonable doubt” to “beyond a little doubt”. Lowering the bar for guilt will also result in more wrongful convictions, raising the Type 1 Error rate.</p>
+</details>
+</div>
+<p>Exercises <a class="xref" href="#whatAreTheErrorTypesInUSCourts">5.25</a>-<a class="xref" href="#howToReduceType2ErrorsInUSCourts">5.27</a> provide an important lesson: if we reduce how often we make one type of error, we generally make more of the other type.</p>
+<p>Hypothesis testing is built around rejecting or failing to reject the null hypothesis. That is, we do not reject <span class="math inline">\(H_0\)</span> unless we have strong evidence. But what precisely does <em>strong evidence</em> mean? As a general rule of thumb, for those cases where the null hypothesis is actually true, we do not want to incorrectly reject <span class="math inline">\(H_0\)</span> more than 5% of the time. This corresponds to a <strong>significance level</strong> of 0.05. That is, if the null hypothesis is true, the significance level indicates how often the data lead us to incorrectly reject <span class="math inline">\(H_0\)</span>. We often write the significance level using <span class="math inline">\(\alpha\)</span> (the Greek letter <em>alpha</em>): <span class="math inline">\(\alpha = 0.05\)</span>. We discuss the appropriateness of different significance levels in Section <a class="xref" href="#significanceLevel">5.3.5</a>.</p>
+<p>If we use a 95% confidence interval to evaluate a hypothesis test and the null hypothesis happens to be true, we will make an error whenever the point estimate is at least 1.96 standard errors away from the population parameter. This happens about 5% of the time (2.5% in each tail). Similarly, using a 99% confidence interval to evaluate a hypothesis is equivalent to a significance level of <span class="math inline">\(\alpha = 0.01\)</span>.</p>
+<p>A confidence interval is very helpful in determining whether or not to reject the null hypothesis. However, the confidence interval approach isn’t always sustainable. In several sections, we will encounter situations where a confidence interval cannot be constructed. For example, if we wanted to evaluate the hypothesis that several proportions are equal, it isn’t clear how to construct and compare many confidence intervals altogether.</p>
+<p>Next we will introduce a statistic called the <em>p-value</em> to help us expand our statistical toolkit, which will enable us to both better understand the strength of evidence and work in more complex data scenarios in later sections.</p>
+<h2 id="section-5.3.4"><span class="anchor" id="pValue"></span><span class="sec-num">5.3.4</span> Formal testing using p-values</h2>
+
+<p>The p-value is a way of quantifying the strength of the evidence against the null hypothesis and in favor of the alternative hypothesis. Statistical hypothesis testing typically uses the p-value method rather than making a decision based on confidence intervals.</p>
+<div class="box onebox">
+<p class="box-title">p-value</p>
+<p>The <strong>p-value</strong> is the probability of observing data at least as favorable to the alternative hypothesis as our current data set, if the null hypothesis were true. We typically use a summary statistic of the data, in this section the sample proportion, to help compute the p-value and evaluate the hypotheses.</p>
+</div>
+<div class="box example" data-number="5.28"><p class="box-title">Example 5.28</p><div class="prompt">
+
+<p>Pew Research asked a random sample of 1000 American adults whether they supported the increased usage of coal to produce energy. Set up hypotheses to evaluate whether a majority of American adults support or oppose the increased usage of coal.</p>
+</div><div class="solution">
+<p>The uninteresting result is that there is no majority either way: half of Americans support and the other half oppose expanding the use of coal to produce energy. The alternative hypothesis would be that there is a majority support or oppose (though we do not known which one!) expanding the use of coal. If <span class="math inline">\(p\)</span> represents the proportion supporting, then we can write the hypotheses as</p>
+<dl>
+<dt><span class="math inline">\(H_0\)</span>:</dt>
+<dd>
+<p><span class="math inline">\(p = 0.5\)</span></p>
+</dd>
+<dt><span class="math inline">\(H_A\)</span>:</dt>
+<dd>
+<p><span class="math inline">\(p \neq 0.5\)</span></p>
+</dd>
+</dl>
+<p>In this case, the null value is <span class="math inline">\(p_0 = 0.5\)</span>.</p>
+</div>
+</div>
+<p>When evaluating hypotheses for proportions using the p-value method, we will slightly modify how we check the success-failure condition and compute the standard error for the single proportion case. These changes aren’t dramatic, but pay close attention to how we use the null value, <span class="math inline">\(p_0\)</span>.</p>
+<div class="box example" data-number="5.29"><p class="box-title">Example 5.29</p><div class="prompt">
+
+<p>Pew Research’s sample show that 37% of American adults support increased usage of coal. We now wonder, does 37% represent a real difference from the null hypothesis of 50%? What would the sampling distribution of <span class="math inline">\(\hat{p}\)</span> look like if the null hypothesis were true?</p>
+</div><div class="solution">
+<p>If the null hypothesis were true, the population proportion would be the null value, 0.5. We previously learned that the sampling distribution of <span class="math inline">\(\hat{p}\)</span> will be normal when two conditions are met:</p>
+<dl>
+<dt>Independence.</dt>
+<dd>
+<p>The poll was based on a simple random sample, so independence is satisfied.</p>
+</dd>
+<dt>Success-failure.</dt>
+<dd>
+<p>Based on the poll’s sample size of <span class="math inline">\(n = 1000{}\)</span>, the success-failure condition is met, since <span class="math display">\[\begin{aligned}
+        np ~ \stackrel{H_0}{=}
+            ~ 1000{} \times 0.5{}
+            = 500
+        \qquad\qquad
+        n (1 - p) ~ \stackrel{H_0}{=}
+            ~ 1000{} \times
+                (1 - 0.5{})
+            = 500
+        
+\end{aligned}\]</span> are both at least 10. Note that the success-failure condition was checked using the null value, <span class="math inline">\(p_0 = 0.5\)</span>; this is the first procedural difference from confidence intervals.</p>
+</dd>
+</dl>
+<p>If the null hypothesis were true, the sampling distribution indicates that a sample proportion based on <span class="math inline">\(n = 1000{}\)</span> observations would be normally distributed. Next, we can compute the standard error, where we will again use the null value <span class="math inline">\(p_0 = 0.5\)</span> in the calculation: <span class="math display">\[\begin{aligned}
+  SE_{\hat{p}}
+    = \sqrt{\frac{p (1 - p)}{n}}
+    \quad \stackrel{H_0}{=} \quad
+        \sqrt{\frac{0.5{} \times
+            (1 - 0.5{})}{1000{}}}
+    = 0.016{}
+  
+\end{aligned}\]</span> This marks the other procedural difference from confidence intervals: since the sampling distribution is determined under the null proportion, the null value <span class="math inline">\(p_0\)</span> was used for the proportion in the calculation rather than <span class="math inline">\(\hat{p}\)</span>.</p>
+<p>Ultimately, if the null hypothesis were true, then the sample proportion should follow a normal distribution with mean 0.5 and a standard error of 0.016. This distribution is shown in Figure <a class="xref" href="#normal_dist_mean_500_se_016">5.9</a>.</p>
+</div>
+</div>
+<figure id="normal_dist_mean_500_se_016">
+<p><img alt='A normal distribution centered at 0.5 with a standard deviation of 0.016 is shown. Additionally, an annotation is located at 0.37 that states, "Observed p-hat equals 0.37".' class="oi-figure" src="figures/normal_dist_mean_500_se_016.svg" style="width:70%"/></p>
+
+<figcaption><span class="fig-num">Figure 5.9.</span> If the null hypothesis were true, this normal distribution describes the distribution of <span class="math inline">\(\hat{p}\)</span>.</figcaption>
+</figure>
+<div class="box onebox">
+<p class="box-title">Checking success-failure and computing <span class="math inline">\(\mathbf{SE_{\hat{p}}}\)</span> for a hypothesis test</p>
+<p>When using the p-value method to evaluate a hypothesis test, we check the conditions for <span class="math inline">\(\hat{p}\)</span> and construct the standard error using the null value, <span class="math inline">\(p_0\)</span>, instead of using the sample proportion.</p>
+<p>In a hypothesis test with a p-value, we are supposing the null hypothesis is true, which is a different mindset than when we compute a confidence interval. This is why we use <span class="math inline">\(p_0\)</span> instead of <span class="math inline">\(\hat{p}\)</span> when we check conditions and compute the standard error in this context.</p>
+</div>
+<p>When we identify the sampling distribution under the null hypothesis, it has a special name: the <strong>null distribution</strong>. The p-value represents the probability of the observed <span class="math inline">\(\hat{p}\)</span>, or a <span class="math inline">\(\hat{p}\)</span> that is more extreme, if the null hypothesis were true. To find the p-value, we generally find the null distribution, and then we find a tail area in that distribution corresponding to our point estimate.</p>
+<div class="box example" data-number="5.30"><p class="box-title">Example 5.30</p><div class="prompt">
+
+<p>If the null hypothesis were true, determine the chance of finding <span class="math inline">\(\hat{p}\)</span> at least as far into the tails as 0.37 under the null distribution, which is a normal distribution with mean <span class="math inline">\(\mu = 0.5{}\)</span> and <span class="math inline">\(SE = 0.016{}\)</span>.</p>
+</div><div class="solution">
+<p>This is a normal probability problem where <span class="math inline">\(x = 0.37{}\)</span>. First, we draw a simple graph to represent the situation, similar to what is shown in Figure <a class="xref" href="#normal_dist_mean_500_se_016">5.9</a>. Since <span class="math inline">\(\hat{p}\)</span> is so far out in the tail, we know the tail area is going to be very small. To find it, we start by computing the Z-score using the mean of 0.5 and the standard error of 0.016: <span class="math display">\[\begin{aligned}
+  Z = \frac{0.37{} - 0.5}{0.016{}} = -8.125 
+  
+\end{aligned}\]</span> We can use software to find the tail area: <span class="math inline">\(2.2 \times 10^{-16}\)</span> (0.00000000000000022). If using the normal probability table in Appendix C.1, we’d find that <span class="math inline">\(Z = -8.125\)</span> is off the table, so we would use the smallest area listed: 0.0002.</p>
+<p>The potential <span class="math inline">\(\hat{p}\)</span>’s in the upper tail beyond 0.63, which are shown in Figure <a class="xref" href="#normal_dist_mean_500_se_016_with_upper">5.10</a>, also represent observations at least as extreme as the observed value of 0.37. To account for these values that are also more extreme under the hypothesis setup, we double the lower tail to get an estimate of the p-value: <span class="math inline">\(4.4 \times 10^{-16}\)</span> (or if using the table method, 0.0004).</p>
+<p>The p-value represents the probability of observing such an extreme sample proportion by chance, if the null hypothesis were true.</p>
+</div>
+</div>
+<figure id="normal_dist_mean_500_se_016_with_upper">
+<p><img alt='A normal distribution centered at 0.5 with a standard deviation of 0.016 is shown. Additionally, the tail areas below 0.37 and above 0.63 are emphasized -- the regions under the normal distribution are nearly zero. Two annotations also appear. First, an annotation located at 0.37 states, "Tail area for p-hat". Second, an annotation located at 0.68 states, "Equally unlikely if H-sub-zero (the null hypothesis) is true".' class="oi-figure" src="figures/normal_dist_mean_500_se_016_with_upper.svg" style="width:70%"/></p>
+
+<figcaption><span class="fig-num">Figure 5.10.</span> If <span class="math inline">\(H_0\)</span> were true, then the values above 0.63 are just as unlikely as values below 0.37.</figcaption>
+</figure>
+<div class="box example" data-number="5.31"><p class="box-title">Example 5.31</p><div class="prompt">
+
+<p>How should we evaluate the hypotheses using the p-value of <span class="math inline">\(4.4 \times 10^{-16}\)</span>? Use the standard significance level of <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+</div><div class="solution">
+<p>If the null hypothesis were true, there’s only an incredibly small chance of observing such an extreme deviation of <span class="math inline">\(\hat{p}\)</span> from 0.5. This means one of the following must be true:</p>
+<ol>
+<li><p>The null hypothesis is true, and we just happened to observe something so extreme that it only happens about once in every 23 quadrillion times (1 quadrillion = 1 million <span class="math inline">\(\times\)</span> 1 billion).</p></li>
+<li><p>The alternative hypothesis is true, which would be consistent with observing a sample proportion far from 0.5.</p></li>
+</ol>
+<p>The first scenario is laughably improbable, while the second scenario seems much more plausible.</p>
+<p>Formally, when we evaluate a hypothesis test, we compare the p-value to the significance level, which in this case is <span class="math inline">\(\alpha = 0.05\)</span>. Since the p-value is less than <span class="math inline">\(\alpha\)</span>, we reject the null hypothesis. That is, the data provide strong evidence against <span class="math inline">\(H_0\)</span>. The data indicate the direction of the difference: a majority of Americans do not support expanding the use of coal-powered energy.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Compare the p-value to <span class="math inline">\(\pmb{\alpha}\)</span> to evaluate <span class="math inline">\(\pmb{H_0}\)</span></p>
+<p>When the p-value is less than the significance level, <span class="math inline">\(\alpha\)</span>, reject <span class="math inline">\(H_0\)</span>. We would report a conclusion that the data provide strong evidence supporting the alternative hypothesis.<br/>
+When the p-value is greater than <span class="math inline">\(\alpha\)</span>, do not reject <span class="math inline">\(H_0\)</span>, and report that we do not have sufficient evidence to reject the null hypothesis.<br/>
+In either case, it is important to describe the conclusion in the context of the data.</p>
+</div>
+<div class="box guided-practice" data-number="5.32"><p class="box-title">Guided Practice 5.32</p>
+
+<p>Do a majority of Americans support or oppose nuclear arms reduction? Set up hypotheses to evaluate this question.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We would like to understand if a majority supports or opposes, or ultimately, if there is no difference. If <span class="math inline">\(p\)</span> is the proportion of Americans who support nuclear arms reduction, then <span class="math inline">\(H_0\)</span>: <span class="math inline">\(p = 0.50\)</span> and <span class="math inline">\(H_A\)</span>: <span class="math inline">\(p \neq 0.50\)</span>.</p>
+</details>
+</div>
+<div class="box example" data-number="5.33"><p class="box-title">Example 5.33</p><div class="prompt">
+
+<p>A simple random sample of 1028 US adults in March 2013 show that 56% support nuclear arms reduction. Does this provide convincing evidence that a majority of Americans supported nuclear arms reduction at the 5% significance level?</p>
+</div><div class="solution">
+<p><span class="anchor" id="NuclearArmsInferenceExample"></span> First, check conditions:</p>
+<dl>
+<dt>Independence.</dt>
+<dd>
+<p>The poll was of a simple random sample of US adults, meaning the observations are independent.</p>
+</dd>
+<dt>Success-failure.</dt>
+<dd>
+<p>In a one-proportion hypothesis test, this condition is checked using the null proportion, which is <span class="math inline">\(p_0 = 0.5{}\)</span> in this context: <span class="math inline">\(n p_0 = n (1 - p_0)
+          = 1028{} \times
+              0.5{}
+          = 514{} \geq 10\)</span>.</p>
+</dd>
+</dl>
+<p>With these conditions verified, we can model <span class="math inline">\(\hat{p}\)</span> using a normal model.</p>
+<p>Next the standard error can be computed. The null value <span class="math inline">\(p_0\)</span> is used again here, because this is a hypothesis test for a single proportion. <span class="math display">\[\begin{aligned}
+  SE_{\hat{p}}
+      = \sqrt{\frac{p_0 (1 - p_0)}{n}}
+      = \sqrt{\frac{0.5{}
+          (1 - 0.5{})}
+          {1028{}}}
+      = 0.0156{}
+  
+\end{aligned}\]</span> Based on the normal model, the test statistic can be computed as the Z-score of the point estimate: <span class="math display">\[\begin{aligned}
+  Z = \frac{\text{point estimate} - \text{null value}}{SE}
+      = \frac{0.56{} - 0.50}
+          {0.0156{}}
+      = 3.85
+  
+\end{aligned}\]</span> It’s generally helpful to draw null distribution and the tail areas of interest for computing the p-value:</p>
+<div class="center">
+<p><img alt='A normal distribution centered at 0.5 is shown, which has a standard deviation of about 0.0156. Two tails several standard deviations away from the center are emphasized. The first, at and above 0.56, is annotated with the text "upper tail". The second, which appears to be at and below 0.44, is annotated with the text "lower tail".' class="oi-figure" src="figures/nuclearArmsReductionPValue.svg" style="width:48%"/></p>
+</div>
+<p>The upper tail area is about 0.0001, and we double this tail area to get the p-value: 0.0002. Because the p-value is smaller than 0.05, we reject <span class="math inline">\(H_0\)</span>. The poll provides convincing evidence that a majority of Americans supported nuclear arms reduction efforts in March 2013.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Hypothesis testing for a single proportion</p>
+<p>Once you’ve determined a one-proportion hypothesis test is the correct procedure, there are four steps to completing the test:</p>
+<dl>
+<dt>Prepare.</dt>
+<dd>
+<p>Identify the parameter of interest, list hypotheses, identify the significance level, and identify <span class="math inline">\(\hat{p}\)</span> and <span class="math inline">\(n\)</span>.</p>
+</dd>
+<dt>Check.</dt>
+<dd>
+<p>Verify conditions to ensure <span class="math inline">\(\hat{p}\)</span> is nearly normal under <span class="math inline">\(H_0\)</span>. For one-proportion hypothesis tests, use the null value to check the success-failure condition.</p>
+</dd>
+<dt>Calculate.</dt>
+<dd>
+<p>If the conditions hold, compute the standard error, again using <span class="math inline">\(p_0\)</span>, compute the Z-score, and identify the p-value.</p>
+</dd>
+<dt>Conclude.</dt>
+<dd>
+<p>Evaluate the hypothesis test by comparing the p-value to <span class="math inline">\(\alpha\)</span>, and provide a conclusion in the context of the problem.</p>
+</dd>
+</dl>
+</div>
+<h2 id="section-5.3.5"><span class="anchor" id="significanceLevel"></span><span class="sec-num">5.3.5</span> Choosing a significance level</h2>
+
+<p>Choosing a significance level for a test is important in many contexts, and the traditional level is <span class="math inline">\(\alpha = 0.05\)</span>. However, it can be helpful to adjust the significance level based on the application. We may select a level that is smaller or larger than 0.05 depending on the consequences of any conclusions reached from the test.</p>
+<p>If making a Type 1 Error is dangerous or especially costly, we should choose a small significance level (e.g. 0.01). Under this scenario we want to be very cautious about rejecting the null hypothesis, so we demand very strong evidence favoring <span class="math inline">\(H_A\)</span> before we would reject <span class="math inline">\(H_0\)</span>.</p>
+<p>If a Type 2 Error is relatively more dangerous or much more costly than a Type 1 Error, then we might choose a higher significance level (e.g. 0.10). Here we want to be cautious about failing to reject <span class="math inline">\(H_0\)</span> when the alternative hypothesis is actually true.</p>
+<p>Additionally, if the cost of collecting data is small relative to the cost of a Type 2 Error, then it may also be a good strategy to collect more data. Under this strategy, the Type 2 Error can be reduced while not affecting the Type 1 Error rate. Of course, collecting extra data is often costly, so there is typically a cost-benefit analysis to be considered.</p>
+<div class="box example" data-number="5.34"><p class="box-title">Example 5.34</p><div class="prompt">
+
+<p>A car manufacturer is considering switching to a new, higher quality piece of equipment that constructs vehicle door hinges. They figure that they will save money in the long run if this new machine produces hinges that have flaws less than 0.2% of the time. However, if the hinges are flawed more than 0.2% of the time, they wouldn’t get a good enough return-on-investment from the new piece of equipment, and they would lose money. Is there good reason to modify the significance level in such a hypothesis test?</p>
+</div><div class="solution">
+<p>The null hypothesis would be that the rate of flawed hinges is 0.2%, while the alternative is that it the rate is different than 0.2%. This decision is just one of many that have a marginal impact on the car and company. A significance level of 0.05 seems reasonable since neither a Type 1 or Type 2 Error should be dangerous or (relatively) much more expensive.</p>
+</div>
+</div>
+<div class="box example" data-number="5.35"><p class="box-title">Example 5.35</p><div class="prompt">
+
+<p>The same car manufacturer is considering a slightly more expensive supplier for parts related to safety, not door hinges. If the durability of these safety components is shown to be better than the current supplier, they will switch manufacturers. Is there good reason to modify the significance level in such an evaluation?</p>
+</div><div class="solution">
+<p>The null hypothesis would be that the suppliers’ parts are equally reliable. Because safety is involved, the car company should be eager to switch to the slightly more expensive manufacturer (reject <span class="math inline">\(H_0\)</span>), even if the evidence of increased safety is only moderately strong. A slightly larger significance level, such as <span class="math inline">\(\alpha=0.10\)</span>, might be appropriate.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="5.36"><p class="box-title">Guided Practice 5.36</p>
+
+<p>A part inside of a machine is very expensive to replace. However, the machine usually functions properly even if this part is broken, so the part is replaced only if we are extremely certain it is broken based on a series of measurements. Identify appropriate hypotheses for this test (in plain language) and suggest an appropriate significance level.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Here the null hypothesis is that the part is not broken, and the alternative is that it is broken. If we don’t have sufficient evidence to reject <span class="math inline">\(H_0\)</span>, we would not replace the part. It sounds like failing to fix the part if it is broken (<span class="math inline">\(H_0\)</span> false, <span class="math inline">\(H_A\)</span> true) is not very problematic, and replacing the part is expensive. Thus, we should require very strong evidence against <span class="math inline">\(H_0\)</span> before we replace the part. Choose a small significance level, such as <span class="math inline">\(\alpha=0.01\)</span>.</p>
+</details>
+</div>
+<div class="box onebox">
+<p class="box-title">Why is 0.05 the default?</p>
+<p>The <span class="math inline">\(\alpha = 0.05\)</span> threshold is most common. But why? Maybe the standard level should be smaller, or perhaps larger. If you’re a little puzzled, you’re reading with an extra critical eye – good job! We’ve made a 5-minute task to help clarify <em>why 0.05</em>:</p>
+<div class="center">
+<p><a href="https://www.openintro.org/redirect.php?go=textbook-why05">www.openintro.org/why05</a></p>
+</div>
+</div>
+<h2 id="section-5.3.6"><span class="sec-num">5.3.6</span> Statistical significance versus practical significance</h2>
+<p>When the sample size becomes larger, point estimates become more precise and any real differences in the mean and null value become easier to detect and recognize. Even a very small difference would likely be detected if we took a large enough sample. Sometimes researchers will take such large samples that even the slightest difference is detected, even differences where there is no practical value. In such cases, we still say the difference is <strong>statistically significant</strong>, but it is not <strong>practically significant</strong>. For example, an online experiment might identify that placing additional ads on a movie review website statistically significantly increases viewership of a TV show by 0.001%, but this increase might not have any practical value.</p>
+<p>One role of a data scientist in conducting a study often includes planning the size of the study. The data scientist might first consult experts or scientific literature to learn what would be the smallest meaningful difference from the null value. She also would obtain other information, such as a very rough estimate of the true proportion <span class="math inline">\(p\)</span>, so that she could roughly estimate the standard error. From here, she can suggest a sample size that is sufficiently large that, if there is a real difference that is meaningful, we could detect it. While larger sample sizes may still be used, these calculations are especially helpful when considering costs or potential risks, such as possible health impacts to volunteers in a medical study.</p>
+<h2 id="section-5.3.7"><span class="sec-num">5.3.7</span> One-sided hypothesis tests (special topic)</h2>
+<p>So far we’ve only considered what are called <strong>two-sided hypothesis tests</strong>, where we care about detecting whether <span class="math inline">\(p\)</span> is either above or below some null value <span class="math inline">\(p_0\)</span>. There is a second type of hypothesis test called a <strong>one-sided hypothesis test</strong>. For a one-sided hypothesis test, the hypotheses take one of the following forms:</p>
+<ol>
+<li><p>There’s only value in detecting if the population parameter is <em>less than</em> some value <span class="math inline">\(p_0\)</span>. In this case, the alternative hypothesis is written as <span class="math inline">\(p &lt; p_0\)</span> for some null value <span class="math inline">\(p_0\)</span>.</p></li>
+<li><p>There’s only value in detecting if the population parameter is <em>more than</em> some value <span class="math inline">\(p_0\)</span>: In this case, the alternative hypothesis is written as <span class="math inline">\(p &gt; p_0\)</span>.</p></li>
+</ol>
+<p>While we adjust the form of the alternative hypothesis, we continue to write the null hypothesis using an equals-sign in the one-sided hypothesis test case.</p>
+<p>In the entire hypothesis testing procedure, there is only one difference in evaluating a one-sided hypothesis test vs a two-sided hypothesis test: how to compute the p-value. In a one-sided hypothesis test, we compute the p-value as the tail area in the <em>direction of the alternative hypothesis only</em>, meaning it is represented by a single tail area. Herein lies the reason why one-sided tests are sometimes interesting: if we don’t have to double the tail area to get the p-value, then the p-value is smaller and the level of evidence required to identify an interesting finding in the direction of the alternative hypothesis goes down. However, one-sided tests aren’t all sunshine and rainbows: the heavy price paid is that any interesting findings in the opposite direction must be disregarded.</p>
+<div class="box example" data-number="5.37"><p class="box-title">Example 5.37</p><div class="prompt">
+
+<p>In Section <a class="xref" href="../../ch_intro_to_data/HTML/1-1-case-study-using-stents-to-prevent-strokes.html#basicExampleOfStentsAndStrokes">1.1</a>, we encountered an example where doctors were interested in determining whether stents would help people who had a high risk of stroke. The researchers believed the stents would help. Unfortunately, the data showed the opposite: patients who received stents actually did worse. Why was using a two-sided test so important in this context?</p>
+</div><div class="solution">
+<p><span class="anchor" id="basicExampleOfStentsAndStrokesOneSided"></span> Before the study, researchers had reason to believe that stents would help patients since existing research suggested stents helped in patients with heart attacks. It would surely have been tempting to use a one-sided test in this situation, and had they done this, they would have limited their ability to identify potential harm to patients.</p>
+</div>
+</div>
+<p>Example <a class="xref" href="#basicExampleOfStentsAndStrokesOneSided">5.37</a> highlights that using a one-sided hypothesis creates a risk of overlooking data supporting the opposite conclusion. We could have made a similar error when reviewing the Roslings’ question data this section; if we had a pre-conceived notion that college-educated people wouldn’t do worse than random guessing and so used a one-sided test, we would have missed the really interesting finding that many people have incorrect knowledge about global public health.</p>
+<p>When might a one-sided test be appropriate to use? <em>Very rarely.</em> Should you ever find yourself considering using a one-sided test, carefully answer the following question:</p>
+<blockquote>
+<p><span> <em>What would I, or others, conclude if the data happens to go clearly in the opposite direction than my alternative hypothesis?</em> </span></p>
+</blockquote>
+<p>If you or others would find any value in making a conclusion about the data that goes in the opposite direction of a one-sided test, then a two-sided hypothesis test should actually be used. These considerations can be subtle, so exercise caution. We will only apply two-sided tests in the rest of this book.</p>
+<div class="box example" data-number="5.38"><p class="box-title">Example 5.38</p><div class="prompt">
+
+<p>Why can’t we simply run a one-sided test that goes in the direction of the data?</p>
+</div><div class="solution">
+<p>We’ve been building a careful framework that controls for the Type 1 Error, which is the significance level <span class="math inline">\(\alpha\)</span> in a hypothesis test. We’ll use the <span class="math inline">\(\alpha = 0.05\)</span> below to keep things simple.</p>
+<p>Imagine we could pick the one-sided test after we saw the data. What will go wrong?</p>
+<ul>
+<li><p>If <span class="math inline">\(\hat{p}\)</span> is <em>smaller</em> than the null value, then a one-sided test where <span class="math inline">\(p &lt; p_0\)</span> would mean that any observation in the <em>lower</em> 5% tail of the null distribution would lead to us rejecting <span class="math inline">\(H_0\)</span>.</p></li>
+<li><p>If <span class="math inline">\(\hat{p}\)</span> is <em>larger</em> than the null value, then a one-sided test where <span class="math inline">\(p &gt; p_0\)</span> would mean that any observation in the <em>upper</em> 5% tail of the null distribution would lead to us rejecting <span class="math inline">\(H_0\)</span>.</p></li>
+</ul>
+<p>Then if <span class="math inline">\(H_0\)</span> were true, there’s a 10% chance of being in one of the two tails, so our testing error is actually <span class="math inline">\(\alpha = 0.10\)</span>, not 0.05. That is, not being careful about when to use one-sided tests effectively undermines the methods we’re working so hard to develop and utilize.</p>
+</div>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="
+" data-number="5.15" id="-">
+
+<p><span class="eoce-num">5.15</span> <strong class="eoce-title">Identify hypotheses, Part I.</strong> Write the null and alternative hypotheses in words and then symbols for each of the following situations.</p>
+<ol class="parts" type="a">
+<li><p>A tutoring company would like to understand if most students tend to improve their grades (or not) after they use their services. They sample 200 of the students who used their service in the past year and ask them if their grades have improved or declined from the previous year.</p></li>
+<li><p>Employers at a firm are worried about the effect of March Madness, a basketball championship held each spring in the US, on employee productivity. They estimate that on a regular business day employees spend on average 15 minutes of company time checking personal email, making personal phone calls, etc. They also collect data on how much company time employees spend on such non-business activities during March Madness. They want to determine if these data provide convincing evidence that employee productivity changed during March Madness.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0: p = 0.5\)</span> (Neither a majority nor minority of students’ grades improved) <span class="math inline">\(H_A: p \neq 0.5\)</span> (Either a majority or a minority of students’ grades improved)<br/>
+(b) <span class="math inline">\(H_0: \mu = 15\)</span> (The average amount of company time each employee spends not working is 15 minutes for March Madness.) <span class="math inline">\(H_A: \mu \neq 15\)</span> (The average amount of company time each employee spends not working is different than 15 minutes for March Madness.)</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="identify_hypotheses_prop_and_mean_2" data-number="5.16" id="identify_hypotheses_prop_and_mean_2">
+
+<p><span class="eoce-num">5.16</span> <strong class="eoce-title">Identify hypotheses, Part II.</strong> Write the null and alternative hypotheses in words and using symbols for each of the following situations.</p>
+<ol class="parts" type="a">
+<li><p>Since 2008, chain restaurants in California have been required to display calorie counts of each menu item. Prior to menus displaying calorie counts, the average calorie intake of diners at a restaurant was 1100 calories. After calorie counts started to be displayed on menus, a nutritionist collected data on the number of calories consumed at this restaurant from a random sample of diners. Do these data provide convincing evidence of a difference in the average calorie intake of a diners at this restaurant?</p></li>
+<li><p>The state of Wisconsin would like to understand the fraction of its adult residents that consumed alcohol in the last year, specifically if the rate is different from the national rate of 70%. To help them answer this question, they conduct a random sample of 852 residents and ask them about their alcohol consumption.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="online_communication_prop_ht_errors" data-number="5.17" id="online_communication_prop_ht_errors">
+
+<p><span class="eoce-num">5.17</span> <strong class="eoce-title">Online communication.</strong> A study suggests that 60% of college student spend 10 or more hours per week communicating with others online. You believe that this is incorrect and decide to collect your own sample for a hypothesis test. You randomly sample 160 students from your dorm and find that 70% spent 10 or more hours a week communicating with others online. A friend of yours, who offers to help you with the hypothesis test, comes up with the following set of hypotheses. Indicate any errors you see. <span class="math display">\[\begin{aligned}
+H_0&amp;: \hat{p} &lt; 0.6 \\
+H_A&amp;: \hat{p} &gt; 0.7
+\end{aligned}\]</span></p>
+<details class="solution"><summary>Show solution</summary>
+<p>(1) The hypotheses should be about the population proportion (<span class="math inline">\(p\)</span>), not the sample proportion. (2) The null hypothesis should have an equal sign. (3) The alternative hypothesis should have a not-equals sign, and (4) it should reference the null value, <span class="math inline">\(p_0 = 0.6\)</span>, not the observed sample proportion. The correct way to set up these hypotheses is: <span class="math inline">\(H_0: p = 0.6\)</span> and <span class="math inline">\(H_A: p \neq 0.6\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="married_at_25_prop_ht_errors" data-number="5.18" id="married_at_25_prop_ht_errors">
+
+<p><span class="eoce-num">5.18</span> <strong class="eoce-title">Married at 25.</strong> A study suggests that the 25% of 25 year olds have gotten married. You believe that this is incorrect and decide to collect your own sample for a hypothesis test. From a random sample of 25 year olds in census data with size 776, you find that 24% of them are married. A friend of yours offers to help you with setting up the hypothesis test and comes up with the following hypotheses. Indicate any errors you see. <span class="math display">\[\begin{aligned}
+H_0&amp;: \hat{p} = 0.24 \\
+H_A&amp;: \hat{p} \neq 0.24
+\end{aligned}\]</span></p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="cyberbullying_prop_ci_ht" data-number="5.19" id="cyberbullying_prop_ci_ht">
+
+<p><span class="eoce-num">5.19</span> <strong class="eoce-title">Cyberbullying rates.</strong> Teens were surveyed about cyberbullying, and 54% to 64% reported experiencing cyberbullying (95% confidence interval). Answer the following questions based on this interval.</p>
+<ol class="parts" type="a">
+<li><p>A newspaper claims that a majority of teens have experienced cyberbullying. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
+<li><p><span class="anchor" id="cyberbullying_prop_ci_ht_researcher"></span> A researcher conjectured that 70% of teens have experienced cyberbullying. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
+<li><p>Without actually calculating the interval, determine if the claim of the researcher from part (<a class="xref" href="#cyberbullying_prop_ci_ht_researcher">b</a>) would be supported based on a 90% confidence interval?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Pew Research Center, <a href="https://www.openintro.org/redirect.php?go=pew_cyber_bully_2018">A Majority of Teens Have Experienced Some Form of Cyberbullying</a>. September 27, 2018.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) This claim is reasonable, since the entire interval lies above 50%. (b) The value of 70% lies outside of the interval, so we have convincing evidence that the researcher’s conjecture is wrong. (c) A 90% confidence interval will be narrower than a 95% confidence interval. Even without calculating the interval, we can tell that 70% would not fall in the interval, and we would reject the researcher’s conjecture based on a 90% confidence level as well.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="er_wait_ci_ht_prop_ok" data-number="5.20" id="er_wait_ci_ht_prop_ok">
+
+<p><span class="eoce-num">5.20</span> <strong class="eoce-title">Waiting at an ER, Part II.</strong> Exercise <a class="xref" href="5-2-confidence-intervals-for-a-proportion.html#er_wait_intro_prop_ok">5.11</a> provides a 95% confidence interval for the mean waiting time at an emergency room (ER) of (128 minutes, 147 minutes). Answer the following questions based on this interval.</p>
+<ol class="parts" type="a">
+<li><p>A local newspaper claims that the average waiting time at this ER exceeds 3 hours. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
+<li><p><span class="anchor" id="er_wait_ci_ht_prop_ok_dean"></span> The Dean of Medicine at this hospital claims the average wait time is 2.2 hours. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
+<li><p>Without actually calculating the interval, determine if the claim of the Dean from part (<a class="xref" href="#er_wait_ci_ht_prop_ok_dean">b</a>) would be supported based on a 99% confidence interval?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="minimum_wage_prop_1" data-number="5.21" id="minimum_wage_prop_1">
+
+<p><span class="eoce-num">5.21</span> <strong class="eoce-title">Minimum wage, Part I.</strong> Do a majority of US adults believe raising the minimum wage will help the economy, or is there a majority who do not believe this? A Rasmussen Reports survey of a random sample of 1,000 US adults found that 42% believe it will help the economy. Conduct an appropriate hypothesis test to help answer the research question.</p>
+<p class="source"><span class="source-label">Source:</span> Rasmussen Reports survey, <a href="https://www.openintro.org/redirect.php?go=rasmussen-2019-raise-minimum-wage">Most Favor Minimum Wage of $10.50 Or Higher</a>, April 16, 2019.</p><details class="solution"><summary>Show solution</summary>
+<p>(i) Set up hypotheses. <span class="math inline">\(H_0\)</span>: <span class="math inline">\(p = 0.5\)</span>, <span class="math inline">\(H_A\)</span>: <span class="math inline">\(p \neq 0.5\)</span>. We will use a significance level of <span class="math inline">\(\alpha = 0.05\)</span>. (ii) Check conditions: simple random sample gets us independence, and the success-failure conditions is satisfied since <span class="math inline">\(0.5 \times 1000 = 500\)</span> for each group is at least 10. (iii) Next, we calculate: <span class="math inline">\(SE = \sqrt{0.5 (1 - 0.5) / 1000} = 0.016\)</span>. <span class="math inline">\(Z = \frac{0.42 - 0.5}{0.016} = -5\)</span>, which has a one-tail area of about 0.0000003, so the p-value is twice this one-tail area at 0.0000006. (iv) Make a conclusion: Because the p-value is less than <span class="math inline">\(\alpha = 0.05\)</span>, we reject the null hypothesis and conclude that the fraction of US adults who believe raising the minimum wage will help the economy is not 50%. Because the observed value is less than 50% and we have rejected the null hypothesis, we can conclude that this belief is held by fewer than 50% of US adults. (For reference, the survey also explores support for changing the minimum wage, which is a different question than if it will help the economy.)</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="univ_students_enough_sleep" data-number="5.22" id="univ_students_enough_sleep">
+
+<p><span class="eoce-num">5.22</span> <strong class="eoce-title">Getting enough sleep.</strong> 400 students were randomly sampled from a large university, and 289 said they did not get enough sleep. Conduct a hypothesis test to check whether this represents a statistically significant difference from 50%, and use a significance level of 0.01.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="backwards_prop_1" data-number="5.23" id="backwards_prop_1">
+
+<p><span class="eoce-num">5.23</span> <strong class="eoce-title">Working backwards, Part I.</strong> You are given the following hypotheses: <span class="math display">\[\begin{aligned}
+H_0&amp;: p = 0.3 \\
+H_A&amp;: p \ne 0.3
+\end{aligned}\]</span> We know the sample size is 90. For what sample proportion would the p-value be equal to 0.05? Assume that all conditions necessary for inference are satisfied.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>If the p-value is 0.05, this means the test statistic would be either <span class="math inline">\(Z = -1.96\)</span> or <span class="math inline">\(Z = 1.96\)</span>. We’ll show the calculations for <span class="math inline">\(Z = 1.96\)</span>. Standard error: <span class="math inline">\(SE = \sqrt{0.3 (1 - 0.3) / 90} = 0.048\)</span>. Finally, set up the test statistic formula and solve for <span class="math inline">\(\hat{p}\)</span>: <span class="math inline">\(1.96 = \frac{\hat{p} - 0.3}{0.048}
+  \to \hat{p} = 0.394\)</span> Alternatively, if <span class="math inline">\(Z = -1.96\)</span> was used: <span class="math inline">\(\hat{p} = 0.206\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="backwards_prop_2" data-number="5.24" id="backwards_prop_2">
+
+<p><span class="eoce-num">5.24</span> <strong class="eoce-title">Working backwards, Part II.</strong> You are given the following hypotheses: <span class="math display">\[\begin{aligned}
+H_0&amp;: p = 0.9 \\
+H_A&amp;: p \ne 0.9
+\end{aligned}\]</span> We know that the sample size is 1,429. For what sample proportion would the p-value be equal to 0.01? Assume that all conditions necessary for inference are satisfied.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="errors_fibromyalgia" data-number="5.25" id="errors_fibromyalgia">
+
+<p><span class="eoce-num">5.25</span> <strong class="eoce-title">Testing for Fibromyalgia.</strong> A patient named Diana was diagnosed with Fibromyalgia, a long-term syndrome of body pain, and was prescribed anti-depressants. Being the skeptic that she is, Diana didn’t initially believe that anti-depressants would help her symptoms. However after a couple months of being on the medication she decides that the anti-depressants are working, because she feels like her symptoms are in fact getting better.</p>
+<ol class="parts" type="a">
+<li><p>Write the hypotheses in words for Diana’s skeptical position when she started taking the anti-depressants.</p></li>
+<li><p>What is a Type 1 Error in this context?</p></li>
+<li><p>What is a Type 2 Error in this context?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0\)</span>: Anti-depressants do not affect the symptoms of Fibromyalgia. <span class="math inline">\(H_A\)</span>: Anti-depressants do affect the symptoms of Fibromyalgia (either helping or harming). (b) Concluding that anti-depressants either help or worsen Fibromyalgia symptoms when they actually do neither. (c) Concluding that anti-depressants do not affect Fibromyalgia symptoms when they actually do.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="prop_which_higher_found_inf" data-number="5.26" id="prop_which_higher_found_inf">
+
+<p><span class="eoce-num">5.26</span> <strong class="eoce-title">Which is higher?</strong> In each part below, there is a value of interest and two scenarios (I and II). For each part, report if the value of interest is larger under scenario I, scenario II, or whether the value is equal under the scenarios.</p>
+<ol class="parts" type="a">
+<li><p>The standard error of <span class="math inline">\(\hat{p}\)</span> when (I) <span class="math inline">\(n = 125\)</span> or (II) <span class="math inline">\(n = 500\)</span>.</p></li>
+<li><p>The margin of error of a confidence interval when the confidence level is (I) 90% or (II) 80%.</p></li>
+<li><p>The p-value for a Z-statistic of 2.5 calculated based on a (I) sample with <span class="math inline">\(n = 500\)</span> or based on a (II) sample with <span class="math inline">\(n = 1000\)</span>.</p></li>
+<li><p>The probability of making a Type 2 Error when the alternative hypothesis is true and the significance level is (I) 0.05 or (II) 0.10.</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>The correct answer is (c): 80% of the world’s 1 year olds have been vaccinated against some disease.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Arguably this method is slightly imprecise. As we’ll see in a few pages, the standard error is often computed slightly differently in the context of a hypothesis test for a proportion.<a class="footnote-back" href="#fnref2" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="5-2-confidence-intervals-for-a-proportion.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 5 contents</a><a href="../../index.html">Book contents</a></span><a href="5-4-chapter-exercises.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

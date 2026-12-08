@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 Conditional probability</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 3: Probability</span></header>
+<nav class="pager"><a href="3-1-defining-probability.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 3 contents</a><a href="../../index.html">Book contents</a></span><a href="3-3-sampling-from-a-small-population.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">3.2</span> Conditional probability</h1>
+<p><span class="anchor" id="conditionalProbabilitySection"></span></p>
+<p>There can be rich relationships between two or more variables that are useful to understand. For example a car insurance company will consider information about a person’s driving history to assess the risk that they will be responsible for an accident. These types of relationships are the realm of conditional probabilities.</p>
+<h2 id="section-3.2.1"><span class="sec-num">3.2.1</span> Exploring probabilities with a contingency table</h2>
+<p>The <code>photo_classify</code> data set represents a classifier a sample of 1822 photos from a photo sharing website. Data scientists have been working to improve a classifier for whether the photo is about fashion or not, and these 1822 photos represent a test for their classifier. Each photo gets two classifications: the first is called <code>mach_learn</code> and gives a classification from a machine learning (ML) system of either <code>pred_fashion</code> or <code>pred_not</code>. Each of these 1822 photos have also been classified carefully by a team of people, which we take to be the source of truth; this variable is called <code>truth</code> and takes values <code>fashion</code> and <code>not</code>. Figure <a class="xref" href="#contTableOfFashionPhotos">3.11</a> summarizes the results.</p>
+<figure id="contTableOfFashionPhotos">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><code>truth</code></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"><code>fashion</code></td>
+<td style="text-align: center;"><code>not</code></td>
+<td style="text-align: center;">Total</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>pred_fashion</code></td>
+<td style="text-align: center;">197</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">219</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span><code>mach_learn</code></span></td>
+<td style="text-align: left;"><code>pred_not</code></td>
+<td style="text-align: center;">112</td>
+<td style="text-align: center;">1491</td>
+<td style="text-align: center;">1603</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">309</td>
+<td style="text-align: center;">1513</td>
+<td style="text-align: center;">1822</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 3.11.</span> Contingency table summarizing the <code>photo_classify</code> data set.</figcaption>
+</figure>
+<figure id="photoClassifyVenn">
+<p><img alt='A Venn diagram is shown, using boxes instead of circles, for the two categories of "ML Predicts Fashion" and "Fashion Photos" that partially overlap. The section of the rectangle for ML Predicts Fashion that is non-overlapping is labeled with 0.01. The section of the rectangle for Fashion Photos that is non-overlapping is labeled with 0.06. The overlapping section is labeled with 0.11. Outside of the rectangles is a label for "Neither" with a value 0.82.' class="oi-figure" src="figures/photoClassifyVenn.svg" style="width:65%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.12.</span> A Venn diagram using boxes for the <code>photo_classify</code> data set.</figcaption>
+</figure>
+<div class="box example" data-number="3.26"><p class="box-title">Example 3.26</p><div class="prompt">
+
+<p>If a photo is actually about fashion, what is the chance the ML classifier correctly identified the photo as being about fashion?</p>
+</div><div class="solution">
+<p>We can estimate this probability using the data. Of the 309 fashion photos, the ML algorithm correctly classified 197 of the photos: <span class="math display">\[\begin{aligned}
+P(\text{\texttt{mach\_learn} is \texttt{pred\_fashion}
+    given \texttt{truth} is \texttt{fashion}})
+  = \frac{197{}}{309{}}
+  = 0.638
+\end{aligned}\]</span></p>
+</div>
+</div>
+<div class="box example" data-number="3.27"><p class="box-title">Example 3.27</p><div class="prompt">
+
+<p>We sample a photo from the data set and learn the ML algorithm predicted this photo was not about fashion. What is the probability that it was incorrect and the photo is about fashion?</p>
+</div><div class="solution">
+<p>If the ML classifier suggests a photo is not about fashion, then it comes from the second row in the data set. Of these 1603 photos, 112 were actually about fashion: <span class="math display">\[\begin{aligned}
+P(\text{\texttt{truth} is \texttt{fashion}
+    given \texttt{mach\_learn} is \texttt{pred\_not}})
+  = \frac{112{}}{1603{}}
+  = 0.070
+\end{aligned}\]</span></p>
+</div>
+</div>
+<h2 id="section-3.2.2"><span class="anchor" id="marginalAndJointProbabilities"></span><span class="sec-num">3.2.2</span> Marginal and joint probabilities</h2>
+
+<p>Figure <a class="xref" href="#contTableOfFashionPhotos">3.11</a> includes row and column totals for each variable separately in the <code>photo_classify</code> data set. These totals represent <strong>marginal probabilities</strong> for the sample, which are the probabilities based on a single variable without regard to any other variables. For instance, a probability based solely on the <code>mach_learn</code> variable is a marginal probability: <span class="math display">\[\begin{aligned}
+P(\text{\texttt{mach\_learn} is \texttt{pred\_fashion}})
+    = \frac{219{}}{1822{}}
+    = 0.12
+\end{aligned}\]</span> A probability of outcomes for two or more variables or processes is called a <strong>joint probability</strong>: <span class="math display">\[\begin{aligned}
+P(\text{\texttt{mach\_learn} is \texttt{pred\_fashion}
+    and \texttt{truth} is \texttt{fashion}})
+  = \frac{197{}}{1822{}}
+  = 0.11
+\end{aligned}\]</span> It is common to substitute a comma for “and” in a joint probability, although using either the word “and” or a comma is acceptable:</p>
+<div class="center">
+<p><span class="math inline">\(P(\text{\texttt{mach\_learn} is \texttt{pred\_fashion},
+    \texttt{truth} is \texttt{fashion}})\)</span><br/>
+means the same thing as<br/>
+<span class="math inline">\(P(\text{\texttt{mach\_learn} is \texttt{pred\_fashion}
+    and \texttt{truth} is \texttt{fashion}})\)</span></p>
+</div>
+<div class="box onebox">
+<p class="box-title">Marginal and joint probabilities</p>
+<p>If a probability is based on a single variable, it is a <em>marginal probability</em>. The probability of outcomes for two or more variables or processes is called a <em>joint probability</em>.</p>
+</div>
+<p>We use <strong>table proportions</strong> to summarize joint probabilities for the <code>photo_classify</code> sample. These proportions are computed by dividing each count in Figure <a class="xref" href="#contTableOfFashionPhotos">3.11</a> by the table’s total, 1822, to obtain the proportions in Figure <a class="xref" href="#photoClassifyProbTable">3.13</a>. The joint probability distribution of the <code>mach_learn</code> and <code>truth</code> variables is shown in Figure <a class="xref" href="#photoClassifyDistribution">3.14</a>.</p>
+<figure id="photoClassifyProbTable">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><code>truth</code>: <code>fashion</code></th>
+<th style="text-align: right;"><code>truth</code>: <code>not</code></th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>mach_learn</code>: <code>pred_fashion</code></td>
+<td style="text-align: right;">0.1081</td>
+<td style="text-align: right;">0.0121</td>
+<td style="text-align: right;">0.1202</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>mach_learn</code>: <code>pred_not</code></td>
+<td style="text-align: right;">0.0615</td>
+<td style="text-align: right;">0.8183</td>
+<td style="text-align: right;">0.8798</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">0.1696</td>
+<td style="text-align: right;">0.8304</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 3.13.</span> Probability table summarizing the <code>photo_classify</code> data set.</figcaption>
+</figure>
+<figure id="photoClassifyDistribution">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Joint outcome</th>
+<th style="text-align: center;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>mach_learn</code> is <code>pred_fashion</code> and <code>truth</code> is <code>fashion</code></td>
+<td style="text-align: center;">0.1081</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>mach_learn</code> is <code>pred_fashion</code> and <code>truth</code> is <code>not</code></td>
+<td style="text-align: center;">0.0121</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>mach_learn</code> is <code>pred_not</code> and <code>truth</code> is <code>fashion</code></td>
+<td style="text-align: center;">0.0615</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>mach_learn</code> is <code>pred_not</code> and <code>truth</code> is <code>not</code></td>
+<td style="text-align: center;">0.8183</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">1.0000</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 3.14.</span> Joint probability distribution for the <code>photo_classify</code> data set.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="3.28"><p class="box-title">Guided Practice 3.28</p>
+
+<p>Verify Figure <a class="xref" href="#photoClassifyDistribution">3.14</a> represents a probability distribution: events are disjoint, all probabilities are non-negative, and the probabilities sum to 1.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Each of the four outcome combination are disjoint, all probabilities are indeed non-negative, and the sum of the probabilities is <span class="math inline">\(0.1081 + 0.0121 + 0.0615 + 0.8183 = 1.00\)</span>.</p>
+</details>
+</div>
+<p>We can compute marginal probabilities using joint probabilities in simple cases. For example, the probability a randomly selected photo from the data set is about fashion is found by summing the outcomes where <code>truth</code> takes value <code>fashion</code>: <span class="math display">\[\begin{aligned}
+P(\text{\texttt{truth} is \texttt{fashion}{}})
+  &amp;= P(\text{\texttt{mach\_learn} is \texttt{pred\_fashion}
+        and \texttt{truth} is \texttt{fashion}{}}) \\
+    &amp; \qquad + P(\text{\texttt{mach\_learn} is \texttt{pred\_not}
+        and \texttt{truth} is \texttt{fashion}{}}) \\
+  &amp;= 0.1081 + 0.0615 \\
+  &amp;= 0.1696
+\end{aligned}\]</span></p>
+<h2 id="section-3.2.3"><span class="sec-num">3.2.3</span> Defining conditional probability</h2>
+<p>The ML classifier predicts whether a photo is about fashion, even if it is not perfect. We would like to better understand how to use information from a variable like <code>mach_learn</code> to improve our probability estimation of a second variable, which in this example is <code>truth</code>.</p>
+<p>The probability that a random photo from the data set is about fashion is about 0.17. If we knew the machine learning classifier predicted the photo was about fashion, could we get a better estimate of the probability the photo is actually about fashion? Absolutely. To do so, we limit our view to only those 219 cases where the ML classifier predicted that the photo was about fashion and look at the fraction where the photo was actually about fashion: <span class="math display">\[\begin{aligned}
+P(\text{\texttt{truth} is \texttt{fashion} given
+    \texttt{mach\_learn} is \texttt{pred\_fashion}})
+  = \frac{197{}}{219{}}
+  = 0.900
+\end{aligned}\]</span> We call this a <strong>conditional probability</strong> because we computed the probability under a condition: the ML classifier prediction said the photo was about fashion.</p>
+<p>There are two parts to a conditional probability, the <strong>outcome of interest</strong> and the <strong>condition</strong>. It is useful to think of the condition as information we know to be true, and this information usually can be described as a known outcome or event. We generally separate the text inside our probability notation into the outcome of interest and the condition with a vertical bar: <span class="math display">\[\begin{aligned}
+&amp;&amp; P(\text{\texttt{truth} is \texttt{fashion} given
+    \texttt{mach\_learn} is \texttt{pred\_fashion}}) \\
+&amp;&amp; \quad = P(\text{\texttt{truth} is \texttt{fashion}\ }|
+    \text{\ \texttt{mach\_learn} is \texttt{pred\_fashion}})
+  = \frac{197{}}{219{}}
+  = 0.900
+\end{aligned}\]</span> The vertical bar “<span class="math inline">\(|\)</span>” is read as <em>given</em>.</p>
+<p>In the last equation, we computed the probability a photo was about fashion based on the condition that the ML algorithm predicted it was about fashion as a fraction: <span class="math display">\[\begin{aligned}
+&amp; P(\text{\texttt{truth} is \texttt{fashion}\ }|
+    \text{\ \texttt{mach\_learn} is \texttt{pred\_fashion}}) \\
+  &amp;\quad = \frac{\text{\# cases where \texttt{truth} is \texttt{fashion}
+       and \texttt{mach\_learn} is \texttt{pred\_fashion}}}
+     {\text{\# cases where \texttt{mach\_learn} is \texttt{pred\_fashion}}} \\
+  &amp;\quad = \frac{197{}}{219{}}
+      = 0.900
+\end{aligned}\]</span> We considered only those cases that met the condition, <code>mach_learn</code> is <code>pred_fashion</code>, and then we computed the ratio of those cases that satisfied our outcome of interest, photo was actually about fashion.</p>
+<p>Frequently, marginal and joint probabilities are provided instead of count data. For example, disease rates are commonly listed in percentages rather than in a count format. We would like to be able to compute conditional probabilities even when no counts are available, and we use the last equation as a template to understand this technique.</p>
+<p>We considered only those cases that satisfied the condition, where the ML algorithm predicted fashion. Of these cases, the conditional probability was the fraction representing the outcome of interest, that the photo was about fashion. Suppose we were provided only the information in Figure <a class="xref" href="#photoClassifyProbTable">3.13</a>, i.e. only probability data. Then if we took a sample of 1000 photos, we would anticipate about 12.0% or <span class="math inline">\(0.120\times 1000 = 120\)</span> would be predicted to be about fashion (<code>mach_learn</code> is <code>pred_fashion</code>). Similarly, we would expect about 10.8% or <span class="math inline">\(0.108\times 1000 = 108\)</span> to meet both the information criteria and represent our outcome of interest. Then the conditional probability can be computed as <span class="math display">\[\begin{aligned}
+&amp;P(\text{\texttt{truth} is \texttt{fashion}}\ |\ 
+    \text{\texttt{mach\_learn} is \texttt{pred\_fashion}}) \\
+  &amp;= \frac{\text{\# (\texttt{truth} is \texttt{fashion}
+      and \texttt{mach\_learn} is \texttt{pred\_fashion})}}
+    {\text{\# (\texttt{mach\_learn} is \texttt{pred\_fashion})}} \\
+  &amp;= \frac{108}{120}
+        = \frac{0.108}{0.120}
+        = 0.90
+\end{aligned}\]</span> Here we are examining exactly the fraction of two probabilities, 0.108 and 0.120, which we can write as <span class="math display">\[\begin{aligned}
+P(\text{\texttt{truth} is \texttt{fashion} and
+    \texttt{mach\_learn} is \texttt{pred\_fashion}})
+\quad\text{and}\quad
+P(\text{\texttt{mach\_learn} is \texttt{pred\_fashion}}).
+\end{aligned}\]</span> The fraction of these probabilities is an example of the general formula for conditional probability.</p>
+<div class="box onebox">
+<p class="box-title">Conditional probability</p>
+<p>The conditional probability of outcome <span class="math inline">\(A\)</span> given condition <span class="math inline">\(B\)</span> is computed as the following: <span class="math display">\[\begin{aligned}
+  P(A | B) = \frac{P(A\text{ and }B)}{P(B)}
+  
+\end{aligned}\]</span></p>
+</div>
+<div class="box guided-practice" data-number="3.29" id="fashionProbOfMLNotGivenTruthNot"><p class="box-title">Guided Practice 3.29</p>
+
+<p>(a) Write out the following statement in conditional probability notation: “<em>The probability that the ML prediction was correct, if the photo was about fashion</em>”. Here the condition is now based on the photo’s <code>truth</code> status, not the ML algorithm.<br/>
+(b) Determine the probability from part (a). Table <a class="xref" href="#photoClassifyProbTable">3.13</a> may be helpful.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) If the photo is about fashion and the ML algorithm prediction was correct, then the ML algorithm my have a value of <code>pred_fashion</code>: <span class="math display">\[\begin{aligned}
+  P(\text{\texttt{mach\_learn} is \texttt{pred\_fashion}}\ |
+      \ \text{\texttt{truth} is \texttt{fashion}})
+  
+\end{aligned}\]</span> (b) The equation for conditional probability indicates we should first find<br/>
+<span class="math inline">\(P(\text{\texttt{mach\_learn} is \texttt{pred\_fashion}
+    and \texttt{truth} is \texttt{fashion}}) = 0.1081\)</span> and <span class="math inline">\(P(\text{\texttt{truth} is \texttt{fashion}}) = 0.1696\)</span>.<br/>
+Then the ratio represents the conditional probability: <span class="math inline">\(0.1081 / 0.1696 = 0.6374\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.30" id="whyCondProbSumTo1"><p class="box-title">Guided Practice 3.30</p>
+
+<p>(a) Determine the probability that the algorithm is incorrect if it is known the photo is about fashion.<br/>
+(b) Using the answers from part (a) and Guided Practice <a class="xref" href="#fashionProbOfMLNotGivenTruthNot">3.29</a>(b), compute <span class="math display">\[\begin{aligned}
+&amp;P(\text{\texttt{mach\_learn} is \texttt{pred\_fashion}}
+    \ |\ \text{\texttt{truth} is \texttt{fashion}}) \\
+&amp;\qquad  +\ P(\text{\texttt{mach\_learn} is \texttt{pred\_not}}
+    \ |\ \text{\texttt{truth} is \texttt{fashion}})
+\end{aligned}\]</span> (c) Provide an intuitive argument to explain why the sum in (b) is 1.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) This probability is <span class="math inline">\(\frac{P(\text{\texttt{mach\_learn} is \texttt{pred\_not},
+      \texttt{truth} is \texttt{fashion}})}
+    {P(\text{\texttt{truth} is \texttt{fashion}})}
+  = \frac{0.0615}{0.1696} = 0.3626\)</span>. (b) The total equals 1. (c) Under the condition the photo is about fashion, the ML algorithm must have either predicted it was about fashion or predicted it was not about fashion. The complement still works for conditional probabilities, provided the probabilities are conditioned on the same information.</p>
+</details>
+</div>
+<h2 id="section-3.2.4"><span class="sec-num">3.2.4</span> Smallpox in Boston, 1721</h2>
+<p>The <code>smallpox</code> data set provides a sample of 6,224 individuals from the year 1721 who were exposed to smallpox in Boston. Doctors at the time believed that inoculation, which involves exposing a person to the disease in a controlled form, could reduce the likelihood of death.</p>
+<p>Each case represents one person with two variables: <code>inoculated</code> and <code>result</code>. The variable <code>inoculated</code> takes two levels: <code>yes</code> or <code>no</code>, indicating whether the person was inoculated or not. The variable <code>result</code> has outcomes <code>lived</code> or <code>died</code>. These data are summarized in Tables <a class="xref" href="#smallpoxContingencyTable">3.15</a> and <a class="xref" href="#smallpoxProbabilityTable">3.16</a>.</p>
+<figure id="smallpoxContingencyTable">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;">inoculated</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"><code>yes</code></td>
+<td style="text-align: right;"><code>no</code></td>
+<td style="text-align: right;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>lived</code></td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">5136</td>
+<td style="text-align: right;">5374</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span><code>result</code></span></td>
+<td style="text-align: left;"><code>died</code></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">844</td>
+<td style="text-align: right;">850</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">244</td>
+<td style="text-align: right;">5980</td>
+<td style="text-align: right;">6224</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 3.15.</span> Contingency table for the <code>smallpox</code> data set.</figcaption>
+</figure>
+<figure id="smallpoxProbabilityTable">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;">inoculated</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"><code>yes</code></td>
+<td style="text-align: right;"><code>no</code></td>
+<td style="text-align: right;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>lived</code></td>
+<td style="text-align: right;">0.0382</td>
+<td style="text-align: right;">0.8252</td>
+<td style="text-align: right;">0.8634</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span><code>result</code></span></td>
+<td style="text-align: left;"><code>died</code></td>
+<td style="text-align: right;">0.0010</td>
+<td style="text-align: right;">0.1356</td>
+<td style="text-align: right;">0.1366</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">0.0392</td>
+<td style="text-align: right;">0.9608</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 3.16.</span> Table proportions for the <code>smallpox</code> data, computed by dividing each count by the table total, 6224.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="3.31" id="probDiedIfNotInoculated"><p class="box-title">Guided Practice 3.31</p>
+
+<p> Write out, in formal notation, the probability a randomly selected person who was not inoculated died from smallpox, and find this probability.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(P(\)</span><code>result</code> = <code>died</code> <span class="math inline">\(|\)</span> <code>inoculated</code> = <code>no</code><span class="math inline">\() = \frac{P(\text{\texttt{result} = \texttt{died} and \texttt{inoculated} = \texttt{no}})}{P(\text{\texttt{inoculated} = \texttt{no}})} = \frac{0.1356}{0.9608} = 0.1411\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.32"><p class="box-title">Guided Practice 3.32</p>
+
+<p>Determine the probability that an inoculated person died from smallpox. How does this result compare with the result of Guided Practice <a class="xref" href="#probDiedIfNotInoculated">3.31</a>?</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(P(\)</span><code>result</code> = <code>died</code> <span class="math inline">\(|\)</span> <code>inoculated</code> = <code>yes</code><span class="math inline">\() = \frac{P(\text{\texttt{result} = \texttt{died} and \texttt{inoculated} = \texttt{yes}})}{P(\text{\texttt{inoculated} = \texttt{yes}})} = \frac{0.0010}{0.0392} = 0.0255\)</span> (if we avoided rounding errors, we’d get <span class="math inline">\(6 / 244 = 0.0246\)</span>). The death rate for individuals who were inoculated is only about 1 in 40 while the death rate is about 1 in 7 for those who were not inoculated.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.33" id="SmallpoxInoculationObsExpExercise"><p class="box-title">Guided Practice 3.33</p>
+
+<p> The people of Boston self-selected whether or not to be inoculated. (a) Is this study observational or was this an experiment? (b) Can we infer any causal connection using these data? (c) What are some potential confounding variables that might influence whether someone <code>lived</code> or <code>died</code> and also affect whether that person was inoculated?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Brief answers: (a) Observational. (b) No, we cannot infer causation from this observational study. (c) Accessibility to the latest and best medical care. There are other valid answers for part (c).</p>
+</details>
+</div>
+<h2 id="section-3.2.5"><span class="sec-num">3.2.5</span> General multiplication rule</h2>
+<p>Section <a class="xref" href="3-1-defining-probability.html#probabilityIndependence">3.1.7</a> introduced the Multiplication Rule for independent processes. Here we provide the <strong>General Multiplication Rule</strong> for events that might not be independent.</p>
+<div class="box onebox">
+<p class="box-title">General Multiplication Rule</p>
+<p>If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> represent two outcomes or events, then <span class="math display">\[\begin{aligned}
+P(A\text{ and }B) = P(A | B)\times P(B)
+\end{aligned}\]</span></p>
+<p>It is useful to think of <span class="math inline">\(A\)</span> as the outcome of interest and <span class="math inline">\(B\)</span> as the condition.</p>
+</div>
+<p>This General Multiplication Rule is simply a rearrangement of the conditional probability equation.</p>
+<div class="box example" data-number="3.34"><p class="box-title">Example 3.34</p><div class="prompt">
+
+<p>Consider the <code>smallpox</code> data set. Suppose we are given only two pieces of information: 96.08% of residents were not inoculated, and 85.88% of the residents who were not inoculated ended up surviving. How could we compute the probability that a resident was not inoculated and lived?</p>
+</div><div class="solution">
+<p>We will compute our answer using the General Multiplication Rule and then verify it using Figure <a class="xref" href="#smallpoxProbabilityTable">3.16</a>. We want to determine <span class="math display">\[\begin{aligned}
+P(\text{\texttt{result}
+    = \texttt{lived} and \texttt{inoculated} = \texttt{no}})
+\end{aligned}\]</span> and we are given that <span class="math display">\[\begin{aligned}
+P(\text{\texttt{result}
+    = \texttt{lived} }|\text{ \texttt{inoculated} = \texttt{no}})
+    &amp;= 0.8588 &amp;&amp;P(\text{\texttt{inoculated} = \texttt{no}})
+    = 0.9608
+\end{aligned}\]</span> Among the 96.08% of people who were not inoculated, 85.88% survived: <span class="math display">\[\begin{aligned}
+P(\text{\texttt{result} = \texttt{lived}
+        and \texttt{inoculated} = \texttt{no}})
+    = 0.8588 \times 0.9608
+    = 0.8251
+\end{aligned}\]</span> This is equivalent to the General Multiplication Rule. We can confirm this probability in Figure <a class="xref" href="#smallpoxProbabilityTable">3.16</a> at the intersection of <code>no</code> and <code>lived</code> (with a small rounding error).</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="3.35"><p class="box-title">Guided Practice 3.35</p>
+
+<p>Use <span class="math inline">\(P(\)</span><code>inoculated</code> = <code>yes</code><span class="math inline">\() = 0.0392\)</span> and <span class="math inline">\(P(\)</span><code>result</code> = <code>lived</code> <span class="math inline">\(|\)</span> <code>inoculated</code> = <code>yes</code><span class="math inline">\() = 0.9754\)</span> to determine the probability that a person was both inoculated and lived.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The answer is 0.0382, which can be verified using Figure <a class="xref" href="#smallpoxProbabilityTable">3.16</a>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.36"><p class="box-title">Guided Practice 3.36</p>
+
+<p>If 97.54% of the inoculated people lived, what proportion of inoculated people must have died?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>There were only two possible outcomes: <code>lived</code> or <code>died</code>. This means that 100% - 97.54% = 2.46% of the people who were inoculated died.</p>
+</details>
+</div>
+<div class="box onebox">
+<p class="box-title">Sum of conditional probabilities</p>
+<p>Let <span class="math inline">\(A_1\)</span>, ..., <span class="math inline">\(A_k\)</span> represent all the disjoint outcomes for a variable or process. Then if <span class="math inline">\(B\)</span> is an event, possibly for another variable or process, we have: <span class="math display">\[\begin{aligned}
+P(A_1|B) + \cdots + P(A_k|B) = 1
+\end{aligned}\]</span></p>
+<p>The rule for complements also holds when an event and its complement are conditioned on the same information: <span class="math display">\[\begin{aligned}
+P(A | B) = 1 - P(A^c | B)
+\end{aligned}\]</span></p>
+</div>
+<div class="box guided-practice" data-number="3.37"><p class="box-title">Guided Practice 3.37</p>
+
+<p>Based on the probabilities computed above, does it appear that inoculation is effective at reducing the risk of death from smallpox?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The samples are large relative to the difference in death rates for the “inoculated” and “not inoculated” groups, so it seems there is an association between <code>inoculated</code> and <code>outcome</code>. However, as noted in the solution to Guided Practice <a class="xref" href="#SmallpoxInoculationObsExpExercise">3.33</a>, this is an observational study and we cannot be sure if there is a causal connection. (Further research has shown that inoculation is effective at reducing death rates.)</p>
+</details>
+</div>
+<h2 id="section-3.2.6"><span class="sec-num">3.2.6</span> Independence considerations in conditional probability</h2>
+<p>If two events are independent, then knowing the outcome of one should provide no information about the other. We can show this is mathematically true using conditional probabilities.</p>
+<div class="box guided-practice" data-number="3.38" id="condProbOfRollingA1AfterOne1"><p class="box-title">Guided Practice 3.38</p>
+
+<p> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> represent the outcomes of rolling two dice.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability that the first die, <span class="math inline">\(X\)</span>, is <code>1</code>?</p></li>
+<li><p>What is the probability that both <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <code>1</code>?</p></li>
+<li><p>Use the formula for conditional probability to compute <span class="math inline">\(P(Y =\)</span> <code>1</code><span class="math inline">\(\ |\ X =\)</span> <code>1</code><span class="math inline">\()\)</span>.</p></li>
+<li><p>What is <span class="math inline">\(P(Y=1)\)</span>? Is this different from the answer from part (c)? Explain.</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>Brief solutions: (a) <span class="math inline">\(1/6\)</span>. (b) <span class="math inline">\(1/36\)</span>. (c) <span class="math inline">\(\frac{P(Y = \text{ \texttt{1} and }X=\text{ \texttt{1}})}{P(X=\text{ \texttt{1}})} = \frac{1/36}{1/6} = 1/6\)</span>. (d) The probability is the same as in part (c): <span class="math inline">\(P(Y=1)=1/6\)</span>. The probability that <span class="math inline">\(Y=1\)</span> was unchanged by knowledge about <span class="math inline">\(X\)</span>, which makes sense as <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent.</p>
+</details>
+</div>
+<p>We can show in Guided Practice <a class="xref" href="#condProbOfRollingA1AfterOne1">3.38</a>(c) that the conditioning information has no influence by using the Multiplication Rule for independence processes: <span class="math display">\[\begin{aligned}
+P(Y=\text{\texttt{1}}\ |\ X=\text{\texttt{1}})
+    &amp;= \frac{P(Y=\text{\texttt{1} and }X=\text{\texttt{1}})}
+      {P(X=\text{\texttt{1}})} \\
+    &amp;= \frac{P(Y=\text{\texttt{1}}) \times
+        \textcolor{#808080}{P(X=\text{\texttt{1}})}}
+      {\textcolor{#808080}{P(X=\text{\texttt{1}})}} \\
+    &amp;= P(Y=\text{\texttt{1}}) \\
+\end{aligned}\]</span></p>
+<div class="box guided-practice" data-number="3.39"><p class="box-title">Guided Practice 3.39</p>
+
+<p>Ron is watching a roulette table in a casino and notices that the last five outcomes were <code>black</code>. He figures that the chances of getting <code>black</code> six times in a row is very small (about <span class="math inline">\(1/64\)</span>) and puts his paycheck on red. What is wrong with his reasoning?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>He has forgotten that the next roulette spin is independent of the previous spins. Casinos do employ this practice, posting the last several outcomes of many betting games to trick unsuspecting gamblers into believing the odds are in their favor. This is called the <strong>gambler’s fallacy</strong>.</p>
+</details>
+</div>
+<h2 id="section-3.2.7"><span class="sec-num">3.2.7</span> Tree diagrams</h2>
+<p><strong>Tree diagrams</strong> are a tool to organize outcomes and probabilities around the structure of the data. They are most useful when two or more processes occur in a sequence and each process is conditioned on its predecessors.</p>
+<p>The <code>smallpox</code> data fit this description. We see the population as split by <code>inoculation</code>: <code>yes</code> and <code>no</code>. Following this split, survival rates were observed for each group. This structure is reflected in the <strong>tree diagram</strong> shown in Figure <a class="xref" href="#smallpoxTreeDiagram">3.17</a>. The first branch for <code>inoculation</code> is said to be the <strong>primary</strong> branch while the other branches are <strong>secondary</strong>.</p>
+<figure id="smallpoxTreeDiagram">
+<p><img alt='A tree diagram with a primary branch "Inoculated" and a secondary branch "Result". The Inoculated primary branching leads to two options: "Yes" with a probability of 0.0392 and "No" with a probability of 0.9608. Each of these branches has secondary branches with conditional probabilities for the "Result" conditional on "Inoculated". The Inoculated Yes branch breaks into branches for "Lived" (0.9754) and "Died" (0.0246). These branches also provide the multiplied probabilities along the branches as well. For example, the Yes-and-Lived branching multiplies 0.0392 times 0.9754 to get 0.03824. The Yes-and-Died branching has a multiplied probability of 0.00096. Next, turning our attention to the "No" primary branch, it also has secondary branches of Lived and Died with conditional probabilities 0.8589 and 0.1411, respectively. It also shows the probabilities multiplied along each set of branches, with No-and-Lived as 0.82523 and No-and-Died as 0.13557.' class="oi-figure" src="figures/smallpoxTreeDiagram.svg" style="width:93%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.17.</span> A tree diagram of the <code>smallpox</code> data set.</figcaption>
+</figure>
+<p>Tree diagrams are annotated with marginal and conditional probabilities, as shown in Figure <a class="xref" href="#smallpoxTreeDiagram">3.17</a>. This tree diagram splits the smallpox data by <code>inoculation</code> into the <code>yes</code> and <code>no</code> groups with respective marginal probabilities 0.0392 and 0.9608. The secondary branches are conditioned on the first, so we assign conditional probabilities to these branches. For example, the top branch in Figure <a class="xref" href="#smallpoxTreeDiagram">3.17</a> is the probability that <code>result</code> = <code>lived</code> conditioned on the information that <code>inoculated</code> = <code>yes</code>. We may (and usually do) construct joint probabilities at the end of each branch in our tree by multiplying the numbers we come across as we move from left to right. These joint probabilities are computed using the General Multiplication Rule: <span class="math display">\[\begin{aligned}
+&amp; P(\text{\texttt{inoculated} = \texttt{yes}
+    and \texttt{result} = \texttt{lived}}) \\
+  &amp;\quad = P(\text{\texttt{inoculated} = \texttt{yes}})\times
+      P(\text{\texttt{result} = \texttt{lived}}|
+          \text{\texttt{inoculated} = \texttt{yes}}) \\
+  &amp;\quad = 0.0392\times 0.9754=0.0382
+\end{aligned}\]</span></p>
+<div class="box example" data-number="3.40"><p class="box-title">Example 3.40</p><div class="prompt">
+
+<p>Consider the midterm and final for a statistics class. Suppose 13% of students earned an <code>A</code> on the midterm. Of those students who earned an <code>A</code> on the midterm, 47% received an <code>A</code> on the final, and 11% of the students who earned lower than an <code>A</code> on the midterm received an <code>A</code> on the final. You randomly pick up a final exam and notice the student received an <code>A</code>. What is the probability that this student earned an <code>A</code> on the midterm?</p>
+</div><div class="solution">
+<p><span class="anchor" id="exerciseForTreeDiagramOfStudentGettingAOnMidtermGivenThatSheGotAOnFinal"></span> The end-goal is to find <span class="math inline">\(P(\text{\texttt{midterm} = \texttt{A}} | \text{\texttt{final} = \texttt{A}})\)</span>. To calculate this conditional probability, we need the following probabilities: <span class="math display">\[\begin{aligned}
+P(\text{\texttt{midterm} = \texttt{A} and \texttt{final} = \texttt{A}})
+  \qquad\text{and}\qquad
+  P(\text{\texttt{final} = \texttt{A}})
+\end{aligned}\]</span> However, this information is not provided, and it is not obvious how to calculate these probabilities. Since we aren’t sure how to proceed, it is useful to organize the information into a tree diagram:</p>
+<div class="center">
+<p><img alt='A tree diagram with a primary branch "Midterm" and a secondary branch "Final". The Midterm primary branching leads to two options: "A" with a probability of 0.13 and "Other" with a probability of 0.87. Each of these branches has secondary branches with conditional probabilities for the "Final" conditional on "Midterm". The Midterm-A branch breaks into branches for "A", with a conditional probability of 0.47 with an A-and-A final probability of 0.0611, and an "other" secondary branch, with a conditional probability of 0.53 with an other-and-other final probability of 0.0689. Next, turning our attention to the Midterm-Other primary branch, it also has secondary branches of Final-A with a conditional probability of 0.11 and final probability of 0.0957, and an "Final-other" branch with a conditional probability of 0.89 and final probability of 0.7743.' class="oi-figure" src="figures/testTree.svg" style="width:85%"/></p>
+</div>
+<p>When constructing a tree diagram, variables provided with marginal probabilities are often used to create the tree’s primary branches; in this case, the marginal probabilities are provided for midterm grades. The final grades, which correspond to the conditional probabilities provided, will be shown on the secondary branches.</p>
+<p>With the tree diagram constructed, we may compute the required probabilities: <span class="math display">\[\begin{aligned}
+&amp;P(\text{\texttt{midterm} = \texttt{A} and \texttt{final} = \texttt{A}}) = 0.0611 \\
+&amp;P(\text{\texttt{final} = \texttt{A}})  \\
+&amp; \quad= P(\text{\texttt{midterm} = \texttt{other} and \texttt{final} = \texttt{A}}) + P(\text{\texttt{midterm} = \texttt{A} and \texttt{final} = \texttt{A}}) \\
+&amp; \quad= 0.0957 + 0.0611  = 0.1568
+\end{aligned}\]</span> The marginal probability, <span class="math inline">\(P(\)</span><code>final</code> = <code>A</code><span class="math inline">\()\)</span>, was calculated by adding up all the joint probabilities on the right side of the tree that correspond to <code>final</code> = <code>A</code>. We may now finally take the ratio of the two probabilities: <span class="math display">\[\begin{aligned}
+P(\text{\texttt{midterm} = \texttt{A}} | \text{\texttt{final} = \texttt{A}})
+  &amp;= \frac{P(\text{\texttt{midterm} = \texttt{A}
+      and \texttt{final} = \texttt{A}})}
+    {P(\text{\texttt{final} = \texttt{A}})} \\
+  &amp;= \frac{0.0611}{0.1568} = 0.3897
+\end{aligned}\]</span> The probability the student also earned an A on the midterm is about 0.39.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="3.41"><p class="box-title">Guided Practice 3.41</p>
+
+<p>After an introductory statistics course, 78% of students can successfully construct tree diagrams. Of those who can construct tree diagrams, 97% passed, while only 57% of those students who could not construct tree diagrams passed. (a) Organize this information into a tree diagram. (b) What is the probability that a randomly selected student passed? (c) Compute the probability a student is able to construct a tree diagram if it is known that she passed.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) The tree diagram is shown to the right.<br/>
+(b) Identify which two joint probabilities represent students who passed, and add them: <span class="math inline">\(P(\)</span>passed<span class="math inline">\() = 0.7566+0.1254= 0.8820\)</span>.<br/>
+(c) <span class="math inline">\(P(\)</span>construct tree diagram <span class="math inline">\(|\)</span> passed<span class="math inline">\()
+   = \frac{0.7566}{0.8820} = 0.8578\)</span>.<br/>
+<img alt='A tree diagram with a primary branch "Able to construct tree diagrams" and a secondary branch "Pass class". The Able-to-construct-tree-diagrams primary branching leads to two options: "Yes" with a probability of 0.78 and "No" with a probability of 0.22. Each of these branches has secondary branches with conditional probabilities for "Pass Class" conditional on "Able to construct tree diagrams". The Yes primary branch breaks into branches for "Pass", with a conditional probability of 0.97 with a Yes-and-Pass final probability of 0.7566, and a "Fail" secondary branch, with a conditional probability of 0.03 with a Yes-and-Fail final probability of 0.0234. Next, turning our attention to the No primary branch, it also has secondary branches of Pass with a conditional probability of 0.57 and final probability of 0.1254, and a Fail branch with a conditional probability of 0.43 and final probability of 0.0946.' class="oi-figure" src="figures/treeDiagramAndPass.svg" style="width:70%"/></p>
+</details>
+</div>
+<h2 id="section-3.2.8"><span class="anchor" id="bayesTheoremSubsection"></span><span class="sec-num">3.2.8</span> Bayes’ Theorem</h2>
+
+<p>In many instances, we are given a conditional probability of the form <span class="math display">\[\begin{aligned}
+P(\text{statement about variable 1 } | \text{ statement about variable 2})
+\end{aligned}\]</span> but we would really like to know the inverted conditional probability: <span class="math display">\[\begin{aligned}
+P(\text{statement about variable 2 } | \text{ statement about variable 1})
+\end{aligned}\]</span> Tree diagrams can be used to find the second conditional probability when given the first. However, sometimes it is not possible to draw the scenario in a tree diagram. In these cases, we can apply a very useful and general formula: Bayes’ Theorem.</p>
+<p>We first take a critical look at an example of inverting conditional probabilities where we still apply a tree diagram.</p>
+<div class="box example" data-number="3.42"><p class="box-title">Example 3.42</p><div class="prompt">
+
+<p>In Canada, about 0.35% of women over 40 will develop breast cancer in any given year. A common screening test for cancer is the mammogram, but this test is not perfect. In about 11% of patients with breast cancer, the test gives a <strong>false negative</strong>: it indicates a woman does not have breast cancer when she does have breast cancer. Similarly, the test gives a <strong>false positive</strong> in 7% of patients who do not have breast cancer: it indicates these patients have breast cancer when they actually do not. If we tested a random woman over 40 for breast cancer using a mammogram and the test came back positive – that is, the test suggested the patient has cancer – what is the probability that the patient actually has breast cancer?</p>
+</div><div class="solution">
+<p><span class="anchor" id="probBreastCancerGivenPositiveTestExample"></span></p>
+<p>Notice that we are given sufficient information to quickly compute the probability of testing positive if a woman has breast cancer (<span class="math inline">\(1.00-0.11=0.89\)</span>). However, we seek the inverted probability of cancer given a positive test result. (Watch out for the non-intuitive medical language: a <em>positive</em> test result suggests the possible presence of cancer in a mammogram screening.) This inverted probability may be broken into two pieces: <span class="math display">\[\begin{aligned}
+P(\text{has BC } | \text{ mammogram$^+$}) = \frac{P(\text{has BC and mammogram$^+$})}{P(\text{mammogram$^+$})}
+\end{aligned}\]</span> where “has BC” is an abbreviation for the patient having breast cancer and “mammogram<span class="math inline">\(^+\)</span>” means the mammogram screening was positive. We can construct a tree diagram for these probabilities:</p>
+<div class="center">
+<p><img alt='A tree diagram with a primary branch "Truth" and a secondary branch "Mammogram". The Truth primary branching leads to two options: "Cancer" with a probability of 0.0035 and "No Cancer" with a probability of 0.9965. Each of these branches has secondary branches with conditional probabilities for "Positive" and "Negative" mammogram outcomes conditional on whether the truth is having cancer or not. The Cancer primary branch breaks into branches for "Positive", with a conditional probability of 0.89 with a Cancer-and-Positive final probability of 0.00312, and a "Negative" secondary branch, with a conditional probability of 0.11 with a Cancer-and-Negative final probability of 0.00038. Next, turning our attention to the No-Cancer primary branch, it also has secondary branches of Positive with a conditional probability of 0.07 and final probability of 0.06976, and a Negative branch with a conditional probability of 0.93 and final probability of 0.92675.' class="oi-figure" src="figures/BreastCancerTreeDiagram.svg" style="width:90%"/></p>
+</div>
+<p>The probability the patient has breast cancer and the mammogram is positive is <span class="math display">\[\begin{aligned}
+P(\text{has BC and mammogram$^+$}) &amp;= P(\text{mammogram$^+$ } | \text{ has BC})P(\text{has BC}) \\
+    &amp;= 0.89\times 0.0035 = 0.00312
+\end{aligned}\]</span> The probability of a positive test result is the sum of the two corresponding scenarios: <span class="math display">\[\begin{aligned}
+P(\text{mammogram$^+$})
+  &amp;= P(\text{mammogram$^+$ and has BC}) \\
+  &amp;\qquad\qquad
+      + P(\text{mammogram$^+$ and no BC})\\
+  &amp;= P(\text{has BC})P(\text{mammogram$^+$ } | \text{ has BC}) \\
+  &amp;\qquad\qquad
+      + P(\text{no BC})P(\text{mammogram$^+$ } | \text{ no BC}) \\
+  &amp;= 0.0035\times 0.89 + 0.9965\times 0.07 = 0.07288
+\end{aligned}\]</span> Then if the mammogram screening is positive for a patient, the probability the patient has breast cancer is <span class="math display">\[\begin{aligned}
+P(\text{has BC } | \text{ mammogram$^+$})
+    &amp;= \frac{P(\text{has BC and mammogram$^+$})}{P(\text{mammogram$^+$})}\\
+    &amp;= \frac{0.00312}{0.07288} \approx 0.0428
+\end{aligned}\]</span> That is, even if a patient has a positive mammogram screening, there is still only a 4% chance that she has breast cancer.</p>
+</div>
+</div>
+<p>Example <a class="xref" href="#probBreastCancerGivenPositiveTestExample">3.42</a> highlights why doctors often run more tests regardless of a first positive test result. When a medical condition is rare, a single positive test isn’t generally definitive.</p>
+<p>Consider again the last equation of Example <a class="xref" href="#probBreastCancerGivenPositiveTestExample">3.42</a>. Using the tree diagram, we can see that the numerator (the top of the fraction) is equal to the following product: <span class="math display">\[\begin{aligned}
+P(\text{has BC and mammogram$^+$}) = P(\text{mammogram$^+$ } | \text{ has BC})P(\text{has BC})
+\end{aligned}\]</span> The denominator – the probability the screening was positive – is equal to the sum of probabilities for each positive screening scenario: <span class="math display">\[\begin{aligned}
+P(\text{mammogram$^+$})
+    &amp;= P(\text{mammogram$^+$ and no BC})
+        + P(\text{mammogram$^+$ and has BC})
+\end{aligned}\]</span> In the example, each of the probabilities on the right side was broken down into a product of a conditional probability and marginal probability using the tree diagram. <span class="math display">\[\begin{aligned}
+P(\text{mammogram$^+$})
+    &amp;= P(\text{mammogram$^+$ and no BC}) + P(\text{mammogram$^+$ and has BC}) \\
+    &amp;= P(\text{mammogram$^+$ } | \text{ no BC})P(\text{no BC}) \\
+               &amp;\qquad\qquad + P(\text{mammogram$^+$ } | \text{ has BC})P(\text{has BC})
+\end{aligned}\]</span> We can see an application of Bayes’ Theorem by substituting the resulting probability expressions into the numerator and denominator of the original conditional probability. <span class="math display">\[\begin{aligned}
+&amp; P(\text{has BC } | \text{ mammogram$^+$})  \\
+&amp; \qquad= \frac{P(\text{mammogram$^+$ } | \text{ has BC})P(\text{has BC})}
+    {P(\text{mammogram$^+$ } | \text{ no BC})P(\text{no BC}) + P(\text{mammogram$^+$ } | \text{ has BC})P(\text{has BC})}
+\end{aligned}\]</span></p>
+<div class="box onebox">
+<p class="box-title">Bayes’ Theorem: inverting probabilities</p>
+<p>Consider the following conditional probability for variable 1 and variable 2: <span class="math display">\[\begin{aligned}
+P(\text{outcome $A_1$ of variable 1 } | \text{ outcome $B$ of variable 2})
+\end{aligned}\]</span> Bayes’ Theorem states that this conditional probability can be identified as the following fraction: <span class="math display">\[\begin{aligned}
+\frac{P(B | A_1) P(A_1)}
+    {P(B | A_1) P(A_1) + P(B | A_2) P(A_2) + \cdots + P(B | A_k) P(A_k)}
+\end{aligned}\]</span> where <span class="math inline">\(A_2\)</span>, <span class="math inline">\(A_3\)</span>, ..., and <span class="math inline">\(A_k\)</span> represent all other possible outcomes of the first variable.</p>
+</div>
+<p>Bayes’ Theorem is a generalization of what we have done using tree diagrams. The numerator identifies the probability of getting both <span class="math inline">\(A_1\)</span> and <span class="math inline">\(B\)</span>. The denominator is the marginal probability of getting <span class="math inline">\(B\)</span>. This bottom component of the fraction appears long and complicated since we have to add up probabilities from all of the different ways to get <span class="math inline">\(B\)</span>. We always completed this step when using tree diagrams. However, we usually did it in a separate step so it didn’t seem as complex.</p>
+<p>To apply Bayes’ Theorem correctly, there are two preparatory steps:</p>
+<ol>
+<li><p>First identify the marginal probabilities of each possible outcome of the first variable: <span class="math inline">\(P(A_1)\)</span>, <span class="math inline">\(P(A_2)\)</span>, ..., <span class="math inline">\(P(A_k)\)</span>.</p></li>
+<li><p>Then identify the probability of the outcome <span class="math inline">\(B\)</span>, conditioned on each possible scenario for the first variable: <span class="math inline">\(P(B | A_1)\)</span>, <span class="math inline">\(P(B | A_2)\)</span>, ..., <span class="math inline">\(P(B | A_k)\)</span>.</p></li>
+</ol>
+<p>Once each of these probabilities are identified, they can be applied directly within the formula. Bayes’ Theorem tends to be a good option when there are so many scenarios that drawing a tree diagram would be complex.</p>
+<div class="box guided-practice" data-number="3.43" id="exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsASportingEvent"><p class="box-title">Guided Practice 3.43</p>
+
+<p> Jose visits campus every Thursday evening. However, some days the parking garage is full, often due to college events. There are academic events on 35% of evenings, sporting events on 20% of evenings, and no events on 45% of evenings. When there is an academic event, the garage fills up about 25% of the time, and it fills up 70% of evenings with sporting events. On evenings when there are no events, it only fills up about 5% of the time. If Jose comes to campus and finds the garage full, what is the probability that there is a sporting event? Use a tree diagram to solve this problem.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The tree diagram, with three primary branches, is shown to the right. Next, we identify two probabilities from the tree diagram. (1) The probability that there is a sporting event and the garage is full: 0.14. (2) The probability the garage is full: <span class="math inline">\(0.0875 + 0.14 + 0.0225 = 0.25\)</span>. Then the solution is the ratio of these probabilities: <span class="math inline">\(\frac{0.14}{0.25} = 0.56\)</span>. If the garage is full, there is a 56% probability that there is a sporting event.<br/>
+ </p>
+<p><img alt='A tree diagram with a primary branch "Event" and a secondary branch "Garage full". The primary "Event" branching has three possibilities of "Academic" with probability 0.35, "Sporting" with probability 0.20, and "None" with probability 0.45. Each of these three branches has two secondary branches. The "Academic" primary branch breaks into branches for "Full" that has a conditional probability of 0.25 with an Academic-and-Full final probability of 0.0875, and a "Spaces Available" secondary branch with a conditional probability of 0.75 with an Academic-and-Spaces-Available final probability of 0.2625. The "Sporting" primary branch breaks into branches for "Full" that has a conditional probability of 0.7 with a Sporting-and-Full final probability of 0.14, and a "Spaces Available" secondary branch with a conditional probability of 0.3 with a Sporting-and-Spaces-Available final probability of 0.06. The "None" primary branch breaks into branches for "Full" that has a conditional probability of 0.05 with a None-and-Full final probability of 0.0225, and a "Spaces Available" secondary branch with a conditional probability of 0.95 with a None-and-Spaces-Available final probability of 0.4275.' class="oi-figure" src="figures/treeDiagramGarage.svg" style="max-width:100%"/></p>
+</details>
+</div>
+<div class="box example" data-number="3.44"><p class="box-title">Example 3.44</p><div class="prompt">
+
+<p>Here we solve the same problem presented in Guided Practice <a class="xref" href="#exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsASportingEvent">3.43</a>, except this time we use Bayes’ Theorem.</p>
+</div><div class="solution">
+<p>The outcome of interest is whether there is a sporting event (call this <span class="math inline">\(A_1\)</span>), and the condition is that the lot is full (<span class="math inline">\(B\)</span>). Let <span class="math inline">\(A_2\)</span> represent an academic event and <span class="math inline">\(A_3\)</span> represent there being no event on campus. Then the given probabilities can be written as <span class="math display">\[\begin{aligned}
+&amp;P(A_1) = 0.2 &amp;&amp;P(A_2) = 0.35 &amp;&amp;P(A_3) = 0.45 \\
+&amp;P(B | A_1) = 0.7 &amp;&amp;P(B | A_2) = 0.25 &amp;&amp;P(B | A_3) = 0.05
+\end{aligned}\]</span> Bayes’ Theorem can be used to compute the probability of a sporting event (<span class="math inline">\(A_1\)</span>) under the condition that the parking lot is full (<span class="math inline">\(B\)</span>): <span class="math display">\[\begin{aligned}
+P(A_1 | B) &amp;= \frac{P(B | A_1) P(A_1)}{P(B | A_1) P(A_1) + P(B | A_2) P(A_2) + P(B | A_3) P(A_3)} \\
+        &amp;= \frac{(0.7)(0.2)}{(0.7)(0.2) + (0.25)(0.35) + (0.05)(0.45)} \\
+        &amp;= 0.56 
+\end{aligned}\]</span> Based on the information that the garage is full, there is a 56% probability that a sporting event is being held on campus that evening.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="3.45" id="exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsAnAcademicEvent"><p class="box-title">Guided Practice 3.45</p>
+
+<p> Use the information in the previous exercise and example to verify the probability that there is an academic event conditioned on the parking lot being full is 0.35.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Short answer: <span class="math display">\[\begin{aligned}
+P(A_2 | B) &amp;= \frac{P(B | A_2) P(A_2)}{P(B | A_1) P(A_1) + P(B | A_2) P(A_2) + P(B | A_3) P(A_3)} \\
+        &amp;= \frac{(0.25)(0.35)}{(0.7)(0.2) + (0.25)(0.35) + (0.05)(0.45)} \\
+        &amp;= 0.35
+\end{aligned}\]</span></p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.46" id="exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsNoEvent"><p class="box-title">Guided Practice 3.46</p>
+
+<p> In Guided Practice <a class="xref" href="#exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsASportingEvent">3.43</a> and <a class="xref" href="#exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsAnAcademicEvent">3.45</a>, you found that if the parking lot is full, the probability there is a sporting event is 0.56 and the probability there is an academic event is 0.35. Using this information, compute <span class="math inline">\(P(\)</span>no event <span class="math inline">\(|\)</span> the lot is full<span class="math inline">\()\)</span>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Each probability is conditioned on the same information that the garage is full, so the complement may be used: <span class="math inline">\(1.00 - 0.56 - 0.35 = 0.09\)</span>.</p>
+</details>
+</div>
+<p>The last several exercises offered a way to update our belief about whether there is a sporting event, academic event, or no event going on at the school based on the information that the parking lot was full. This strategy of <em>updating beliefs</em> using Bayes’ Theorem is actually the foundation of an entire section of statistics called <strong>Bayesian statistics</strong>. While Bayesian statistics is very important and useful, we will not have time to cover much more of it in this book.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="joint_cond" data-number="3.13" id="joint_cond">
+
+<p><span class="eoce-num">3.13</span> <strong class="eoce-title">Joint and conditional probabilities.</strong> P(A) = 0.3, P(B) = 0.7</p>
+<ol class="parts" type="a">
+<li><p>Can you compute P(A and B) if you only know P(A) and P(B)?</p></li>
+<li><p>Assuming that events A and B arise from independent random processes,</p>
+<ol class="subparts" type="i">
+<li><p>what is P(A and B)?</p></li>
+<li><p>what is P(A or B)?</p></li>
+<li><p>what is P(A<span class="math inline">\(|\)</span>B)?</p></li>
+</ol></li>
+<li><p>If we are given that P(A and B) = 0.1, are the random variables giving rise to events A and B independent?</p></li>
+<li><p>If we are given that P(A and B) = 0.1, what is P(A<span class="math inline">\(|\)</span>B)?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) No, but we could if A and B are independent. (b-i) 0.21. (b-ii) 0.79. (b-iii) 0.3. (c) No, because 0.1 <span class="math inline">\(\ne\)</span> 0.21, where 0.21 was the value computed under independence from part (a). (d) 0.143.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="pbj" data-number="3.14" id="pbj">
+
+<p><span class="eoce-num">3.14</span> <strong class="eoce-title">PB &amp; J.</strong> Suppose 80% of people like peanut butter, 89% like jelly, and 78% like both. Given that a randomly sampled person likes peanut butter, what’s the probability that he also likes jelly?</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="global_warming" data-number="3.15" id="global_warming">
+
+<p><span class="eoce-num">3.15</span> <strong class="eoce-title">Global warming.</strong> A Pew Research poll asked 1,306 Americans “From what you’ve read and heard, is there solid evidence that the average temperature on earth has been getting warmer over the past few decades, or not?". The table below shows the distribution of responses by party and ideology, where the counts have been replaced with relative frequencies.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="3" style="text-align: center;"><em>Response</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Earth is</td>
+<td style="text-align: center;">Not</td>
+<td style="text-align: center;">Don’t Know</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">warming</td>
+<td style="text-align: center;">warming</td>
+<td style="text-align: center;">Refuse</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Conservative Republican</td>
+<td style="text-align: center;">0.11</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Party and</em></td>
+<td style="text-align: left;">Mod/Lib Republican</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Ideology</em></td>
+<td style="text-align: left;">Mod/Cons Democrat</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.07</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.34</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Liberal Democrat</td>
+<td style="text-align: center;">0.18</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">0.60</td>
+<td style="text-align: center;">0.34</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">1.00</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Are believing that the earth is warming and being a liberal Democrat mutually exclusive?</p></li>
+<li><p>What is the probability that a randomly chosen respondent believes the earth is warming or is a liberal Democrat?</p></li>
+<li><p>What is the probability that a randomly chosen respondent believes the earth is warming given that he is a liberal Democrat?</p></li>
+<li><p>What is the probability that a randomly chosen respondent believes the earth is warming given that he is a conservative Republican?</p></li>
+<li><p>Does it appear that whether or not a respondent believes the earth is warming is independent of their party and ideology? Explain your reasoning.</p></li>
+<li><p>What is the probability that a randomly chosen respondent is a moderate/liberal Republican given that he does not believe that the earth is warming?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Pew Research Center, <a href="https://www.openintro.org/redirect.php?go=textbook-republicans_global_warming_2010">Majority of Republicans No Longer See Evidence of Global Warming</a>, data collected on October 27, 2010.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) No, 0.18 of respondents fall into this combination. (b) <span class="math inline">\(0.60 + 0.20 - 0.18 = 0.62\)</span>. (c) <span class="math inline">\(0.18 / 0.20 = 0.9\)</span>. (d) <span class="math inline">\(0.11 / 0.33 \approx 0.33\)</span>. (e) No, otherwise the answers to (c) and (d) would be the same. (f) <span class="math inline">\(0.06 / 0.34 \approx 0.18\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="health_coverage_rel_freqs" data-number="3.16" id="health_coverage_rel_freqs">
+
+<p><span class="eoce-num">3.16</span> <strong class="eoce-title">Health coverage, relative frequencies.</strong> The Behavioral Risk Factor Surveillance System (BRFSS) is an annual telephone survey designed to identify risk factors in the adult population and report emerging health trends. The following table displays the distribution of health status of respondents to this survey (excellent, very good, good, fair, poor) and whether or not they have health insurance.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td colspan="5" style="text-align: center;"><em>Health Status</em></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Excellent</td>
+<td style="text-align: right;">Very good</td>
+<td style="text-align: right;">Good</td>
+<td style="text-align: right;">Fair</td>
+<td style="text-align: right;">Poor</td>
+<td style="text-align: right;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><em>Health</em></td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">0.0230</td>
+<td style="text-align: right;">0.0364</td>
+<td style="text-align: right;">0.0427</td>
+<td style="text-align: right;">0.0192</td>
+<td style="text-align: right;">0.0050</td>
+<td style="text-align: right;">0.1262</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><em>Coverage</em></td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">0.2099</td>
+<td style="text-align: right;">0.3123</td>
+<td style="text-align: right;">0.2410</td>
+<td style="text-align: right;">0.0817</td>
+<td style="text-align: right;">0.0289</td>
+<td style="text-align: right;">0.8738</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Total</td>
+<td style="text-align: right;">0.2329</td>
+<td style="text-align: right;">0.3486</td>
+<td style="text-align: right;">0.2838</td>
+<td style="text-align: right;">0.1009</td>
+<td style="text-align: right;">0.0338</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Are being in excellent health and having health coverage mutually exclusive?</p></li>
+<li><p>What is the probability that a randomly chosen individual has excellent health?</p></li>
+<li><p>What is the probability that a randomly chosen individual has excellent health given that he has health coverage?</p></li>
+<li><p>What is the probability that a randomly chosen individual has excellent health given that he doesn’t have health coverage?</p></li>
+<li><p>Do having excellent health and having health coverage appear to be independent?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="burger_preferences" data-number="3.17" id="burger_preferences">
+
+<p><span class="eoce-num">3.17</span> <strong class="eoce-title">Burger preferences.</strong> A 2010 SurveyUSA poll asked 500 Los Angeles residents, “What is the best hamburger place in Southern California? Five Guys Burgers? In-N-Out Burger? Fat Burger? Tommy’s Hamburgers? Umami Burger? Or somewhere else?” The distribution of responses by gender is shown below.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Gender</em></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">Male</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Five Guys Burgers</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">In-N-Out Burger</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">343</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Best</em></td>
+<td style="text-align: left;">Fat Burger</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>hamburger</em></td>
+<td style="text-align: left;">Tommy’s Hamburgers</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>place</em></td>
+<td style="text-align: left;">Umami Burger</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Not Sure</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">500</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Are being female and liking Five Guys Burgers mutually exclusive?</p></li>
+<li><p>What is the probability that a randomly chosen male likes In-N-Out the best?</p></li>
+<li><p>What is the probability that a randomly chosen female likes In-N-Out the best?</p></li>
+<li><p>What is the probability that a man and a woman who are dating both like In-N-Out the best? Note any assumption you make and evaluate whether you think that assumption is reasonable.</p></li>
+<li><p>What is the probability that a randomly chosen person likes Umami best or that person is female?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> SurveyUSA, <a href="https://www.openintro.org/redirect.php?go=textbook-SurveyUSA_17718">Results of SurveyUSA News Poll #17718</a>, data collected on December 2, 2010.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) No. There are 6 females who like Five Guys Burgers. (b) <span class="math inline">\(162 / 248 = 0.65\)</span>. (c) <span class="math inline">\(181 / 252 = 0.72\)</span>. (d) Under the assumption of a dating choices being independent of hamburger preference, which on the surface seems reasonable: <span class="math inline">\(0.65 \times 0.72 = 0.468\)</span>. (e) <span class="math inline">\((252 + 6 - 1)/500 = 0.514\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="assortative_mating" data-number="3.18" id="assortative_mating">
+
+<p><span class="eoce-num">3.18</span> <strong class="eoce-title">Assortative mating.</strong> Assortative mating is a nonrandom mating pattern where individuals with similar genotypes and/or phenotypes mate with one another more frequently than what would be expected under a random mating pattern. Researchers studying this topic collected data on eye colors of 204 Scandinavian men and their female partners. The table below summarizes the results.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="3" style="text-align: center;"><em>Partner (female)</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Blue</td>
+<td style="text-align: center;">Brown</td>
+<td style="text-align: center;">Green</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Blue</td>
+<td style="text-align: center;">78</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">114</td>
+</tr>
+<tr class="even">
+<td rowspan="2" style="text-align: left;"><em>Self (male)</em></td>
+<td style="text-align: left;">Brown</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">54</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Green</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">36</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">108</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">41</td>
+<td style="text-align: center;">204</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What is the probability that a randomly chosen male respondent or his partner has blue eyes?</p></li>
+<li><p>What is the probability that a randomly chosen male respondent with blue eyes has a partner with blue eyes?</p></li>
+<li><p>What is the probability that a randomly chosen male respondent with brown eyes has a partner with blue eyes? What about the probability of a randomly chosen male respondent with green eyes having a partner with blue eyes?</p></li>
+<li><p>Does it appear that the eye colors of male respondents and their partners are independent? Explain your reasoning.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Laeng, B., R. Mathisen, and J. A. Johnsen. 2007. <em>Behavioral Ecology
+and Sociobiology</em> 61 (3): 371–84.</p></div>
+<div class="eoce" data-has-solution="true" data-label="tree_drawing_box_plots" data-number="3.19" id="tree_drawing_box_plots">
+
+<p><span class="eoce-num">3.19</span> <strong class="eoce-title">Drawing box plots.</strong> After an introductory statistics course, 80% of students can successfully construct box plots. Of those who can construct box plots, 86% passed, while only 65% of those students who could not construct box plots passed.</p>
+<ol class="parts" type="a">
+<li><p>Construct a tree diagram of this scenario.</p></li>
+<li><p>Calculate the probability that a student is able to construct a box plot if it is known that he passed.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a)<br/>
+<img alt='A tree diagram with a primary branch "Can construct box plots?" and a secondary branch "Passed?". The primary "Can construct box plots" branching has two possibilities of "Yes" with probability 0.8 and "No" with probability 0.2. Each of these branches has two secondary branches. The "Yes" primary branch breaks into branches for "Yes" (for Passed) that has a conditional probability of 0.86 with a Yes-and-Yes final probability of 0.688, and a "No" secondary branch with a conditional probability of 0.14 with a Yes-and-No final probability of 0.112. The "No" primary branch from "Can construct box plots" has a branch of "Yes" that has a conditional probability of 0.65 with a No-and-Yes final probability of 0.13, and a "No" secondary branch with a conditional probability of 0.35 with a No-and-No final probability of 0.07.' class="oi-figure" src="figures/tree_drawing_box_plots.svg" style="width:37.5%"/> (b) 0.84</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="tree_thrombosis" data-number="3.20" id="tree_thrombosis">
+
+<p><span class="eoce-num">3.20</span> <strong class="eoce-title">Predisposition for thrombosis.</strong> A genetic test is used to determine if people have a predisposition for <em>thrombosis</em>, which is the formation of a blood clot inside a blood vessel that obstructs the flow of blood through the circulatory system. It is believed that 3% of people actually have this predisposition. The genetic test is 99% accurate if a person actually has the predisposition, meaning that the probability of a positive test result when a person actually has the predisposition is 0.99. The test is 98% accurate if a person does not have the predisposition. What is the probability that a randomly selected person who tests positive for the predisposition by the test actually has the predisposition?</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="tree_lupus" data-number="3.21" id="tree_lupus">
+
+<p><span class="eoce-num">3.21</span> <strong class="eoce-title">It’s never lupus.</strong> Lupus is a medical phenomenon where antibodies that are supposed to attack foreign cells to prevent infections instead see plasma proteins as foreign bodies, leading to a high risk of blood clotting. It is believed that 2% of the population suffer from this disease. The test is 98% accurate if a person actually has the disease. The test is 74% accurate if a person does not have the disease. There is a line from the Fox television show <em>House</em> that is often used after a patient tests positive for lupus: “It’s never lupus." Do you think there is truth to this statement? Use appropriate probabilities to support your answer.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>0.0714. Even when a patient tests positive for lupus, there is only a 7.14% chance that he actually has lupus. House may be right.<br/>
+<img alt='A tree diagram with a primary branch "Lupus" and a secondary branch "Result" for the test of Lupus. The primary "Lupus" branching has two possibilities of "Yes" with probability 0.02 and "No" with probability 0.98. Each of these branches has two secondary branches. The "Yes" primary branch breaks into branches for "Yes" (for Result) that has a conditional probability of 0.98 with a Yes-and-Yes final probability of 0.0196, and a "No" secondary branch with a conditional probability of 0.02 with a Yes-and-No final probability of 0.0004. The "No" primary branch from "Lupus" has a secondary branch of "Yes" that has a conditional probability of 0.26 with a No-and-Yes final probability of 0.2548, and a "No" secondary branch with a conditional probability of 0.74 with a No-and-No final probability of 0.7252.' class="oi-figure" src="figures/tree_lupus.svg" style="width:37.5%"/></p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="tree_exit_poll" data-number="3.22" id="tree_exit_poll">
+
+<p><span class="eoce-num">3.22</span> <strong class="eoce-title">Exit poll.</strong> Edison Research gathered exit poll results from several sources for the Wisconsin recall election of Scott Walker. They found that 53% of the respondents voted in favor of Scott Walker. Additionally, they estimated that of those who did vote in favor for Scott Walker, 37% had a college degree, while 44% of those who voted against Scott Walker had a college degree. Suppose we randomly sampled a person who participated in the exit poll and found that he had a college degree. What is the probability that he voted in favor of Scott Walker?</p>
+<p class="source"><span class="source-label">Source:</span> New York Times, <a href="https://www.openintro.org/redirect.php?go=textbook-nytimes_wi_exit_polls_2012">Wisconsin recall exit polls</a></p></div>
+
+</main>
+<nav class="pager"><a href="3-1-defining-probability.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 3 contents</a><a href="../../index.html">Book contents</a></span><a href="3-3-sampling-from-a-small-population.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,530 @@
+{
+"normalDist": {
+"num": "4.1",
+"kind": "Section",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"simpleNormal": {
+"num": "4.1",
+"kind": "Figure",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"twoSampleNormals": {
+"num": "4.2",
+"kind": "Figure",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"twoSampleNormalsStacked": {
+"num": "4.3",
+"kind": "Figure",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"actSAT": {
+"num": "4.2",
+"kind": "Example",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"satACTstats": {
+"num": "4.4",
+"kind": "Figure",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"satActNormals": {
+"num": "4.5",
+"kind": "Figure",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"headLZScore": {
+"num": "4.5",
+"kind": "Guided Practice",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"satBelow1300": {
+"num": "4.6",
+"kind": "Figure",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"normal_probability_examples": {
+"num": "4.1.4",
+"kind": "Section",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"satAbove1190Exam": {
+"num": "4.7",
+"kind": "Example",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"edwardSatBelow1030": {
+"num": "4.9",
+"kind": "Example",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"normalExam40Perc": {
+"num": "4.13",
+"kind": "Example",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"more74Less69": {
+"num": "4.16",
+"kind": "Guided Practice",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"6895997": {
+"num": "4.7",
+"kind": "Figure",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"area_under_curve_1": {
+"num": "4.1",
+"kind": "Exercise",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"area_under_curve_2": {
+"num": "4.2",
+"kind": "Exercise",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"GRE_intro": {
+"num": "4.3",
+"kind": "Exercise",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"triathlon_times_intro": {
+"num": "4.4",
+"kind": "Exercise",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"GRE_cutoffs": {
+"num": "4.5",
+"kind": "Exercise",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"triathlon_times_cutoffs": {
+"num": "4.6",
+"kind": "Exercise",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"la_weather_intro": {
+"num": "4.7",
+"kind": "Exercise",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"CAPM": {
+"num": "4.8",
+"kind": "Exercise",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"la_weather_unit_change": {
+"num": "4.9",
+"kind": "Exercise",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"find_sd_cholesterol": {
+"num": "4.10",
+"kind": "Exercise",
+"sub": null,
+"file": "4-1-normal-distribution.html"
+},
+"geomDist": {
+"num": "4.2",
+"kind": "Section",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"bernoulli": {
+"num": "4.2.1",
+"kind": "Section",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"waitForDeductible": {
+"num": "4.22",
+"kind": "Example",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"geometricDist70": {
+"num": "4.8",
+"kind": "Figure",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"insureFirstSuccessInLT4": {
+"num": "4.24",
+"kind": "Example",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"carInsure08DrawOne": {
+"num": "4.26",
+"kind": "Example",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"is_it_bernouilli": {
+"num": "4.11",
+"kind": "Exercise",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"with_without_replacement": {
+"num": "4.12",
+"kind": "Exercise",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"eye_color_geometric": {
+"num": "4.13",
+"kind": "Exercise",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"defective_rate": {
+"num": "4.14",
+"kind": "Exercise",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"bernoulli_mean_derivation": {
+"num": "4.15",
+"kind": "Exercise",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"bernoulli_sd_derivation": {
+"num": "4.16",
+"kind": "Exercise",
+"sub": null,
+"file": "4-2-geometric-distribution.html"
+},
+"binomialModel": {
+"num": "4.3",
+"kind": "Section",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"insureOneOfFourExceedsDeductible": {
+"num": "4.28",
+"kind": "Example",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"factorial_defined": {
+"num": "4.3.1",
+"kind": "Section",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"isItBinomialTipBox": {
+"num": "4.3.1",
+"kind": "Section",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"noMoreThanOneFriendWSevereLungCondition": {
+"num": "4.33",
+"kind": "Guided Practice",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"normalApproxBinomialDistSubsection": {
+"num": "4.3.2",
+"kind": "Section",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"exactBinomSmokerExSetup": {
+"num": "4.38",
+"kind": "Example",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"fourBinomialModelsShowingApproxToNormal": {
+"num": "4.9",
+"kind": "Figure",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"approxNormalForSmokerBinomEx": {
+"num": "4.40",
+"kind": "Example",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"normApproxToBinomFail": {
+"num": "4.10",
+"kind": "Figure",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"underage_drinking_intro": {
+"num": "4.17",
+"kind": "Exercise",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"chicken_pox_intro": {
+"num": "4.18",
+"kind": "Exercise",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"underage_drinking_normal_approx": {
+"num": "4.19",
+"kind": "Exercise",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"chicken_pox_normal_approx": {
+"num": "4.20",
+"kind": "Exercise",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"dreidel": {
+"num": "4.21",
+"kind": "Exercise",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"arachnophobia": {
+"num": "4.22",
+"kind": "Exercise",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"eye_color_binomial": {
+"num": "4.23",
+"kind": "Exercise",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"sickle_cell_anemia": {
+"num": "4.24",
+"kind": "Exercise",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"explore_combinations": {
+"num": "4.25",
+"kind": "Exercise",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"male_children": {
+"num": "4.26",
+"kind": "Exercise",
+"sub": null,
+"file": "4-3-binomial-distribution.html"
+},
+"negativeBinomial": {
+"num": "4.4",
+"kind": "Section",
+"sub": null,
+"file": "4-4-negative-binomial-distribution.html"
+},
+"eachSeqOfSixTriesToGetFourSuccesses": {
+"num": "4.44",
+"kind": "Example",
+"sub": null,
+"file": "4-4-negative-binomial-distribution.html"
+},
+"successFailureOrdersForBriansFieldGoals": {
+"num": "4.11",
+"kind": "Figure",
+"sub": null,
+"file": "4-4-negative-binomial-distribution.html"
+},
+"probOfEachSeqOfSixTriesToGetFourSuccesses": {
+"num": "4.45",
+"kind": "Guided Practice",
+"sub": null,
+"file": "4-4-negative-binomial-distribution.html"
+},
+"roll_die": {
+"num": "4.27",
+"kind": "Exercise",
+"sub": null,
+"file": "4-4-negative-binomial-distribution.html"
+},
+"play_darts": {
+"num": "4.28",
+"kind": "Exercise",
+"sub": null,
+"file": "4-4-negative-binomial-distribution.html"
+},
+"sampling_at_school": {
+"num": "4.29",
+"kind": "Exercise",
+"sub": null,
+"file": "4-4-negative-binomial-distribution.html"
+},
+"serving_volleyball": {
+"num": "4.30",
+"kind": "Exercise",
+"sub": null,
+"file": "4-4-negative-binomial-distribution.html"
+},
+"poisson": {
+"num": "4.5",
+"kind": "Section",
+"sub": null,
+"file": "4-5-poisson-distribution.html"
+},
+"amiIncidencesEachDayOver1YearInNYCExample": {
+"num": "4.50",
+"kind": "Example",
+"sub": null,
+"file": "4-5-poisson-distribution.html"
+},
+"amiIncidencesOver100Days": {
+"num": "4.12",
+"kind": "Figure",
+"sub": null,
+"file": "4-5-poisson-distribution.html"
+},
+"coffee_shop_customers": {
+"num": "4.31",
+"kind": "Exercise",
+"sub": null,
+"file": "4-5-poisson-distribution.html"
+},
+"stenographer_typos": {
+"num": "4.32",
+"kind": "Exercise",
+"sub": null,
+"file": "4-5-poisson-distribution.html"
+},
+"cars_in_parking_lot": {
+"num": "4.33",
+"kind": "Exercise",
+"sub": null,
+"file": "4-5-poisson-distribution.html"
+},
+"lost_baggage": {
+"num": "4.34",
+"kind": "Exercise",
+"sub": null,
+"file": "4-5-poisson-distribution.html"
+},
+"roulette_winnings": {
+"num": "4.35",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"speeding_i5_intro": {
+"num": "4.36",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"university_admissions": {
+"num": "4.37",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"speeding_i5_geometric": {
+"num": "4.38",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"auto_insurance_premiums": {
+"num": "4.39",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"sat_scores": {
+"num": "4.40",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"married_women": {
+"num": "4.41",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"survey_response_rate": {
+"num": "4.42",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"overweight_baggage": {
+"num": "4.43",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"heights_10_yrs": {
+"num": "4.44",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"buy_boooks_ebay": {
+"num": "4.45",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"heights_10_yrs_prob": {
+"num": "4.46",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"heights_10_yrs_dist": {
+"num": "4.47",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"heights_10_yrs_dist_76_inches": {
+"num": "b",
+"kind": "item",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"mc_quiz": {
+"num": "4.48",
+"kind": "Exercise",
+"sub": null,
+"file": "4-6-chapter-exercises.html"
+},
+"ch_distributions": {
+"num": "4",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+}
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 Geometric distribution</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 4: Distributions of random variables</span></header>
+<nav class="pager"><a href="4-1-normal-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><a href="4-3-binomial-distribution.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">4.2</span> Geometric distribution</h1>
+<p><span class="anchor" id="geomDist"></span></p>
+<p>How long should we expect to flip a coin until it turns up <code>heads</code>? Or how many times should we expect to roll a die until we get a <code>1</code>? These questions can be answered using the geometric distribution. We first formalize each trial – such as a single coin flip or die toss – using the Bernoulli distribution, and then we combine these with our tools from probability (Chapter <a class="xref" href="../../ch_probability/HTML/index.html#probability">3</a>) to construct the geometric distribution.</p>
+<h2 id="section-4.2.1"><span class="anchor" id="bernoulli"></span><span class="sec-num">4.2.1</span> Bernoulli distribution</h2>
+
+<p>Many health insurance plans in the United States have a deductible, where the insured individual is responsible for costs up to the deductible, and then the costs above the deductible are shared between the individual and insurance company for the remainder of the year.</p>
+<p>Suppose a health insurance company found that 70% of the people they insure stay below their deductible in any given year. Each of these people can be thought of as a <strong>trial</strong>. We label a person a <strong>success</strong> if her healthcare costs do not exceed the deductible. We label a person a <strong>failure</strong> if she does exceed her deductible in the year. Because 70% of the individuals will not hit their deductible, we denote the <strong>probability of a success</strong> as <span class="math inline">\(p = 0.7{}\)</span>. The probability of a failure is sometimes denoted with <span class="math inline">\(q = 1 - p\)</span>, which would be 0.3 for the insurance example.</p>
+<p>When an individual trial only has two possible outcomes, often labeled as <code>success</code> or <code>failure</code>, it is called a <strong>Bernoulli random variable</strong>. We chose to label a person who does not hit her deductible as a “success” and all others as “failures”. However, we could just as easily have reversed these labels. The mathematical framework we will build does not depend on which outcome is labeled a success and which a failure, as long as we are consistent.</p>
+<p>Bernoulli random variables are often denoted as <code>1</code> for a success and <code>0</code> for a failure. In addition to being convenient in entering data, it is also mathematically handy. Suppose we observe ten trials:</p>
+<div class="center">
+<p><code>1</code> <code>1</code> <code>1</code> <code>0</code> <code>1</code> <code>0</code> <code>0</code> <code>1</code> <code>1</code> <code>0</code></p>
+</div>
+<p>Then the <strong>sample proportion</strong>, <span class="math inline">\(\hat{p}\)</span>, is the sample mean of these observations: <span class="math display">\[\begin{aligned}
+\hat{p} = \frac{\text{\# of successes}}{\text{\# of trials}}
+    = \frac{1+1+1+0+1+0+0+1+1+0}{10} = 0.6
+\end{aligned}\]</span>This mathematical inquiry of Bernoulli random variables can be extended even further. Because <code>0</code> and <code>1</code> are numerical outcomes, we can define the <span>mean</span> and <span>standard deviation</span> of a Bernoulli random variable. (See Exercises <a class="xref" href="#bernoulli_mean_derivation">4.15</a> and <a class="xref" href="#bernoulli_sd_derivation">4.16</a>.)</p>
+<div class="box onebox">
+<p class="box-title">Bernoulli random variable</p>
+<p>If <span class="math inline">\(X\)</span> is a random variable that takes value 1 with probability of success <span class="math inline">\(p\)</span> and 0 with probability <span class="math inline">\(1-p\)</span>, then <span class="math inline">\(X\)</span> is a Bernoulli random variable with mean and standard deviation <span class="math display">\[\begin{aligned}
+  \mu &amp;= p
+      &amp;\sigma&amp;= \sqrt{p(1-p)}
+  
+\end{aligned}\]</span></p>
+</div>
+<p>In general, it is useful to think about a Bernoulli random variable as a random process with only two outcomes: a success or failure. Then we build our mathematical framework using the numerical labels <code>1</code> and <code>0</code> for successes and failures, respectively.</p>
+<h2 id="section-4.2.2"><span class="sec-num">4.2.2</span> Geometric distribution</h2>
+<p>The <strong>geometric distribution</strong> is used to describe how many trials it takes to observe a success. Let’s first look at an example.</p>
+<div class="box example" data-number="4.22"><p class="box-title">Example 4.22</p><div class="prompt">
+
+<p>Suppose we are working at the insurance company and need to find a case where the person did not exceed her (or his) deductible as a case study. If the probability a person will not exceed her deductible is 0.7 and we are drawing people at random, what are the chances that the first person will not have exceeded her deductible, i.e. be a success? The second person? The third? What about we pull <span class="math inline">\(n - 1\)</span> cases before we find the first success, i.e. the first success is the <span class="math inline">\(n^{th}\)</span> person? (If the first success is the fifth person, then we say <span class="math inline">\(n=5\)</span>.)</p>
+</div><div class="solution">
+<p><span class="anchor" id="waitForDeductible"></span>The probability of stopping after the first person is just the chance the first person will not hit her (or his) deductible: 0.7. The probability the second person is the first to hit her deductible is <span class="math display">\[\begin{aligned}
+  &amp;P(\text{second person is the first to not hit deductible}) \\
+  &amp;\quad
+    = P(\text{the first will, the second won't})
+    = (0.3{})(0.7{})
+    = 0.21{}
+  
+\end{aligned}\]</span> Likewise, the probability it will be the third case is <span class="math inline">\((0.3{})(0.3{})(0.7{})
+    = 0.063\)</span>.</p>
+<p>If the first success is on the <span class="math inline">\(n^{th}\)</span> person, then there are <span class="math inline">\(n-1\)</span> failures and finally 1 success, which corresponds to the probability <span class="math inline">\((0.3{})^{n-1}(0.7{})\)</span>. This is the same as <span class="math inline">\((1-0.7{})^{n-1}(0.7{})\)</span>.</p>
+</div>
+</div>
+<p>Example <a class="xref" href="#waitForDeductible">4.22</a> illustrates what the <strong>geometric distribution</strong>, which describes the waiting time until a success for <strong>independent and identically distributed (iid)</strong> Bernoulli random variables. In this case, the <em>independence</em> aspect just means the individuals in the example don’t affect each other, and <em>identical</em> means they each have the same probability of success.</p>
+<p>The geometric distribution from Example <a class="xref" href="#waitForDeductible">4.22</a> is shown in Figure <a class="xref" href="#geometricDist70">4.8</a>. In general, the probabilities for a geometric distribution decrease <strong>exponentially</strong> fast.</p>
+<figure id="geometricDist70">
+<p><img alt='The probability distribution of "Number of Trials Until a Success for p = 0.7" is shown, which appears as a bar plot. The possible values shown are 1, 2, 3, 4, 5, 6, 7, and 8. The probabilities for these are about 0.7, 0.21, 0.07, 0.02, 0.01, and then the values are nearly indistinguishable for the values of 6, 7, and 8.' class="oi-figure" src="figures/geometricDist70.svg" style="width:80%"/></p>
+
+<figcaption><span class="fig-num">Figure 4.8.</span> The geometric distribution when the probability of success is <span class="math inline">\(p = 0.7{}\)</span>.</figcaption>
+</figure>
+<p>While this text will not derive the formulas for the mean (expected) number of trials needed to find the first success or the standard deviation or variance of this distribution, we present general formulas for each.</p>
+<div class="box onebox">
+<p class="box-title">Geometric Distribution</p>
+<p>If the probability of a success in one trial is <span class="math inline">\(p\)</span> and the probability of a failure is <span class="math inline">\(1-p\)</span>, then the probability of finding the first success in the <span class="math inline">\(n^{th}\)</span> trial is given by <span class="math display">\[\begin{aligned}
+  (1-p)^{n-1}p
+  
+\end{aligned}\]</span> The mean (i.e. expected value), variance, and standard deviation of this wait time are given by <span class="math display">\[\begin{aligned}
+  \mu &amp;= \frac{1}{p}
+      &amp;\sigma^2 &amp;=\frac{1-p}{p^2}
+      &amp;\sigma &amp;= \sqrt{\frac{1-p}{p^2}}
+  
+\end{aligned}\]</span></p>
+</div>
+<p>It is no accident that we use the symbol <span class="math inline">\(\mu\)</span> for both the mean and expected value. The mean and the expected value are one and the same.</p>
+<p>It takes, on average, <span class="math inline">\(1/p\)</span> trials to get a success under the geometric distribution. This mathematical result is consistent with what we would expect intuitively. If the probability of a success is high (e.g. 0.8), then we don’t usually wait very long for a success: <span class="math inline">\(1/0.8 = 1.25\)</span> trials on average. If the probability of a success is low (e.g. 0.1), then we would expect to view many trials before we see a success: <span class="math inline">\(1/0.1 = 10\)</span> trials.</p>
+<div class="box guided-practice" data-number="4.23"><p class="box-title">Guided Practice 4.23</p>
+
+<p>The probability that a particular case would not exceed their deductible is said to be 0.7. If we were to examine cases until we found one that where the person did not hit her deductible, how many cases should we expect to check?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We would expect to see about <span class="math inline">\(1 / 0.7{} \approx 1.43{}\)</span> individuals to find the first success.</p>
+</details>
+</div>
+<div class="box example" data-number="4.24"><p class="box-title">Example 4.24</p><div class="prompt">
+
+<p>What is the chance that we would find the first success within the first 3 cases?</p>
+</div><div class="solution">
+<p><span class="anchor" id="insureFirstSuccessInLT4"></span>This is the chance it is the first (<span class="math inline">\(n=1\)</span>), second (<span class="math inline">\(n=2\)</span>), or third (<span class="math inline">\(n=3\)</span>) case is the first success, which are three disjoint outcomes. Because the individuals in the sample are randomly sampled from a large population, they are independent. We compute the probability of each case and add the separate results: <span class="math display">\[\begin{aligned}
+  &amp;P(n=1, 2, \text{ or }3) \\
+    &amp; \quad = P(n=1)+P(n=2)+P(n=3) \\
+    &amp; \quad = (0.3{})^{1-1}(0.7{})
+        + (0.3{})^{2-1}(0.7{})
+        + (0.3{})^{3-1}(0.7{}) \\
+    &amp; \quad = 0.973{}
+  
+\end{aligned}\]</span> There is a probability of 0.973 that we would find a successful case within 3 cases.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="4.25"><p class="box-title">Guided Practice 4.25</p>
+
+<p>Determine a more clever way to solve Example <a class="xref" href="#insureFirstSuccessInLT4">4.24</a>. Show that you get the same result.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>First find the probability of the complement: <span class="math inline">\(P(\)</span>no success in first 3 trials<span class="math inline">\()
+      = 0.3{}^3 = 0.027{}\)</span>. Next, compute one minus this probability: <span class="math inline">\(1 - P(\)</span>no success in 3 trials<span class="math inline">\()
+      = 1 - 0.027{}
+      = 0.973{}\)</span>.</p>
+</details>
+</div>
+<div class="box example" data-number="4.26"><p class="box-title">Example 4.26</p><div class="prompt">
+
+<p>Suppose a car insurer has determined that 88% of its drivers will not exceed their deductible in a given year. If someone at the company were to randomly draw driver files until they found one that had not exceeded their deductible, what is the expected number of drivers the insurance employee must check? What is the standard deviation of the number of driver files that must be drawn?</p>
+</div><div class="solution">
+<p><span class="anchor" id="carInsure08DrawOne"></span>In this example, a success is again when someone will not exceed the insurance deductible, which has probability <span class="math inline">\(p = 0.88\)</span>. The expected number of people to be checked is <span class="math inline">\(1 / p = 1 / 0.88 = 1.14\)</span> and the standard deviation is <span class="math inline">\(\sqrt{(1-p)/p^2} = 0.39\)</span>.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="4.27"><p class="box-title">Guided Practice 4.27</p>
+
+<p>Using the results from Example <a class="xref" href="#carInsure08DrawOne">4.26</a>, <span class="math inline">\(\mu = 1.14\)</span> and <span class="math inline">\(\sigma = 0.39\)</span>, would it be appropriate to use the normal model to find what proportion of experiments would end in 3 or fewer trials?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>No. The geometric distribution is always right skewed and can never be well-approximated by the normal model.</p>
+</details>
+</div>
+<p>The independence assumption is crucial to the geometric distribution’s accurate description of a scenario. Mathematically, we can see that to construct the probability of the success on the <span class="math inline">\(n^{th}\)</span> trial, we had to use the Multiplication Rule for Independent Processes. It is no simple task to generalize the geometric model for dependent trials.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="is_it_bernouilli" data-number="4.11" id="is_it_bernouilli">
+
+<p><span class="eoce-num">4.11</span> <strong class="eoce-title">Is it Bernoulli?</strong> Determine if each trial can be considered an independent Bernoulli trial for the following situations.</p>
+<ol class="parts" type="a">
+<li><p>Cards dealt in a hand of poker.</p></li>
+<li><p>Outcome of each roll of a die.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) No. The cards are not independent. For example, if the first card is an ace of clubs, that implies the second card cannot be an ace of clubs. Additionally, there are many possible categories, which would need to be simplified. (b) No. There are six events under consideration. The Bernoulli distribution allows for only two events or categories. Note that rolling a die could be a Bernoulli trial if we simplify to two events, e.g. rolling a 6 and not rolling a 6, though specifying such details would be necessary.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="with_without_replacement" data-number="4.12" id="with_without_replacement">
+
+<p><span class="eoce-num">4.12</span> <strong class="eoce-title">With and without replacement.</strong> In the following situations assume that half of the specified population is male and the other half is female.</p>
+<ol class="parts" type="a">
+<li><p>Suppose you’re sampling from a room with 10 people. What is the probability of sampling two females in a row when sampling with replacement? What is the probability when sampling without replacement?</p></li>
+<li><p>Now suppose you’re sampling from a stadium with 10,000 people. What is the probability of sampling two females in a row when sampling with replacement? What is the probability when sampling without replacement?</p></li>
+<li><p>We often treat individuals who are sampled from a large population as independent. Using your findings from parts (a) and (b), explain whether or not this assumption is reasonable.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="eye_color_geometric" data-number="4.13" id="eye_color_geometric">
+
+<p><span class="eoce-num">4.13</span> <strong class="eoce-title">Eye color, Part I.</strong> A husband and wife both have brown eyes but carry genes that make it possible for their children to have brown eyes (probability 0.75), blue eyes (0.125), or green eyes (0.125).</p>
+<ol class="parts" type="a">
+<li><p>What is the probability the first blue-eyed child they have is their third child? Assume that the eye colors of the children are independent of each other.</p></li>
+<li><p>On average, how many children would such a pair of parents have before having a blue-eyed child? What is the standard deviation of the number of children they would expect to have until the first blue-eyed child?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(0.875^2\times 0.125 = 0.096\)</span>. (b) <span class="math inline">\(\mu=8\)</span>, <span class="math inline">\(\sigma=7.48\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="defective_rate" data-number="4.14" id="defective_rate">
+
+<p><span class="eoce-num">4.14</span> <strong class="eoce-title">Defective rate.</strong> A machine that produces a special type of transistor (a component of computers) has a 2% defective rate. The production is considered a random process where each transistor is independent of the others.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability that the <span class="math inline">\(10^{th}\)</span> transistor produced is the first with a defect?</p></li>
+<li><p>What is the probability that the machine produces no defective transistors in a batch of 100?</p></li>
+<li><p>On average, how many transistors would you expect to be produced before the first with a defect? What is the standard deviation?</p></li>
+<li><p>Another machine that also produces transistors has a 5% defective rate where each transistor is produced independent of the others. On average how many transistors would you expect to be produced with this machine before the first with a defect? What is the standard deviation?</p></li>
+<li><p>Based on your answers to parts (c) and (d), how does increasing the probability of an event affect the mean and standard deviation of the wait time until success?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="bernoulli_mean_derivation" data-number="4.15" id="bernoulli_mean_derivation">
+
+<p><span class="eoce-num">4.15</span> <strong class="eoce-title">Bernoulli, the mean.</strong> Use the probability rules from Section <a class="xref" href="../../ch_probability/HTML/3-4-random-variables.html#randomVariablesSection">3.4</a> to derive the mean of a Bernoulli random variable, i.e. a random variable <span class="math inline">\(X\)</span> that takes value 1 with probability <span class="math inline">\(p\)</span> and value 0 with probability <span class="math inline">\(1 - p\)</span>. That is, compute the expected value of a generic Bernoulli random variable.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>If <span class="math inline">\({p}\)</span> is the probability of a success, then the mean of a Bernoulli random variable <span class="math inline">\(X\)</span> is given by<br/>
+<span class="math inline">\(\mu = E[X] = P(X = 0) \times 0 + P(X = 1) \times 1\)</span><br/>
+<span class="math inline">\(= (1 - p) \times 0 + p\times 1 = 0 + p = p\)</span></p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="bernoulli_sd_derivation" data-number="4.16" id="bernoulli_sd_derivation">
+
+<p><span class="eoce-num">4.16</span> <strong class="eoce-title">Bernoulli, the standard deviation.</strong> Use the probability rules from Section <a class="xref" href="../../ch_probability/HTML/3-4-random-variables.html#randomVariablesSection">3.4</a> to derive the standard deviation of a Bernoulli random variable, i.e. a random variable <span class="math inline">\(X\)</span> that takes value 1 with probability <span class="math inline">\(p\)</span> and value 0 with probability <span class="math inline">\(1 - p\)</span>. That is, compute the square root of the variance of a generic Bernoulli random variable.</p>
+</div>
+
+</main>
+<nav class="pager"><a href="4-1-normal-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><a href="4-3-binomial-distribution.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.3 Testing for goodness of fit using chi-square</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 6: Inference for categorical data</span></header>
+<nav class="pager"><a href="6-2-difference-of-two-proportions.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 6 contents</a><a href="../../index.html">Book contents</a></span><a href="6-4-testing-for-independence-in-two-way-tables.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">6.3</span> Testing for goodness of fit using chi-square</h1>
+<p><span class="anchor" id="oneWayChiSquare"></span></p>
+<p>In this section, we develop a method for assessing a null model when the data are binned. This technique is commonly used in two circumstances:</p>
+<ul>
+<li><p>Given a sample of cases that can be classified into several groups, determine if the sample is representative of the general population.</p></li>
+<li><p>Evaluate whether data resemble a particular distribution, such as a normal distribution or a geometric distribution.</p></li>
+</ul>
+<p>Each of these scenarios can be addressed using the same statistical test: a chi-square test.</p>
+<p>In the first case, we consider data from a random sample of 275 jurors in a small county. Jurors identified their racial group, as shown in Figure <a class="xref" href="#juryRepresentationAndCityRepresentationForRace">6.5</a>, and we would like to determine if these jurors are racially representative of the population. If the jury is representative of the population, then the proportions in the sample should roughly reflect the population of eligible jurors, i.e. registered voters.</p>
+<figure id="juryRepresentationAndCityRepresentationForRace">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Race</th>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">White</th>
+<th style="text-align: center;">Black</th>
+<th style="text-align: center;">Hispanic</th>
+<th style="text-align: center;">Other</th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Representation in juries</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">205</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">275</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Registered voters</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">0.72</td>
+<td style="text-align: center;">0.07</td>
+<td style="text-align: center;">0.12</td>
+<td style="text-align: center;">0.09</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">1.00</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 6.5.</span> Representation by race in a city’s juries and population.</figcaption>
+</figure>
+<p>While the proportions in the juries do not precisely represent the population proportions, it is unclear whether these data provide convincing evidence that the sample is not representative. If the jurors really were randomly sampled from the registered voters, we might expect small differences due to chance. However, unusually large differences may provide convincing evidence that the juries were not representative.</p>
+<p>A second application, assessing the fit of a distribution, is presented at the end of this section. Daily stock returns from the S&amp;P500 for 25 years are used to assess whether stock activity each day is independent of the stock’s behavior on previous days.</p>
+<p>In these problems, we would like to examine all bins simultaneously, not simply compare one or two bins at a time, which will require us to develop a new test statistic.</p>
+<h2 id="section-6.3.1"><span class="sec-num">6.3.1</span> Creating a test statistic for one-way tables</h2>
+<div class="box example" data-number="6.22"><p class="box-title">Example 6.22</p><div class="prompt">
+
+<p>Of the people in the city, 275 served on a jury. If the individuals are randomly selected to serve on a jury, about how many of the 275 people would we expect to be White? How many would we expect to be Black?</p>
+</div><div class="solution">
+<p>About 72% of the population is White, so we would expect about 72% of the jurors to be White: <span class="math inline">\(0.72\times 275 = 198\)</span>.</p>
+<p>Similarly, we would expect about 7% of the jurors to be Black, which would correspond to about <span class="math inline">\(0.07\times 275 = 19.25\)</span> Black jurors.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="6.23"><p class="box-title">Guided Practice 6.23</p>
+
+<p>Twelve percent of the population is Hispanic and 9% represent other races. How many of the 275 jurors would we expect to be Hispanic or from another race? Answers can be found in Figure <a class="xref" href="#expectedJuryRepresentationIfNoBias">6.6</a>.</p>
+</div>
+<figure id="expectedJuryRepresentationIfNoBias">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Race</th>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">White</th>
+<th style="text-align: center;">Black</th>
+<th style="text-align: center;">Hispanic</th>
+<th style="text-align: center;">Other</th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Observed data</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">205</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">275</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Expected counts</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">198</td>
+<td style="text-align: center;">19.25</td>
+<td style="text-align: center;">33</td>
+<td style="text-align: center;">24.75</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">275</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 6.6.</span> Actual and expected make-up of the jurors.</figcaption>
+</figure>
+<p>The sample proportion represented from each race among the 275 jurors was not a precise match for any ethnic group. While some sampling variation is expected, we would expect the sample proportions to be fairly similar to the population proportions if there is no bias on juries. We need to test whether the differences are strong enough to provide convincing evidence that the jurors are not a random sample. These ideas can be organized into hypotheses:</p>
+<ul>
+<li><p>The jurors are a random sample, i.e. there is no racial bias in who serves on a jury, and the observed counts reflect natural sampling fluctuation.</p></li>
+<li><p>The jurors are not randomly sampled, i.e. there is racial bias in juror selection.</p></li>
+</ul>
+<p>To evaluate these hypotheses, we quantify how different the observed counts are from the expected counts. Strong evidence for the alternative hypothesis would come in the form of unusually large deviations in the groups from what would be expected based on sampling variation alone.</p>
+<h2 id="section-6.3.2"><span class="anchor" id="chiSquareTestStatistic"></span><span class="sec-num">6.3.2</span> The chi-square test statistic</h2>
+
+<p>In previous hypothesis tests, we constructed a test statistic of the following form: <span class="math display">\[\begin{aligned}
+\frac{\text{point estimate} - \text{null value}}
+    {\text{SE of point estimate}}
+\end{aligned}\]</span> This construction was based on (1) identifying the difference between a point estimate and an expected value if the null hypothesis was true, and (2) standardizing that difference using the standard error of the point estimate. These two ideas will help in the construction of an appropriate test statistic for count data.</p>
+<p>Our strategy will be to first compute the difference between the observed counts and the counts we would expect if the null hypothesis was true, then we will standardize the difference: <span class="math display">\[\begin{aligned}
+Z_{1} = \frac{\text{observed White count} - \text{null White count}}
+                {\text{SE of observed White count}}
+\end{aligned}\]</span> The standard error for the point estimate of the count in binned data is the square root of the count under the null.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a> Therefore: <span class="math display">\[\begin{aligned}
+Z_1 = \frac{205 - 198}{\sqrt{198}} = 0.50
+\end{aligned}\]</span> The fraction is very similar to previous test statistics: first compute a difference, then standardize it. These computations should also be completed for the Black, Hispanic, and other groups: <span class="math display">\[\begin{aligned}
+&amp;Black &amp;&amp; Hispanic  &amp;&amp;Other \\
+&amp; Z_2 = \frac{26-19.25}{\sqrt{19.25}}=1.54\ \ \ \ 
+    &amp;&amp; Z_3 = \frac{25-33}{\sqrt{33}}=-1.39\ \ \ \ 
+    &amp;&amp; Z_4 = \frac{19-24.75}{\sqrt{24.75}}=-1.16 \\
+\end{aligned}\]</span> We would like to use a single test statistic to determine if these four standardized differences are irregularly far from zero. That is, <span class="math inline">\(Z_1\)</span>, <span class="math inline">\(Z_2\)</span>, <span class="math inline">\(Z_3\)</span>, and <span class="math inline">\(Z_4\)</span> must be combined somehow to help determine if they – as a group – tend to be unusually far from zero. A first thought might be to take the absolute value of these four standardized differences and add them up: <span class="math display">\[\begin{aligned}
+|Z_1| + |Z_2| + |Z_3| + |Z_4| = 4.58
+\end{aligned}\]</span> Indeed, this does give one number summarizing how far the actual counts are from what was expected. However, it is more common to add the squared values: <span class="math display">\[\begin{aligned}
+Z_1^2 + Z_2^2 + Z_3^2 + Z_4^2 = 5.89
+\end{aligned}\]</span> Squaring each standardized difference before adding them together does two things:</p>
+<ul>
+<li><p>Any standardized difference that is squared will now be positive.</p></li>
+<li><p>Differences that already look unusual – e.g. a standardized difference of 2.5 – will become much larger after being squared.</p></li>
+</ul>
+<p>The test statistic <span class="math inline">\(X^2\)</span>, which is the sum of the <span class="math inline">\(Z^2\)</span> values, is generally used for these reasons. We can also write an equation for <span class="math inline">\(X^2\)</span> using the observed counts and null counts:</p>
+<p><span class="math display">\[\begin{aligned}
+X^2 &amp;=
+    \frac
+    {\text{$(\text{observed count}_1 - \text{null count}_1)^2$}}
+    {\text{$\text{null count}_1$}}
+    + \dots + \frac
+    {\text{$(\text{observed count}_4 - \text{null count}_4)^2$}}
+    {\text{$\text{null count}_4$}}
+\end{aligned}\]</span> The final number <span class="math inline">\(X^2\)</span> summarizes how strongly the observed counts tend to deviate from the null counts. In Section <a class="xref" href="#pValueForAChiSquareTest">6.3.4</a>, we will see that if the null hypothesis is true, then <span class="math inline">\(X^2\)</span> follows a new distribution called a <em>chi-square distribution</em>. Using this distribution, we will be able to obtain a p-value to evaluate the hypotheses.</p>
+<h2 id="section-6.3.3"><span class="sec-num">6.3.3</span> The chi-square distribution and finding areas</h2>
+<p>The <strong>chi-square distribution</strong> is sometimes used to characterize data sets and statistics that are always positive and typically right skewed. Recall a normal distribution had two parameters – mean and standard deviation – that could be used to describe its exact characteristics. The chi-square distribution has just one parameter called <strong>degrees of freedom (df)</strong>, which influences the shape, center, and spread of the distribution.</p>
+<div class="box guided-practice" data-number="6.24" id="exerChiSquareDistributionDescriptionWithMoreDOF"><p class="box-title">Guided Practice 6.24</p>
+
+<p>Figure <a class="xref" href="#chiSquareDistributionWithInceasingDF">6.7</a> shows three chi-square distributions.<br/>
+(a) How does the center of the distribution change when the degrees of freedom is larger?<br/>
+(b) What about the variability (spread)?<br/>
+(c) How does the shape change?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) The center becomes larger. If took a careful look, we could see that the mean of each distribution is equal to the distribution’s degrees of freedom. (b) The variability increases as the degrees of freedom increases. (c) The distribution is very strongly skewed for <span class="math inline">\(df=2\)</span>, and then the distributions become more symmetric for the larger degrees of freedom <span class="math inline">\(df=4\)</span> and <span class="math inline">\(df=9\)</span>. We would see this trend continue if we examined distributions with even more larger degrees of freedom.</p>
+</details>
+</div>
+<figure id="chiSquareDistributionWithInceasingDF">
+<p><img alt="Three chi-square distributions are shown with degrees of freedom 2, 4, and 9 on the same plot. The horizontal axis ranges from 0 to 25 -- recall that the chi-square distributions never take values smaller than 0. The chi-square distribution with 2 degrees of freedom starts at a peak at zero and then quickly declines more than halfway by the value of 2 and trails off after a value of about 5. The chi-square distribution with 4 degrees of freedom starts at 0 and quickly rises to a peak at about 2, before gradually declining and then more steeply declining starting at 3, before starting to flatten at about 5 or 6. The distribution has fallen very close to the horizontal axis by a value of 10. The chi-square distribution with 9 degrees of freedom starts at zero before gradually rising up to a peak at about 7 before declining again and trailing off between at around 15." class="oi-figure" src="figures/chiSquareDistributionWithInceasingDF.svg" style="width:80%"/></p>
+
+<figcaption><span class="fig-num">Figure 6.7.</span> Three chi-square distributions with varying degrees of freedom.</figcaption>
+</figure>
+<p>Figure <a class="xref" href="#chiSquareDistributionWithInceasingDF">6.7</a> and Guided Practice <a class="xref" href="#exerChiSquareDistributionDescriptionWithMoreDOF">6.24</a> demonstrate three general properties of chi-square distributions as the degrees of freedom increases: the distribution becomes more symmetric, the center moves to the right, and the variability inflates.</p>
+<p>Our principal interest in the chi-square distribution is the calculation of p-values, which (as we have seen before) is related to finding the relevant area in the tail of a distribution. The most common ways to do this are using computer software, using a graphing calculator, or using a table. For folks wanting to use the table option, we provide an outline of how to read the chi-square table in Appendix C.3, which is also where you may find the table. For the examples below, use your preferred approach to confirm you get the same answers.</p>
+<div class="box example" data-number="6.25"><p class="box-title">Example 6.25</p><div class="prompt">
+
+<p>Figure <a class="xref" href="#chiSquareAreaAbove6Point25WithDF3">6.8(a)</a> shows a chi-square distribution with 3 degrees of freedom and an upper shaded tail starting at 6.25. Find the shaded area.</p>
+</div><div class="solution">
+<p>Using statistical software or a graphing calculator, we can find that the upper tail area for a chi-square distribution with 3 degrees of freedom (<span class="math inline">\(df\)</span>) and a cutoff of 6.25 is 0.1001. That is, the shaded upper tail of Figure <a class="xref" href="#chiSquareAreaAbove6Point25WithDF3">6.8(a)</a> has area 0.1.</p>
+</div>
+</div>
+<figure id="arrayOfFigureAreasForChiSquareDistribution">
+<div class="subfig" style="width:47.5%">
+<p><img alt="A chi-square distribution with 3 degrees of freedom is shown, with the area above 6.25 shaded. This region appears to be about 10% of the area under the curve." class="oi-figure" src="figures/chiSquareAreaAbove6Point25WithDF3.svg" style="width:100%"/> <span class="anchor" id="chiSquareAreaAbove6Point25WithDF3"></span></p>
+<p class="subfig-label">(a)</p>
+</div>
+<div class="subfig" style="width:47.5%">
+<p><img alt="A chi-square distribution with 2 degrees of freedom is shown, with the area above 4.3 shaded. This region appears to be about 10% of the area under the curve." class="oi-figure" src="figures/chiSquareAreaAbove4Point3WithDF2.svg" style="width:100%"/> <span class="anchor" id="chiSquareAreaAbove4Point3WithDF2"></span></p>
+<p class="subfig-label">(b)</p>
+</div>
+<div class="subfig" style="width:47.5%">
+<p><img alt="A chi-square distribution with 5 degrees of freedom is shown, with the area above 5.1 shaded. This region appears to be very roughly 50% of the area under the curve." class="oi-figure" src="figures/chiSquareAreaAbove5Point1WithDF5.svg" style="width:100%"/> <span class="anchor" id="chiSquareAreaAbove5Point1WithDF5"></span></p>
+<p class="subfig-label">(c)</p>
+</div>
+<div class="subfig" style="width:47.5%">
+<p><img alt="A chi-square distribution with 7 degrees of freedom is shown, with the area above 11.7 shaded. This region appears to be about 15% of the area under the curve." class="oi-figure" src="figures/chiSquareAreaAbove11Point7WithDF7.svg" style="width:100%"/> <span class="anchor" id="chiSquareAreaAbove11Point7WithDF7"></span></p>
+<p class="subfig-label">(d)</p>
+</div>
+<div class="subfig" style="width:47.5%">
+<p><img alt="A chi-square distribution with 4 degrees of freedom is shown, with the area above 10 shaded. This region appears to be about 5% of the area under the curve." class="oi-figure" src="figures/chiSquareAreaAbove10WithDF4.svg" style="width:100%"/> <span class="anchor" id="chiSquareAreaAbove10WithDF4"></span></p>
+<p class="subfig-label">(e)</p>
+</div>
+<div class="subfig" style="width:47.5%">
+<p><img alt="A chi-square distribution with 3 degrees of freedom is shown, with the area above 9.21 shaded. This region appears to be about 3% of the area under the curve." class="oi-figure" src="figures/chiSquareAreaAbove9Point21WithDF3.svg" style="width:100%"/> <span class="anchor" id="chiSquareAreaAbove9Point21WithDF3"></span></p>
+<p class="subfig-label">(f)</p>
+</div>
+
+<figcaption><span class="fig-num">Figure 6.8.</span> <strong><a class="xref" href="#chiSquareAreaAbove6Point25WithDF3">(a)</a></strong> Chi-square distribution with 3 degrees of freedom, area above 6.25 shaded. <strong><a class="xref" href="#chiSquareAreaAbove4Point3WithDF2">(b)</a></strong> 2 degrees of freedom, area above 4.3 shaded. <strong><a class="xref" href="#chiSquareAreaAbove5Point1WithDF5">(c)</a></strong> 5 degrees of freedom, area above 5.1 shaded. <strong><a class="xref" href="#chiSquareAreaAbove11Point7WithDF7">(d)</a></strong> 7 degrees of freedom, area above 11.7 shaded. <strong><a class="xref" href="#chiSquareAreaAbove10WithDF4">(e)</a></strong> 4 degrees of freedom, area above 10 shaded. <strong><a class="xref" href="#chiSquareAreaAbove9Point21WithDF3">(f)</a></strong> 3 degrees of freedom, area above 9.21 shaded. </figcaption>
+</figure>
+<div class="box example" data-number="6.26"><p class="box-title">Example 6.26</p><div class="prompt">
+
+<p>Figure <a class="xref" href="#chiSquareAreaAbove4Point3WithDF2">6.8(b)</a> shows the upper tail of a chi-square distribution with 2 degrees of freedom. The bound for this upper tail is at 4.3. Find the tail area.</p>
+</div><div class="solution">
+<p>Using software, we can find that the tail area shaded in Figure <a class="xref" href="#chiSquareAreaAbove4Point3WithDF2">6.8(b)</a> to be 0.1165. If using a table, we would only be able to find a range of values for the tail area: between 0.1 and 0.2.</p>
+</div>
+</div>
+<div class="box example" data-number="6.27"><p class="box-title">Example 6.27</p><div class="prompt">
+
+<p>Figure <a class="xref" href="#chiSquareAreaAbove5Point1WithDF5">6.8(c)</a> shows an upper tail for a chi-square distribution with 5 degrees of freedom and a cutoff of 5.1. Find the tail area.</p>
+</div><div class="solution">
+<p>Using software, we would obtain a tail area of 0.4038. If using the table in Appendix C.3, we would have identified that the tail area is larger than 0.3 but not be able to give the precise value.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="6.28"><p class="box-title">Guided Practice 6.28</p>
+
+<p>Figure <a class="xref" href="#chiSquareAreaAbove11Point7WithDF7">6.8(d)</a> shows a cutoff of 11.7 on a chi-square distribution with 7 degrees of freedom. Find the area of the upper tail.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The area is 0.1109. If using a table, we would identify that it falls between 0.1 and 0.2.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="6.29"><p class="box-title">Guided Practice 6.29</p>
+
+<p>Figure <a class="xref" href="#chiSquareAreaAbove10WithDF4">6.8(e)</a> shows a cutoff of 10 on a chi-square distribution with 4 degrees of freedom. Find the area of the upper tail.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Precise value: 0.0404. If using the table: between 0.02 and 0.05.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="6.30"><p class="box-title">Guided Practice 6.30</p>
+
+<p>Figure <a class="xref" href="#chiSquareAreaAbove9Point21WithDF3">6.8(f)</a> shows a cutoff of 9.21 with a chi-square distribution with 3 df. Find the area of the upper tail.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Precise value: 0.0266. If using the table: between 0.02 and 0.05.</p>
+</details>
+</div>
+<h2 id="section-6.3.4"><span class="anchor" id="pValueForAChiSquareTest"></span><span class="sec-num">6.3.4</span> Finding a p-value for a chi-square distribution</h2>
+
+<p>In Section <a class="xref" href="#chiSquareTestStatistic">6.3.2</a>, we identified a new test statistic (<span class="math inline">\(X^2\)</span>) within the context of assessing whether there was evidence of racial bias in how jurors were sampled. The null hypothesis represented the claim that jurors were randomly sampled and there was no racial bias. The alternative hypothesis was that there was racial bias in how the jurors were sampled.</p>
+<p>We determined that a large <span class="math inline">\(X^2\)</span> value would suggest strong evidence favoring the alternative hypothesis: that there was racial bias. However, we could not quantify what the chance was of observing such a large test statistic (<span class="math inline">\(X^2=5.89\)</span>) if the null hypothesis actually was true. This is where the chi-square distribution becomes useful. If the null hypothesis was true and there was no racial bias, then <span class="math inline">\(X^2\)</span> would follow a chi-square distribution, with three degrees of freedom in this case. Under certain conditions, the statistic <span class="math inline">\(X^2\)</span> follows a chi-square distribution with <span class="math inline">\(k - 1\)</span> degrees of freedom, where <span class="math inline">\(k\)</span> is the number of bins.</p>
+<div class="box example" data-number="6.31"><p class="box-title">Example 6.31</p><div class="prompt">
+
+<p>How many categories were there in the juror example? How many degrees of freedom should be associated with the chi-square distribution used for <span class="math inline">\(X^2\)</span>?</p>
+</div><div class="solution">
+<p>In the jurors example, there were <span class="math inline">\(k=4\)</span> categories: White, Black, Hispanic, and other. According to the rule above, the test statistic <span class="math inline">\(X^2\)</span> should then follow a chi-square distribution with <span class="math inline">\(k-1 = 3\)</span> degrees of freedom if <span class="math inline">\(H_0\)</span> is true.</p>
+</div>
+</div>
+<p>Just like we checked sample size conditions to use a normal distribution in earlier sections, we must also check a sample size condition to safely apply the chi-square distribution for <span class="math inline">\(X^2\)</span>. Each expected count must be at least 5. In the juror example, the expected counts were 198, 19.25, 33, and 24.75, all easily above 5, so we can apply the chi-square model to the test statistic, <span class="math inline">\(X^2=5.89\)</span>.</p>
+<div class="box example" data-number="6.32"><p class="box-title">Example 6.32</p><div class="prompt">
+
+<p>If the null hypothesis is true, the test statistic <span class="math inline">\(X^2=5.89\)</span> would be closely associated with a chi-square distribution with three degrees of freedom. Using this distribution and test statistic, identify the p-value.</p>
+</div><div class="solution">
+<p>The chi-square distribution and p-value are shown in Figure <a class="xref" href="#jurorHTPValueShown">6.9</a>. Because larger chi-square values correspond to stronger evidence against the null hypothesis, we shade the upper tail to represent the p-value. Using statistical software (or the table in Appendix C.3), we can determine that the area is 0.1171. Generally we do not reject the null hypothesis with such a large p-value. In other words, the data do not provide convincing evidence of racial bias in the juror selection.</p>
+</div>
+</div>
+<figure id="jurorHTPValueShown">
+<p><img alt="A chi-square distribution with 3 degrees of freedom is shown, with the area above 5.89 shaded. This region appears to be about 10% of the area under the curve." class="oi-figure" src="figures/jurorHTPValueShown.svg" style="width:55%"/></p>
+
+<figcaption><span class="fig-num">Figure 6.9.</span> The p-value for the juror hypothesis test is shaded in the chi-square distribution with <span class="math inline">\(df=3\)</span>.</figcaption>
+</figure>
+<div class="box onebox">
+<p class="box-title">Chi-square test for one-way table</p>
+<p>Suppose we are to evaluate whether there is convincing evidence that a set of observed counts <span class="math inline">\(O_1\)</span>, <span class="math inline">\(O_2\)</span>, ..., <span class="math inline">\(O_k\)</span> in <span class="math inline">\(k\)</span> categories are unusually different from what might be expected under a null hypothesis. Call the <em>expected counts</em> that are based on the null hypothesis <span class="math inline">\(E_1\)</span>, <span class="math inline">\(E_2\)</span>, ..., <span class="math inline">\(E_k\)</span>. If each expected count is at least 5 and the null hypothesis is true, then the test statistic below follows a chi-square distribution with <span class="math inline">\(k-1\)</span> degrees of freedom: <span class="math display">\[\begin{aligned}
+  X^2
+    = \frac{(O_1 - E_1)^2}{E_1} +
+        \frac{(O_2 - E_2)^2}{E_2} +
+        \cdots +
+        \frac{(O_k - E_k)^2}{E_k}
+  
+\end{aligned}\]</span> The p-value for this test statistic is found by looking at the upper tail of this chi-square distribution. We consider the upper tail because larger values of <span class="math inline">\(X^2\)</span> would provide greater evidence against the null hypothesis.</p>
+</div>
+<div class="box onebox">
+<p class="box-title">Conditions for the chi-square test</p>
+<p>There are two conditions that must be checked before performing a chi-square test:</p>
+<dl>
+<dt>Independence.</dt>
+<dd>
+<p>Each case that contributes a count to the table must be independent of all the other cases in the table.</p>
+</dd>
+<dt>Sample size / distribution.</dt>
+<dd>
+<p>Each particular scenario (i.e. cell count) must have at least 5 expected cases.</p>
+</dd>
+</dl>
+<p>Failing to check conditions may affect the test’s error rates.</p>
+</div>
+<p>When examining a table with just two bins, pick a single bin and use the one-proportion methods introduced in Section <a class="xref" href="6-1-inference-for-a-single-proportion.html#singleProportion">6.1</a>.</p>
+<h2 id="section-6.3.5"><span class="sec-num">6.3.5</span> Evaluating goodness of fit for a distribution</h2>
+<p>Section <a class="xref" href="../../ch_distributions/HTML/4-2-geometric-distribution.html#geomDist">4.2</a> would be useful background reading for this example, but it is not a prerequisite.</p>
+<p>We can apply the chi-square testing framework to the second problem in this section: evaluating whether a certain statistical model fits a data set. Daily stock returns from the S&amp;P500 for 10 can be used to assess whether stock activity each day is independent of the stock’s behavior on previous days. This sounds like a very complex question, and it is, but a chi-square test can be used to study the problem. We will label each day as <code>Up</code> or <code>Down</code> (<code>D</code>) depending on whether the market was up or down that day. For example, consider the following changes in price, their new labels of up and down, and then the number of days that must be observed before each <code>Up</code> day:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Change in price</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">2.52</td>
+<td style="text-align: center;">-1.46</td>
+<td style="text-align: center;">0.51</td>
+<td style="text-align: center;">-4.07</td>
+<td style="text-align: center;">3.36</td>
+<td style="text-align: center;">1.10</td>
+<td style="text-align: center;">-5.46</td>
+<td style="text-align: center;">-1.03</td>
+<td style="text-align: center;">-2.99</td>
+<td style="text-align: center;">1.71</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Outcome</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Up</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">Up</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">Up</td>
+<td style="text-align: center;">Up</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">Up</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Days to Up</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>If the days really are independent, then the number of days until a positive trading day should follow a geometric distribution. The geometric distribution describes the probability of waiting for the <span class="math inline">\(k^{th}\)</span> trial to observe the first success. Here each up day (Up) represents a success, and down (D) days represent failures. In the data above, it took only one day until the market was up, so the first wait time was 1 day. It took two more days before we observed our next <code>Up</code> trading day, and two more for the third <code>Up</code> day. We would like to determine if these counts (1, 2, 2, 1, 4, and so on) follow the geometric distribution. Figure <a class="xref" href="#sAndP500TimeToPosTrade">6.10</a> shows the number of waiting days for a positive trading day during 10 years for the S&amp;P500.</p>
+<figure id="sAndP500TimeToPosTrade">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Days</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">7+</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Observed</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">717</td>
+<td style="text-align: center;">369</td>
+<td style="text-align: center;">155</td>
+<td style="text-align: center;">69</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">1362</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 6.10.</span> Observed distribution of the waiting time until a positive trading day for the S&amp;P500.</figcaption>
+</figure>
+<p>We consider how many days one must wait until observing an <code>Up</code> day on the S&amp;P500 stock index. If the stock activity was independent from one day to the next and the probability of a positive trading day was constant, then we would expect this waiting time to follow a <em>geometric distribution</em>. We can organize this into a hypothesis framework:</p>
+<ul>
+<li><p>The stock market being up or down on a given day is independent from all other days. We will consider the number of days that pass until an <code>Up</code> day is observed. Under this hypothesis, the number of days until an <code>Up</code> day should follow a geometric distribution.</p></li>
+<li><p>The stock market being up or down on a given day is not independent from all other days. Since we know the number of days until an <code>Up</code> day would follow a geometric distribution under the null, we look for deviations from the geometric distribution, which would support the alternative hypothesis.</p></li>
+</ul>
+<p>There are important implications in our result for stock traders: if information from past trading days is useful in telling what will happen today, that information may provide an advantage over other traders.</p>
+<p>We consider data for the S&amp;P500 and summarize the waiting times in Figure <a class="xref" href="#sAndP500TimeToPosTrade2">6.11</a> and Figure <a class="xref" href="#geomFitEvaluationForSP500">6.12</a>. The S&amp;P500 was positive on 54.5% of those days.</p>
+<figure id="sAndP500TimeToPosTrade2">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Days</th>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7+</th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Observed</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">717</td>
+<td style="text-align: center;">369</td>
+<td style="text-align: center;">155</td>
+<td style="text-align: center;">69</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">1362</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Geometric Model</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">743</td>
+<td style="text-align: center;">338</td>
+<td style="text-align: center;">154</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">1362</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 6.11.</span> Distribution of the waiting time until a positive trading day. The expected counts based on the geometric model are shown in the last row. To find each expected count, we identify the probability of waiting <span class="math inline">\(D\)</span> days based on the geometric model (<span class="math inline">\(P(D) = (1-0.545{})^{D-1}(0.545{})\)</span>) and multiply by the total number of streaks, 1362. For example, waiting for three days occurs under the geometric model about <span class="math inline">\(0.455{}^2\times 0.545{} = 11.28\%{}\)</span> of the time, which corresponds to <span class="math inline">\(0.1128{} \times 1362{} = 154\)</span> streaks.</figcaption>
+</figure>
+<figure id="geomFitEvaluationForSP500">
+<p><img alt='A side-by-side bar plot is shown for the variable "Wait Until Positive Day", where the two groups shown for the bars are "Observed counts" and "Expected counts". The horizontal axis shows values 1, 2, 3, 4, 5, 6, and "7+". The bar heights highest for "1" at roughly 715 for Observed and 740 for Expected. The bar heights for "2" are about half as high as at "1", with values of about 370 for Observed and 340 for Expected. The bar heights for "3" are about another half has high at about 150 for each for observed and expected. The values at 5, 6, and 7+ are all relatively small, at or below about 30.' class="oi-figure" src="figures/geomFitEvaluationForSP500.svg" style="width:85%"/></p>
+
+<figcaption><span class="fig-num">Figure 6.12.</span> Side-by-side bar plot of the observed and expected counts for each waiting time.</figcaption>
+</figure>
+<p>Because applying the chi-square framework requires expected counts to be at least 5, we have <em>binned</em> together all the cases where the waiting time was at least 7 days to ensure each expected count is well above this minimum. The actual data, shown in the <em>Observed</em> row in Figure <a class="xref" href="#sAndP500TimeToPosTrade2">6.11</a>, can be compared to the expected counts from the <em>Geometric Model</em> row. The method for computing expected counts is discussed in Figure <a class="xref" href="#sAndP500TimeToPosTrade2">6.11</a>. In general, the expected counts are determined by (1) identifying the null proportion associated with each bin, then (2) multiplying each null proportion by the total count to obtain the expected counts. That is, this strategy identifies what proportion of the total count we would expect to be in each bin.</p>
+<div class="box example" data-number="6.33"><p class="box-title">Example 6.33</p><div class="prompt">
+
+<p>Do you notice any unusually large deviations in the graph? Can you tell if these deviations are due to chance just by looking?</p>
+</div><div class="solution">
+<p>It is not obvious whether differences in the observed counts and the expected counts from the geometric distribution are significantly different. That is, it is not clear whether these deviations might be due to chance or whether they are so strong that the data provide convincing evidence against the null hypothesis. However, we can perform a chi-square test using the counts in Figure <a class="xref" href="#sAndP500TimeToPosTrade2">6.11</a>.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="6.34"><p class="box-title">Guided Practice 6.34</p>
+
+<p>Figure <a class="xref" href="#sAndP500TimeToPosTrade2">6.11</a> provides a set of count data for waiting times (<span class="math inline">\(O_1=717{}\)</span>, <span class="math inline">\(O_2=369{}\)</span>, ...) and expected counts under the geometric distribution (<span class="math inline">\(E_1=743{}\)</span>, <span class="math inline">\(E_2=338{}\)</span>, ...). Compute the chi-square test statistic, <span class="math inline">\(X^2\)</span>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(X^2 =
+      \frac{(717{}-743{})^2}{743{}} +
+      \frac{(369{}-338{})^2}{338{}} +
+      \cdots +
+      \frac{(10{}-12{})^2}{12{}}
+    = 4.61{}\)</span></p>
+</details>
+</div>
+<div class="box guided-practice" data-number="6.35"><p class="box-title">Guided Practice 6.35</p>
+
+<p>Because the expected counts are all at least 5, we can safely apply the chi-square distribution to <span class="math inline">\(X^2\)</span>. However, how many degrees of freedom should we use?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>There are <span class="math inline">\(k = 7{}\)</span> groups, so we use <span class="math inline">\(df = k - 1 = 6{}\)</span>.</p>
+</details>
+</div>
+<div class="box example" data-number="6.36"><p class="box-title">Example 6.36</p><div class="prompt">
+
+<p>If the observed counts follow the geometric model, then the chi-square test statistic <span class="math inline">\(X^2 = 4.61{}\)</span> would closely follow a chi-square distribution with <span class="math inline">\(df = 6{}\)</span>. Using this information, compute a p-value.</p>
+</div><div class="solution">
+<p><span class="anchor" id="DNRejectGeomModelForSP500"></span>Figure <a class="xref" href="#geomFitPValueForSP500">6.13</a> shows the chi-square distribution, cutoff, and the shaded p-value. Using software, we can find the p-value: 0.5951. Ultimately, we do not have sufficient evidence to reject the notion that the wait times follow a geometric distribution for the last 10 years of data for the S&amp;P500, i.e. we cannot reject the notion that trading days are independent.</p>
+</div>
+</div>
+<figure id="geomFitPValueForSP500">
+<p><img alt="A chi-square distribution with 6 degrees of freedom is shown, with the area above 4.61 shaded. This region appears to be about 60% of the area under the curve." class="oi-figure" src="figures/geomFitPValueForSP500.svg" style="width:74%"/></p>
+
+<figcaption><span class="fig-num">Figure 6.13.</span> Chi-square distribution with 6 degrees of freedom. The p-value for the stock analysis is shaded.</figcaption>
+</figure>
+<div class="box example" data-number="6.37"><p class="box-title">Example 6.37</p><div class="prompt">
+
+<p>In Example <a class="xref" href="#DNRejectGeomModelForSP500">6.36</a>, we did not reject the null hypothesis that the trading days are independent during the last 10 of data. Why is this so important?</p>
+</div><div class="solution">
+<p>It may be tempting to think the market is “due” for an <code>Up</code> day if there have been several consecutive days where it has been down. However, we haven’t found strong evidence that there’s any such property where the market is “due” for a correction. At the very least, the analysis suggests any dependence between days is very weak.</p>
+</div>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="tf_chisq_1" data-number="6.31" id="tf_chisq_1">
+
+<p><span class="eoce-num">6.31</span> <strong class="eoce-title">True or false, Part I.</strong> Determine if the statements below are true or false. For each false statement, suggest an alternative wording to make it a true statement.</p>
+<ol class="parts" type="a">
+<li><p>The chi-square distribution, just like the normal distribution, has two parameters, mean and standard deviation.</p></li>
+<li><p>The chi-square distribution is always right skewed, regardless of the value of the degrees of freedom parameter.</p></li>
+<li><p>The chi-square statistic is always positive.</p></li>
+<li><p>As the degrees of freedom increases, the shape of the chi-square distribution becomes more skewed.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) False. The chi-square distribution has one parameter called degrees of freedom. (b) True. (c) True. (d) False. As the degrees of freedom increases, the shape of the chi-square distribution becomes more symmetric.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="tf_chisq_2" data-number="6.32" id="tf_chisq_2">
+
+<p><span class="eoce-num">6.32</span> <strong class="eoce-title">True or false, Part II.</strong> Determine if the statements below are true or false. For each false statement, suggest an alternative wording to make it a true statement.</p>
+<ol class="parts" type="a">
+<li><p>As the degrees of freedom increases, the mean of the chi-square distribution increases.</p></li>
+<li><p>If you found <span class="math inline">\(\chi^2 = 10\)</span> with <span class="math inline">\(df = 5\)</span> you would fail to reject <span class="math inline">\(H_0\)</span> at the 5% significance level.</p></li>
+<li><p>When finding the p-value of a chi-square test, we always shade the tail areas in both tails.</p></li>
+<li><p>As the degrees of freedom increases, the variability of the chi-square distribution decreases.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="opensource_text_chisq_GOF" data-number="6.33" id="opensource_text_chisq_GOF">
+
+<p><span class="eoce-num">6.33</span> <strong class="eoce-title">Open source textbook.</strong> A professor using an open source introductory statistics book predicts that 60% of the students will purchase a hard copy of the book, 25% will print it out from the web, and 15% will read it online. At the end of the semester he asks his students to complete a survey where they indicate what format of the book they used. Of the 126 students, 71 said they bought a hard copy of the book, 30 said they printed it out from the web, and 25 said they read it online.</p>
+<ol class="parts" type="a">
+<li><p>State the hypotheses for testing if the professor’s predictions were inaccurate.</p></li>
+<li><p>How many students did the professor expect to buy the book, print the book, and read the book exclusively online?</p></li>
+<li><p>This is an appropriate setting for a chi-square test. List the conditions required for a test and verify they are satisfied.</p></li>
+<li><p>Calculate the chi-squared statistic, the degrees of freedom associated with it, and the p-value.</p></li>
+<li><p>Based on the p-value calculated in part (d), what is the conclusion of the hypothesis test? Interpret your conclusion in this context.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0\)</span>: The distribution of the format of the book used by the students follows the professor’s predictions. <span class="math inline">\(H_A\)</span>: The distribution of the format of the book used by the students does not follow the professor’s predictions. (b) <span class="math inline">\(E_{hard~copy} = 126 \times  0.60 = 75.6\)</span>. <span class="math inline">\(E_{print} = 126 \times  0.25 = 31.5\)</span>. <span class="math inline">\(E_{online} = 126 \times  0.15 = 18.9\)</span>. (c) Independence: The sample is not random. However, if the professor has reason to believe that the proportions are stable from one term to the next and students are not affecting each other’s study habits, independence is probably reasonable. Sample size: All expected counts are at least 5. (d) <span class="math inline">\(\chi^2 = 2.32\)</span>, <span class="math inline">\(df=2\)</span>, p-value = 0.313. (e) Since the p-value is large, we fail to reject <span class="math inline">\(H_0\)</span>. The data do not provide strong evidence indicating the professor’s predictions were statistically inaccurate.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="barking_deer_chisq_GOF" data-number="6.34" id="barking_deer_chisq_GOF">
+
+<p><span class="eoce-num">6.34</span> <strong class="eoce-title">Barking deer.</strong> Microhabitat factors associated with forage and bed sites of barking deer in Hainan Island, China were examined. In this region woods make up 4.8% of the land, cultivated grass plot makes up 14.7%, and deciduous forests make up 39.6%. Of the 426 sites where the deer forage, 4 were categorized as woods, 16 as cultivated grassplot, and 61 as deciduous forests. The table below summarizes these data.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Woods</th>
+<th style="text-align: center;">Cultivated grassplot</th>
+<th style="text-align: center;">Deciduous forests</th>
+<th style="text-align: center;">Other</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">345</td>
+<td style="text-align: center;">426</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Write the hypotheses for testing if barking deer prefer to forage in certain habitats over others.</p></li>
+<li><p>What type of test can we use to answer this research question?</p></li>
+<li><p>Check if the assumptions and conditions required for this test are satisfied.</p></li>
+<li><p>Do these data provide convincing evidence that barking deer prefer to forage in certain habitats over others? Conduct an appropriate hypothesis test to answer this research question.</p></li>
+</ol>
+<p><span class="math inline">\(\:\)</span><br/>
+</p>
+<div class="center">
+<p><img alt="A photo of a barking deer, which has pronged horns and a reddish brown color, looking out through leaves and foliage." class="oi-figure" src="figures/barking_deer.jpg" style="width:19.6%"/><br/>
+<span> Photo by Shrikant Rao (<a href="https://www.openintro.org/redirect.php?go=textbook-flickr_shrikant_rao_barking_deer">http://flic.kr/p/4Xjdkk</a>) <a href="https://www.openintro.org/redirect.php?go=textbook-CC_BY_2">CC BY 2.0 license</a></span></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> Teng, Liwei, Zhensheng Liu, Yan-Ling SONG, and Zhigao Zeng. 2004.
+<span>“Forage and Bed Sites Characteristics of Indian Muntjac (Muntiacus
+Muntjak) in Hainan Island, China.”</span> <em>Ecological Research</em>
+19 (6): 675–81.</p></div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>Using some of the rules learned in earlier chapters, we might think that the standard error would be <span class="math inline">\(np(1-p)\)</span>, where <span class="math inline">\(n\)</span> is the sample size and <span class="math inline">\(p\)</span> is the proportion in the population. This would be correct if we were looking only at one count. However, we are computing many standardized differences and adding them together. It can be shown – though not here – that the square root of the count is a better way to standardize the count differences.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="6-2-difference-of-two-proportions.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 6 contents</a><a href="../../index.html">Book contents</a></span><a href="6-4-testing-for-independence-in-two-way-tables.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

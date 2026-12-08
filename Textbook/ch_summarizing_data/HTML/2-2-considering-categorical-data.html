@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.2 Considering categorical data</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 2: Summarizing data</span></header>
+<nav class="pager"><a href="2-1-examining-numerical-data.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 2 contents</a><a href="../../index.html">Book contents</a></span><a href="2-3-case-study-malaria-vaccine.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">2.2</span> Considering categorical data</h1>
+<p><span class="anchor" id="categoricalData"></span></p>
+<p>In this section, we will introduce tables and other basic tools for categorical data that are used throughout this book. The <code>loan50</code> data set represents a sample from a larger loan data set called <code>loans</code>. This larger data set contains information on 10,000 loans made through Lending Club. We will examine the relationship between <code>homeownership</code>, which for the <code>loans</code> data can take a value of <code>rent</code>, <code>mortgage</code> (owns but has a mortgage), or <code>own</code>, and <code>app_type</code>, which indicates whether the loan application was made with a partner or whether it was an individual application.</p>
+<h2 id="section-2.2.1"><span class="sec-num">2.2.1</span> Contingency tables and bar plots</h2>
+<p>Figure <a class="xref" href="#loan_home_app_type_totals">2.17</a> summarizes two variables: <code>app_type</code> and <code>homeownership</code>. A table that summarizes data for two categorical variables in this way is called a <strong>contingency table</strong>. Each value in the table represents the number of times a particular combination of variable outcomes occurred. For example, the value 3496 corresponds to the number of loans in the data set where the borrower rents their home and the application type was by an individual. Row and column totals are also included. The <strong>row totals</strong> provide the total counts across each row (e.g. <span class="math inline">\(3496{} + 3839{} +
+  1170{} = 8505{}\)</span>), and <strong>column totals</strong> are total counts down each column. We can also create a table that shows only the overall percentages or proportions for each combination of categories, or we can create a table for a single variable, such as the one shown in Figure <a class="xref" href="#loan_homeownership_totals">2.18</a> for the <code>homeownership</code> variable.</p>
+<figure id="loan_home_app_type_totals">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="3" style="text-align: center;"><strong><code>homeownership</code></strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">rent</td>
+<td style="text-align: center;">mortgage</td>
+<td style="text-align: center;">own</td>
+<td style="text-align: right;">Total</td>
+<td style="text-align: right;"> </td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">individual</td>
+<td style="text-align: center;">3496</td>
+<td style="text-align: center;">3839</td>
+<td style="text-align: center;">1170</td>
+<td style="text-align: right;">8505</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span><code>app_type</code></span></td>
+<td style="text-align: left;">joint</td>
+<td style="text-align: center;">362</td>
+<td style="text-align: center;">950</td>
+<td style="text-align: center;">183</td>
+<td style="text-align: right;">1495</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">3858</td>
+<td style="text-align: center;">4789</td>
+<td style="text-align: center;">1353</td>
+<td style="text-align: right;">10000</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 2.17.</span> A contingency table for <code>app_type</code> and <code>homeownership</code>.</figcaption>
+</figure>
+<figure id="loan_homeownership_totals">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><code>homeownership</code></th>
+<th style="text-align: center;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">rent</td>
+<td style="text-align: center;">3858</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mortgage</td>
+<td style="text-align: center;">4789</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">own</td>
+<td style="text-align: center;">1353</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">10000</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 2.18.</span> A table summarizing the frequencies of each value for the <code>homeownership</code> variable.</figcaption>
+</figure>
+<p>A bar plot is a common way to display a single categorical variable. The left panel of Figure <a class="xref" href="#loan_homeownership_bar_plot">2.19</a> shows a <strong>bar plot</strong> for the <code>homeownership</code> variable. In the right panel, the counts are converted into proportions, showing the proportion of observations that are in each level (e.g. <span class="math inline">\(3858{} / 10000{} = 0.3858\)</span> for <code>rent</code>).</p>
+<figure id="loan_homeownership_bar_plot">
+<p><img alt='Two bar plots, which are described as the left bar plot and the right bar plot. The left bar plot has Homeownership on the horizontal axis and Frequency (count) on the Vertical axis. Each level of homeownership has its own "bar" (which looks like a tall rectangle resting on the horizontal axis) with a height corresponding the frequency of that bar in the data set. For example, the "Rent" bar extends from the horizontal axis up to a frequency of about 3900. The "Mortgage" bar extends from the horizontal axis up to about 4700, and the bar for "Own" extends up to at about 1300. Moving to the next plot, the right bar plot, it looks very similar to the left bar plot except that it reports the proportion of cases on the vertical axes instead of the frequency (count). The values in this bar plot are: about 0.39 for Rent, about 0.47 for Mortgage, and about 0.13 for Own.' class="oi-figure" src="figures/loan_homeownership_bar_plot.svg" style="width:90%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.19.</span> Two bar plots of <code>number</code>. The left panel shows the counts, and the right panel shows the proportions in each group.</figcaption>
+</figure>
+<h2 id="section-2.2.2"><span class="sec-num">2.2.2</span> Row and column proportions</h2>
+<p>Sometimes it is useful to understand the fractional breakdown of one variable in another, and we can modify our contingency table to provide such a view. Figure <a class="xref" href="#rowPropAppTypeHomeownership">2.20</a> shows the <strong>row proportions</strong> for Figure <a class="xref" href="#loan_home_app_type_totals">2.17</a>, which are computed as the counts divided by their row totals. The value 3496 at the intersection of <code>individual</code> and <code>rent</code> is replaced by <span class="math inline">\(3496{}/8505{} = 0.411\)</span>, i.e. 3496 divided by its row total, 8505. So what does 0.411 represent? It corresponds to the proportion of individual applicants who rent.</p>
+<figure id="rowPropAppTypeHomeownership">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">rent</th>
+<th style="text-align: right;">mortgage</th>
+<th style="text-align: right;">own</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">individual</td>
+<td style="text-align: right;">0.411</td>
+<td style="text-align: right;">0.451</td>
+<td style="text-align: right;">0.138</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">joint</td>
+<td style="text-align: right;">0.242</td>
+<td style="text-align: right;">0.635</td>
+<td style="text-align: right;">0.122</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">0.386</td>
+<td style="text-align: right;">0.479</td>
+<td style="text-align: right;">0.135</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 2.20.</span> A contingency table with row proportions for the <code>app_type</code> and <code>homeownership</code> variables. The row total is off by 0.001 for the <code>joint</code> row due to a rounding error.</figcaption>
+</figure>
+<p>A contingency table of the column proportions is computed in a similar way, where each <strong>column proportion</strong> is computed as the count divided by the corresponding column total. Figure <a class="xref" href="#colPropAppTypeHomeownership">2.21</a> shows such a table, and here the value 0.906 indicates that 90.6% of renters applied as individuals for the loan. This rate is higher compared to loans from people with mortgages (80.2%) or who own their home (86.5%). Because these rates vary between the three levels of <code>homeownership</code> (<code>rent</code>, <code>mortgage</code>, <code>own</code>), this provides evidence that the <code>app_type</code> and <code>homeownership</code> variables are associated.</p>
+<figure id="colPropAppTypeHomeownership">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">rent</th>
+<th style="text-align: right;">mortgage</th>
+<th style="text-align: right;">own</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">individual</td>
+<td style="text-align: right;">0.906</td>
+<td style="text-align: right;">0.802</td>
+<td style="text-align: right;">0.865</td>
+<td style="text-align: right;">0.851</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">joint</td>
+<td style="text-align: right;">0.094</td>
+<td style="text-align: right;">0.198</td>
+<td style="text-align: right;">0.135</td>
+<td style="text-align: right;">0.150</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 2.21.</span> A contingency table with column proportions for the <code>app_type</code> and <code>homeownership</code> variables. The total for the last column is off by 0.001 due to a rounding error.</figcaption>
+</figure>
+<p>We could also have checked for an association between <code>app_type</code> and <code>homeownership</code> in Figure <a class="xref" href="#rowPropAppTypeHomeownership">2.20</a> using row proportions. When comparing these row proportions, we would look down columns to see if the fraction of loans where the borrower rents, has a mortgage, or owns varied across the <code>individual</code> to <code>joint</code> application types.</p>
+<div class="box guided-practice" data-number="2.23"><p class="box-title">Guided Practice 2.23</p>
+
+<p>(a) What does 0.451 represent in Figure <a class="xref" href="#rowPropAppTypeHomeownership">2.20</a>?</p>
+<p>(b) What does 0.802 represent in Figure <a class="xref" href="#colPropAppTypeHomeownership">2.21</a>?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) 0.451 represents the proportion of individual applicants who have a mortgage. (b) 0.802 represents the fraction of applicants with mortgages who applied as individuals.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="2.24"><p class="box-title">Guided Practice 2.24</p>
+
+<p>(a) What does 0.122 at the intersection of <code>joint</code> and <code>own</code> represent in Figure <a class="xref" href="#rowPropAppTypeHomeownership">2.20</a>?</p>
+<p>(b) What does 0.135 represent in the Figure <a class="xref" href="#colPropAppTypeHomeownership">2.21</a>?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) 0.122 represents the fraction of joint borrowers who own their home. (b) 0.135 represents the home-owning borrowers who had a joint application for the loan.</p>
+</details>
+</div>
+<div class="box example" data-number="2.25"><p class="box-title">Example 2.25</p><div class="prompt">
+
+<p>Data scientists use statistics to filter spam from incoming email messages. By noting specific characteristics of an email, a data scientist may be able to classify some emails as spam or not spam with high accuracy. One such characteristic is whether the email contains no numbers, small numbers, or big numbers. Another characteristic is the email format, which indicates whether or not an email has any HTML content, such as bolded text. We’ll focus on email format and spam status using the <code>email</code> data set, and these variables are summarized in a contingency table in Figure <a class="xref" href="#emailSpamHTMLTableTotals">2.22</a>. Which would be more helpful to someone hoping to classify email as spam or regular email for this table: row or column proportions?</p>
+</div><div class="solution">
+<p><span class="anchor" id="weighingRowColumnProportions"></span> A data scientist would be interested in how the proportion of spam changes within each email format. This corresponds to column proportions: the proportion of spam in plain text emails and the proportion of spam in HTML emails.</p>
+<p>If we generate the column proportions, we can see that a higher fraction of plain text emails are spam (<span class="math inline">\(209/1195 = 17.5\%\)</span>) than compared to HTML emails (<span class="math inline">\(158/2726 = 5.8\%\)</span>). This information on its own is insufficient to classify an email as spam or not spam, as over 80% of plain text emails are not spam. Yet, when we carefully combine this information with many other characteristics, we stand a reasonable chance of being able to classify some emails as spam or not spam with confidence.</p>
+</div>
+</div>
+<figure id="emailSpamHTMLTableTotals">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">text</th>
+<th style="text-align: center;">HTML</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">spam</td>
+<td style="text-align: center;">209</td>
+<td style="text-align: center;">158</td>
+<td style="text-align: right;">367</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">not spam</td>
+<td style="text-align: center;">986</td>
+<td style="text-align: center;">2568</td>
+<td style="text-align: right;">3554</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">1195</td>
+<td style="text-align: center;">2726</td>
+<td style="text-align: right;">3921</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 2.22.</span> A contingency table for <code>spam</code> and <code>format</code>.</figcaption>
+</figure>
+<p>Example <a class="xref" href="#weighingRowColumnProportions">2.25</a> points out that row and column proportions are not equivalent. Before settling on one form for a table, it is important to consider each to ensure that the most useful table is constructed. However, sometimes it simply isn’t clear which, if either, is more useful.</p>
+<div class="box example" data-number="2.26"><p class="box-title">Example 2.26</p><div class="prompt">
+
+<p>Look back to Tables <a class="xref" href="#rowPropAppTypeHomeownership">2.20</a> and <a class="xref" href="#colPropAppTypeHomeownership">2.21</a>. Are there any obvious scenarios where one might be more useful than the other?</p>
+</div><div class="solution">
+<p>None that we thought were obvious! What is distinct about <code>app_type</code> and <code>homeownership</code> vs the email example is that these two variables don’t have a clear explanatory-response variable relationship that we might hypothesize (see Section <a class="xref" href="../../ch_intro_to_data/HTML/1-2-data-basics.html#explanatoryAndResponse">1.2.4</a> for these terms). Usually it is most useful to “condition” on the explanatory variable. For instance, in the email example, the email format was seen as a possible explanatory variable of whether the message was spam, so we would find it more interesting to compute the relative frequencies (proportions) for each email format.</p>
+</div>
+</div>
+<h2 id="section-2.2.3"><span class="anchor" id="bar_plots_subsection"></span><span class="sec-num">2.2.3</span> Using a bar plot with two variables</h2>
+
+<p>Contingency tables using row or column proportions are especially useful for examining how two categorical variables are related. Stacked bar plots provide a way to visualize the information in these tables.</p>
+<p>A <strong>stacked bar plot</strong></p>
+<p>is a graphical display of contingency table information. For example, a stacked bar plot representing Figure <a class="xref" href="#colPropAppTypeHomeownership">2.21</a> is shown in Figure <a class="xref" href="#loan_app_type_home_seg_bar">2.23(a)</a>, where we have first created a bar plot using the <code>homeownership</code> variable and then divided each group by the levels of <code>app_type</code>.</p>
+<p>One related visualization to the stacked bar plot is the <strong>side-by-side bar plot</strong>, where an example is shown in Figure <a class="xref" href="#loan_app_type_home_sbs_bar">2.23(b)</a>.</p>
+<p>For the last type of bar plot we introduce, the column proportions for the <code>app_type</code> and <code>homeownership</code> contingency table have been translated into a standardized stacked bar plot in Figure <a class="xref" href="#loan_app_type_home_seg_bar_standardized">2.23(c)</a>. This type of visualization is helpful in understanding the fraction of individual or joint loan applications for borrowers in each level of <code>homeownership</code>. Additionally, since the proportions of <code>joint</code> and <code>individual</code> vary across the groups, we can conclude that the two variables are associated.</p>
+<figure id="loan_app_type_home_seg_bar_plot">
+<div class="subfig" style="width:48%">
+<p><img alt='A stacked bar plot with Homeownership on the horizontal axis and Frequency (count) on the Vertical axis, where "app\_type" is used to break each bar into two categories: "joint" application type and "individual" application type. The first bar is for "Rent" and extends up to about 3900 total for the two application types together. This "Rent" bar is also broken into two categories, blue for "individual" and yellow for "joint". The bottom portion of the bar, running up to about 3500, is blue to represent the "joint" applications where the application had a "rent" value for homeownership, and the rest (about vertical height representing about 400) of the bar is yellow to represent the "individual" applications. The second bar is for "Mortgage" at about 4700 total, the bottom 3900 of which are shown as blue for individual applications and the top of which is yellow for "joint" applications and appears to have a height of about 800. The third bar is for "Own" at about 1300, of which about 1100 is for the individual (blue) application type and about 200 of which is joint (yellow) application type. Again, each homeownership bar is broken into a lower (blue) and upper portion (yellow) portion to express the breakdown of a homeownership level into the application types, allowing us to express a breakdown along two categorical variables in a single plot.' class="oi-figure" src="figures/loan_app_type_home_seg_bar.svg" style="width:100%"/> <span class="anchor" id="loan_app_type_home_seg_bar"></span></p>
+<p class="subfig-label">(a)</p>
+</div>
+<div class="subfig" style="width:48%">
+<p><img alt='A side-by-side bar plot is shown. In this side-by-side plot, instead of having the blue and yellow portions of a single bar for a homeownership level, such as rent, the bar has been slimmed down and the blue and yellow portions are now side-by-side, each resting on the horizontal axis. Reading across, we see a blue and yellow bar side-by-side and touching. These are shown over a homeownership category of "rent". The first of these two bars is blue for "individual" application type (having a height of about 3500) and the second is yellow for the "joint" application type (having a height of about 400). After this first group of two bars, there is a small horizontal gap before the next pair of bars that represent the mortgage homeownership category. Here again, there is first a blue bar for individual application type, where this blue bar stretches up to a value of about 3900, and next to it is a yellow bar for the joint application type, which stretches up to about 800. After this second pair of bars, there is a little more space as we move right along the plot before we reach the "own" homeownership category, which shows another pair of bars: blue (with a bar reaching a frequency or count of about 1100) and yellow (with a bar reaching a value of about 200).' class="oi-figure" src="figures/loan_app_type_home_sbs_bar.svg" style="width:100%"/> <span class="anchor" id="loan_app_type_home_sbs_bar"></span></p>
+<p class="subfig-label">(b)</p>
+</div>
+<div class="subfig" style="width:48%">
+<p><img alt="The last plot is a standardized version of the stacked bar plot, where each bar has been standardized to add up to 1. This bar plot shows the homeownership variable and its three levels -- from left to right: rent, mortgage, and own -- as their own bars, where each bar runs from the horizontal axis at 0 up to a value of 1. This standardization where all total bars span the same vertical distance allows for an easier comparison of the proportional breakdown of the coloring in each stacked bar. The coloring breakdown of each bar represents the application type: individual (blue) and joint (yellow). For the first bar, rent, the blue runs up to about 0.9 on the vertical, and the yellow portion of the bar runs from 0.9 to 1.0. In the second bar, mortgage, the blue runs from horizontal axis up to about 0.8, and the yellow portion of the bar runs from 0.8 to 1.0. The third bar, own, has its blue portion run from the horizontal axis up to about 0.87, and the yellow portion runs from 0.87 to 1.0." class="oi-figure" src="figures/loan_app_type_home_seg_bar_standardized.svg" style="width:100%"/> <span class="anchor" id="loan_app_type_home_seg_bar_standardized"></span></p>
+<p class="subfig-label">(c)</p>
+</div>
+
+<figcaption><span class="fig-num">Figure 2.23.</span> <a class="xref" href="#loan_app_type_home_seg_bar">(a)</a> Stacked bar plot for <code>homeownership</code>, where the counts have been further broken down by <code>app_type</code>. <a class="xref" href="#loan_app_type_home_sbs_bar">(b)</a> Side-by-side bar plot for <code>homeownership</code> and <code>app_type</code>. <a class="xref" href="#loan_app_type_home_seg_bar_standardized">(c)</a> Standardized version of the stacked bar plot.</figcaption>
+</figure>
+<div class="box example" data-number="2.27"><p class="box-title">Example 2.27</p><div class="prompt">
+
+<p>Examine the three bar plots in Figure <a class="xref" href="#loan_app_type_home_seg_bar_plot">2.23</a>. When is the stacked, side-by-side, or standardized stacked bar plot the most useful?</p>
+</div><div class="solution">
+<p>The stacked bar plot is most useful when it’s reasonable to assign one variable as the explanatory variable and the other variable as the response, since we are effectively grouping by one variable first and then breaking it down by the others.</p>
+<p>Side-by-side bar plots are more agnostic in their display about which variable, if any, represents the explanatory and which the response variable. It is also easy to discern the number of cases in the six different group combinations. However, one downside is that it tends to require more horizontal space; the narrowness of Figure <a class="xref" href="#loan_app_type_home_sbs_bar">2.23(b)</a> makes the plot feel a bit cramped. Additionally, when two groups are of very different sizes, as we see in the <code>own</code> group relative to either of the other two groups, it is difficult to discern if there is an association between the variables.</p>
+<p>The standardized stacked bar plot is helpful if the primary variable in the stacked bar plot is relatively imbalanced, e.g. the <code>own</code> category has only a third of the observations in the <code>mortgage</code> category, making the simple stacked bar plot less useful for checking for an association. The major downside of the standardized version is that we lose all sense of how many cases each of the bars represents.</p>
+</div>
+</div>
+<h2 id="section-2.2.4"><span class="anchor" id="mosaic_plots_subsection"></span><span class="sec-num">2.2.4</span> Mosaic plots</h2>
+
+<p>A <strong>mosaic plot</strong> is a visualization technique suitable for contingency tables that resembles a standardized stacked bar plot with the benefit that we still see the relative group sizes of the primary variable as well.</p>
+<p>To get started in creating our first mosaic plot, we’ll break a square into columns for each category of the <code>homeownership</code> variable, with the result shown in Figure <a class="xref" href="#loan_home_mosaic">2.24(a)</a>. Each column represents a level of <code>homeownership</code>, and the column widths correspond to the proportion of loans in each of those categories. For instance, there are fewer loans where the borrower is an owner than where the borrower has a mortgage. In general, mosaic plots use box <em>areas</em> to represent the number of cases in each category.</p>
+<figure id="loan_app_type_home_mosaic_plot">
+<div class="subfig" style="width:36%">
+<p><img alt='A one-variable mosaic plot is shown for the homeownership variable, which has levels rent, mortgage, and own. A one-variable mosaic plot can first be pictured as a square that has partitions running vertically, breaking that square up into three pieces, one piece per level. The portion of the square assigned to each piece is proportional to the number of cases for each level. In this particular mosaic plot, we see a "rent" piece on the left portion of the square that has been colored green -- this tall rectangle represents about 40% of the square. Now considering the middle tall rectangle, which is blue and has been labeled as "mortgage", its width is close to half of the total width of the square. The rightmost tall rectangle is red and is labeled "own", and it appears to represent a little more than 10% of the total width of the rectangle.' class="oi-figure" src="figures/loan_home_mosaic.svg" style="width:100%"/> <span class="anchor" id="loan_home_mosaic"></span></p>
+<p class="subfig-label">(a)</p>
+</div>
+<div class="subfig" style="width:44%">
+<p><img alt="A two-variable mosaic plot is shown, partitioned with vertical slices first for the homeownership variable in the same way as a one-variable mosaic plot, and then each of the tall rectangle from that one-variable mosaic plot has been sliced horizontally to represent the application types individual (shown as the upper portion of each tall rectangle) and joint (shown as the lower portion of each tall rectangle). Taking the first tall rectangle on the left of the mosaic plot, which is green and labeled as &quot;rent&quot;, it is divided into a small &quot;joint&quot; rectangle at the bottom of the &quot;rent&quot; rectangle and a much larger upper portion that represents the &quot;individual&quot; application types of the rent homeownership cases. This same partitioning is repeated for the tall middle rectangle representing the blue mortgage homeownership cases, where a small portion of those applications are broken off into a smaller rectangle on the bottom for &quot;joint&quot; and a larger rectangle for the cases that are &quot;individual&quot;. Similarly, the rightmost tall rectangle that is red and represents &quot;own&quot; has been divided into a lower rectangle for &quot;joint&quot; and an upper portion for &quot;individual&quot; application types. The benefit of this plot is that we can now get a sense of the proportional makeup of each homeownership category by looking at the relative widths of the three different colored tall rectangles, and we can also look at where each of these tall rectangles is broken into joint and individual applications. In this case, the tall rectangle for rent is broken lower than the mortgage and own levels, indicating it has fewer of the &quot;joint&quot; application types (which if you recall, was the lower sub-divided rectangles). The &quot;own&quot; category also has its horizontal break a bit lower than the &quot;mortgage&quot; rectangle's break, implying the mortgage category has the highest proportion of joint applications of the rent, mortgage, and own homeownership categories." class="oi-figure" src="figures/loan_app_type_home_mosaic.svg" style="width:100%"/> <span class="anchor" id="loan_app_type_home_mosaic"></span></p>
+<p class="subfig-label">(b)</p>
+</div>
+
+<figcaption><span class="fig-num">Figure 2.24.</span> <a class="xref" href="#loan_home_mosaic">(a)</a> The one-variable mosaic plot for <code>homeownership</code>. <a class="xref" href="#loan_app_type_home_mosaic">(b)</a> Two-variable mosaic plot for both <code>homeownership</code> and <code>app_type</code>.</figcaption>
+</figure>
+<p>To create a completed mosaic plot, the single-variable mosaic plot is further divided into pieces in Figure <a class="xref" href="#loan_app_type_home_mosaic">2.24(b)</a> using the <code>app_type</code> variable. Each column is split proportional to the number of loans from individual and joint borrowers. For example, the second column represents loans where the borrower has a mortgage, and it was divided into individual loans (upper) and joint loans (lower). As another example, the bottom segment of the third column represents loans where the borrower owns their home and applied jointly, while the upper segment of this column represents borrowers who are homeowners and filed individually. We can again use this plot to see that the <code>homeownership</code> and <code>app_type</code> variables are associated, since some columns are divided in different vertical locations than others, which was the same technique used for checking an association in the standardized stacked bar plot.</p>
+<p>In Figure <a class="xref" href="#loan_app_type_home_mosaic_plot">2.24</a>, we chose to first split by the homeowner status of the borrower. However, we could have instead first split by the application type, as in Figure <a class="xref" href="#loan_app_type_home_mosaic_rev">2.25</a>. Like with the bar plots, it’s common to use the explanatory variable to represent the first split in a mosaic plot, and then for the response to break up each level of the explanatory variable, if these labels are reasonable to attach to the variables under consideration.</p>
+<figure id="loan_app_type_home_mosaic_rev">
+<p><img alt='A two-variable mosaic plot that has been first divided vertically using the mortgage application type (individual on the left and joint on the right), and then each of those rectangles subdivided horizontally ("own" in red on the bottom, "mortgage" in blue in the middle, and "rent" in green on the top). The "individual" category as the left main rectangle spans about 85% of the square, while the right main rectangle for "joint" spans about 15% of the square. The homeownership breakdown within each of the main rectangles shows "own" represents roughly the same proportion in each, running up about 10% of the way up from the bottom. The next subdivided portion of each rectangle is "mortgage", and here we see that the left "individual" rectangle has only about 45% of its rectangle as "mortgage" while it represents about 60% in the right "joint" rectangle. The "rent" subdivided portions at the top of each rectangle represents about 40% of the left "individual" rectangle and about 25% of the "joint" rectangle.' class="oi-figure" src="figures/loan_app_type_home_mosaic_rev.svg" style="width:37%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.25.</span> Mosaic plot where loans are grouped by the <code>homeownership</code> variable after they’ve been divided into the <code>individual</code> and <code>joint</code> application types.</figcaption>
+</figure>
+<h2 id="section-2.2.5"><span class="sec-num">2.2.5</span> The only pie chart you will see in this book</h2>
+<p>A <strong>pie chart</strong> is shown in Figure <a class="xref" href="#loan_homeownership_pie_chart">2.26</a> alongside a bar plot representing the same information. Pie charts can be useful for giving a high-level overview to show how a set of cases break down. However, it is also difficult to decipher details in a pie chart. For example, it takes a couple seconds longer to recognize that there are more loans where the borrower has a mortgage than rent when looking at the pie chart, while this detail is very obvious in the bar plot. While pie charts can be useful, we prefer bar plots for their ease in comparing groups.</p>
+<figure id="loan_homeownership_pie_chart">
+<p><img alt='There are two plots, each providing a visualization of the homeownership variable. The left plot is a pie chart, which is a circle that has three lines drawn from the center of the circle to its edge, dividing the circle into "slices". The lower left slice is large, representing close to 50% of the total circle, it is colored blue, and it is labeled "mortgage". The upper slice is also quite large, representing almost 40% of the circle, is colored green, and it is labeled "rent". The lower right slice is much smaller, representing about 15% of the circle, it is colored red, and it is labeled "own". Next, moving to the right plot, is shown a bar plot. This bar plot has homeownership categories along the horizontal axis and frequency along the vertical axis. The leftmost bar is green, is labeled "rent", and has a frequency of about 3900. The middle bar is blue, is labeled "mortgage", and has a frequency of about 4700. The rightmost bar is red, is labeled "own", and has a frequency of about 1300.' class="oi-figure" src="figures/loan_homeownership_pie_chart.svg" style="max-width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.26.</span> A pie chart and bar plot of <code>homeownership</code>.</figcaption>
+</figure>
+<h2 id="section-2.2.6"><span class="anchor" id="comparingAcrossGroups"></span><span class="sec-num">2.2.6</span> Comparing numerical data across groups</h2>
+
+<p>Some of the more interesting investigations can be considered by examining numerical data across groups. The methods required here aren’t really new: all that’s required is to make a numerical plot for each group in the same graph. Here two convenient methods are introduced: side-by-side box plots and hollow histograms.</p>
+<p>We will take a look again at the <code>county</code> data set and compare the median household income for counties that gained population from 2010 to 2017 versus counties that had no gain. While we might like to make a causal connection here, remember that these are observational data and so such an interpretation would be, at best, half-baked.</p>
+<p>There were 1,454 counties where the population increased from 2010 to 2017, and there were 1,672 counties with no gain (all but one were a loss). A random sample of 100 counties from the first group and 50 from the second group are shown in Figure <a class="xref" href="#countyIncomeSplitByPopGainTable">2.27</a> to give a better sense of some of the raw median income data.</p>
+<figure id="countyIncomeSplitByPopGainTable">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th colspan="10" style="text-align: center;"><strong>Median Income for 150 Counties, in $1000s</strong></th>
+</tr>
+</thead>
+<tbody>
+
+<tr class="even">
+<td colspan="6" style="text-align: center;"><strong>Population Gain</strong></td>
+<td style="text-align: center;"> </td>
+<td colspan="3" style="text-align: center;"><strong>No Population Gain</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">38.2</td>
+<td style="text-align: center;">43.6</td>
+<td style="text-align: center;">42.2</td>
+<td style="text-align: center;">61.5</td>
+<td style="text-align: center;">51.1</td>
+<td style="text-align: center;">45.7</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">48.3 </td>
+<td style="text-align: center;">60.3 </td>
+<td style="text-align: center;">50.7 </td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">44.6</td>
+<td style="text-align: center;">51.8</td>
+<td style="text-align: center;">40.7</td>
+<td style="text-align: center;">48.1</td>
+<td style="text-align: center;">56.4</td>
+<td style="text-align: center;">41.9</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">39.3</td>
+<td style="text-align: center;">40.4</td>
+<td style="text-align: center;">40.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">40.6</td>
+<td style="text-align: center;">63.3</td>
+<td style="text-align: center;">52.1</td>
+<td style="text-align: center;">60.3</td>
+<td style="text-align: center;">49.8</td>
+<td style="text-align: center;">51.7</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">57</td>
+<td style="text-align: center;">47.2</td>
+<td style="text-align: center;">45.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">51.1</td>
+<td style="text-align: center;">34.1</td>
+<td style="text-align: center;">45.5</td>
+<td style="text-align: center;">52.8</td>
+<td style="text-align: center;">49.1</td>
+<td style="text-align: center;">51</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">42.3</td>
+<td style="text-align: center;">41.5</td>
+<td style="text-align: center;">46.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">80.8</td>
+<td style="text-align: center;">46.3</td>
+<td style="text-align: center;">82.2</td>
+<td style="text-align: center;">43.6</td>
+<td style="text-align: center;">39.7</td>
+<td style="text-align: center;">49.4</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">44.9</td>
+<td style="text-align: center;">51.7</td>
+<td style="text-align: center;">46.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">75.2</td>
+<td style="text-align: center;">40.6</td>
+<td style="text-align: center;">46.3</td>
+<td style="text-align: center;">62.4</td>
+<td style="text-align: center;">44.1</td>
+<td style="text-align: center;">51.3</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">29.1</td>
+<td style="text-align: center;">51.8</td>
+<td style="text-align: center;">50.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">51.9</td>
+<td style="text-align: center;">34.7</td>
+<td style="text-align: center;">54</td>
+<td style="text-align: center;">42.9</td>
+<td style="text-align: center;">52.2</td>
+<td style="text-align: center;">45.1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">30.9</td>
+<td style="text-align: center;">34.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">51.4</td>
+<td style="text-align: center;">56.5</td>
+<td style="text-align: center;">62</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: center;">46.4</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">40.7</td>
+<td style="text-align: center;">51.8</td>
+<td style="text-align: center;">61.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">53.8</td>
+<td style="text-align: center;">57.6</td>
+<td style="text-align: center;">69.2</td>
+<td style="text-align: center;">48.4</td>
+<td style="text-align: center;">40.5</td>
+<td style="text-align: center;">48.6</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">43.4</td>
+<td style="text-align: center;">34.7</td>
+<td style="text-align: center;">45.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">53.1</td>
+<td style="text-align: center;">54.6</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">46.4</td>
+<td style="text-align: center;">39.9</td>
+<td style="text-align: center;">56.7</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">33.1</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">37</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">63</td>
+<td style="text-align: center;">49.1</td>
+<td style="text-align: center;">57.2</td>
+<td style="text-align: center;">44.1</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">38.9</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">31.9</td>
+<td style="text-align: center;">45.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">46.6</td>
+<td style="text-align: center;">46.5</td>
+<td style="text-align: center;">38.9</td>
+<td style="text-align: center;">50.9</td>
+<td style="text-align: center;">56</td>
+<td style="text-align: center;">34.6</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">56.3</td>
+<td style="text-align: center;">38.7</td>
+<td style="text-align: center;">45.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">74.2</td>
+<td style="text-align: center;">63</td>
+<td style="text-align: center;">49.6</td>
+<td style="text-align: center;">53.7</td>
+<td style="text-align: center;">77.5</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">56.2</td>
+<td style="text-align: center;">43</td>
+<td style="text-align: center;">21.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">63.2</td>
+<td style="text-align: center;">47.6</td>
+<td style="text-align: center;">55.9</td>
+<td style="text-align: center;">39.1</td>
+<td style="text-align: center;">57.8</td>
+<td style="text-align: center;">42.6</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">44.5</td>
+<td style="text-align: center;">34.5</td>
+<td style="text-align: center;">48.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">50.4</td>
+<td style="text-align: center;">49</td>
+<td style="text-align: center;">45.6</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;">38.8</td>
+<td style="text-align: center;">37.1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">50.9</td>
+<td style="text-align: center;">42.1</td>
+<td style="text-align: center;">43.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">57.2</td>
+<td style="text-align: center;">44.7</td>
+<td style="text-align: center;">71.7</td>
+<td style="text-align: center;">35.3</td>
+<td style="text-align: center;">100.2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">35.4</td>
+<td style="text-align: center;">41.3</td>
+<td style="text-align: center;">33.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">42.6</td>
+<td style="text-align: center;">55.5</td>
+<td style="text-align: center;">38.6</td>
+<td style="text-align: center;">52.7</td>
+<td style="text-align: center;">63</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">43.4</td>
+<td style="text-align: center;">56.5</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 2.27.</span> In this table, median household income (in $1000s) from a random sample of 100 counties that had population gains are shown on the left. Median incomes from a random sample of 50 counties that had no population gain are shown on the right.</figcaption>
+</figure>
+<p>The <strong>side-by-side box plot</strong></p>
+<p>is a traditional tool for comparing across groups. An example is shown in the left panel of Figure <a class="xref" href="#countyIncomeSplitByPopGain">2.28</a>, where there are two box plots, one for each group, placed into one plotting window and drawn on the same scale.</p>
+<figure id="countyIncomeSplitByPopGain">
+<p><img alt="There are two figures shown: a side-by-side box plot on the left, and a two overlaid hollow histograms on the right. These two plots describe the same data for the &quot;county&quot; data set: a numerical variable for median household income and a categorical variable with levels of &quot;gain&quot; and &quot;no gain&quot; for the population change in the county. First, the side-by-side box plots shown as the left plot are described. This plot shows two box plots side-by-side, enclosed in the same general plot so they are close and so easier to compare. The left box plot represents &quot;gain&quot;, and the right plot represents &quot;no gain&quot;. The vertical axis runs from about $20,000 to about $130,000. Starting at the lower levels, the &quot;no gain&quot; lower whisker is at about $20,000, while the &quot;gain&quot; lower whisker starts at about $25,000. Each whisker runs upwards to the box, where the &quot;no gain&quot; box is reached first at about $40,000 and the &quot;gain&quot; box at about $47,000. The median line in each box is shown, where the &quot;no gain&quot; median is shown to at about $45,000, even lower than the start of the &quot;gain&quot; box&quot;. The &quot;gain&quot; box's median is at about $53,000 and is above the top of the &quot;no gain box&quot; at about $52,000. The left &quot;gain&quot; box finally ends at about $62,000. Above each box is the upper whisker. The upper whisker in the &quot;gain&quot; box plot extends far above that of the &quot;no gain&quot; box, reaching about $87,000 vs $70,000. Each box plot has many individual observations shown above the upper whisker. The largest outlier for &quot;gain&quot; is about $130,000, and the largest outlier for &quot;no gain&quot; is about $112,000. Next, moving onto the right plot of the two hollow histograms for the &quot;gain&quot; (in blue) and &quot;no gain&quot; (in red) categories. The hollow histograms are overlaid, making it easier to compare their shapes more directly. The histograms share a horizontal axis that runs from about $20,000 up to about $130,000. In each case, the histograms do not show the bins explicitly and instead only show the top portion of each histogram (hence the term &quot;hollow histogram&quot;), meaning each hollow histogram is described by a line outlining the top of each bin in each histogram. It is these lines that will be described. Starting at the left of the histograms, the &quot;no gain&quot; histogram line rises up slightly at $20,000 before the &quot;gain&quot; histogram line starts rising starting at about $25,000. The &quot;no gain&quot; line then ascends rapidly starting at about $30,000, followed by the &quot;gain&quot; line ascending rapidly at about $40,000, which is also about where the &quot;no gain&quot; category reaches a peak and holds steady until about $50,000, which is also where the &quot;gain&quot; line has now peaked. It is at this $50,000 point that the &quot;no gain&quot; line falls rapidly from what had been a relatively steady peak between about $35,000 to $50,000, with the &quot;gain&quot; group also much more slowly starting to descend at about $50,000. At close to $70,000, the &quot;no gain&quot; group is nearly touching the horizontal axis, while the &quot;gain&quot; group has only descended about 70% of the way. The &quot;no gain&quot; group hovers close to horizontal axis until appearing indistinguishable from the horizontal axis a bit above $90,000. On the other hand, the &quot;gain&quot; group shows a slow but steady decline from about 30% of its peak at $70,000 down to close to the horizontal axis at $100,000. The &quot;gain&quot; category bumps up just a tiny amount between $100,000 and $130,000 before becoming indistinguishable from the horizontal axis." class="oi-figure" src="figures/countyIncomeSplitByPopGain.svg" style="width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.28.</span> Side-by-side box plot (left panel) and hollow histograms (right panel) for <code>med_hh_income</code>, where the counties are split by whether there was a population gain or there was no gain.</figcaption>
+</figure>
+<p>Another useful plotting method uses <strong>hollow histograms</strong> to compare numerical data across groups. These are just the outlines of histograms of each group put on the same plot, as shown in the right panel of Figure <a class="xref" href="#countyIncomeSplitByPopGain">2.28</a>.</p>
+<div class="box guided-practice" data-number="2.28" id="comparingPriceByTypeExercise"><p class="box-title">Guided Practice 2.28</p>
+
+<p> Use the plots in Figure <a class="xref" href="#countyIncomeSplitByPopGain">2.28</a> to compare the incomes for counties across the two groups. What do you notice about the approximate center of each group? What do you notice about the variability between groups? Is the shape relatively consistent between groups? How many <em>prominent</em> modes are there for each group?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Answers may vary a little. The counties with population gains tend to have higher income (median of about $45,000) versus counties without a gain (median of about $40,000). The variability is also slightly larger for the population gain group. This is evident in the IQR, which is about 50% bigger in the <em>gain</em> group. Both distributions show slight to moderate right skew and are unimodal. The box plots indicate there are many observations far above the median in each group, though we should anticipate that many observations will fall beyond the whiskers when examining any data set that contain more than a couple hundred data points.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="2.29"><p class="box-title">Guided Practice 2.29</p>
+
+<p>What components of each plot in Figure <a class="xref" href="#countyIncomeSplitByPopGain">2.28</a> do you find most useful?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Answers will vary. The side-by-side box plots are especially useful for comparing centers and spreads, while the hollow histograms are more useful for seeing distribution shape, skew, and potential anomalies.</p>
+</details>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="antibiotic_use_children" data-number="2.21" id="antibiotic_use_children">
+
+<p><span class="eoce-num">2.21</span> <strong class="eoce-title">Antibiotic use in children.</strong> The bar plot and the pie chart below show the distribution of pre-existing medical conditions of children involved in a study on the optimal duration of antibiotic use in treatment of tracheitis, which is an upper respiratory infection.</p>
+<div class="center">
+<p><img alt="A bar plot is shown, where values on the axis range of relative frequency from 0 to just over 0.35. The values, in decreasing order and their approximate values, are Prematurity at 0.36, Cardiovascular at 0.17, Respiratory at 0.14, Trauma at 0.11, and Neuromuscular at 0.11, Genetic/metabolic at 0.07, Immunocompromised at 0.02, and Gastrointestinal at 0.02." class="oi-figure" src="figures/antibiotic_use_children_bar.svg" style="width:45%"/> <img alt="A pie chart is shown of the same data from a previous chart, which was a bar chart. The Prematurity category appears to represent about a third of the pie chart (though this and other proportions are difficult to estimate accurately). The Cardiovascular group is roughly one-sixth of the total pie. About a quarter of the pie consists of an even split between Respiratory and Trauma. The remaining categories represent just under a quarter of the pie: Neuromascular (about an eighth of the pie), Genetic/metabolic (about one-fifteenth of the pie), and the remainder evenly distributed between Immunocompromised and Gastrointestinal." class="oi-figure" src="figures/antibiotic_use_children_pie.svg" style="width:45%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>What features are apparent in the bar plot but not in the pie chart?</p></li>
+<li><p>What features are apparent in the pie chart but not in the bar plot?</p></li>
+<li><p>Which graph would you prefer to use for displaying these categorical data?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) We see the order of the categories and the relative frequencies in the bar plot. (b) There are no features that are apparent in the pie chart but not in the bar plot. (c) We usually prefer to use a bar plot as we can also see the relative frequencies of the categories in this graph.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="immigration" data-number="2.22" id="immigration">
+
+<p><span class="eoce-num">2.22</span> <strong class="eoce-title">Views on immigration.</strong> 910 randomly sampled registered voters from Tampa, FL were asked if they thought workers who have illegally entered the US should be (i) allowed to keep their jobs and apply for US citizenship, (ii) allowed to keep their jobs as temporary guest workers but not allowed to apply for US citizenship, or (iii) lose their jobs and have to leave the country. The results of the survey by political ideology are shown below.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="3" style="text-align: center;"><em>Political ideology</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Conservative</td>
+<td style="text-align: center;">Moderate</td>
+<td style="text-align: center;">Liberal</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">(i) Apply for citizenship</td>
+<td style="text-align: center;">57</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">101</td>
+<td style="text-align: center;">278</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">(ii) Guest worker</td>
+<td style="text-align: center;">121</td>
+<td style="text-align: center;">113</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">262</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span><em>Response</em></span></td>
+<td style="text-align: left;">(iii) Leave the country</td>
+<td style="text-align: center;">179</td>
+<td style="text-align: center;">126</td>
+<td style="text-align: center;">45</td>
+<td style="text-align: center;">350</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">(iv) Not sure</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">372</td>
+<td style="text-align: center;">363</td>
+<td style="text-align: center;">175</td>
+<td style="text-align: center;">910</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What percent of these Tampa, FL voters identify themselves as conservatives?</p></li>
+<li><p>What percent of these Tampa, FL voters are in favor of the citizenship option?</p></li>
+<li><p>What percent of these Tampa, FL voters identify themselves as conservatives and are in favor of the citizenship option?</p></li>
+<li><p>What percent of these Tampa, FL voters who identify themselves as conservatives are also in favor of the citizenship option? What percent of moderates share this view? What percent of liberals share this view?</p></li>
+<li><p>Do political ideology and views on immigration appear to be independent? Explain your reasoning.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> SurveyUSA, <a href="https://www.openintro.org/redirect.php?go=textbook-SurveyUSA_18927">News Poll #18927</a>, data collected Jan 27-29, 2012</p></div>
+<div class="eoce" data-has-solution="true" data-label="dream_act_mosaic" data-number="2.23" id="dream_act_mosaic">
+
+<p><span class="eoce-num">2.23</span> <strong class="eoce-title">Views on the DREAM Act.</strong> A random sample of registered voters from Tampa, FL were asked if they support the DREAM Act, a proposed law which would provide a path to citizenship for people brought illegally to the US as children. The survey also collected information on the political ideology of the respondents. Based on the mosaic plot shown below, do views on the DREAM Act and political ideology appear to be independent? Explain your reasoning.</p>
+<div class="center">
+<p><img alt='A mosaic plot is shown. The square (or, more accurately, a rectangle in this case), is divided into three main categories as tall rectangles: Conservative (about 40% of the data), Moderate (about 40% of the data), and Liberal (about 20%). The tall rectangles are each divided into "Support", "Not Support", and "Not Sure". The "Support" category is about 45-50% for the Conservative and Moderate political groups and about 60-65% for Liberal. The "Not Support" category is about 40-45% for the Conservative and Moderate groups, while it is about 30% for the Liberal group. In all three of the main groupings, "Not sure" is about the same, representing about 5-10% of each political categories.' class="oi-figure" src="figures/dream_act_mosaic.svg" style="width:80%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> SurveyUSA, <a href="https://www.openintro.org/redirect.php?go=textbook-SurveyUSA_18927">News Poll #18927</a>, data collected Jan 27-29, 2012</p><details class="solution"><summary>Show solution</summary>
+<p>The vertical locations at which the ideological groups break into the Yes, No, and Not Sure categories differ, which indicates that likelihood of supporting the DREAM act varies by political ideology. This suggests that the two variables may be dependent.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="raise_taxes_mosaic" data-number="2.24" id="raise_taxes_mosaic">
+
+<p><span class="eoce-num">2.24</span> <strong class="eoce-title">Raise taxes.</strong> A random sample of registered voters nationally were asked whether they think it’s better to raise taxes on the rich or raise taxes on the poor. The survey also collected information on the political party affiliation of the respondents. Based on the mosaic plot shown below, do views on raising taxes and political affiliation appear to be independent? Explain your reasoning.</p>
+<div class="center">
+<p><img alt="A mosaic plot is shown for variables of political affiliation (main variable split) and opinion on whether to raise taxes on the rich, poor, or not sure. The political split, representing the main vertical splits in the mosaic plot, is roughly evenly split between Democrat, Republican, and Independent/Other, with perhaps a little more respondents in the Democrat group. The very large portion of the Democrat group -- about 85% -- overwhelmingly supports raising taxes on the rich, with only about 5% of this group supports raising taxes on the poor, and 5% are unsure. About 45-50% of the Republican and Independent/Other groups each support raising taxes on the rich, about 10% of these groups support raising taxes on the poor, and about 40-45% of each of these groups are not sure." class="oi-figure" src="figures/raise_taxes_mosaic.svg" style="width:75%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> Public Policy Polling, <a href="https://www.openintro.org/redirect.php?go=textbook-PPP_30215">Americans on College Degrees, Classic Literature, the Seasons, and More</a>, data collected Feb 20-22, 2015</p></div>
+
+</main>
+<nav class="pager"><a href="2-1-examining-numerical-data.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 2 contents</a><a href="../../index.html">Book contents</a></span><a href="2-3-case-study-malaria-vaccine.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

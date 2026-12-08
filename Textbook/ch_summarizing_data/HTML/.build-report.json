@@ -1,0 +1,18 @@
+{
+ "pages": [
+  "index.html",
+  "2-1-examining-numerical-data.html",
+  "2-2-considering-categorical-data.html",
+  "2-3-case-study-malaria-vaccine.html",
+  "2-4-chapter-exercises.html"
+ ],
+ "counts": {
+  "sections": 3,
+  "figures": 31,
+  "gp_examples": 35,
+  "eoce": 34
+ },
+ "solutions": 17,
+ "figures": 55,
+ "warnings": []
+}

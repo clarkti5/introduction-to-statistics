@@ -1,0 +1,734 @@
+{
+"basicsOfProbability": {
+"num": "3.1",
+"kind": "Section",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"probOf1": {
+"num": "3.1",
+"kind": "Example",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"probOf1Or2": {
+"num": "3.2",
+"kind": "Example",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"probOf123456": {
+"num": "3.3",
+"kind": "Example",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"probNot2": {
+"num": "3.4",
+"kind": "Example",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"probOf2Ones": {
+"num": "3.5",
+"kind": "Example",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"dieProp": {
+"num": "3.1",
+"kind": "Figure",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"randomProcessExercise": {
+"num": "3.6",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"disjointSets": {
+"num": "3.2",
+"kind": "Figure",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"exerExaminingDisjointSetsABD": {
+"num": "3.10",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"deckOfCards": {
+"num": "3.3",
+"kind": "Figure",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"cardsDiamondFaceVenn": {
+"num": "3.4",
+"kind": "Figure",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"emailSpamNumberVennExer": {
+"num": "3.14",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"diceProb": {
+"num": "3.5",
+"kind": "Figure",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"usHouseholdIncomeDistsExercise": {
+"num": "3.16",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"usHouseholdIncomeDists": {
+"num": "3.6",
+"kind": "Figure",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"usHouseholdIncomeDistBar": {
+"num": "3.7",
+"kind": "Figure",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"diceSumDist": {
+"num": "3.8",
+"kind": "Figure",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"complementOfD": {
+"num": "3.9",
+"kind": "Figure",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"probabilityIndependence": {
+"num": "3.1.7",
+"kind": "Section",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"indepForRollingTwo1s": {
+"num": "3.10",
+"kind": "Figure",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"threeDice": {
+"num": "3.21",
+"kind": "Example",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"ex2Handedness": {
+"num": "3.22",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"ex5Handedness": {
+"num": "3.23",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"tf_prob_definitions": {
+"num": "3.1",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"roulette_wheel": {
+"num": "3.2",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"four_games_one_winner": {
+"num": "3.3",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"backgammon": {
+"num": "3.4",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"coin_flips": {
+"num": "3.5",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"dice_rolls": {
+"num": "3.6",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"swing_voters": {
+"num": "3.7",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"poverty_language": {
+"num": "3.8",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"disjoint_indep": {
+"num": "3.9",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"guessing_on_exam": {
+"num": "3.10",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"edu_attain_couples": {
+"num": "3.11",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"school_absences": {
+"num": "3.12",
+"kind": "Exercise",
+"sub": null,
+"file": "3-1-defining-probability.html"
+},
+"conditionalProbabilitySection": {
+"num": "3.2",
+"kind": "Section",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"contTableOfFashionPhotos": {
+"num": "3.11",
+"kind": "Figure",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"photoClassifyVenn": {
+"num": "3.12",
+"kind": "Figure",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"marginalAndJointProbabilities": {
+"num": "3.2.2",
+"kind": "Section",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"photoClassifyProbTable": {
+"num": "3.13",
+"kind": "Figure",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"photoClassifyDistribution": {
+"num": "3.14",
+"kind": "Figure",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"fashionProbOfMLNotGivenTruthNot": {
+"num": "3.29",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"whyCondProbSumTo1": {
+"num": "3.30",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"smallpoxContingencyTable": {
+"num": "3.15",
+"kind": "Figure",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"smallpoxProbabilityTable": {
+"num": "3.16",
+"kind": "Figure",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"probDiedIfNotInoculated": {
+"num": "3.31",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"SmallpoxInoculationObsExpExercise": {
+"num": "3.33",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"condProbOfRollingA1AfterOne1": {
+"num": "3.38",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"smallpoxTreeDiagram": {
+"num": "3.17",
+"kind": "Figure",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"exerciseForTreeDiagramOfStudentGettingAOnMidtermGivenThatSheGotAOnFinal": {
+"num": "3.40",
+"kind": "Example",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"bayesTheoremSubsection": {
+"num": "3.2.8",
+"kind": "Section",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"probBreastCancerGivenPositiveTestExample": {
+"num": "3.42",
+"kind": "Example",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsASportingEvent": {
+"num": "3.43",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsAnAcademicEvent": {
+"num": "3.45",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsNoEvent": {
+"num": "3.46",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"joint_cond": {
+"num": "3.13",
+"kind": "Exercise",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"pbj": {
+"num": "3.14",
+"kind": "Exercise",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"global_warming": {
+"num": "3.15",
+"kind": "Exercise",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"health_coverage_rel_freqs": {
+"num": "3.16",
+"kind": "Exercise",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"burger_preferences": {
+"num": "3.17",
+"kind": "Exercise",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"assortative_mating": {
+"num": "3.18",
+"kind": "Exercise",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"tree_drawing_box_plots": {
+"num": "3.19",
+"kind": "Exercise",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"tree_thrombosis": {
+"num": "3.20",
+"kind": "Exercise",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"tree_lupus": {
+"num": "3.21",
+"kind": "Exercise",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"tree_exit_poll": {
+"num": "3.22",
+"kind": "Exercise",
+"sub": null,
+"file": "3-2-conditional-probability.html"
+},
+"smallPop": {
+"num": "3.3",
+"kind": "Section",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"3woRep": {
+"num": "3.48",
+"kind": "Example",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"3wRep": {
+"num": "3.50",
+"kind": "Example",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"raffleOf30TicketsWWOReplacement": {
+"num": "3.52",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"followUpToRaffleOf30TicketsWWOReplacement": {
+"num": "3.53",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"marbles_in_urn": {
+"num": "3.23",
+"kind": "Exercise",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"socks_in_drawer": {
+"num": "3.24",
+"kind": "Exercise",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"chips_in_bag": {
+"num": "3.25",
+"kind": "Exercise",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"books_on_shelf": {
+"num": "3.26",
+"kind": "Exercise",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"student_outfits": {
+"num": "3.27",
+"kind": "Exercise",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"birthday_problem": {
+"num": "3.28",
+"kind": "Exercise",
+"sub": null,
+"file": "3-3-sampling-from-a-small-population.html"
+},
+"randomVariablesSection": {
+"num": "3.4",
+"kind": "Section",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"bookStoreSales": {
+"num": "3.54",
+"kind": "Example",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"bookStoreRev": {
+"num": "3.56",
+"kind": "Example",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"bookCostDist": {
+"num": "3.18",
+"kind": "Figure",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"revFromStudent": {
+"num": "3.57",
+"kind": "Example",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"statSpendDist": {
+"num": "3.19",
+"kind": "Figure",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"bookWts": {
+"num": "3.20",
+"kind": "Figure",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"contBalance": {
+"num": "3.21",
+"kind": "Figure",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"elenaIsSellingATVAndBuyingAToasterOvenAtAnAuction": {
+"num": "3.62",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"explainWhyThereIsUncertaintyInTheSum": {
+"num": "3.64",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"expectedChangeInLeonardsStockPortfolio": {
+"num": "3.66",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"var_lin_combo_of_RVs": {
+"num": "3.4.4",
+"kind": "Section",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"changeInLeonardsStockPortfolioFor36Months": {
+"num": "3.22",
+"kind": "Figure",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"sumStatOfCATXOM": {
+"num": "3.23",
+"kind": "Figure",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"sdOfJohnsCommuteWeeklyTime": {
+"num": "3.68",
+"kind": "Example",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"elenaIsSellingATVAndBuyingAToasterOvenAtAnAuctionVariability": {
+"num": "3.70",
+"kind": "Guided Practice",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"college_smokers": {
+"num": "3.29",
+"kind": "Exercise",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"ace_of_clubs": {
+"num": "3.30",
+"kind": "Exercise",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"hearts": {
+"num": "3.31",
+"kind": "Exercise",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"worth_it": {
+"num": "3.32",
+"kind": "Exercise",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"portfolio_return": {
+"num": "3.33",
+"kind": "Exercise",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"baggage_fees": {
+"num": "3.34",
+"kind": "Exercise",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"roulette_american": {
+"num": "3.35",
+"kind": "Exercise",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"roulette_european": {
+"num": "3.36",
+"kind": "Exercise",
+"sub": null,
+"file": "3-4-random-variables.html"
+},
+"contDist": {
+"num": "3.5",
+"kind": "Section",
+"sub": null,
+"file": "3-5-continuous-distributions.html"
+},
+"usHeights": {
+"num": "3.71",
+"kind": "Example",
+"sub": null,
+"file": "3-5-continuous-distributions.html"
+},
+"fdicHistograms": {
+"num": "3.24",
+"kind": "Figure",
+"sub": null,
+"file": "3-5-continuous-distributions.html"
+},
+"contDistProb": {
+"num": "3.72",
+"kind": "Example",
+"sub": null,
+"file": "3-5-continuous-distributions.html"
+},
+"usHeightsHist180185": {
+"num": "3.25",
+"kind": "Figure",
+"sub": null,
+"file": "3-5-continuous-distributions.html"
+},
+"fdicHeightContDist": {
+"num": "3.26",
+"kind": "Figure",
+"sub": null,
+"file": "3-5-continuous-distributions.html"
+},
+"fdicHeightContDistFilled": {
+"num": "3.27",
+"kind": "Figure",
+"sub": null,
+"file": "3-5-continuous-distributions.html"
+},
+"probabilityOfExactly180cm": {
+"num": "3.74",
+"kind": "Example",
+"sub": null,
+"file": "3-5-continuous-distributions.html"
+},
+"cat_weights": {
+"num": "3.37",
+"kind": "Exercise",
+"sub": null,
+"file": "3-5-continuous-distributions.html"
+},
+"income_gender": {
+"num": "3.38",
+"kind": "Exercise",
+"sub": null,
+"file": "3-5-continuous-distributions.html"
+},
+"grade_dists": {
+"num": "3.39",
+"kind": "Exercise",
+"sub": null,
+"file": "3-6-chapter-exercises.html"
+},
+"health_coverage_freqs": {
+"num": "3.40",
+"kind": "Exercise",
+"sub": null,
+"file": "3-6-chapter-exercises.html"
+},
+"tree_hiv_swaziland": {
+"num": "3.41",
+"kind": "Exercise",
+"sub": null,
+"file": "3-6-chapter-exercises.html"
+},
+"tree_twins": {
+"num": "3.42",
+"kind": "Exercise",
+"sub": null,
+"file": "3-6-chapter-exercises.html"
+},
+"cost_of_breakfast": {
+"num": "3.43",
+"kind": "Exercise",
+"sub": null,
+"file": "3-6-chapter-exercises.html"
+},
+"scoop_ice_cream": {
+"num": "3.44",
+"kind": "Exercise",
+"sub": null,
+"file": "3-6-chapter-exercises.html"
+},
+"var_of_mean_1": {
+"num": "3.45",
+"kind": "Exercise",
+"sub": null,
+"file": "3-6-chapter-exercises.html"
+},
+"var_of_mean_2": {
+"num": "3.46",
+"kind": "Exercise",
+"sub": null,
+"file": "3-6-chapter-exercises.html"
+},
+"var_of_mean_3": {
+"num": "3.47",
+"kind": "Exercise",
+"sub": null,
+"file": "3-6-chapter-exercises.html"
+},
+"probability": {
+"num": "3",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+},
+"ch_probability": {
+"num": "3",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+}
+}

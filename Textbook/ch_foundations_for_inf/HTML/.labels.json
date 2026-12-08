@@ -1,0 +1,518 @@
+{
+"pointEstimates": {
+"num": "5.1",
+"kind": "Section",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"simulationForUnderstandingVariabilitySection": {
+"num": "5.1.2",
+"kind": "Section",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"solarPollSimulationCodeR": {
+"num": "5.1",
+"kind": "Figure",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"sampling_10k_prop_88p": {
+"num": "5.2",
+"kind": "Figure",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"smallerSampleWhatHappensToPropErrorExercise": {
+"num": "5.1",
+"kind": "Example",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"sample_p88_n1000_confirm_normal": {
+"num": "5.2",
+"kind": "Example",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"sample_p88_n1000_mean_se": {
+"num": "5.3",
+"kind": "Example",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"sampling_10k_prop_887p-prop_from_867_to_907": {
+"num": "5.4",
+"kind": "Example",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"apply_clt_real_world_setting": {
+"num": "5.1.4",
+"kind": "Section",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"sampling_10_prop_25p": {
+"num": "5.3",
+"kind": "Figure",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"clt_prop_grid_1": {
+"num": "5.4",
+"kind": "Figure",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"clt_prop_grid_2": {
+"num": "5.5",
+"kind": "Figure",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"identify_parameter_1": {
+"num": "5.1",
+"kind": "Exercise",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"identify_parameter_2": {
+"num": "5.2",
+"kind": "Exercise",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"comp_chips_quality_ctrl_prop": {
+"num": "5.3",
+"kind": "Exercise",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"comp_chips_quality_ctrl_prop_pt_est": {
+"num": "c",
+"kind": "item",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"comp_chips_quality_ctrl_prop_se_name": {
+"num": "d",
+"kind": "item",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"comp_chips_quality_ctrl_prop_se_calc_w_pt_est": {
+"num": "e",
+"kind": "item",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"us_emergency_expense_prop": {
+"num": "5.4",
+"kind": "Exercise",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"us_emergency_expense_prop_pt_est": {
+"num": "c",
+"kind": "item",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"us_emergency_expense_prop_se_name": {
+"num": "d",
+"kind": "item",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"us_emergency_expense_prop_se_calc_w_pt_est": {
+"num": "e",
+"kind": "item",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"repeated_water_samples_prop": {
+"num": "5.5",
+"kind": "Exercise",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"repeated_student_samples_prop": {
+"num": "5.6",
+"kind": "Exercise",
+"sub": null,
+"file": "5-1-point-estimates-and-sampling-variability.html"
+},
+"confidenceIntervals": {
+"num": "5.2",
+"kind": "Section",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"95PercentConfidenceInterval": {
+"num": "5.6",
+"kind": "Figure",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"95p_ci_for_pew_solar_support": {
+"num": "5.8",
+"kind": "Example",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"changingTheConfidenceLevelSection": {
+"num": "5.2.3",
+"kind": "Section",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"leadInForMakingA99PercentCIExercise": {
+"num": "5.9",
+"kind": "Guided Practice",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"choosingZForCI": {
+"num": "5.7",
+"kind": "Figure",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"marginOfErrorTermBox": {
+"num": "5.2.3",
+"kind": "Section",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"seOfPropOfNYEbolaSurvey": {
+"num": "5.12",
+"kind": "Example",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"ex_ci_ny_ebola_quarantine": {
+"num": "5.13",
+"kind": "Example",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"pew_wind_turbine_support_normal_dist_gp": {
+"num": "5.15",
+"kind": "Guided Practice",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"interpretingCIs": {
+"num": "5.2.5",
+"kind": "Section",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"chronic_illness_intro": {
+"num": "5.7",
+"kind": "Exercise",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"twitter_users_intro": {
+"num": "5.8",
+"kind": "Exercise",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"chronic_illness_tf": {
+"num": "5.9",
+"kind": "Exercise",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"twitter_users_tf": {
+"num": "5.10",
+"kind": "Exercise",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"er_wait_intro_prop_ok": {
+"num": "5.11",
+"kind": "Exercise",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"mental_health": {
+"num": "5.12",
+"kind": "Exercise",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"website_registration_design_prop": {
+"num": "5.13",
+"kind": "Exercise",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"store_coupon_prop": {
+"num": "5.14",
+"kind": "Exercise",
+"sub": null,
+"file": "5-2-confidence-intervals-for-a-proportion.html"
+},
+"hypothesisTesting": {
+"num": "5.3",
+"kind": "Section",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"hypTestCourtExample": {
+"num": "5.17",
+"kind": "Guided Practice",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"utilizingOurCI": {
+"num": "5.3.2",
+"kind": "Section",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"roslingB_hypothesis_setup": {
+"num": "5.22",
+"kind": "Guided Practice",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"roslingB_normality": {
+"num": "5.23",
+"kind": "Guided Practice",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"fourHTScenarios": {
+"num": "5.8",
+"kind": "Figure",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"whatAreTheErrorTypesInUSCourts": {
+"num": "5.25",
+"kind": "Guided Practice",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"howToReduceType1ErrorsInUSCourts": {
+"num": "5.26",
+"kind": "Example",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"howToReduceType2ErrorsInUSCourts": {
+"num": "5.27",
+"kind": "Guided Practice",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"pValue": {
+"num": "5.3.4",
+"kind": "Section",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"normal_dist_mean_500_se_016": {
+"num": "5.9",
+"kind": "Figure",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"normal_dist_mean_500_se_016_with_upper": {
+"num": "5.10",
+"kind": "Figure",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"NuclearArmsInferenceExample": {
+"num": "5.33",
+"kind": "Example",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"significanceLevel": {
+"num": "5.3.5",
+"kind": "Section",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"basicExampleOfStentsAndStrokesOneSided": {
+"num": "5.37",
+"kind": "Example",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"\n": {
+"num": "5.15",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"identify_hypotheses_prop_and_mean_2": {
+"num": "5.16",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"online_communication_prop_ht_errors": {
+"num": "5.17",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"married_at_25_prop_ht_errors": {
+"num": "5.18",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"cyberbullying_prop_ci_ht": {
+"num": "5.19",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"cyberbullying_prop_ci_ht_researcher": {
+"num": "b",
+"kind": "item",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"er_wait_ci_ht_prop_ok": {
+"num": "5.20",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"er_wait_ci_ht_prop_ok_dean": {
+"num": "b",
+"kind": "item",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"minimum_wage_prop_1": {
+"num": "5.21",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"univ_students_enough_sleep": {
+"num": "5.22",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"backwards_prop_1": {
+"num": "5.23",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"backwards_prop_2": {
+"num": "5.24",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"errors_fibromyalgia": {
+"num": "5.25",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"prop_which_higher_found_inf": {
+"num": "5.26",
+"kind": "Exercise",
+"sub": null,
+"file": "5-3-hypothesis-testing-for-a-proportion.html"
+},
+"relax_after_work": {
+"num": "5.27",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"minimum_wage_prop_2": {
+"num": "5.28",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"errors_food_safety": {
+"num": "5.29",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"tf_found_inf_prop_friendly": {
+"num": "5.30",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"unemployment_relationship": {
+"num": "5.31",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"nearsighted_updated": {
+"num": "5.32",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"nutrition_labels": {
+"num": "5.33",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"CLT_prop": {
+"num": "5.34",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"prac_stat_sig": {
+"num": "5.35",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"same_obs_diff_n": {
+"num": "5.36",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"gender_pay_gap_medicine": {
+"num": "5.37",
+"kind": "Exercise",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"gender_pay_gap_medicine_hypotheses": {
+"num": "a",
+"kind": "item",
+"sub": null,
+"file": "5-4-chapter-exercises.html"
+},
+"foundationsForInference": {
+"num": "5",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+},
+"ch_foundations_for_inf": {
+"num": "5",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+}
+}

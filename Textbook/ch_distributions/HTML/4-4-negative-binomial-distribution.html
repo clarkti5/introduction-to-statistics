@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4 Negative binomial distribution</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 4: Distributions of random variables</span></header>
+<nav class="pager"><a href="4-3-binomial-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><a href="4-5-poisson-distribution.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">4.4</span> Negative binomial distribution</h1>
+<p><span class="anchor" id="negativeBinomial"></span></p>
+<p>The geometric distribution describes the probability of observing the first success on the <span class="math inline">\(n^{th}\)</span> trial. The <strong>negative binomial distribution</strong> is more general: it describes the probability of observing the <span class="math inline">\(k^{th}\)</span> success on the <span class="math inline">\(n^{th}\)</span> trial.</p>
+<div class="box example" data-number="4.42"><p class="box-title">Example 4.42</p><div class="prompt">
+
+<p>Each day a high school football coach tells his star kicker, Brian, that he can go home after he successfully kicks four 35 yard field goals. Suppose we say each kick has a probability <span class="math inline">\(p\)</span> of being successful. If <span class="math inline">\(p\)</span> is small – e.g. close to 0.1 – would we expect Brian to need many attempts before he successfully kicks his fourth field goal?</p>
+</div><div class="solution">
+<p>We are waiting for the fourth success (<span class="math inline">\(k=4\)</span>). If the probability of a success (<span class="math inline">\(p\)</span>) is small, then the number of attempts (<span class="math inline">\(n\)</span>) will probably be large. This means that Brian is more likely to need many attempts before he gets <span class="math inline">\(k=4\)</span> successes. To put this another way, the probability of <span class="math inline">\(n\)</span> being small is low.</p>
+</div>
+</div>
+<p>To identify a negative binomial case, we check 4 conditions. The first three are common to the binomial distribution.</p>
+<div class="box onebox">
+<p class="box-title">Is it negative binomial? Four conditions to check</p>
+<p>(1) The trials are independent.<br/>
+(2) Each trial outcome can be classified as a success or failure.<br/>
+(3) The probability of a success (<span class="math inline">\(p\)</span>) is the same for each trial.<br/>
+(4) The last trial must be a success.</p>
+</div>
+<div class="box guided-practice" data-number="4.43"><p class="box-title">Guided Practice 4.43</p>
+
+<p>Suppose Brian is very diligent in his attempts and he makes each 35 yard field goal with probability <span class="math inline">\(p=0.8\)</span>. Take a guess at how many attempts he would need before making his fourth kick.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>One possible answer: since he is likely to make each field goal attempt, it will take him at least 4 attempts but probably not more than 6 or 7.</p>
+</details>
+</div>
+<div class="box example" data-number="4.44"><p class="box-title">Example 4.44</p><div class="prompt">
+
+<p>In yesterday’s practice, it took Brian only 6 tries to get his fourth field goal. Write out each of the possible sequence of kicks.</p>
+</div><div class="solution">
+<p><span class="anchor" id="eachSeqOfSixTriesToGetFourSuccesses"></span> Because it took Brian six tries to get the fourth success, we know the last kick must have been a success. That leaves three successful kicks and two unsuccessful kicks (we label these as failures) that make up the first five attempts. There are ten possible sequences of these first five kicks, which are shown in Figure <a class="xref" href="#successFailureOrdersForBriansFieldGoals">4.11</a>. If Brian achieved his fourth success (<span class="math inline">\(k=4\)</span>) on his sixth attempt (<span class="math inline">\(n=6\)</span>), then his order of successes and failures must be one of these ten possible sequences.</p>
+</div>
+</div>
+<figure id="successFailureOrdersForBriansFieldGoals">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td colspan="8" style="text-align: center;">Kick Attempt</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td colspan="2" style="text-align: left;">56</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{1}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{2}{S}\)</span></span></span></td>
+<td style="text-align: left;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{3}{S}\)</span></span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{4}{S}\)</span></span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{1}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{2}{S}\)</span></span></span></td>
+<td style="text-align: left;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{3}{S}\)</span></span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{4}{S}\)</span></span></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{1}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{2}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: left;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{3}{S}\)</span></span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{4}{S}\)</span></span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{1}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{2}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{3}{S}\)</span></span></span></td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{4}{S}\)</span></span></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{1}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{2}{S}\)</span></span></span></td>
+<td style="text-align: left;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{3}{S}\)</span></span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{4}{S}\)</span></span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{1}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{2}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: left;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{3}{S}\)</span></span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{4}{S}\)</span></span></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{1}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{2}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{3}{S}\)</span></span></span></td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{4}{S}\)</span></span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{1}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{2}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: left;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{3}{S}\)</span></span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{4}{S}\)</span></span></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{1}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{2}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{3}{S}\)</span></span></span></td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{4}{S}\)</span></span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{1}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{2}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{3}{S}\)</span></span></span></td>
+<td style="text-align: center;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"><span class="math inline">\(\stackrel{4}{S}\)</span></span></span></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 4.11.</span> The ten possible sequences when the fourth successful kick is on the sixth attempt.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="4.45" id="probOfEachSeqOfSixTriesToGetFourSuccesses"><p class="box-title">Guided Practice 4.45</p>
+
+<p> Each sequence in Figure <a class="xref" href="#successFailureOrdersForBriansFieldGoals">4.11</a> has exactly two failures and four successes with the last attempt always being a success. If the probability of a success is <span class="math inline">\(p=0.8\)</span>, find the probability of the first sequence.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The first sequence: <span class="math inline">\(0.2 \times 0.2 \times 0.8 \times
+      0.8 \times 0.8 \times 0.8
+    = 0.0164\)</span>.</p>
+</details>
+</div>
+<p>If the probability Brian kicks a 35 yard field goal is <span class="math inline">\(p=0.8\)</span>, what is the probability it takes Brian exactly six tries to get his fourth successful kick? We can write this as <span><span class="math display">\[\begin{aligned}
+&amp;P(\text{it takes Brian six tries to make four field goals}) \\
+&amp; \quad = P(\text{Brian makes three of his first five field goals, and he makes the sixth one}) \\
+&amp; \quad = P(\text{$1^{st}$ sequence OR $2^{nd}$ sequence OR ... OR $10^{th}$ sequence})
+\end{aligned}\]</span> </span>where the sequences are from Figure <a class="xref" href="#successFailureOrdersForBriansFieldGoals">4.11</a>. We can break down this last probability into the sum of ten disjoint possibilities: <span><span class="math display">\[\begin{aligned}
+&amp;P(\text{$1^{st}$ sequence OR $2^{nd}$ sequence OR ... OR $10^{th}$ sequence}) \\
+&amp;\quad = P(\text{$1^{st}$ sequence}) + P(\text{$2^{nd}$ sequence}) + \cdots + P(\text{$10^{th}$ sequence})
+\end{aligned}\]</span> </span>The probability of the first sequence was identified in Guided Practice <a class="xref" href="#probOfEachSeqOfSixTriesToGetFourSuccesses">4.45</a> as 0.0164, and each of the other sequences have the same probability. Since each of the ten sequence has the same probability, the total probability is ten times that of any individual sequence.</p>
+<p>The way to compute this negative binomial probability is similar to how the binomial problems were solved in Section <a class="xref" href="4-3-binomial-distribution.html#binomialModel">4.3</a>. The probability is broken into two pieces: <span class="math display">\[\begin{aligned}
+&amp;P(\text{it takes Brian six tries to make four field goals}) \\
+&amp;= [\text{Number of possible sequences}] \times P(\text{Single sequence})
+\end{aligned}\]</span> Each part is examined separately, then we multiply to get the final result.</p>
+<p>We first identify the probability of a single sequence. One particular case is to first observe all the failures (<span class="math inline">\(n-k\)</span> of them) followed by the <span class="math inline">\(k\)</span> successes: <span class="math display">\[\begin{aligned}
+&amp;P(\text{Single sequence}) \\
+&amp;= P(\text{$n-k$ failures and then $k$ successes}) \\
+&amp;= (1-p)^{n-k} p^{k}
+\end{aligned}\]</span></p>
+<p>We must also identify the number of sequences for the general case. Above, ten sequences were identified where the fourth success came on the sixth attempt. These sequences were identified by fixing the last observation as a success and looking for all the ways to arrange the other observations. In other words, how many ways could we arrange <span class="math inline">\(k-1\)</span> successes in <span class="math inline">\(n-1\)</span> trials? This can be found using the <span class="math inline">\(n\)</span> choose <span class="math inline">\(k\)</span> coefficient but for <span class="math inline">\(n-1\)</span> and <span class="math inline">\(k-1\)</span> instead: <span class="math display">\[\begin{aligned}
+{n-1 \choose k-1} = \frac{(n-1)!}{(k-1)! \left((n-1) - (k-1)\right)!} = \frac{(n-1)!}{(k-1)! \left(n - k\right)!}
+\end{aligned}\]</span> This is the number of different ways we can order <span class="math inline">\(k-1\)</span> successes and <span class="math inline">\(n-k\)</span> failures in <span class="math inline">\(n-1\)</span> trials. If the factorial notation (the exclamation point) is unfamiliar, see <a class="xref" href="4-3-binomial-distribution.html#factorial_defined">Section 4.3.1</a>.</p>
+<div class="box onebox">
+<p class="box-title">Negative binomial distribution</p>
+<p>The negative binomial distribution describes the probability of observing the <span class="math inline">\(k^{th}\)</span> success on the <span class="math inline">\(n^{th}\)</span> trial, where all trials are independent: <span class="math display">\[\begin{aligned}
+  P(\text{the $k^{th}$ success on the $n^{th}$ trial})
+      = {n-1 \choose k-1} p^{k}(1-p)^{n-k}
+  
+\end{aligned}\]</span> The value <span class="math inline">\(p\)</span> represents the probability that an individual trial is a success.</p>
+</div>
+<div class="box example" data-number="4.46"><p class="box-title">Example 4.46</p><div class="prompt">
+
+<p>Show using the formula for the negative binomial distribution that the probability Brian kicks his fourth successful field goal on the sixth attempt is 0.164.</p>
+</div><div class="solution">
+<p>The probability of a single success is <span class="math inline">\(p=0.8\)</span>, the number of successes is <span class="math inline">\(k=4\)</span>, and the number of necessary attempts under this scenario is <span class="math inline">\(n=6\)</span>. <span class="math display">\[\begin{aligned}
+{n-1 \choose k-1}p^k(1-p)^{n-k}\ 
+    =\ \frac{5!}{3!2!} (0.8)^4 (0.2)^2\ 
+    =\ 10\times 0.0164\ 
+    =\ 0.164
+\end{aligned}\]</span></p>
+</div>
+</div>
+<div class="box guided-practice" data-number="4.47"><p class="box-title">Guided Practice 4.47</p>
+
+<p>The negative binomial distribution requires that each kick attempt by Brian is independent. Do you think it is reasonable to suggest that each of Brian’s kick attempts are independent?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Answers may vary. We cannot conclusively say they are or are not independent. However, many statistical reviews of athletic performance suggests such attempts are very nearly independent.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="4.48"><p class="box-title">Guided Practice 4.48</p>
+
+<p>Assume Brian’s kick attempts are independent. What is the probability that Brian will kick his fourth field goal within 5 attempts?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>If his fourth field goal (<span class="math inline">\(k=4\)</span>) is within five attempts, it either took him four or five tries (<span class="math inline">\(n=4\)</span> or <span class="math inline">\(n=5\)</span>). We have <span class="math inline">\(p=0.8\)</span> from earlier. Use the negative binomial distribution to compute the probability of <span class="math inline">\(n = 4\)</span> tries and <span class="math inline">\(n=5\)</span> tries, then add those probabilities together: <span class="math display">\[\begin{aligned}
+&amp; P(n=4\text{ OR }n=5) = P(n=4) + P(n=5) \\
+&amp;\quad = {4-1 \choose 4-1} 0.8^4 + {5-1 \choose 4-1} (0.8)^4(1-0.8) = 1\times 0.41 + 4\times 0.082 = 0.41 + 0.33 = 0.74
+\end{aligned}\]</span></p>
+</details>
+</div>
+<div class="box onebox">
+<p class="box-title">Binomial versus negative binomial</p>
+<p>In the binomial case, we typically have a fixed number of trials and instead consider the number of successes. In the negative binomial case, we examine how many trials it takes to observe a fixed number of successes and require that the last observation be a success.</p>
+</div>
+<div class="box guided-practice" data-number="4.49"><p class="box-title">Guided Practice 4.49</p>
+
+<p>On 70% of days, a hospital admits at least one heart attack patient. On 30% of the days, no heart attack patients are admitted. Identify each case below as a binomial or negative binomial case, and compute the probability.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability the hospital will admit a heart attack patient on exactly three days this week?</p></li>
+<li><p>What is the probability the second day with a heart attack patient will be the fourth day of the week?</p></li>
+<li><p>What is the probability the fifth day of next month will be the first day with a heart attack patient?</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>In each part, <span class="math inline">\(p=0.7\)</span>. (a) The number of days is fixed, so this is binomial. The parameters are <span class="math inline">\(k=3\)</span> and <span class="math inline">\(n=7\)</span>: 0.097. (b) The last “success” (admitting a heart attack patient) is fixed to the last day, so we should apply the negative binomial distribution. The parameters are <span class="math inline">\(k=2\)</span>, <span class="math inline">\(n=4\)</span>: 0.132. (c) This problem is negative binomial with <span class="math inline">\(k=1\)</span> and <span class="math inline">\(n=5\)</span>: 0.006. Note that the negative binomial case when <span class="math inline">\(k=1\)</span> is the same as using the geometric distribution.</p>
+</details>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="roll_die" data-number="4.27" id="roll_die">
+
+<p><span class="eoce-num">4.27</span> <strong class="eoce-title">Rolling a die.</strong> Calculate the following probabilities and indicate which probability distribution model is appropriate in each case. You roll a fair die 5 times. What is the probability of rolling</p>
+<ol class="parts" type="a">
+<li><p>the first 6 on the fifth roll?</p></li>
+<li><p>exactly three 6s?</p></li>
+<li><p>the third 6 on the fifth roll?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Geometric, 0.0804. (b) Binomial, 0.0322. (c) Negative binomial, 0.0193.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="play_darts" data-number="4.28" id="play_darts">
+
+<p><span class="eoce-num">4.28</span> <strong class="eoce-title">Playing darts.</strong> Calculate the following probabilities and indicate which probability distribution model is appropriate in each case. A very good darts player can hit the bull’s eye (red circle in the center of the dart board) 65% of the time. What is the probability that he</p>
+<ol class="parts" type="a">
+<li><p>hits the bullseye for the <span class="math inline">\(10^{th}\)</span> time on the <span class="math inline">\(15^{th}\)</span> try?</p></li>
+<li><p>hits the bullseye 10 times in 15 tries?</p></li>
+<li><p>hits the first bullseye on the third try?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="sampling_at_school" data-number="4.29" id="sampling_at_school">
+
+<p><span class="eoce-num">4.29</span> <strong class="eoce-title">Sampling at school.</strong> For a sociology class project you are asked to conduct a survey on 20 students at your school. You decide to stand outside of your dorm’s cafeteria and conduct the survey on a random sample of 20 students leaving the cafeteria after dinner one evening. Your dorm is comprised of 45% males and 55% females.</p>
+<ol class="parts" type="a">
+<li><p>Which probability model is most appropriate for calculating the probability that the <span class="math inline">\(4^{th}\)</span> person you survey is the <span class="math inline">\(2^{nd}\)</span> female? Explain.</p></li>
+<li><p>Compute the probability from part (a).</p></li>
+<li><p>The three possible scenarios that lead to <span class="math inline">\(4^{th}\)</span> person you survey being the <span class="math inline">\(2^{nd}\)</span> female are <span class="math display">\[\{M, M, F, F\}, \{M, F, M, F\}, \{F, M, M, F\}\]</span> One common feature among these scenarios is that the last trial is always female. In the first three trials there are 2 males and 1 female. Use the binomial coefficient to confirm that there are 3 ways of ordering 2 males and 1 female.</p></li>
+<li><p>Use the findings presented in part (c) to explain why the formula for the coefficient for the negative binomial is <span class="math inline">\({n-1 \choose k-1}\)</span> while the formula for the binomial coefficient is <span class="math inline">\({n \choose k}\)</span>.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Negative binomial with <span class="math inline">\(n=4\)</span> and <span class="math inline">\(p=0.55\)</span>, where a success is defined here as a female student. The negative binomial setting is appropriate since the last trial is fixed but the order of the first 3 trials is unknown. (b) 0.1838. (c) <span class="math inline">\({3 \choose 1} = 3\)</span>. (d) In the binomial model there are no restrictions on the outcome of the last trial. In the negative binomial model the last trial is fixed. Therefore we are interested in the number of ways of orderings of the other <span class="math inline">\(k - 1\)</span> successes in the first <span class="math inline">\(n - 1\)</span> trials.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="serving_volleyball" data-number="4.30" id="serving_volleyball">
+
+<p><span class="eoce-num">4.30</span> <strong class="eoce-title">Serving in volleyball.</strong> A not-so-skilled volleyball player has a 15% chance of making the serve, which involves hitting the ball so it passes over the net on a trajectory such that it will land in the opposing team’s court. Suppose that her serves are independent of each other.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability that on the <span class="math inline">\(10^{th}\)</span> try she will make her <span class="math inline">\(3^{rd}\)</span> successful serve?</p></li>
+<li><p>Suppose she has made two successful serves in nine attempts. What is the probability that her <span class="math inline">\(10^{th}\)</span> serve will be successful?</p></li>
+<li><p>Even though parts (a) and (b) discuss the same scenario, the probabilities you calculated should be different. Can you explain the reason for this discrepancy?</p></li>
+</ol>
+</div>
+
+</main>
+<nav class="pager"><a href="4-3-binomial-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><a href="4-5-poisson-distribution.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

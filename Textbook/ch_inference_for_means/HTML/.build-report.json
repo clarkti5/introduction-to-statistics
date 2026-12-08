@@ -1,0 +1,20 @@
+{
+ "pages": [
+  "index.html",
+  "7-1-one-sample-means-with-the-t-distribution.html",
+  "7-2-paired-data.html",
+  "7-3-difference-of-two-means.html",
+  "7-4-power-calculations-for-a-difference-of-means.html",
+  "7-5-comparing-many-means-with-anova.html",
+  "7-6-chapter-exercises.html"
+ ],
+ "counts": {
+  "sections": 5,
+  "figures": 29,
+  "gp_examples": 49,
+  "eoce": 58
+ },
+ "solutions": 29,
+ "figures": 45,
+ "warnings": []
+}

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.4 Inference for linear regression</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 8: Introduction to linear regression</span></header>
+<nav class="pager"><a href="8-3-types-of-outliers-in-linear-regression.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 8 contents</a><a href="../../index.html">Book contents</a></span><a href="8-5-chapter-exercises.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">8.4</span> Inference for linear regression</h1>
+<p><span class="anchor" id="inferenceForLinearRegression"></span></p>
+<p>In this section, we discuss uncertainty in the estimates of the slope and y-intercept for a regression line. Just as we identified standard errors for point estimates in previous chapters, we first discuss standard errors for these new estimates.</p>
+<h2 id="section-8.4.1"><span class="sec-num">8.4.1</span> Midterm elections and unemployment</h2>
+<p>Elections for members of the United States House of Representatives occur every two years, coinciding every four years with the U.S. Presidential election. The set of House elections occurring during the middle of a Presidential term are called midterm elections. In America’s two-party system, one political theory suggests the higher the unemployment rate, the worse the President’s party will do in the midterm elections.</p>
+<p>To assess the validity of this claim, we can compile historical data and look for a connection. We consider every midterm election from 1898 to 2018, with the exception of those elections during the Great Depression. Figure <a class="xref" href="#unemploymentAndChangeInHouse">8.19</a> shows these data and the least-squares regression line: <span class="math display">\[\begin{aligned}
+&amp;\text{\% change in House seats for President's party}  \\
+&amp;\qquad\qquad= -7.36 - 0.89 \times \text{(unemployment rate)}
+\end{aligned}\]</span> We consider the percent change in the number of seats of the President’s party (e.g. percent change in the number of seats for Republicans in 2018) against the unemployment rate.</p>
+<p>Examining the data, there are no clear deviations from linearity, the constant variance condition, or substantial outliers. While the data are collected sequentially, a separate analysis was used to check for any apparent correlation between successive observations; no such correlation was found.</p>
+<figure id="unemploymentAndChangeInHouse">
+<p><img alt="A scatterplot is shown for the percent change in House seats for the President's party in each midterm election from 1898 to 2018 plotted against the unemployment rate. The two points for the Great Depression have been removed, and a least squares regression line has been fit to the data with a slightly downward trend. The horizontal axis is for &quot;Unemployment Rate&quot; with values ranging from about 3% to 12%. The vertical axis is for &quot;Percent Change in Seats of the President's Party in the House of Representatives&quot; with values ranging from about -30% to positive 10%. The bulk of the observations have Unemployment Rate between 3% and 8%, and these have the percent change in seats ranging from about -27% to positive 4% without any discernible trend. There are four observations with unemployment rate above 8%, and these have the percent change in seats ranging from -25% to -9%. Each point in the scatterplot is also labeled as &quot;Democrat&quot; in blue or &quot;Republican&quot; in red, though this doesn't reveal any additional pattern." class="oi-figure" src="figures/unemploymentAndChangeInHouse.svg" style="max-width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 8.19.</span> The percent change in House seats for the President’s party in each midterm election from 1898 to 2018 plotted against the unemployment rate. The two points for the Great Depression have been removed, and a least squares regression line has been fit to the data.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="8.18"><p class="box-title">Guided Practice 8.18</p>
+
+<p>The data for the Great Depression (1934 and 1938) were removed because the unemployment rate was 21% and 18%, respectively. Do you agree that they should be removed for this investigation? Why or why not?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We will provide two considerations. Each of these points would have very high leverage on any least-squares regression line, and years with such high unemployment may not help us understand what would happen in other years where the unemployment is only modestly high. On the other hand, these are exceptional cases, and we would be discarding important information if we exclude them from a final analysis.</p>
+</details>
+</div>
+<p>There is a negative slope in the line shown in Figure <a class="xref" href="#unemploymentAndChangeInHouse">8.19</a>. However, this slope (and the y-intercept) are only estimates of the parameter values. We might wonder, is this convincing evidence that the “true” linear model has a negative slope? That is, do the data provide strong evidence that the political theory is accurate, where the unemployment rate is a useful predictor of the midterm election? We can frame this investigation into a statistical hypothesis test:</p>
+<ul>
+<li><p><span class="math inline">\(\beta_1 = 0\)</span>. The true linear model has slope zero.</p></li>
+<li><p><span class="math inline">\(\beta_1 \neq 0\)</span>. The true linear model has a slope different than zero. The unemployment is predictive of whether the President’s party wins or loses seats in the House of Representatives.</p></li>
+</ul>
+<p>We would reject <span class="math inline">\(H_0\)</span> in favor of <span class="math inline">\(H_A\)</span> if the data provide strong evidence that the true slope parameter is different than zero. To assess the hypotheses, we identify a standard error for the estimate, compute an appropriate test statistic, and identify the p-value.</p>
+<h2 id="section-8.4.2"><span class="anchor" id="testStatisticForTheSlope"></span><span class="sec-num">8.4.2</span> Understanding regression output from software</h2>
+
+<p>Just like other point estimates we have seen before, we can compute a standard error and test statistic for <span class="math inline">\(b_1\)</span>. We will generally label the test statistic using a <span class="math inline">\(T\)</span>, since it follows the <span class="math inline">\(t\)</span>-distribution.</p>
+<p>We will rely on statistical software to compute the standard error and leave the explanation of how this standard error is determined to a second or third statistics course. Figure <a class="xref" href="#midtermUnempRegTable">8.20</a> shows software output for the least squares regression line in Figure <a class="xref" href="#unemploymentAndChangeInHouse">8.19</a>. The row labeled <em>unemp</em> includes the point estimate and other hypothesis test information for the slope, which is the coefficient of the unemployment variable.</p>
+<figure id="midtermUnempRegTable">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</td>
+</tr>
+
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">-7.3644</td>
+<td style="text-align: right;">5.1553</td>
+<td style="text-align: right;">-1.43</td>
+<td style="text-align: right;">0.1646</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">unemp</td>
+<td style="text-align: right;">-0.8897</td>
+<td style="text-align: right;">0.8350</td>
+<td style="text-align: right;">-1.07</td>
+<td style="text-align: right;">0.2961</td>
+</tr>
+<tr class="even">
+<td colspan="5" style="text-align: right;"><span class="math inline">\(df=27{}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 8.20.</span> Output from statistical software for the regression line modeling the midterm election losses for the President’s party as a response to unemployment.</figcaption>
+</figure>
+<div class="box example" data-number="8.19"><p class="box-title">Example 8.19</p><div class="prompt">
+
+<p>What do the first and second columns of Figure <a class="xref" href="#midtermUnempRegTable">8.20</a> represent?</p>
+</div><div class="solution">
+<p>The entries in the first column represent the least squares estimates, <span class="math inline">\(b_0\)</span> and <span class="math inline">\(b_1\)</span>, and the values in the second column correspond to the standard errors of each estimate. Using the estimates, we could write the equation for the least square regression line as <span class="math display">\[\begin{aligned}
+  \hat{y} = -7.3644 - 0.8897 x
+  
+\end{aligned}\]</span> where <span class="math inline">\(\hat{y}\)</span> in this case represents the predicted change in the number of seats for the president’s party, and <span class="math inline">\(x\)</span> represents the unemployment rate.</p>
+</div>
+</div>
+<p>We previously used a <span class="math inline">\(t\)</span>-test statistic for hypothesis testing in the context of numerical data. Regression is very similar. In the hypotheses we consider, the null value for the slope is 0, so we can compute the test statistic using the T (or Z) score formula: <span class="math display">\[\begin{aligned}
+T
+  = \frac{\text{estimate} - \text{null value}}{\text{SE}}
+  = \frac{-0.8897 - 0}{0.8350}
+  = -1.07
+\end{aligned}\]</span> This corresponds to the third column of Figure <a class="xref" href="#midtermUnempRegTable">8.20</a>.</p>
+<div class="box example" data-number="8.20"><p class="box-title">Example 8.20</p><div class="prompt">
+
+<p>Use the table in Figure <a class="xref" href="#midtermUnempRegTable">8.20</a> to determine the p-value for the hypothesis test.</p>
+</div><div class="solution">
+<p>The last column of the table gives the p-value for the two-sided hypothesis test for the coefficient of the unemployment rate: 0.2961. That is, the data do not provide convincing evidence that a higher unemployment rate has any correspondence with smaller or larger losses for the President’s party in the House of Representatives in midterm elections.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Inference for regression</p>
+<p>We usually rely on statistical software to identify point estimates, standard errors, test statistics, and p-values in practice. However, be aware that software will not generally check whether the method is appropriate, meaning we must still verify conditions are met.</p>
+</div>
+<div class="box example" data-number="8.21"><p class="box-title">Example 8.21</p><div class="prompt">
+
+<p>Examine Figure <a class="xref" href="8-2-least-squares-regression.html#elmhurstScatterWLSROnly">8.15</a>, which relates the Elmhurst College aid and student family income. How sure are you that the slope is statistically significantly different from zero? That is, do you think a formal hypothesis test would reject the claim that the true slope of the line should be zero?</p>
+</div><div class="solution">
+<p><span class="anchor" id="overallAidIncomeInfAssessOfRegrLineSlope"></span>While the relationship between the variables is not perfect, there is an evident decreasing trend in the data. This suggests the hypothesis test will reject the null claim that the slope is zero.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="8.22"><p class="box-title">Guided Practice 8.22</p>
+
+<p>Figure <a class="xref" href="#rOutputForIncomeAidLSRLineInInferenceSection">8.21</a> shows statistical software output from fitting the least squares regression line shown in Figure <a class="xref" href="8-2-least-squares-regression.html#elmhurstScatterWLSROnly">8.15</a>. Use this output to formally evaluate the following hypotheses.</p>
+<ul>
+<li><p>The true coefficient for family income is zero.</p></li>
+<li><p>The true coefficient for family income is not zero.</p></li>
+</ul>
+<details class="answer"><summary>Show answer</summary>
+<p>We look in the second row corresponding to the family income variable. We see the point estimate of the slope of the line is -0.0431, the standard error of this estimate is 0.0108, and the <span class="math inline">\(t\)</span>-test statistic is <span class="math inline">\(T = -3.98\)</span>. The p-value corresponds exactly to the two-sided test we are interested in: 0.0002. The p-value is so small that we reject the null hypothesis and conclude that family income and financial aid at Elmhurst College for freshman entering in the year 2011 are negatively correlated and the true slope parameter is indeed less than 0, just as we believed in Example <a class="xref" href="#overallAidIncomeInfAssessOfRegrLineSlope">8.21</a>.</p>
+</details>
+</div>
+<figure id="rOutputForIncomeAidLSRLineInInferenceSection">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</td>
+</tr>
+
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">24319.3</td>
+<td style="text-align: right;">1291.5</td>
+<td style="text-align: right;">18.83</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">family_income</td>
+<td style="text-align: right;">-0.0431</td>
+<td style="text-align: right;">0.0108</td>
+<td style="text-align: right;">-3.98</td>
+<td style="text-align: right;">0.0002</td>
+</tr>
+<tr class="even">
+<td colspan="5" style="text-align: right;"><span class="math inline">\(df=48\)</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 8.21.</span> Summary of least squares fit for the Elmhurst College data, where we are predicting the gift aid by the university based on the family income of students.</figcaption>
+</figure>
+<h2 id="section-8.4.3"><span class="sec-num">8.4.3</span> Confidence interval for a coefficient</h2>
+<p>Similar to how we can conduct a hypothesis test for a model coefficient using regression output, we can also construct a confidence interval for that coefficient.</p>
+<div class="box example" data-number="8.23"><p class="box-title">Example 8.23</p><div class="prompt">
+
+<p>Compute the 95% confidence interval for the <code>family_income</code> coefficient using the regression output from Table <a class="xref" href="#rOutputForIncomeAidLSRLineInInferenceSection">8.21</a>.</p>
+</div><div class="solution">
+<p>The point estimate is -0.0431 and the standard error is <span class="math inline">\(SE = 0.0108\)</span>. When constructing a confidence interval for a model coefficient, we generally use a <span class="math inline">\(t\)</span>-distribution. The degrees of freedom for the distribution are noted in the regression output, <span class="math inline">\(df = 48\)</span>, allowing us to identify <span class="math inline">\(t_{48}^{\star} = 2.01\)</span> for use in the confidence interval.</p>
+<p>We can now construct the confidence interval in the usual way: <span class="math display">\[\begin{aligned}
+  \text{point estimate} \pm t_{48}^{\star} \times SE
+    \qquad\to\qquad -0.0431 \pm 2.01 \times 0.0108
+    \qquad\to\qquad (-0.0648, -0.0214)
+  
+\end{aligned}\]</span> We are 95% confident that with each dollar increase in <code>family_income</code>, the university’s gift aid is predicted to decrease on average by $0.0214 to $0.0648.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Confidence intervals for coefficients</p>
+<p>Confidence intervals for model coefficients can be computed using the <span class="math inline">\(t\)</span>-distribution: <span class="math display">\[\begin{aligned}
+  b_i \ \pm\ t_{df}^{\star} \times SE_{b_{i}}
+  
+\end{aligned}\]</span> where <span class="math inline">\(t_{df}^{\star}\)</span> is the appropriate <span class="math inline">\(t\)</span>-value corresponding to the confidence level with the model’s degrees of freedom.</p>
+</div>
+<p>On the topic of intervals in this book, we’ve focused exclusively on confidence intervals for model parameters. However, there are other types of intervals that may be of interest, including prediction intervals for a response value and also confidence intervals for a mean response value in the context of regression. These two interval types are introduced in an online extra that you may download at</p>
+<div class="center">
+<p><a href="https://www.openintro.org/redirect.php?go=stat_extra_linear_regression_supp">www.openintro.org/d?file=stat_extra_linear_regression_supp</a></p>
+</div>
+<h2 id="exercises">Exercises</h2>
+<p>In the following exercises, visually check the conditions for fitting a least squares regression line. However, you do not need to report these conditions in your solutions.<br/>
+</p>
+<div class="eoce" data-has-solution="true" data-label="body_measurements_weight_height_inf" data-number="8.31" id="body_measurements_weight_height_inf">
+
+<p><span class="eoce-num">8.31</span> <strong class="eoce-title">Body measurements, Part IV.</strong> The scatterplot and least squares summary below show the relationship between weight measured in kilograms and height measured in centimeters of 507 physically active individuals.</p>
+<div class="center">
+<p><img alt='A scatterplot is shown with around 500 points. The horizontal axis is for "Height, in centimeters" and takes values between about 150 to 200 centimeters. The vertical axis is for "Weight, in kilograms" and takes values between about 40 to 120 centimeters. For heights smaller than about 160 centimeters, weights mostly range between 45 and 70 kilograms. For heights between 160 and 175 centimeters, weights mostly range between 55 and 80 kilograms. For heights between 175 and 185 centimeters, weights mostly range between 65 and 90 kilograms. For heights between 185 and 195 centimeters, where there are fewer points, weights mostly range between 80 and 95 kilograms. There are two points with heights at about than 196cm, and these have weights of about 85 and 95 kilograms.' class="oi-figure" src="figures/body_measurements_weight_height.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">-105.0113</td>
+<td style="text-align: right;">7.5394</td>
+<td style="text-align: right;">-13.93</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">height</td>
+<td style="text-align: right;">1.0176</td>
+<td style="text-align: right;">0.0440</td>
+<td style="text-align: right;">23.13</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Describe the relationship between height and weight.</p></li>
+<li><p>Write the equation of the regression line. Interpret the slope and intercept in context.</p></li>
+<li><p>Do the data provide strong evidence that an increase in height is associated with an increase in weight? State the null and alternative hypotheses, report the p-value, and state your conclusion.</p></li>
+<li><p>The correlation coefficient for height and weight is 0.72. Calculate <span class="math inline">\(R^2\)</span> and interpret it in context.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) The relationship is positive, moderate-to-strong, and linear. There are a few outliers but no points that appear to be influential.<br/>
+(b) <span class="math inline">\(\widehat{weight} = -105.0113 + 1.0176 \times height\)</span>.<br/>
+Slope: For each additional centimeter in height, the model predicts the average weight to be 1.0176 additional kilograms (about 2.2 pounds).<br/>
+Intercept: People who are 0 centimeters tall are expected to weigh - 105.0113 kilograms. This is obviously not possible. Here, the <span class="math inline">\(y\)</span>- intercept serves only to adjust the height of the line and is meaningless by itself.<br/>
+(c) <span class="math inline">\(H_0\)</span>: The true slope coefficient of height is zero (<span class="math inline">\(\beta_1 = 0\)</span>).<br/>
+<span class="math inline">\(H_A\)</span>: The true slope coefficient of height is different than zero (<span class="math inline">\(\beta_1 \neq 0\)</span>).<br/>
+The p-value for the two-sided alternative hypothesis (<span class="math inline">\(\beta_1 \ne 0\)</span>) is incredibly small, so we reject <span class="math inline">\(H_0\)</span>. The data provide convincing evidence that height and weight are positively correlated. The true slope parameter is indeed greater than 0.<br/>
+(d) <span class="math inline">\(R^2 = 0.72^2 = 0.52\)</span>. Approximately 52% of the variability in weight can be explained by the height of individuals.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="beer_blood_alcohol_inf" data-number="8.32" id="beer_blood_alcohol_inf">
+
+<p><span class="eoce-num">8.32</span> <strong class="eoce-title">Beer and blood alcohol content.</strong> Many people believe that gender, weight, drinking habits, and many other factors are much more important in predicting blood alcohol content (BAC) than simply considering the number of drinks a person consumed. Here we examine data from sixteen student volunteers at Ohio State University who each drank a randomly assigned number of cans of beer. These students were evenly divided between men and women, and they differed in weight and drinking habits. Thirty minutes later, a police officer measured their blood alcohol content (BAC) in grams of alcohol per deciliter of blood. The scatterplot and regression table summarize the findings.</p>
+<div class="center">
+<p><img alt='A scatterplot is shown with around 15 points. The horizontal axis is for "Cans of beer" and takes values between about 1 and 9. The vertical axis is for "Blood Alcohol Concentration (BAC), in grams per deciliter" and takes values between about 0.01 to 0.2 centimeters. The point at 1 can of beer is at 0.01 BAC, lower than any other values. For the four points at 2 and 3 cans of beer, BAC ranges from 0.02 to 0.07. For the six points at 4 and 5 cans of beer, BAC ranges from 0.05 to 0.10. Two points are at 7 cans of beer and have BAC of 0.09 and 0.10. There is a single point for 8 cans of beer, which has a BAC of 0.12, and one last point at 9 cans of beer, which has a BAC of about 0.19.' class="oi-figure" src="figures/beer_blood_alcohol.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">-0.0127</td>
+<td style="text-align: right;">0.0126</td>
+<td style="text-align: right;">-1.00</td>
+<td style="text-align: right;">0.3320</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">beers</td>
+<td style="text-align: right;">0.0180</td>
+<td style="text-align: right;">0.0024</td>
+<td style="text-align: right;">7.48</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Describe the relationship between the number of cans of beer and BAC.</p></li>
+<li><p>Write the equation of the regression line. Interpret the slope and intercept in context.</p></li>
+<li><p>Do the data provide strong evidence that drinking more cans of beer is associated with an increase in blood alcohol? State the null and alternative hypotheses, report the p-value, and state your conclusion.</p></li>
+<li><p>The correlation coefficient for number of cans of beer and BAC is 0.89. Calculate <span class="math inline">\(R^2\)</span> and interpret it in context.</p></li>
+<li><p>Suppose we visit a bar, ask people how many drinks they have had, and also take their BAC. Do you think the relationship between number of drinks and BAC would be as strong as the relationship found in the Ohio State study?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Malkevitch, J., and L. M. Lesser. 2008. <em><span class="nocase">For All
+Practical Purposes: Mathematical Literacy in Today’s World</span></em>.
+WH Freeman &amp; Co.</p></div>
+<div class="eoce" data-has-solution="true" data-label="husbands_wives_height_inf" data-number="8.33" id="husbands_wives_height_inf">
+
+<p><span class="eoce-num">8.33</span> <strong class="eoce-title">Husbands and wives, Part II.</strong> The scatterplot below summarizes husbands’ and wives’ heights in a random sample of 170 married couples in Britain, where both partners’ ages are below 65 years. Summary output of the least squares fit for predicting wife’s height from husband’s height is also provided in the table.</p>
+<div class="center">
+<p><img alt="A scatterplot is shown with around 200 points. The horizontal axis is for &quot;Husband's height, in inches&quot; and takes values between 60 and 75 inches. The vertical axis is for &quot;Wife's height, in inches&quot; and takes values between 55 and 70 inches. For the approximately fifteen husband heights smaller than 65 inches, wife heights are mostly between 59 and 65 inches. For the approximately 100 husband heights between 65 and 70 inches, wife heights are mostly between 59 and 66 inches. For the approximately 30 husband heights taller than 70 inches, wife heights are mostly between 62 and 67 inches." class="oi-figure" src="figures/husbands_wives_height_inf_2s.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">43.5755</td>
+<td style="text-align: right;">4.6842</td>
+<td style="text-align: right;">9.30</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">height_husband</td>
+<td style="text-align: right;">0.2863</td>
+<td style="text-align: right;">0.0686</td>
+<td style="text-align: right;">4.17</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Is there strong evidence that taller men marry taller women? State the hypotheses and include any information used to conduct the test.</p></li>
+<li><p>Write the equation of the regression line for predicting wife’s height from husband’s height.</p></li>
+<li><p>Interpret the slope and intercept in the context of the application.</p></li>
+<li><p>Given that <span class="math inline">\(R^2 = 0.09\)</span>, what is the correlation of heights in this data set?</p></li>
+<li><p>You meet a married man from Britain who is 5’9" (69 inches). What would you predict his wife’s height to be? How reliable is this prediction?</p></li>
+<li><p>You meet another married man from Britain who is 6’7" (79 inches). Would it be wise to use the same linear model to predict his wife’s height? Why or why not?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\beta_1 = 0\)</span>. <span class="math inline">\(H_A\)</span>: <span class="math inline">\(\beta_1 \neq 0\)</span>. The p-value, as reported in the table, is incredibly small and is smaller than 0.05, so we reject <span class="math inline">\(H_0\)</span>. The data provide convincing evidence that wives’ and husbands’ heights are positively correlated.<br/>
+(b) <span class="math inline">\(\widehat{height}_{W} = 43.5755 + 0.2863 \times height_{H}\)</span>.<br/>
+(c) Slope: For each additional inch in husband’s height, the average wife’s height is expected to be an additional 0.2863 inches on average. Intercept: Men who are 0 inches tall are expected to have wives who are, on average, 43.5755 inches tall. The intercept here is meaningless, and it serves only to adjust the height of the line.<br/>
+(d) The slope is positive, so <span class="math inline">\(r\)</span> must also be positive. <span class="math inline">\(r = \sqrt{0.09} = 0.30\)</span>.<br/>
+(e) 63.33. Since <span class="math inline">\(R^2\)</span> is low, the prediction based on this regression model is not very reliable.<br/>
+(f) No, we should avoid extrapolating.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="urban_homeowners_cond" data-number="8.34" id="urban_homeowners_cond">
+
+<p><span class="eoce-num">8.34</span> <strong class="eoce-title">Urban homeowners, Part II.</strong> Exercise <a class="xref" href="8-3-types-of-outliers-in-linear-regression.html#urban_homeowners_outlier">8.29</a> gives a scatterplot displaying the relationship between the percent of families that own their home and the percent of the population living in urban areas. Below is a similar scatterplot, excluding District of Columbia, as well as the residuals plot. There were 51 cases.</p>
+<ol class="parts" type="a">
+<li><p>For these data, <span class="math inline">\(R^2=0.28\)</span>. What is the correlation? How can you tell if it is positive or negative?</p></li>
+<li><p>Examine the residual plot. What do you observe? Is a simple least squares fit appropriate for these data?</p></li>
+</ol>
+<p><span class="math inline">\(\:\)</span><br/>
+</p>
+<div class="center">
+<p><img alt="A scatterplot is shown. The horizontal axis represents &quot;Husband's Age (in years)&quot; with values ranging from about 20 to 65. The vertical axis represents &quot;Wife's Age (in years)&quot; with values ranging from about 18 to 65. When husband age is between 20 and 30, wife age mostly ranges from 18 to about 30. When husband age is between 30 and 40, wife age mostly ranges from 23 to about 40. When husband age is between 40 and 50, wife age mostly ranges from 35 to about 50. When husband age is between 50 and 60, wife age mostly ranges from 45 to about 60. When husband age is larger than 60, wife age mostly ranges from 55 to about 65." class="oi-figure" src="figures/urban_homeowners_cond.svg" style="max-width:100%"/></p>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="murders_poverty_inf" data-number="8.35" id="murders_poverty_inf">
+
+<p><span class="eoce-num">8.35</span> <strong class="eoce-title">Murders and poverty, Part II.</strong> Exercise <a class="xref" href="8-2-least-squares-regression.html#murders_poverty_reg">8.25</a> presents regression output from a model for predicting annual murders per million from percentage living in poverty based on a random sample of 20 metropolitan areas. The model output is also provided below.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">-29.901</td>
+<td style="text-align: right;">7.789</td>
+<td style="text-align: right;">-3.839</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">poverty%</td>
+<td style="text-align: right;">2.559</td>
+<td style="text-align: right;">0.390</td>
+<td style="text-align: right;">6.562</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="math display">\[s = 5.512 \qquad R^2 = 70.52\% \qquad R^2_{adj} = 68.89\%\]</span></p>
+</div>
+<ol class="parts" type="a">
+<li><p>What are the hypotheses for evaluating whether poverty percentage is a significant predictor of murder rate?</p></li>
+<li><p>State the conclusion of the hypothesis test from part (a) in context of the data.</p></li>
+<li><p>Calculate a 95% confidence interval for the slope of poverty percentage, and interpret it in context of the data.</p></li>
+<li><p>Do your results from the hypothesis test and the confidence interval agree? Explain.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0: \beta_1 = 0; H_A: \beta_1 \ne 0\)</span> (b) The p-value for this test is approximately 0, therefore we reject <span class="math inline">\(H_0\)</span>. The data provide convincing evidence that poverty percentage is a significant predictor of murder rate. (c) <span class="math inline">\(n = 20, df = 18, T^*_{18} =  2.10\)</span>; <span class="math inline">\(2.559 \pm 2.10 \times 0.390 
+= (1.74, 3.378)\)</span>; For each percentage point poverty is higher, murder rate is expected to be higher on average by 1.74 to 3.378 per million. (d) Yes, we rejected <span class="math inline">\(H_0\)</span> and the confidence interval does not include 0.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="babies_head_gestation_inf" data-number="8.36" id="babies_head_gestation_inf">
+
+<p><span class="eoce-num">8.36</span> <strong class="eoce-title">Babies.</strong> Is the gestational age (time between conception and birth) of a low birth-weight baby useful in predicting head circumference at birth? Twenty-five low birth-weight babies were studied at a Harvard teaching hospital; the investigators calculated the regression of head circumference (measured in centimeters) against gestational age (measured in weeks). The estimated regression line is <span class="math display">\[\widehat{head~circumference} = 3.91 + 0.78 \times gestational~age\]</span></p>
+<ol class="parts" type="a">
+<li><p>What is the predicted head circumference for a baby whose gestational age is 28 weeks?</p></li>
+<li><p>The standard error for the coefficient of gestational age is 0. 35, which is associated with <span class="math inline">\(df=23\)</span>. Does the model provide strong evidence that gestational age is significantly associated with head circumference?</p></li>
+</ol>
+</div>
+
+</main>
+<nav class="pager"><a href="8-3-types-of-outliers-in-linear-regression.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 8 contents</a><a href="../../index.html">Book contents</a></span><a href="8-5-chapter-exercises.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

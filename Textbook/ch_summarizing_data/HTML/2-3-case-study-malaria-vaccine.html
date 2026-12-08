@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.3 Case study: malaria vaccine</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 2: Summarizing data</span></header>
+<nav class="pager"><a href="2-2-considering-categorical-data.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 2 contents</a><a href="../../index.html">Book contents</a></span><a href="2-4-chapter-exercises.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">2.3</span> Case study: malaria vaccine</h1>
+<p><span class="anchor" id="caseStudyMalariaVaccine"></span></p>
+<div class="box example" data-number="2.30"><p class="box-title">Example 2.30</p><div class="prompt">
+
+<p>Suppose your professor splits the students in class into two groups: students on the left and students on the right. If <span class="math inline">\(\hat{p}_{_L}\)</span> and <span class="math inline">\(\hat{p}_{_R}\)</span> represent the proportion of students who own an Apple product on the left and right, respectively, would you be surprised if <span class="math inline">\(\hat{p}_{_L}\)</span> did not <span>exactly</span> equal <span class="math inline">\(\hat{p}_{_R}\)</span>?</p>
+</div><div class="solution">
+<p><span class="anchor" id="classRightLeftSideApple"></span> While the proportions would probably be close to each other, it would be unusual for them to be exactly the same. We would probably observe a small difference due to <span>chance</span>.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="2.31"><p class="box-title">Guided Practice 2.31</p>
+
+<p>If we don’t think the side of the room a person sits on in class is related to whether the person owns an Apple product, what assumption are we making about the relationship between these two variables?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We would be assuming that these two variables are independent.</p>
+</details>
+</div>
+<h2 id="section-2.3.1"><span class="anchor" id="variabilityWithinData"></span><span class="sec-num">2.3.1</span> Variability within data</h2>
+
+<p>We consider a study on a new malaria vaccine called PfSPZ. In this study, volunteer patients were randomized into one of two experiment groups: 14 patients received an experimental vaccine and 6 patients received a placebo vaccine. Nineteen weeks later, all 20 patients were exposed to a drug-sensitive malaria parasite strain; the motivation of using a drug-sensitive strain of parasite here is for ethical considerations, allowing any infections to be treated effectively. The results are summarized in Figure <a class="xref" href="#malaria_vaccine_20_exp_summary">2.29</a>, where 9 of the 14 treatment patients remained free of signs of infection while all of the 6 patients in the control group patients showed some baseline signs of infection.</p>
+<figure id="malaria_vaccine_20_exp_summary">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><code>outcome</code></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"><span>infection</span></td>
+<td style="text-align: center;"><span>no infection</span></td>
+<td style="text-align: right;">Total</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span>vaccine</span></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span><code>treatment</code></span></td>
+<td style="text-align: left;"><span>placebo</span></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 2.29.</span> Summary results for the malaria vaccine experiment.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="2.32"><p class="box-title">Guided Practice 2.32</p>
+
+<p>Is this an observational study or an experiment? What implications does the study type have on what can be inferred from the results?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The study is an experiment, as patients were randomly assigned an experiment group. Since this is an experiment, the results can be used to evaluate a causal relationship between the malaria vaccine and whether patients showed signs of an infection.</p>
+</details>
+</div>
+<p>In this study, a smaller proportion of patients who received the vaccine showed signs of an infection (35.7% versus 100%). However, the sample is very small, and it is unclear whether the difference provides <em>convincing evidence</em> that the vaccine is effective.</p>
+<div class="box example" data-number="2.33"><p class="box-title">Example 2.33</p><div class="prompt">
+
+<p>Data scientists are sometimes called upon to evaluate the strength of evidence. When looking at the rates of infection for patients in the two groups in this study, what comes to mind as we try to determine whether the data show convincing evidence of a real difference?</p>
+</div><div class="solution">
+<p><span class="anchor" id="malaria_vaccine_20_what_is_convincing"></span> The observed infection rates (35.7% for the treatment group versus 100% for the control group) suggest the vaccine may be effective. However, we cannot be sure if the observed difference represents the vaccine’s efficacy or is just from random chance. Generally there is a little bit of fluctuation in sample data, and we wouldn’t expect the sample proportions to be <em>exactly</em> equal, even if the truth was that the infection rates were independent of getting the vaccine. Additionally, with such small samples, perhaps it’s common to observe such large differences when we randomly split a group due to chance alone!</p>
+</div>
+</div>
+<p>Example <a class="xref" href="#malaria_vaccine_20_what_is_convincing">2.33</a> is a reminder that the observed outcomes in the data sample may not perfectly reflect the true relationships between variables since there is <strong>random noise</strong>. While the observed difference in rates of infection is large, the sample size for the study is small, making it unclear if this observed difference represents efficacy of the vaccine or whether it is simply due to chance. We label these two competing claims, <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_A\)</span>, which are spoken as “H-nought” and “H-A”:</p>
+<ul>
+<li><p><strong>Independence model.</strong> The variables <code>treatment</code> and <code>outcome</code> are independent. They have no relationship, and the observed difference between the proportion of patients who developed an infection in the two groups, 64.3%, was due to chance.</p></li>
+<li><p><strong>Alternative model.</strong> The variables are <em>not</em> independent. The difference in infection rates of 64.3% was not due to chance, and vaccine affected the rate of infection.</p></li>
+</ul>
+<p>What would it mean if the independence model, which says the vaccine had no influence on the rate of infection, is true? It would mean 11 patients were going to develop an infection <em>no matter which group they were randomized into</em>, and 9 patients would not develop an infection <em>no matter which group they were randomized into</em>. That is, if the vaccine did not affect the rate of infection, the difference in the infection rates was due to chance alone in how the patients were randomized.</p>
+<p>Now consider the alternative model: infection rates were influenced by whether a patient received the vaccine or not. If this was true, and especially if this influence was substantial, we would expect to see some difference in the infection rates of patients in the groups.</p>
+<p>We choose between these two competing claims by assessing if the data conflict so much with <span class="math inline">\(H_0\)</span> that the independence model cannot be deemed reasonable. If this is the case, and the data support <span class="math inline">\(H_A\)</span>, then we will reject the notion of independence and conclude the vaccine was effective.</p>
+<h2 id="section-2.3.2"><span class="anchor" id="simulatingTheStudy"></span><span class="sec-num">2.3.2</span> Simulating the study</h2>
+
+<p>We’re going to implement <strong>simulations</strong>, where we will pretend we know that the malaria vaccine being tested does <em>not</em> work. Ultimately, we want to understand if the large difference we observed is common in these simulations. If it is common, then maybe the difference we observed was purely due to chance. If it is very uncommon, then the possibility that the vaccine was helpful seems more plausible.</p>
+<p>Figure <a class="xref" href="#malaria_vaccine_20_exp_summary">2.29</a> shows that 11 patients developed infections and 9 did not. For our simulation, we will suppose the infections were independent of the vaccine and we were able to <em>rewind</em> back to when the researchers randomized the patients in the study. If we happened to randomize the patients differently, we may get a different result in this hypothetical world where the vaccine doesn’t influence the infection. Let’s complete another <strong>randomization</strong> using a simulation.</p>
+<p>In this <strong>simulation</strong>, we take 20 notecards to represent the 20 patients, where we write down “infection” on 11 cards and “no infection” on 9 cards. In this hypothetical world, we believe each patient that got an infection was going to get it regardless of which group they were in, so let’s see what happens if we randomly assign the patients to the treatment and control groups again. We thoroughly shuffle the notecards and deal 14 into a <code>vaccine</code> pile and 6 into a <code>placebo</code> pile. Finally, we tabulate the results, which are shown in Figure <a class="xref" href="#malaria_vaccine_20_exp_summary_rand_1">2.30</a>.</p>
+<figure id="malaria_vaccine_20_exp_summary_rand_1">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><code>outcome</code></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"><span>infection</span></td>
+<td style="text-align: center;"><span>no infection</span></td>
+<td style="text-align: right;">Total</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">treatment</td>
+<td style="text-align: left;"><span>vaccine</span></td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(simulated)</td>
+<td style="text-align: left;"><span>placebo</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 2.30.</span> Simulation results, where any difference in infection rates is purely due to chance.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="2.34" id="malaria_vaccine_20_exp_summary_rand_1_diff"><p class="box-title">Guided Practice 2.34</p>
+
+<p> What is the difference in infection rates between the two simulated groups in Figure <a class="xref" href="#malaria_vaccine_20_exp_summary_rand_1">2.30</a>? How does this compare to the observed 64.3% difference in the actual data?</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(4 / 6 - 7 / 14 = 0.167\)</span> or about 16.7% in favor of the vaccine. This difference due to chance is much smaller than the difference observed in the actual groups.</p>
+</details>
+</div>
+<h2 id="section-2.3.3"><span class="sec-num">2.3.3</span> Checking for independence</h2>
+<p>We computed one possible difference under the independence model in Guided Practice <a class="xref" href="#malaria_vaccine_20_exp_summary_rand_1_diff">2.34</a>, which represents one difference due to chance. While in this first simulation, we physically dealt out notecards to represent the patients, it is more efficient to perform this simulation using a computer. Repeating the simulation on a computer, we get another difference due to chance: <span class="math display">\[\begin{aligned}
+\frac{2}{6{}} - \frac{9}{14{}} = -0.310
+\end{aligned}\]</span> And another: <span class="math display">\[\begin{aligned}
+\frac{3}{6{}} - \frac{8}{14{}} = -0.071
+\end{aligned}\]</span> And so on until we repeat the simulation enough times that we have a good idea of what represents the <em>distribution of differences from chance alone</em>. Figure <a class="xref" href="#malaria_rand_dot_plot">2.31</a> shows a stacked plot of the differences found from 100 simulations, where each dot represents a simulated difference between the infection rates (control rate minus treatment rate).</p>
+<figure id="malaria_rand_dot_plot">
+<p><img alt='A stacked dot plot is shown. The horizontal axis represents "difference in infection rates" and has a range of -0.6 to 0.8. There are six stacks of dots shown in the plot, with 3 points shown at -0.55, 20-25 points shown at -0.32, 30-35 points shown at -0.08, 25-30 points shown at 0.18, 10-12 points shown at 0.41, and 2 points shown at 0.64.' class="oi-figure" src="figures/malaria_rand_dot_plot.svg" style="width:85%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.31.</span> A stacked dot plot of differences from 100 simulations produced under the independence model, <span class="math inline">\(H_0\)</span>, where in these simulations infections are unaffected by the vaccine. Two of the 100 simulations had a difference of at least 64.3%, the difference observed in the study.</figcaption>
+</figure>
+<p>Note that the distribution of these simulated differences is centered around 0. We simulated these differences assuming that the independence model was true, and under this condition, we expect the difference to be near zero with some random fluctuation, where <em>near</em> is pretty generous in this case since the sample sizes are so small in this study.</p>
+<div class="box example" data-number="2.35"><p class="box-title">Example 2.35</p><div class="prompt">
+
+<p>How often would you observe a difference of at least 64.3% (0.643) according to Figure <a class="xref" href="#malaria_rand_dot_plot">2.31</a>? Often, sometimes, rarely, or never?</p>
+</div><div class="solution">
+<p>It appears that a difference of at least 64.3% due to chance alone would only happen about 2% of the time according to Figure <a class="xref" href="#malaria_rand_dot_plot">2.31</a>. Such a low probability indicates a rare event.</p>
+</div>
+</div>
+<p>The difference of 64.3% being a rare event suggests two possible interpretations of the results of the study:</p>
+<ul>
+<li><p><strong>Independence model.</strong> The vaccine has no effect on infection rate, and we just happened to observe a difference that would only occur on a rare occasion.</p></li>
+<li><p><strong>Alternative model.</strong> The vaccine has an effect on infection rate, and the difference we observed was actually due to the vaccine being effective at combatting malaria, which explains the large difference of 64.3%.</p></li>
+</ul>
+<p>Based on the simulations, we have two options. (1) We conclude that the study results do not provide strong evidence against the independence model. That is, we do not have sufficiently strong evidence to conclude the vaccine had an effect in this clinical setting. (2) We conclude the evidence is sufficiently strong to reject <span class="math inline">\(H_0\)</span> and assert that the vaccine was useful. When we conduct formal studies, usually we reject the notion that we just happened to observe a rare event.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a> So in this case, we reject the independence model in favor of the alternative. That is, we are concluding the data provide strong evidence that the vaccine provides some protection against malaria in this clinical setting.</p>
+<p>One field of statistics, statistical inference, is built on evaluating whether such differences are due to chance. In statistical inference, data scientists evaluate which model is most reasonable given the data. Errors do occur, just like rare events, and we might choose the wrong model. While we do not always choose correctly, statistical inference gives us tools to control and evaluate how often these errors occur. In Chapter <a class="xref" href="../../ch_foundations_for_inf/HTML/index.html">5</a>, we give a formal introduction to the problem of model selection. We spend the next two chapters building a foundation of probability and theory necessary to make that discussion rigorous.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="randomization_avandia" data-number="2.25" id="randomization_avandia">
+
+<p><span class="eoce-num">2.25</span> <strong class="eoce-title">Side effects of Avandia.</strong> Rosiglitazone is the active ingredient in the controversial type 2 diabetes medicine Avandia and has been linked to an increased risk of serious cardiovascular problems such as stroke, heart failure, and death. A common alternative treatment is pioglitazone, the active ingredient in a diabetes medicine called Actos. In a nationwide retrospective observational study of 227,571 Medicare beneficiaries aged 65 years or older, it was found that 2,593 of the 67,593 patients using rosiglitazone and 5,386 of the 159,978 using pioglitazone had serious cardiovascular problems. These data are summarized in the contingency table below.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Cardiovascular problems</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="odd">
+<td rowspan="2" style="text-align: left;"><em>Treatment</em></td>
+<td style="text-align: left;">Rosiglitazone</td>
+<td style="text-align: center;">2,593</td>
+<td style="text-align: center;">65,000</td>
+<td style="text-align: center;">67,593</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pioglitazone</td>
+<td style="text-align: center;">5,386</td>
+<td style="text-align: center;">154,592</td>
+<td style="text-align: center;">159,978</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">7,979</td>
+<td style="text-align: center;">219,592</td>
+<td style="text-align: center;">227,571</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Determine if each of the following statements is true or false. If false, explain why. <em>Be careful:</em> The reasoning may be wrong even if the statement’s conclusion is correct. In such cases, the statement should be considered false.</p>
+<ol class="subparts" type="i">
+<li><p>Since more patients on pioglitazone had cardiovascular problems (5,386 vs. 2,593), we can conclude that the rate of cardiovascular problems for those on a pioglitazone treatment is higher.</p></li>
+<li><p>The data suggest that diabetic patients who are taking rosiglitazone are more likely to have cardiovascular problems since the rate of incidence was (2,593 / 67,593 = 0.038) 3.8% for patients on this treatment, while it was only (5,386 / 159,978 = 0.034) 3.4% for patients on pioglitazone.</p></li>
+<li><p>The fact that the rate of incidence is higher for the rosiglitazone group proves that rosiglitazone causes serious cardiovascular problems.</p></li>
+<li><p>Based on the information provided so far, we cannot tell if the difference between the rates of incidences is due to a relationship between the two variables or due to chance.</p></li>
+</ol></li>
+<li><p>What proportion of all patients had cardiovascular problems?</p></li>
+<li><p>If the type of treatment and having cardiovascular problems were independent, about how many patients in the rosiglitazone group would we expect to have had cardiovascular problems?</p></li>
+<li><p>We can investigate the relationship between outcome and treatment in this study using a randomization technique. While in reality we would carry out the simulations required for randomization using statistical software, suppose we actually simulate using index cards. In order to simulate from the independence model, which states that the outcomes were independent of the treatment, we write whether or not each patient had a cardiovascular problem on cards, shuffled all the cards together, then deal them into two groups of size 67,593 and 159,978. We repeat this simulation 1,000 times and each time record the number of people in the rosiglitazone group who had cardiovascular problems. Use the relative frequency histogram of these counts to answer (i)-(iii).</p></li>
+</ol>
+<ol class="subparts" type="i">
+<li><p>What are the claims being tested?</p></li>
+<li><p>Compared to the number calculated in part (c), which would provide more support for the alternative hypothesis, <em>more</em> or <em>fewer</em> patients with cardiovascular problems in the rosiglitazone group?</p></li>
+<li><p>What do the simulation results suggest about the relationship between taking rosiglitazone and having cardiovascular problems in diabetic patients?</p></li>
+</ol>
+<p><img alt='A histogram is shown for "Simulated rosiglitazone cardiovascular events", where values range between 2250 to 2450. The histogram, starting from the left, starts with bins that have low values until about 2280, at which point the bins rises gradually until rising steeply starting at 2320 to a peak at about 2360. The bins decline sharply at about 2380 to about half of the height of the peak, and then gradually decline out to 2460 before being zero after that point.' class="oi-figure" src="figures/randomization_avandia.svg" style="width:50%"/><br/>
+</p>
+<p class="source"><span class="source-label">Source:</span> Graham, D. J., R. Ouellet-Hellstrom, T. E. MaCurdy, F. Ali, C. Sholley,
+C. Worrall, and J. A. Kelman. 2010. <span>“Risk of Acute Myocardial
+Infarction, Stroke, Heart Failure, and Death in Elderly Medicare
+Patients Treated with Rosiglitazone or Pioglitazone.”</span>
+<em>JAMA</em> 304 (4): 411.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) (i) False. Instead of comparing counts, we should compare percentages of people in each group who suffered cardiovascular problems. (ii) True. (iii) False. Association does not imply causation. We cannot infer a causal relationship based on an observational study. The difference from part (ii) is subtle. (iv) True.<br/>
+(b) Proportion of all patients who had cardiovascular problems: <span class="math inline">\(\frac{7,979}{227,571} \approx 0.035\)</span><br/>
+(c) The expected number of heart attacks in the rosiglitazone group, if having cardiovascular problems and treatment were independent, can be calculated as the number of patients in that group multiplied by the overall cardiovascular problem rate in the study: <span class="math inline">\(67,593 * \frac{7,979}{227,571} \approx 2370\)</span>.<br/>
+(d) (i) <span class="math inline">\(H_0\)</span>: The treatment and cardiovascular problems are independent. They have no relationship, and the difference in incidence rates between the rosiglitazone and pioglitazone groups is due to chance. <span class="math inline">\(H_A\)</span>: The treatment and cardiovascular problems are not independent. The difference in the incidence rates between the rosiglitazone and pioglitazone groups is not due to chance and rosiglitazone is associated with an increased risk of serious cardiovascular problems. (ii) A higher number of patients with cardiovascular problems than expected under the assumption of independence would provide support for the alternative hypothesis as this would suggest that rosiglitazone increases the risk of such problems. (iii) In the actual study, we observed 2,593 cardiovascular events in the rosiglitazone group. In the 1,000 simulations under the independence model, we observed somewhat less than 2,593 in every single simulation, which suggests that the actual results did not come from the independence model. That is, the variables do not appear to be independent, and we reject the independence model in favor of the alternative. The study’s results provide convincing evidence that rosiglitazone is associated with an increased risk of cardiovascular problems.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="randomization_heart_transplants" data-number="2.26" id="randomization_heart_transplants">
+
+<p><span class="eoce-num">2.26</span> <strong class="eoce-title">Heart transplants.</strong> The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan. Each patient entering the program was designated an official heart transplant candidate, meaning that he was gravely ill and would most likely benefit from a new heart. Some patients got a transplant and some did not. The variable <code>transplant</code> indicates which group the patients were in; patients in the treatment group got a transplant and those in the control group did not. Of the 34 patients in the control group, 30 died. Of the 69 people in the treatment group, 45 died. Another variable called <code>survived</code> was used to indicate whether or not the patient was alive at the end of the study.</p>
+<div class="center">
+<p><img alt='A mosaic plot for variables "experiment group" (primary split) and "survived". The first tall rectangle for the "control" experiment group is about half the width of the second tall rectangle for "treatment". When looking at the secondary split for the control group, the "alive" outcome represents about 10% of the height and "dead" represents about 90% of the height. When looking at the secondary split for the treatment group, the "alive" outcome represents about 35% of the height and "dead" represents about 65% of the height.' class="oi-figure" src="figures/randomization_heart_transplants_mosaic.svg" style="width:48%"/> <img alt='A side-by-side box plot is shown for the variable "Survival Time (days)" for two box plots labeled "control" and "survived". The axis for survival time spans 0 to about 1800. The box for the control group spans about 0 to 50 with the median line at about 20, and the whiskers extend down to 0 and up to about 125. There are five observations shown beyond the upper whisker at locations of about 150, 250, 300, 400, and 1400. The box for the treatment spans about 100 to 650 with the median line about 250, and the whiskers extend down to 0 and up to about 1400. There are a few points beyond the upper whiskers at about 1550, 1575, and 1800.' class="oi-figure" src="figures/randomization_heart_transplants_box.svg" style="width:48%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>Based on the mosaic plot, is survival independent of whether or not the patient got a transplant? Explain your reasoning.</p></li>
+<li><p>What do the box plots below suggest about the efficacy (effectiveness) of the heart transplant treatment.</p></li>
+<li><p>What proportion of patients in the treatment group and what proportion of patients in the control group died?</p></li>
+<li><p>One approach for investigating whether or not the treatment is effective is to use a randomization technique.</p>
+<ol class="subparts" type="i">
+<li><p>What are the claims being tested?</p></li>
+<li><p>The paragraph below describes the set up for such approach, if we were to do it without using statistical software. Fill in the blanks with a number or phrase, whichever is appropriate.</p>
+<blockquote>
+<p>We write <em>alive</em> on ________ cards representing patients who were alive at the end of the study, and <em>dead</em> on ________ cards representing patients who were not. Then, we shuffle these cards and split them into two groups: one group of size ________ representing treatment, and another group of size ________ representing control. We calculate the difference between the proportion of <em>dead</em> cards in the treatment and control groups (treatment - control) and record this value. We repeat this 100 times to build a distribution centered at ________. Lastly, we calculate the fraction of simulations where the simulated differences in proportions are ________. If this fraction is low, we conclude that it is unlikely to have observed such an outcome by chance and that the null hypothesis should be rejected in favor of the alternative.</p>
+</blockquote></li>
+<li><p>What do the simulation results shown below suggest about the effectiveness of the transplant program?</p></li>
+</ol></li>
+</ol>
+<div class="center">
+<p><img alt='A stacked dot plot is shown for what appears to be about 100 points on the variable "Simulated Differences in Proportions", which spans values of -0.25 to 0.25. There are 11 stacks of points, which are located at the following locations and in the following approximate quantities: 2 points at -0.23, 1 point at -0.19, 8 at -0.14, 15 points at -0.10, 18 points at -0.05, 20 points at -0.01, 12 points at 0.04, 10 points at 0.08, 6 points at 0.12, 4 points at 0.17, and 3 points at 0.21.' class="oi-figure" src="figures/randomization_heart_transplants_rando.png" style="width:60%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> Turnbull, B., B. Brown, and M. Hu. 1974. <em>Journal of the American
+Statistical Association</em> 69: 74–80.</p></div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>This reasoning does not generally extend to anecdotal observations. Each of us observes incredibly rare events every day, events we could not possibly hope to predict. However, in the non-rigorous setting of anecdotal evidence, almost anything may appear to be a rare event, so the idea of looking for rare events in day-to-day activities is treacherous. For example, we might look at the lottery: there was only a 1 in 292 million chance that the Powerball numbers for the largest jackpot in history (January 13th, 2016) would be (04, 08, 19, 27, 34) with a Powerball of (10), but nonetheless those numbers came up! However, no matter what numbers had turned up, they would have had the same incredibly rare odds. That is, <em>any set of numbers we could have observed would ultimately be incredibly rare</em>. This type of situation is typical of our daily lives: each possible event in itself seems incredibly rare, but if we consider every alternative, those outcomes are also incredibly rare. We should be cautious not to misinterpret such anecdotal evidence.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="2-2-considering-categorical-data.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 2 contents</a><a href="../../index.html">Book contents</a></span><a href="2-4-chapter-exercises.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

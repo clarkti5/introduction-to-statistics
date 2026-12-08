@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9 exercises</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 9: Multiple and logistic regression</span></header>
+<nav class="pager"><a href="9-5-introduction-to-logistic-regression.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 9 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<main>
+<h1>Chapter 9 exercises</h1>
+<div class="eoce" data-has-solution="true" data-label="mult_regr_facts" data-number="9.19" id="mult_regr_facts">
+
+<p><span class="eoce-num">9.19</span> <strong class="eoce-title">Multiple regression fact checking.</strong> Determine which of the following statements are true and false. For each statement that is false, explain why it is false.</p>
+<ol class="parts" type="a">
+<li><p>If predictors are collinear, then removing one variable will have no influence on the point estimate of another variable’s coefficient.</p></li>
+<li><p>Suppose a numerical variable <span class="math inline">\(x\)</span> has a coefficient of <span class="math inline">\(b_1 = 2.5\)</span> in the multiple regression model. Suppose also that the first observation has <span class="math inline">\(x_1 = 7.2\)</span>, the second observation has a value of <span class="math inline">\(x_1 = 8.2\)</span>, and these two observations have the same values for all other predictors. Then the predicted value of the second observation will be 2.5 higher than the prediction of the first observation based on the multiple regression model.</p></li>
+<li><p>If a regression model’s first variable has a coefficient of <span class="math inline">\(b_1 = 5.7\)</span>, then if we are able to influence the data so that an observation will have its <span class="math inline">\(x_1\)</span> be 1 larger than it would otherwise, the value <span class="math inline">\(y_1\)</span> for this observation would increase by 5.7.</p></li>
+<li><p>Suppose we fit a multiple regression model based on a data set of 472 observations. We also notice that the distribution of the residuals includes some skew but does not include any particularly extreme outliers. Because the residuals are not nearly normal, we should not use this model and require more advanced methods to model these data.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) False. When predictors are collinear, it means they are correlated, and the inclusion of one variable can have a substantial influence on the point estimate (and standard error) of another. (b) True. (c) False. This would only be the case if the data was from an experiment and <span class="math inline">\(x_1\)</span> was one of the variables set by the researchers. (Multiple regression can be useful for forming hypotheses about causal relationships, but it offers zero guarantees.) (d) False. We should check normality like we would for inference for a single mean: we look for particularly extreme outliers if <span class="math inline">\(n \geq 30\)</span> or for clear outliers if <span class="math inline">\(n &lt; 30\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="log_regr_facts" data-number="9.20" id="log_regr_facts">
+
+<p><span class="eoce-num">9.20</span> <strong class="eoce-title">Logistic regression fact checking.</strong> Determine which of the following statements are true and false. For each statement that is false, explain why it is false.</p>
+<ol class="parts" type="a">
+<li><p>Suppose we consider the first two observations based on a logistic regression model, where the first variable in observation 1 takes a value of <span class="math inline">\(x_1 = 6\)</span> and observation 2 has <span class="math inline">\(x_1 = 4\)</span>. Suppose we realized we made an error for these two observations, and the first observation was actually <span class="math inline">\(x_1 = 7\)</span> (instead of 6) and the second observation actually had <span class="math inline">\(x_1 = 5\)</span> (instead of 4). Then the predicted probability from the logistic regression model would increase the same amount for each observation after we correct these variables.</p></li>
+<li><p>When using a logistic regression model, it is impossible for the model to predict a probability that is negative or a probability that is greater than 1.</p></li>
+<li><p>Because logistic regression predicts probabilities of outcomes, observations used to build a logistic regression model need not be independent.</p></li>
+<li><p>When fitting logistic regression, we typically complete model selection using adjusted <span class="math inline">\(R^2\)</span>.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="spam_filtering_model_sel" data-number="9.21" id="spam_filtering_model_sel">
+
+<p><span class="eoce-num">9.21</span> <strong class="eoce-title">Spam filtering, Part I.</strong> Spam filters are built on principles similar to those used in logistic regression. We fit a probability that each message is spam or not spam. We have several email variables for this problem: <code>to_multiple</code>, <code>cc</code>, <code>attach</code>, <code>dollar</code>, <code>winner</code>, <code>inherit</code>, <code>password</code>, <code>format</code>, <code>re_subj</code>, <code>exclaim_subj</code>, and <code>sent_email</code>. We won’t describe what each variable means here for the sake of brevity, but each is either a numerical or indicator variable.</p>
+<ol class="parts" type="a">
+<li><p>For variable selection, we fit the full model, which includes all variables, and then we also fit each model where we’ve dropped exactly one of the variables. In each of these reduced models, the AIC value for the model is reported below. Based on these results, which variable, if any, should we drop as part of model selection? Explain.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable Dropped</th>
+<th style="text-align: center;">AIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None Dropped</td>
+<td style="text-align: center;">1863.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>to_multiple</code></td>
+<td style="text-align: center;">2023.50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cc</code></td>
+<td style="text-align: center;">1863.18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>attach</code></td>
+<td style="text-align: center;">1871.89</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>dollar</code></td>
+<td style="text-align: center;">1879.70</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>winner</code></td>
+<td style="text-align: center;">1885.03</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>inherit</code></td>
+<td style="text-align: center;">1865.55</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>password</code></td>
+<td style="text-align: center;">1879.31</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>format</code></td>
+<td style="text-align: center;">2008.85</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>re_subj</code></td>
+<td style="text-align: center;">1904.60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>exclaim_subj</code></td>
+<td style="text-align: center;">1862.76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sent_email</code></td>
+<td style="text-align: center;">1958.18</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>See the next page for part (b).</strong></p></li>
+<li><p>Consider the following model selection stage. Here again we’ve computed the AIC for each leave-one-variable-out model. Based on the results, which variable, if any, should we drop as part of model selection? Explain.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable Dropped</th>
+<th style="text-align: center;">AIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None Dropped</td>
+<td style="text-align: center;">1862.41</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>to_multiple</code></td>
+<td style="text-align: center;">2019.55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>attach</code></td>
+<td style="text-align: center;">1871.17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>dollar</code></td>
+<td style="text-align: center;">1877.73</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>winner</code></td>
+<td style="text-align: center;">1884.95</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>inherit</code></td>
+<td style="text-align: center;">1864.52</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>password</code></td>
+<td style="text-align: center;">1878.19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>format</code></td>
+<td style="text-align: center;">2007.45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>re_subj</code></td>
+<td style="text-align: center;">1902.94</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sent_email</code></td>
+<td style="text-align: center;">1957.56</td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <code>exclaim_subj</code> should be removed, since it’s removal reduces AIC the most (and the resulting model has lower AIC than the None Dropped model). (b) Removing any variable will increase AIC, so we should not remove any variables from this set.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="movie_returns_by_genre" data-number="9.22" id="movie_returns_by_genre">
+
+<p><span class="eoce-num">9.22</span> <strong class="eoce-title">Movie returns, Part II.</strong> The student from Exercise <a class="xref" href="9-3-checking-model-conditions-using-graphs.html#movie_returns_altogether">9.14</a> analyzed return-on-investment (ROI) for movies based on release year and genre of movies. The plots below show the predicted ROI vs. actual ROI for each of the genres separately. Do these figures support the comment in the FiveThirtyEight.com article that states, “The return-on-investment potential for horror movies is absurd.” Note that the x-axis range varies for each plot.</p>
+<div class="center">
+<p><img alt='Five scatterplots are shown, one for each of genre of Action, Adventure, Comedy, Drama, and Horror. Each plot has "Actual ROI" on the horizontal axis and "Predicted ROI" on the vertical axis. The Action and Adventure scatterplots have nearly all of their points with "Actual ROI" ranging from about 0 to 5 with a handful of points between 5 and 15, and in all cases the Predicted ROI is always between about 2 and 3. The Comedy and Drama scatterplots have nearly all of their points with "Actual ROI" ranging from about 0 to 12 with a handful of points above 12, and in all cases the Predicted ROI is always between about 2.5 and 3.5. The Horror scatterplot has nearly all of its points with "Actual ROI" ranging from about 0 to 50 with a handful of points above 50, and in all cases the Predicted ROI is always between about 11 and 12.' class="oi-figure" src="figures/horror_movies_by_genre.svg" style="width:60%"/></p>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="spam_filtering_predict" data-number="9.23" id="spam_filtering_predict">
+
+<p><span class="eoce-num">9.23</span> <strong class="eoce-title">Spam filtering, Part II.</strong> In Exercise <a class="xref" href="#spam_filtering_model_sel">9.21</a>, we encountered a data set where we applied logistic regression to aid in spam classification for individual emails. In this exercise, we’ve taken a small set of these variables and fit a formal model with the following output:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">z value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>z<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">-0.8124</td>
+<td style="text-align: right;">0.0870</td>
+<td style="text-align: right;">-9.34</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">to_multiple</td>
+<td style="text-align: right;">-2.6351</td>
+<td style="text-align: right;">0.3036</td>
+<td style="text-align: right;">-8.68</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">winner</td>
+<td style="text-align: right;">1.6272</td>
+<td style="text-align: right;">0.3185</td>
+<td style="text-align: right;">5.11</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">format</td>
+<td style="text-align: right;">-1.5881</td>
+<td style="text-align: right;">0.1196</td>
+<td style="text-align: right;">-13.28</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">re_subj</td>
+<td style="text-align: right;">-3.0467</td>
+<td style="text-align: right;">0.3625</td>
+<td style="text-align: right;">-8.40</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Write down the model using the coefficients from the model fit.</p></li>
+<li><p>Suppose we have an observation where <span class="math inline">\(\texttt{to\_multiple} = 0\)</span>, <span class="math inline">\(\texttt{winner} = 1\)</span>, <span class="math inline">\(\texttt{format} = 0\)</span>, and <span class="math inline">\(\texttt{re\_subj} = 0\)</span>. What is the predicted probability that this message is spam?</p></li>
+<li><p>Put yourself in the shoes of a data scientist working on a spam filter. For a given message, how high must the probability a message is spam be before you think it would be reasonable to put it in a <em>spambox</em> (which the user is unlikely to check)? What tradeoffs might you consider? Any ideas about how you might make your spam-filtering system even better from the perspective of someone using your email service?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) The equation is: <span class="math display">\[\begin{aligned}
+    \log\left(\frac{p_i}{1 - p_i}\right)
+      &amp;= -0.8124 \\
+        &amp;\quad- 2.6351 \times \texttt{to\_multiple} \\
+        &amp;\quad + 1.6272 \times \texttt{winner} \\
+        &amp;\quad- 1.5881 \times \texttt{format} \\
+        &amp;\quad - 3.0467 \times \texttt{re\_subj}
+    
+\end{aligned}\]</span> (b) First find <span class="math inline">\(\log\left(\frac{p}{1 - p}\right)\)</span>, then solve for <span class="math inline">\(p\)</span>: <span class="math display">\[\begin{aligned}
+    &amp;\log\left(\frac{p}{1 - p}\right) \\
+      &amp;\quad= -0.8124
+          - 2.6351 \times 0
+          + 1.6272 \times 1 \\
+        &amp;\qquad- 1.5881 \times 0
+          - 3.0467 \times 0 \\
+      &amp;\quad= 0.8148 \\
+    &amp;\frac{p}{1 - p} = e^{0.8148}
+      \quad\to\quad p = 0.693
+    
+\end{aligned}\]</span> (c) It should probably be pretty high, since it could be very disruptive to the person using the email service if they are missing emails that aren’t spam. Even only a 90% chance that a message is spam is probably enough to warrant keeping it in the inbox. Maybe a probability of 99% would be a reasonable cutoff. As for other ideas to make it even better, it may be worth building a second model that tries to classify the importance of an email message. If we have both the spam model and the importance model, we now have a better way to think about cost-benefit tradeoffs. For instance, perhaps we would be willing to have a lower probability-of-spam threshold for messages we were confident were not important, and perhaps we want an even higher probability threshold (e.g. 99.99%) for emails we are pretty sure are important.</p>
+</details>
+</div>
+
+</main>
+<nav class="pager"><a href="9-5-introduction-to-logistic-regression.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 9 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

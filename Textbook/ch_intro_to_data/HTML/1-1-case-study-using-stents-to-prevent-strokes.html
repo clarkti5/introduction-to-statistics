@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 Case study: using stents to prevent strokes</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 1: Introduction to data</span></header>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 1 contents</a><a href="../../index.html">Book contents</a></span><a href="1-2-data-basics.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">1.1</span> Case study: using stents to prevent strokes</h1>
+<p><span class="anchor" id="basicExampleOfStentsAndStrokes"></span></p>
+<p>Section <a class="xref" href="#basicExampleOfStentsAndStrokes">1.1</a> introduces a classic challenge in statistics: evaluating the efficacy of a medical treatment. Terms in this section, and indeed much of this chapter, will all be revisited later in the text. The plan for now is simply to get a sense of the role statistics can play in practice.</p>
+<p>In this section we will consider an experiment that studies effectiveness of stents in treating patients at risk of stroke. Stents are devices put inside blood vessels that assist in patient recovery after cardiac events and reduce the risk of an additional heart attack or death. Many doctors have hoped that there would be similar benefits for patients at risk of stroke. We start by writing the principal question the researchers hope to answer:</p>
+<blockquote>
+<p>Does the use of stents reduce the risk of stroke?</p>
+</blockquote>
+<p>The researchers who asked this question conducted an experiment with 451 at-risk patients. Each volunteer patient was randomly assigned to one of two groups:</p>
+<ul>
+<li><p><strong>Treatment group</strong>. Patients in the treatment group received a stent and medical management. The medical management included medications, management of risk factors, and help in lifestyle modification.</p></li>
+<li><p><strong>Control group</strong>. Patients in the control group received the same medical management as the treatment group, but they did not receive stents.</p></li>
+</ul>
+<p>Researchers randomly assigned 224 patients to the treatment group and 227 to the control group. In this study, the control group provides a reference point against which we can measure the medical impact of stents in the treatment group.</p>
+<p>Researchers studied the effect of stents at two time points: 30 days after enrollment and 365 days after enrollment. The results of 5 patients are summarized in Figure <a class="xref" href="#stentStudyResultsDF">1.1</a>. Patient outcomes are recorded as “stroke” or “no event”, representing whether or not the patient had a stroke at the end of a time period.</p>
+<figure id="stentStudyResultsDF">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Patient</th>
+<th style="text-align: center;">group</th>
+<th style="text-align: center;">0-30 days</th>
+<th style="text-align: center;">0-365 days</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: center;">treatment</td>
+<td style="text-align: center;">no event</td>
+<td style="text-align: center;">no event</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: center;">treatment</td>
+<td style="text-align: center;">stroke</td>
+<td style="text-align: center;">stroke</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: center;">treatment</td>
+<td style="text-align: center;">no event</td>
+<td style="text-align: center;">no event</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">450</td>
+<td style="text-align: center;">control</td>
+<td style="text-align: center;">no event</td>
+<td style="text-align: center;">no event</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">451</td>
+<td style="text-align: center;">control</td>
+<td style="text-align: center;">no event</td>
+<td style="text-align: center;">no event</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 1.1.</span> Results for five patients from the stent study.</figcaption>
+</figure>
+<p>Considering data from each patient individually would be a long, cumbersome path towards answering the original research question. Instead, performing a statistical data analysis allows us to consider all of the data at once. Figure <a class="xref" href="#stentStudyResults">1.2</a> summarizes the raw data in a more helpful way. In this table, we can quickly see what happened over the entire study. For instance, to identify the number of patients in the treatment group who had a stroke within 30 days, we look on the left-side of the table at the intersection of the treatment and stroke: 33.</p>
+<figure id="stentStudyResults">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;">0-30 days</td>
+<td style="text-align: center;"> </td>
+<td colspan="2" style="text-align: center;">0-365 days</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">stroke</td>
+<td style="text-align: center;">no event</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">stroke</td>
+<td style="text-align: center;">no event</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">treatment</td>
+<td style="text-align: center;">33</td>
+<td style="text-align: center;">191</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">45</td>
+<td style="text-align: center;">179</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">control</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">214</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">199</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: center;">405</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">73</td>
+<td style="text-align: center;">378</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 1.2.</span> Descriptive statistics for the stent study.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="1.1"><p class="box-title">Guided Practice 1.1</p>
+
+<p>Of the 224 patients in the treatment group, 45 had a stroke by the end of the first year. Using these two numbers, compute the proportion of patients in the treatment group who had a stroke by the end of their first year. (Please note: answers to all Guided Practice exercises are provided using footnotes.)</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The proportion of the 224 patients who had a stroke within 365 days: <span class="math inline">\(45/224 = 0.20\)</span>.</p>
+</details>
+</div>
+<p>We can compute summary statistics from the table. A <strong>summary statistic</strong> is a single number summarizing a large amount of data. For instance, the primary results of the study after 1 year could be described by two summary statistics: the proportion of people who had a stroke in the treatment and control groups.</p>
+<ul>
+<li><p>Proportion who had a stroke in the treatment (stent) group: <span class="math inline">\(45/224 = 0.20 = 20\%\)</span>.</p></li>
+<li><p>Proportion who had a stroke in the control group: <span class="math inline">\(28/227 = 0.12 = 12\%\)</span>.</p></li>
+</ul>
+<p>These two summary statistics are useful in looking for differences in the groups, and we are in for a surprise: an additional 8% of patients in the treatment group had a stroke! This is important for two reasons. First, it is contrary to what doctors expected, which was that stents would <em>reduce</em> the rate of strokes. Second, it leads to a statistical question: do the data show a “real” difference between the groups?</p>
+<p>This second question is subtle. Suppose you flip a coin 100 times. While the chance a coin lands heads in any given coin flip is 50%, we probably won’t observe exactly 50 heads. This type of fluctuation is part of almost any type of data generating process. It is possible that the 8% difference in the stent study is due to this natural variation. However, the larger the difference we observe (for a particular sample size), the less believable it is that the difference is due to chance. So what we are really asking is the following: is the difference so large that we should reject the notion that it was due to chance?</p>
+<p>While we don’t yet have our statistical tools to fully address this question on our own, we can comprehend the conclusions of the published analysis: there was compelling evidence of harm by stents in this study of stroke patients.</p>
+<p><strong>Be careful:</strong> Do not generalize the results of this study to all patients and all stents. This study looked at patients with very specific characteristics who volunteered to be a part of this study and who may not be representative of all stroke patients. In addition, there are many types of stents and this study only considered the self-expanding Wingspan stent (Boston Scientific). However, this study does leave us with an important lesson: we should keep our eyes open for surprises.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="migraine_and_acupuncture_intro" data-number="1.1" id="migraine_and_acupuncture_intro">
+
+<p><span class="eoce-num">1.1</span> <strong class="eoce-title">Migraine and acupuncture, Part I.</strong> A migraine is a particularly painful type of headache, which patients sometimes wish to treat with acupuncture. To determine whether acupuncture relieves migraine pain, researchers conducted a randomized controlled study where 89 females diagnosed with migraine headaches were randomly assigned to one of two groups: treatment or control. 43 patients in the treatment group received acupuncture that is specifically designed to treat migraines. 46 patients in the control group received placebo acupuncture (needle insertion at non-acupoint locations). 24 hours after patients received acupuncture, they were asked if they were pain free. Results are summarized in the contingency table below.</p>
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Pain free</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Treatment</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">33</td>
+<td style="text-align: center;">43</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span><em>Group</em></span></td>
+<td style="text-align: left;">Control</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">44</td>
+<td style="text-align: center;">46</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">89</td>
+</tr>
+</tbody>
+</table></div>
+<div class="center">
+<p><img alt='An ear is show, with an "M" shown near the front lower lobe of the ear and an "S" shown near the middle upper portion of the ear.' class="oi-figure" src="figures/earacupuncture.svg" style="width:20.25%"/></p>
+</div>
+<p><span> Figure from the original paper displaying the appropriate area (M) versus the inappropriate area (S) used in the treatment of migraine attacks.</span></p>
+<ol class="parts" type="a">
+<li><p>What percent of patients in the treatment group were pain free 24 hours after receiving acupuncture?</p></li>
+<li><p>What percent were pain free in the control group?</p></li>
+<li><p>In which group did a higher percent of patients become pain free 24 hours after receiving acupuncture?</p></li>
+<li><p>Your findings so far might suggest that acupuncture is an effective treatment for migraines for all people who suffer from migraines. However, this is not the only possible conclusion that can be drawn based on your findings so far. What is one other possible explanation for the observed difference between the percentages of patients that are pain free 24 hours after receiving acupuncture in the two groups?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Allais, G., M. Romoli, S. Rolando, G. Airola, I. Castagnoli Gabellari,
+R. Allais, and C. Benedetto. 2011. <em>Neurological Sci.</em> 32 (1):
+173–75.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) Treatment: <span class="math inline">\(10/43 = 0.23 \rightarrow 23\%\)</span>.<br/>
+(b) Control: <span class="math inline">\(2/46 = 0.04 \rightarrow 4\%\)</span>. (c) A higher percentage of patients in the treatment group were pain free 24 hours after receiving acupuncture. (d) It is possible that the observed difference between the two group percentages is due to chance.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="sinusitis_and_antibiotics_intro" data-number="1.2" id="sinusitis_and_antibiotics_intro">
+
+<p><span class="eoce-num">1.2</span> <strong class="eoce-title">Sinusitis and antibiotics, Part I.</strong> Researchers studying the effect of antibiotic treatment for acute sinusitis compared to symptomatic treatments randomly assigned 166 adults diagnosed with acute sinusitis to one of two groups: treatment or control. Study participants received either a 10-day course of amoxicillin (an antibiotic) or a placebo similar in appearance and taste. The placebo consisted of symptomatic treatments such as acetaminophen, nasal decongestants, etc. At the end of the 10-day period, patients were asked if they experienced improvement in symptoms. The distribution of responses is summarized below.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Self-reported improvement</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>in symptoms</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Treatment</td>
+<td style="text-align: center;">66</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">85</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span><em>Group</em></span></td>
+<td style="text-align: left;">Control</td>
+<td style="text-align: center;">65</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">131</td>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">166</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What percent of patients in the treatment group experienced improvement in symptoms?</p></li>
+<li><p>What percent experienced improvement in symptoms in the control group?</p></li>
+<li><p>In which group did a higher percentage of patients experience improvement in symptoms?</p></li>
+<li><p>Your findings so far might suggest a real difference in effectiveness of antibiotic and placebo treatments for improving symptoms of sinusitis. However, this is not the only possible conclusion that can be drawn based on your findings so far. What is one other possible explanation for the observed difference between the percentages of patients in the antibiotic and placebo treatment groups that experience improvement in symptoms of sinusitis?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Garbutt, J. M., C. Banister, E. Spitznagel, and J. F. Piccirillo. 2012.
+<em>JAMA: The Journal of the American Medical Association</em> 307 (7):
+685–92.</p></div>
+
+</main>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 1 contents</a><a href="../../index.html">Book contents</a></span><a href="1-2-data-basics.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

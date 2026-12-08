@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2 exercises</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 2: Summarizing data</span></header>
+<nav class="pager"><a href="2-3-case-study-malaria-vaccine.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 2 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<main>
+<h1>Chapter 2 exercises</h1>
+<div class="eoce" data-has-solution="true" data-label="makeup_exam" data-number="2.27" id="makeup_exam">
+
+<p><span class="eoce-num">2.27</span> <strong class="eoce-title">Make-up exam.</strong> In a class of 25 students, 24 of them took an exam in class and 1 student took a make-up exam the following day. The professor graded the first batch of 24 exams and found an average score of 74 points with a standard deviation of 8.9 points. The student who took the make-up the following day scored 64 points on the exam.</p>
+<ol class="parts" type="a">
+<li><p>Does the new student’s score increase or decrease the average score?</p></li>
+<li><p>What is the new average?</p></li>
+<li><p>Does the new student’s score increase or decrease the standard deviation of the scores?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Decrease: the new score is smaller than the mean of the 24 previous scores. (b) Calculate a weighted mean. Use a weight of 24 for the old mean and 1 for the new mean: <span class="math inline">\((24\times 74 + 1\times64)/(24+1) = 73.6\)</span>. (c) The new score is more than 1 standard deviation away from the previous mean, so increase.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="infant_mortality" data-number="2.28" id="infant_mortality">
+
+<p><span class="eoce-num">2.28</span> <strong class="eoce-title">Infant mortality.</strong> The infant mortality rate is defined as the number of infant deaths per 1,000 live births. This rate is often used as an indicator of the level of health in a country. The relative frequency histogram below shows the distribution of estimated infant death rates for 224 countries for which such data were available in 2014.</p>
+<ol class="parts" type="a">
+<li><p>Estimate Q1, the median, and Q3 from the histogram.</p></li>
+<li><p>Would you expect the mean of this data set to be smaller or larger than the median? Explain your reasoning.</p></li>
+</ol>
+
+<p><img alt='A histogram is shown for the variable "Infant Mortality (per 1000 live births)" with axis range of 0 to 120. The histogram vertical axis is for "Fraction of Countries" and runs from 0 to 0.4. The bins are as follows: the 0 to 10 bin has a height of 0.38, 10 to 20 has a height of 0.22, 20 to 30 a height of 0.11, 30 to 40 a height of 0.06, 40 to 50 a height of 0.07, 50 to 60 a height of 0.08, 60 to 70 a height of 0.04, 70 to 80 a height of 0.03, 80 to 90 a height of 0.01, 90 to 100 a height of 0.02, and 100 to 110 a height of 0.01.' class="oi-figure" src="figures/infant_mortality_rel_freq_hist.svg" style="width:44.2%"/></p>
+<p class="source"><span class="source-label">Source:</span> CIA Factbook, <a href="https://www.openintro.org/redirect.php?go=textbook-cia_factbook">Country Comparisons, 2014</a>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="dist_shape_TV_watchers" data-number="2.29" id="dist_shape_TV_watchers">
+
+<p><span class="eoce-num">2.29</span> <strong class="eoce-title">TV watchers.</strong> Students in an AP Statistics class were asked how many hours of television they watch per week (including online streaming). This sample yielded an average of 4.71 hours, with a standard deviation of 4.18 hours. Is the distribution of number of hours students watch television weekly symmetric? If not, what shape would you expect this distribution to have? Explain your reasoning.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>No, we would expect this distribution to be right skewed. There are two reasons for this: (1) there is a natural boundary at 0 (it is not possible to watch less than 0 hours of TV), (2) the standard deviation of the distribution is very large compared to the mean.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="new_stat" data-number="2.30" id="new_stat">
+
+<p><span class="eoce-num">2.30</span> <strong class="eoce-title">A new statistic.</strong> The statistic <span class="math inline">\(\frac{\bar{x}}{median}\)</span> can be used as a measure of skewness. Suppose we have a distribution where all observations are greater than 0, <span class="math inline">\(x_i &gt; 0\)</span>. What is the expected shape of the distribution under the following conditions? Explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p><span class="math inline">\(\frac{\bar{x}}{median} = 1\)</span></p></li>
+<li><p><span class="math inline">\(\frac{\bar{x}}{median} &lt; 1\)</span></p></li>
+<li><p><span class="math inline">\(\frac{\bar{x}}{median} &gt; 1\)</span></p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="oscar_winners" data-number="2.31" id="oscar_winners">
+
+<p><span class="eoce-num">2.31</span> <strong class="eoce-title">Oscar winners.</strong> The first Oscar awards for best actor and best actress were given out in 1929. The histograms below show the age distribution for all of the best actor and best actress winners from 1929 to 2018. Summary statistics for these distributions are also provided. Compare the distributions of ages of best actor and actress winners.<br/>
+</p>
+<div class="center">
+<p><img alt='Two histograms are shown, one for "Best Actress" and a second for "Best Actor", where values for the histogram range from 15 to 85. The heights of the bins or the Best Actress histogram are as follows: the bin of 15 to 25 has a height of 9, the 25 to 35 bin has a height of 50, 35 to 45 a height of 19, 45 to 55 a height of 6, 55 to 65 a height of 8, 65 to 75 a height of 1, and 75 to 85 a height of 1. The heights of the bins or the Best Actress histogram are as follows: the bin of 15 to 25 has a height of 0, the 25 to 35 bin has a height of 14, 35 to 45 a height of 45, 45 to 55 a height of 23, 55 to 65 a height of 11, 65 to 75 a height of 0, and 75 to 85 a height of 1.' class="oi-figure" src="figures/oscars_winners_hist.svg" style="width:68.4%"/></p>
+</div>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Best Actress</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">36.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: center;">11.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: center;">92</td>
+</tr>
+
+
+
+
+
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Best Actor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">43.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SD</td>
+<td style="text-align: center;">8.83</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">n</td>
+<td style="text-align: center;">92</td>
+</tr>
+</tbody>
+</table></div>
+<p class="source"><span class="source-label">Source:</span> Oscar winners from 1929 – 2012, data up to 2009 from the <a href="https://www.openintro.org/redirect.php?go=textbook-oscar_winners_up_to_2012">Journal of Statistics Education data archive</a> and more current data from <a href="https://www.openintro.org/redirect.php?go=textbook-wikipedia_org">wikipedia.org</a>.</p><details class="solution"><summary>Show solution</summary>
+<p>The distribution of ages of best actress winners are right skewed with a median around 30 years. The distribution of ages of best actor winners is also right skewed, though less so, with a median around 40 years. The difference between the peaks of these distributions suggest that best actress winners are typically younger than best actor winners. The ages of best actress winners are more variable than the ages of best actor winners. There are potential outliers on the higher end of both of the distributions.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="dist_shape_exam_scores" data-number="2.32" id="dist_shape_exam_scores">
+
+<p><span class="eoce-num">2.32</span> <strong class="eoce-title">Exam scores.</strong> The average on a history exam (scored out of 100 points) was 85, with a standard deviation of 15. Is the distribution of the scores on this exam symmetric? If not, what shape would you expect this distribution to have? Explain your reasoning.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="stats_scores_box" data-number="2.33" id="stats_scores_box">
+
+<p><span class="eoce-num">2.33</span> <strong class="eoce-title">Stats scores.</strong> Below are the final exam scores of twenty introductory statistics students.</p>
+<div class="center">
+<p>57, 66, 69, 71, 72, 73, 74, 77, 78, 78, 79, 79, 81, 81, 82, 83, 83, 88, 89, 94</p>
+</div>
+<p>Create a box plot of the distribution of these scores. The five number summary provided below may be useful.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Min</th>
+<th style="text-align: center;">Q1</th>
+<th style="text-align: center;">Q2 (Median)</th>
+<th style="text-align: center;">Q3</th>
+<th style="text-align: center;">Max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">57</td>
+<td style="text-align: center;">72.5</td>
+<td style="text-align: center;">78.5</td>
+<td style="text-align: center;">82.5</td>
+<td style="text-align: center;">94</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<details class="solution"><summary>Show solution</summary>
+<p><img alt='A box plot is shown for "Scores" with the box spanning from about 72 to 82 and the median at about 78. The whiskers extend down to 66 and up to 94. A single point is shown below the lower whisker at about 57.' class="oi-figure" src="figures/stats_scores_boxplot.svg" style="width:25%"/></p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="marathon_winners" data-number="2.34" id="marathon_winners">
+
+<p><span class="eoce-num">2.34</span> <strong class="eoce-title">Marathon winners.</strong> The histogram and box plots below show the distribution of finishing times in hours for male and female winners of the New York Marathon between 1970 and 1999.</p>
+<div class="center">
+<p><img alt="Two plots are shown, one that is a histogram and one that is a box plot, where the range of data for each is from 2.0 to 3.2. The bins for the histogram are as follows: the 2.0 to 2.2 bin has a height of 21, bin 2.2 to 2.4 a height of 6, 2.4 to 2.6 a height of 25, 2.6 to 2.8 a height of 3, 2.8 to 3.0 a height of 2, and 3.0 to 3.2 a height of 2. The box plot shows the box spanning 2.2 to 2.5, with the median line centered at 2.4. The whiskers extend from about 2.15 to 2.75. There are four points marked beyond the upper whisker at 2.9, 3.0, 3.10, and 3.15." class="oi-figure" src="figures/marathon_winners_hist_box.svg" style="width:56%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>What features of the distribution are apparent in the histogram and not the box plot? What features are apparent in the box plot but not in the histogram?</p></li>
+<li><p>What may be the reason for the bimodal distribution? Explain.</p></li>
+<li><p>Compare the distribution of marathon times for men and women based on the box plot shown below.</p>
+<div class="center">
+<p><img alt="A side-by-side box plot is shown for marathon run times, one box plot for men and one for women. The axis for the run times spans from 2.0 to 3.2. All values described as follows are estimates. For the men box plot, the box spans 2.16 to 2.22 with the median line at 2.19. The whiskers span to 2.12 up to 2.27. There are 6 points above the upper whisker at 2.32, 2.36, 2.38, 2.44, 2.46, and 2.50. For the women box plot, the box spans from 2.44 to 2.52, with a median value of 2.46. The whiskers span from 2.41 to 2.57. There are 6 points above the upper whisker: 2.72, 2.78, 2.9, 2.92, 3.12, and 3.15." class="oi-figure" src="figures/marathon_winners_gender_box.svg" style="width:56%"/></p>
+</div></li>
+<li><p>The time series plot shown below is another way to look at these data. Describe what is visible in this plot but not in the others.</p></li>
+</ol>
+<div class="center">
+<p><img alt='A time series plot is shown, which in this case gives the appearance of a scatterplot. The horizontal variable is for year, which runs from 1970 to 2000, and the vertical variable is "Marathon times", which runs from 2.0 to 3.2 hours. There are two colors of points, one for men and one for women, and there is one point for men and one for women for each year. The points start at about 2.5 for men in 1970 and 2.9 for women in 1971. The points bounce around for a few years and then decline in 1975 or 1976 to 2.2 for men and 2.7 for women. The values for women decreases for a few more years to about 2.5. For the remainder of the years, the values fluctuate up or down 0.1 hours from year to year but are stable until 1999, which is the last data points provided.' class="oi-figure" src="figures/marathon_winners_time_series.svg" style="width:60%"/><br/>
+</p>
+</div>
+</div>
+
+</main>
+<nav class="pager"><a href="2-3-case-study-malaria-vaccine.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 2 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

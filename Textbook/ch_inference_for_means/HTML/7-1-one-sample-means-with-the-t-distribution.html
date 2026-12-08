@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.1 One-sample means with the t-distribution</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 7: Inference for numerical data</span></header>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 7 contents</a><a href="../../index.html">Book contents</a></span><a href="7-2-paired-data.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">7.1</span> One-sample means with the <span class="math inline">\(t\)</span>-distribution</h1>
+<p><span class="anchor" id="oneSampleMeansWithTDistribution"></span></p>
+<p>Similar to how we can model the behavior of the sample proportion <span class="math inline">\(\hat{p}\)</span> using a normal distribution, the sample mean <span class="math inline">\(\bar{x}\)</span> can also be modeled using a normal distribution when certain conditions are met.</p>
+<p>However, we’ll soon learn that a new distribution, called the <span class="math inline">\(t\)</span>-distribution, tends to be more useful when working with the sample mean. We’ll first learn about this new distribution, then we’ll use it to construct confidence intervals and conduct hypothesis tests for the mean.</p>
+<h2 id="section-7.1.1"><span class="sec-num">7.1.1</span> The distribution of <span class="math inline">\(\bar{x}\)</span></h2>
+<p>The sample mean tends to follow a normal distribution centered at the population mean, <span class="math inline">\(\mu\)</span>, when certain conditions are met. Additionally, we can compute a standard error for the sample mean using the population standard deviation <span class="math inline">\(\sigma\)</span> and the sample size <span class="math inline">\(n\)</span>.</p>
+<div class="box onebox">
+<p class="box-title">Central Limit Theorem for the sample mean</p>
+<p>When we collect a sufficiently large sample of <span class="math inline">\(n\)</span> independent observations from a population with mean <span class="math inline">\(\mu\)</span> and standard deviation <span class="math inline">\(\sigma\)</span>, the sampling distribution of <span class="math inline">\(\bar{x}\)</span> will be nearly normal with <span class="math display">\[\begin{aligned}
+  &amp;\text{Mean}=\mu
+  &amp;&amp;\text{Standard Error }(SE) = \frac{\sigma}{\sqrt{n}}
+  
+\end{aligned}\]</span></p>
+</div>
+<p>Before diving into confidence intervals and hypothesis tests using <span class="math inline">\(\bar{x}\)</span>, we first need to cover two topics:</p>
+<ul>
+<li><p>When we modeled <span class="math inline">\(\hat{p}\)</span> using the normal distribution, certain conditions had to be satisfied. The conditions for working with <span class="math inline">\(\bar{x}\)</span> are a little more complex, and we’ll spend Section <a class="xref" href="#x_bar_conditions">7.1.2</a> discussing how to check conditions for inference.</p></li>
+<li><p>The standard error is dependent on the population standard deviation, <span class="math inline">\(\sigma\)</span>. However, we rarely know <span class="math inline">\(\sigma\)</span>, and instead we must estimate it. Because this estimation is itself imperfect, we use a new distribution called the <span class="math inline">\(t\)</span>-distribution to fix this problem, which we discuss in Section <a class="xref" href="#introducingTheTDistribution">7.1.3</a>.</p></li>
+</ul>
+<h2 id="section-7.1.2"><span class="anchor" id="x_bar_conditions"></span><span class="sec-num">7.1.2</span> Evaluating the two conditions required for modeling <span class="math inline">\(\bar{x}\)</span></h2>
+
+<p>Two conditions are required to apply the Central Limit Theorem for a sample mean <span class="math inline">\(\bar{x}\)</span>:</p>
+<dl>
+<dt>Independence.</dt>
+<dd>
+<p>The sample observations must be independent, The most common way to satisfy this condition is when the sample is a simple random sample from the population. If the data come from a random process, analogous to rolling a die, this would also satisfy the independence condition.</p>
+</dd>
+<dt>Normality.</dt>
+<dd>
+<p>When a sample is small, we also require that the sample observations come from a normally distributed population. We can relax this condition more and more for larger and larger sample sizes. This condition is obviously vague, making it difficult to evaluate, so next we introduce a couple rules of thumb to make checking this condition easier.</p>
+</dd>
+</dl>
+<div class="box onebox">
+<p class="box-title">Rules of thumb: how to perform the normality check</p>
+<p>There is no perfect way to check the normality condition, so instead we use two rules of thumb:</p>
+<dl>
+<dt><span class="math inline">\(\mathbf{n &lt; 30}\)</span>:</dt>
+<dd>
+<p>If the sample size <span class="math inline">\(n\)</span> is less than 30 and there are no clear outliers in the data, then we typically assume the data come from a nearly normal distribution to satisfy the condition.</p>
+</dd>
+<dt><span class="math inline">\(\mathbf{n \geq 30}\)</span>:</dt>
+<dd>
+<p>If the sample size <span class="math inline">\(n\)</span> is at least 30 and there are no <em>particularly extreme</em> outliers, then we typically assume the sampling distribution of <span class="math inline">\(\bar{x}\)</span> is nearly normal, even if the underlying distribution of individual observations is not.</p>
+</dd>
+</dl>
+</div>
+<p>In this first course in statistics, you aren’t expected to develop perfect judgement on the normality condition. However, you are expected to be able to handle clear cut cases based on the rules of thumb.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="box example" data-number="7.1"><p class="box-title">Example 7.1</p><div class="prompt">
+
+<p>Consider the following two plots that come from simple random samples from different populations. Their sample sizes are <span class="math inline">\(n_1 = 15\)</span> and <span class="math inline">\(n_2 = 50\)</span>.</p>
+<div class="center">
+<p><img alt='Two histograms are shown, one for "Sample 1 Observations" and one for "Sample 2 Observations". The histogram for Sample 1 Observations has values ranging from 0 to 7 with a bin width of 1 for a total of 7 bins with frequencies of 2, 1, 4, 3, 2, 0, and 3. The histogram for Sample 2 Observations has values ranging from 0 to 22, with a bin width of 1. Most of the data is located near zero, with half of the observations located in the bin from 0 to 1. There is only non-zero bin beyond 5, which appears to have a height of 1 and is the bin from 21 to 22.' class="oi-figure" src="figures/outliers_and_ss_condition.svg" style="width:85%"/></p>
+</div>
+<p>Are the independence and normality conditions met in each case?</p>
+</div><div class="solution">
+<p><span class="anchor" id="outliers_and_ss_condition_ex"></span>Each samples is from a simple random sample of its respective population, so the independence condition is satisfied. Let’s next check the normality condition for each using the rule of thumb.</p>
+<p>The first sample has fewer than 30 observations, so we are watching for any clear outliers. None are present; while there is a small gap in the histogram between 5 and 6, this gap is small and 20% of the observations in this small sample are represented in that far right bar of the histogram, so we can hardly call these clear outliers. With no clear outliers, the normality condition is reasonably met.</p>
+<p>The second sample has a sample size greater than 30 and includes an outlier that appears to be roughly 5 times further from the center of the distribution than the next furthest observation. This is an example of a particularly extreme outlier, so the normality condition would not be satisfied.</p>
+</div>
+</div>
+<p>In practice, it’s typical to also do a mental check to evaluate whether we have reason to believe the underlying population would have moderate skew (if <span class="math inline">\(n &lt; 30\)</span>) or have particularly extreme outliers (<span class="math inline">\(n \geq 30\)</span>) beyond what we observe in the data. For example, consider the number of followers for each individual account on Twitter, and then imagine this distribution. The large majority of accounts have built up a couple thousand followers or fewer, while a relatively tiny fraction have amassed tens of millions of followers, meaning the distribution is extremely skewed. When we know the data come from such an extremely skewed distribution, it takes some effort to understand what sample size is large enough for the normality condition to be satisfied.</p>
+<h2 id="section-7.1.3"><span class="anchor" id="introducingTheTDistribution"></span><span class="sec-num">7.1.3</span> Introducing the <span class="math inline">\(t\)</span>-distribution</h2>
+
+<p>In practice, we cannot directly calculate the standard error for <span class="math inline">\(\bar{x}\)</span> since we do not know the population standard deviation, <span class="math inline">\(\sigma\)</span>. We encountered a similar issue when computing the standard error for a sample proportion, which relied on the population proportion, <span class="math inline">\(p\)</span>. Our solution in the proportion context was to use sample value in place of the population value when computing the standard error. We’ll employ a similar strategy for computing the standard error of <span class="math inline">\(\bar{x}\)</span>, using the sample standard deviation <span class="math inline">\(s\)</span> in place of <span class="math inline">\(\sigma\)</span>: <span class="math display">\[\begin{aligned}
+SE = \frac{\sigma}{\sqrt{n}} \approx \frac{s}{\sqrt{n}}
+\end{aligned}\]</span> This strategy tends to work well when we have a lot of data and can estimate <span class="math inline">\(\sigma\)</span> using <span class="math inline">\(s\)</span> accurately. However, the estimate is less precise with smaller samples, and this leads to problems when using the normal distribution to model <span class="math inline">\(\bar{x}\)</span>.</p>
+<p>We’ll find it useful to use a new distribution for inference calculations called the <strong><span class="math inline">\(\pmb{t}\)</span>-distribution</strong>. A <span class="math inline">\(t\)</span>-distribution, shown as a solid line in Figure <a class="xref" href="#tDistCompareToNormalDist">7.1</a>, has a bell shape. However, its tails are thicker than the normal distribution’s, meaning observations are more likely to fall beyond two standard deviations from the mean than under the normal distribution. The extra thick tails of the <span class="math inline">\(t\)</span>-distribution are exactly the correction needed to resolve the problem of using <span class="math inline">\(s\)</span> in place of <span class="math inline">\(\sigma\)</span> in the <span class="math inline">\(SE\)</span> calculation.</p>
+<figure id="tDistCompareToNormalDist">
+<p><img alt="A standard normal distribution and a t-distribution are shown. The t-distribution also has a bell-shape, but it is more sharply peaked than the normal distribution and also has thicker tails than the normal distribution. For example, the is a sizable fraction of the distribution -- perhaps 5% for this particular t-distribution -- that extends below -3 and above positive 3, while the normal distribution is very close to zero when looking below -3 or above positive 3." class="oi-figure" src="figures/tDistCompareToNormalDist.svg" style="width:70%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.1.</span> Comparison of a <span class="math inline">\(t\)</span>-distribution and a normal distribution.</figcaption>
+</figure>
+<p>The <span class="math inline">\(t\)</span>-distribution is always centered at zero and has a single parameter: degrees of freedom. The <strong>degrees of freedom (<span class="math inline">\(\pmb{df}\)</span>)</strong> describes the precise form of the bell-shaped <span class="math inline">\(t\)</span>-distribution. Several <span class="math inline">\(t\)</span>-distributions are shown in Figure <a class="xref" href="#tDistConvergeToNormalDist">7.2</a> in comparison to the normal distribution.</p>
+<p>In general, we’ll use a <span class="math inline">\(t\)</span>-distribution with <span class="math inline">\(df = n - 1\)</span> to model the sample mean when the sample size is <span class="math inline">\(n\)</span>. That is, when we have more observations, the degrees of freedom will be larger and the <span class="math inline">\(t\)</span>-distribution will look more like the standard normal distribution; when the degrees of freedom is about 30 or more, the <span class="math inline">\(t\)</span>-distribution is nearly indistinguishable from the normal distribution.</p>
+<figure id="tDistConvergeToNormalDist">
+<p><img alt='Four t-distributions with degrees of freedom of 1, 2, 4, and 8 are shown along with a normal distribution on the same plot. The larger the degrees of freedom, the more closely the t-distribution aligns with the normal distribution, meaning that the shape of the peak becomes less sharp and the less "thick" the distributions tails appear.' class="oi-figure" src="figures/tDistConvergeToNormalDist.svg" style="width:75%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.2.</span> The larger the degrees of freedom, the more closely the <span class="math inline">\(t\)</span>-distribution resembles the standard normal distribution.</figcaption>
+</figure>
+<div class="box onebox">
+<p class="box-title">Degrees of freedom (<span class="math inline">\(\pmb{df}\)</span>)</p>
+<p>The degrees of freedom describes the shape of the <span class="math inline">\(t\)</span>-distribution. The larger the degrees of freedom, the more closely the distribution approximates the normal model.</p>
+<p>When modeling <span class="math inline">\(\bar{x}\)</span> using the <span class="math inline">\(t\)</span>-distribution, use <span class="math inline">\(df = n - 1\)</span>.</p>
+</div>
+<p>The <span class="math inline">\(t\)</span>-distribution allows us greater flexibility than the normal distribution when analyzing numerical data. In practice, it’s common to use statistical software, such as R, Python, or SAS for these analyses. Alternatively, a graphing calculator or a <strong><span class="math inline">\(\pmb{t}\)</span>-table</strong> may be used; the <span class="math inline">\(t\)</span>-table is similar to the normal distribution table, and it may be found in Appendix C.2, which includes usage instructions and examples for those who wish to use this option. No matter the approach you choose, apply your method using the examples below to confirm your working understanding of the <span class="math inline">\(t\)</span>-distribution.</p>
+<div class="box example" data-number="7.2"><p class="box-title">Example 7.2</p><div class="prompt">
+
+<p>What proportion of the <span class="math inline">\(t\)</span>-distribution with 18 degrees of freedom falls below -2.10?</p>
+</div><div class="solution">
+<p>Just like a normal probability problem, we first draw the picture in Figure <a class="xref" href="#tDistDF18LeftTail2Point10">7.3</a> and shade the area below -2.10. Using statistical software, we can obtain a precise value: 0.0250.</p>
+</div>
+</div>
+<figure id="tDistDF18LeftTail2Point10">
+<p><img alt="A t-distribution with 18 degrees of freedom is shown, where the region below -2.10 is shaded and appears to represent very roughly 2% to 5% of the distribution. For the most part, when the degrees of freedom are larger than about 10, like in this case, the differences between the t-distribution and the normal distribution are visually subtle, even if the distinction remains important for our calculations." class="oi-figure" src="figures/tDistDF18LeftTail2Point10.svg" style="width:42%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.3.</span> The <span class="math inline">\(t\)</span>-distribution with 18 degrees of freedom. The area below -2.10 has been shaded.</figcaption>
+</figure>
+<div class="box example" data-number="7.3"><p class="box-title">Example 7.3</p><div class="prompt">
+
+<p>A <span class="math inline">\(t\)</span>-distribution with 20 degrees of freedom is shown in the left panel of Figure <a class="xref" href="#tDistDF20RightTail1Point65">7.4</a>. Estimate the proportion of the distribution falling above 1.65.</p>
+</div><div class="solution">
+<p>With a normal distribution, this would correspond to about 0.05, so we should expect the <span class="math inline">\(t\)</span>-distribution to give us a value in this neighborhood. Using statistical software: 0.0573.</p>
+</div>
+</div>
+<figure id="tDistDF20RightTail1Point65">
+<p><img alt="Two t-distributions are shown on two separate plots. The first plot shows a t-distribution with 20 degrees of freedom with the region above positive 1.65 is shaded, which appears to be very roughly 5% of the total distribution area. The second plot shows a t-distribution with 2 degrees of freedom with the region below -3 and above positive 3 shaded. Because the degrees of freedom are so small, the tails are much thicker in this distribution, and its center is also more sharply peaked. Each of these tails appears to represent very roughly 2% to 5% of the area under this distribution." class="oi-figure" src="figures/tDistDF20RightTail1Point65.svg" style="width:72%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.4.</span> Left: The <span class="math inline">\(t\)</span>-distribution with 20 degrees of freedom, with the area above 1.65 shaded. Right: The <span class="math inline">\(t\)</span>-distribution with 2 degrees of freedom, with the area further than 3 units from 0 shaded.</figcaption>
+</figure>
+<div class="box example" data-number="7.4"><p class="box-title">Example 7.4</p><div class="prompt">
+
+<p>A <span class="math inline">\(t\)</span>-distribution with 2 degrees of freedom is shown in the right panel of Figure <a class="xref" href="#tDistDF20RightTail1Point65">7.4</a>. Estimate the proportion of the distribution falling more than 3 units from the mean (above or below).</p>
+</div><div class="solution">
+<p>With so few degrees of freedom, the <span class="math inline">\(t\)</span>-distribution will give a more notably different value than the normal distribution. Under a normal distribution, the area would be about 0.003 using the 68-95-99.7 rule. For a <span class="math inline">\(t\)</span>-distribution with <span class="math inline">\(df = 2\)</span>, the area in both tails beyond 3 units totals 0.0955. This area is dramatically different than what we obtain from the normal distribution.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="7.5"><p class="box-title">Guided Practice 7.5</p>
+
+<p>What proportion of the <span class="math inline">\(t\)</span>-distribution with 19 degrees of freedom falls above -1.79 units? Use your preferred method for finding tail areas.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We want to find the shaded area <em>above</em> -1.79 (we leave the picture to you). The lower tail area has an area of 0.0447, so the upper area would have an area of <span class="math inline">\(1 - 0.0447 = 0.9553\)</span>.</p>
+</details>
+</div>
+<h2 id="section-7.1.4"><span class="anchor" id="oneSampleTConfidenceIntervals"></span><span class="sec-num">7.1.4</span> One sample <span class="math inline">\(t\)</span>-confidence intervals</h2>
+
+<p>Let’s get our first taste of applying the <span class="math inline">\(t\)</span>-distribution in the context of an example about the mercury content of dolphin muscle. Elevated mercury concentrations are an important problem for both dolphins and other animals, like humans, who occasionally eat them.</p>
+<figure id="rissosDolphin">
+<p><img alt="A Risso's dolphin is shown surfacing in water. The area forward of its face is mostly white, and then its body is gray and white streaked together." class="oi-figure" src="figures/rissosDolphin.jpg" style="width:80%"/><br/>
+</p>
+
+<figcaption><span class="fig-num">Figure 7.5.</span> A Risso’s dolphin.<br/> 
+<span> Photo by Mike Baird (<a href="https://www.openintro.org/redirect.php?go=textbook-bairdphotos_com">www.bairdphotos.com</a>). <a href="https://www.openintro.org/redirect.php?go=textbook-CC_BY_2">CC BY 2.0 license</a>.</span></figcaption>
+</figure>
+<p>We will identify a confidence interval for the average mercury content in dolphin muscle using a sample of 19 Risso’s dolphins from the Taiji area in Japan. The data are summarized in Figure <a class="xref" href="#summaryStatsOfHgInMuscleOfRissosDolphins">7.6</a>. The minimum and maximum observed values can be used to evaluate whether or not there are clear outliers.</p>
+<figure id="summaryStatsOfHgInMuscleOfRissosDolphins">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\bar{x}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s\)</span></td>
+<td style="text-align: center;">minimum</td>
+<td style="text-align: center;">maximum</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">4.4</td>
+<td style="text-align: center;">2.3</td>
+<td style="text-align: center;">1.7</td>
+<td style="text-align: center;">9.2</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.6.</span> Summary of mercury content in the muscle of 19 Risso’s dolphins from the Taiji area. Measurements are in micrograms of mercury per wet gram of muscle (<span class="math inline">\(\mu\)</span>g/wet g).</figcaption>
+</figure>
+<div class="box example" data-number="7.6"><p class="box-title">Example 7.6</p><div class="prompt">
+
+<p>Are the independence and normality conditions satisfied for this data set?</p>
+</div><div class="solution">
+<p>The observations are a simple random sample, therefore independence is reasonable. The summary statistics in Figure <a class="xref" href="#summaryStatsOfHgInMuscleOfRissosDolphins">7.6</a> do not suggest any clear outliers, since all observations are within 2.5 standard deviations of the mean. Based on this evidence, the normality condition seems reasonable.</p>
+</div>
+</div>
+<p>In the normal model, we used <span class="math inline">\(z^{\star}\)</span> and the standard error to determine the width of a confidence interval. We revise the confidence interval formula slightly when using the <span class="math inline">\(t\)</span>-distribution: <span class="math display">\[\begin{aligned}
+&amp;\text{point estimate} \ \pm\  t^{\star}_{df} \times SE
+&amp;&amp;\to
+&amp;&amp;\bar{x} \ \pm\  t^{\star}_{df} \times \frac{s}{\sqrt{n}}
+\end{aligned}\]</span></p>
+<div class="box example" data-number="7.7"><p class="box-title">Example 7.7</p><div class="prompt">
+
+<p>Using the summary statistics in Figure <a class="xref" href="#summaryStatsOfHgInMuscleOfRissosDolphins">7.6</a>, compute the standard error for the average mercury content in the <span class="math inline">\(n = 19\)</span> dolphins.</p>
+</div><div class="solution">
+<p>We plug in <span class="math inline">\(s\)</span> and <span class="math inline">\(n\)</span> into the formula: <span class="math inline">\(SE
+    = s / \sqrt{n}
+    = 2.3 / \sqrt{19}
+    = 0.528\)</span>.</p>
+</div>
+</div>
+<p>The value <span class="math inline">\(t^{\star}_{df}\)</span> is a cutoff we obtain based on the confidence level and the <span class="math inline">\(t\)</span>-distribution with <span class="math inline">\(df\)</span> degrees of freedom. That cutoff is found in the same way as with a normal distribution: we find <span class="math inline">\(t^{\star}_{df}\)</span> such that the fraction of the <span class="math inline">\(t\)</span>-distribution with <span class="math inline">\(df\)</span> degrees of freedom within a distance <span class="math inline">\(t^{\star}_{df}\)</span> of 0 matches the confidence level of interest.</p>
+<div class="box example" data-number="7.8"><p class="box-title">Example 7.8</p><div class="prompt">
+
+<p>When <span class="math inline">\(n = 19\)</span>, what is the appropriate degrees of freedom? Find <span class="math inline">\(t^{\star}_{df}\)</span> for this degrees of freedom and the confidence level of 95%</p>
+</div><div class="solution">
+<p>The degrees of freedom is easy to calculate: <span class="math inline">\(df = n - 1 = 18\)</span>.</p>
+<p>Using statistical software, we find the cutoff where the upper tail is equal to 2.5%: <span class="math inline">\(t^{\star}_{18} = 2.10\)</span>. The area below -2.10 will also be equal to 2.5%. That is, 95% of the <span class="math inline">\(t\)</span>-distribution with <span class="math inline">\(df = 18\)</span> lies within 2.10 units of 0.</p>
+</div>
+</div>
+<div class="box example" data-number="7.9"><p class="box-title">Example 7.9</p><div class="prompt">
+
+<p>Compute and interpret the 95% confidence interval for the average mercury content in Risso’s dolphins.</p>
+</div><div class="solution">
+<p>We can construct the confidence interval as <span class="math display">\[\begin{aligned}
+  \bar{x} \ \pm\  t^{\star}_{18} \times SE
+    \quad \to \quad 4.4 \ \pm\  2.10 \times 0.528
+    \quad \to \quad (3.29, 5.51)
+  
+\end{aligned}\]</span> We are 95% confident the average mercury content of muscles in Risso’s dolphins is between 3.29 and 5.51 <span class="math inline">\(\mu\)</span>g/wet gram, which is considered extremely high.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Finding a <span class="math inline">\(\pmb{t}\)</span>-confidence interval for the mean</p>
+<p>Based on a sample of <span class="math inline">\(n\)</span> independent and nearly normal observations, a confidence interval for the population mean is <span class="math display">\[\begin{aligned}
+  &amp;\text{point estimate} \ \pm\  t^{\star}_{df} \times SE
+  &amp;&amp;\to
+  &amp;&amp;\bar{x} \ \pm\  t^{\star}_{df} \times \frac{s}{\sqrt{n}}
+  
+\end{aligned}\]</span> where <span class="math inline">\(\bar{x}\)</span> is the sample mean, <span class="math inline">\(t^{\star}_{df}\)</span> corresponds to the confidence level and degrees of freedom <span class="math inline">\(df\)</span>, and <span class="math inline">\(SE\)</span> is the standard error as estimated by the sample.</p>
+</div>
+<div class="box guided-practice" data-number="7.10" id="croakerWhiteFishPacificExerConditions"><p class="box-title">Guided Practice 7.10</p>
+
+
+<p>The FDA’s webpage provides some data on mercury content of fish. Based on a sample of 15 croaker white fish (Pacific), a sample mean and standard deviation were computed as 0.287 and 0.069 ppm (parts per million), respectively. The 15 observations ranged from 0.18 to 0.41 ppm. We will assume these observations are independent. Based on the summary statistics of the data, do you have any objections to the normality condition of the individual observations?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The sample size is under 30, so we check for obvious outliers: since all observations are within 2 standard deviations of the mean, there are no such clear outliers.</p>
+</details>
+</div>
+<div class="box example" data-number="7.11"><p class="box-title">Example 7.11</p><div class="prompt">
+
+<p>Estimate the standard error of <span class="math inline">\(\bar{x} = 0.287\)</span> ppm using the data summaries in Guided Practice <a class="xref" href="#croakerWhiteFishPacificExerConditions">7.10</a>. If we are to use the <span class="math inline">\(t\)</span>-distribution to create a 90% confidence interval for the actual mean of the mercury content, identify the degrees of freedom and <span class="math inline">\(t^{\star}_{df}\)</span>.</p>
+</div><div class="solution">
+<p><span class="anchor" id="croakerWhiteFishPacificExerSEDFTStar"></span>The standard error: <span class="math inline">\(SE = \frac{0.069}{\sqrt{15}} = 0.0178\)</span>.</p>
+<p>Degrees of freedom: <span class="math inline">\(df = n - 1 = 14\)</span>.</p>
+<p>Since the goal is a 90% confidence interval, we choose <span class="math inline">\(t_{14}^{\star}\)</span> so that the two-tail area is 0.1: <span class="math inline">\(t^{\star}_{14} = 1.76\)</span>.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Confidence interval for a single mean</p>
+<p>Once you’ve determined a one-mean confidence interval would be helpful for an application, there are four steps to constructing the interval:</p>
+<dl>
+<dt>Prepare.</dt>
+<dd>
+<p>Identify <span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(s\)</span>, <span class="math inline">\(n\)</span>, and determine what confidence level you wish to use.</p>
+</dd>
+<dt>Check.</dt>
+<dd>
+<p>Verify the conditions to ensure <span class="math inline">\(\bar{x}\)</span> is nearly normal.</p>
+</dd>
+<dt>Calculate.</dt>
+<dd>
+<p>If the conditions hold, compute <span class="math inline">\(SE\)</span>, find <span class="math inline">\(t_{df}^{\star}\)</span>, and construct the interval.</p>
+</dd>
+<dt>Conclude.</dt>
+<dd>
+<p>Interpret the confidence interval in the context of the problem.</p>
+</dd>
+</dl>
+</div>
+<div class="box guided-practice" data-number="7.12" id="croakerWhiteFish90ci"><p class="box-title">Guided Practice 7.12</p>
+
+<p> Using the information and results of Guided Practice <a class="xref" href="#croakerWhiteFishPacificExerConditions">7.10</a> and Example <a class="xref" href="#croakerWhiteFishPacificExerSEDFTStar">7.11</a>, compute a 90% confidence interval for the average mercury content of croaker white fish (Pacific).</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(\bar{x} \ \pm\ t^{\star}_{14} \times SE
+      \ \to\  0.287 \ \pm\  1.76 \times 0.0178
+      \ \to\ (0.256, 0.318)\)</span>. We are 90% confident that the average mercury content of croaker white fish (Pacific) is between 0.256 and 0.318 ppm.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="7.13"><p class="box-title">Guided Practice 7.13</p>
+
+<p>The 90% confidence interval from Guided Practice <a class="xref" href="#croakerWhiteFish90ci">7.12</a> is 0.256 ppm to 0.318 ppm. Can we say that 90% of croaker white fish (Pacific) have mercury levels between 0.256 and 0.318 ppm?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>No, a confidence interval only provides a range of plausible values for a population parameter, in this case the population mean. It does not describe what we might observe for individual observations.</p>
+</details>
+</div>
+<h2 id="section-7.1.5"><span class="anchor" id="oneSampleTTests"></span><span class="sec-num">7.1.5</span> One sample <span class="math inline">\(t\)</span>-tests</h2>
+
+<p>Is the typical US runner getting faster or slower over time? We consider this question in the context of the Cherry Blossom Race, which is a 10-mile race in Washington, DC each spring.</p>
+<p>The average time for all runners who finished the Cherry Blossom Race in 2006 was 93.29 minutes (93 minutes and about 17 seconds). We want to determine using data from 100 participants in the 2017 Cherry Blossom Race whether runners in this race are getting faster or slower, versus the other possibility that there has been no change.</p>
+<div class="box guided-practice" data-number="7.14"><p class="box-title">Guided Practice 7.14</p>
+
+<p>What are appropriate hypotheses for this context?</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(H_0\)</span>: The average 10-mile run time was the same for 2006 and 2017. <span class="math inline">\(\mu = 93.29{}\)</span> minutes. <span class="math inline">\(H_A\)</span>: The average 10-mile run time for 2017 was <em>different</em> than that of 2006. <span class="math inline">\(\mu \neq 93.29{}\)</span> minutes.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="7.15"><p class="box-title">Guided Practice 7.15</p>
+
+<p>The data come from a simple random sample of all participants, so the observations are independent. However, should we be worried about the normality condition? See Figure <a class="xref" href="#run10SampTimeHistogram">7.7</a> for a histogram of the differences and evaluate if we can move forward.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>With a sample of 100, we should only be concerned if there is are particularly extreme outliers. The histogram of the data doesn’t show any outliers of concern (and arguably, no outliers at all).</p>
+</details>
+</div>
+<figure id="run10SampTimeHistogram">
+<p><img alt='A histogram of "time" for the sample Cherry Blossom Race data is shown. The data are nearly symmetric with a center at about 100 minutes and a standard deviation of roughly 15 to 20 minutes. All times lie between 50 and 140 minutes.' class="oi-figure" src="figures/run17SampTimeHistogram.svg" style="width:65%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.7.</span> A histogram of <code>time</code> for the sample Cherry Blossom Race data.</figcaption>
+</figure>
+<p>When completing a hypothesis test for the one-sample mean, the process is nearly identical to completing a hypothesis test for a single proportion. First, we find the Z-score using the observed value, null value, and standard error; however, we call it a <strong>T-score</strong> since we use a <span class="math inline">\(t\)</span>-distribution for calculating the tail area. Then we find the p-value using the same ideas we used previously: find the one-tail area under the sampling distribution, and double it.</p>
+<div class="box example" data-number="7.16"><p class="box-title">Example 7.16</p><div class="prompt">
+
+<p>With both the independence and normality conditions satisfied, we can proceed with a hypothesis test using the <span class="math inline">\(t\)</span>-distribution. The sample mean and sample standard deviation of the sample of 100 runners from the 2017 Cherry Blossom Race are 97.32 and 16.98 minutes, respectively. Recall that the sample size is 100 and the average run time in 2006 was 93.29 minutes. Find the test statistic and p-value. What is your conclusion?</p>
+</div><div class="solution">
+<p>To find the test statistic (T-score), we first must determine the standard error: <span class="math display">\[\begin{aligned}
+  SE
+    = 16.98{} / \sqrt{100{}}
+    = 1.70{}
+  
+\end{aligned}\]</span> Now we can compute the <em>T-score</em> using the sample mean (97.32), null value (93.29), and <span class="math inline">\(SE\)</span>: <span class="math display">\[\begin{aligned}
+  T
+    = \frac{97.32{} - 93.29{}}
+        {1.70{}}
+    = 2.37{}
+  
+\end{aligned}\]</span> For <span class="math inline">\(df = 100{} - 1 = 99\)</span>, we can determine using statistical software (or a <span class="math inline">\(t\)</span>-table) that the one-tail area is 0.01, which we double to get the p-value: 0.02.</p>
+<p>Because the p-value is smaller than 0.05, we reject the null hypothesis. That is, the data provide strong evidence that the average run time for the Cherry Blossom Run in 2017 is different than the 2006 average. Since the observed value is above the null value and we have rejected the null hypothesis, we would conclude that runners in the race were slower on average in 2017 than in 2006.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Hypothesis testing for a single mean</p>
+<p>Once you’ve determined a one-mean hypothesis test is the correct procedure, there are four steps to completing the test:</p>
+<dl>
+<dt>Prepare.</dt>
+<dd>
+<p>Identify the parameter of interest, list out hypotheses, identify the significance level, and identify <span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(s\)</span>, and <span class="math inline">\(n\)</span>.</p>
+</dd>
+<dt>Check.</dt>
+<dd>
+<p>Verify conditions to ensure <span class="math inline">\(\bar{x}\)</span> is nearly normal.</p>
+</dd>
+<dt>Calculate.</dt>
+<dd>
+<p>If the conditions hold, compute <span class="math inline">\(SE\)</span>, compute the T-score, and identify the p-value.</p>
+</dd>
+<dt>Conclude.</dt>
+<dd>
+<p>Evaluate the hypothesis test by comparing the p-value to <span class="math inline">\(\alpha\)</span>, and provide a conclusion in the context of the problem.</p>
+</dd>
+</dl>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="identify_critical_t" data-number="7.1" id="identify_critical_t">
+
+<p><span class="eoce-num">7.1</span> <strong class="eoce-title">Identify the critical <span class="math inline">\(t\)</span>.</strong> An independent random sample is selected from an approximately normal population with unknown standard deviation. Find the degrees of freedom and the critical <span class="math inline">\(t\)</span>-value (t<span class="math inline">\(^\star\)</span>) for the given sample size and confidence level.</p>
+<ol class="parts" type="a">
+<li><p><span class="math inline">\(n = 6\)</span>, CL = 90%</p></li>
+<li><p><span class="math inline">\(n = 21\)</span>, CL = 98%</p></li>
+<li><p><span class="math inline">\(n = 29\)</span>, CL = 95%</p></li>
+<li><p><span class="math inline">\(n = 12\)</span>, CL = 99%</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(df=6-1=5\)</span>, <span class="math inline">\(t_{5}^{\star} = 2.02\)</span> (column with two tails of 0.10, row with <span class="math inline">\(df=5\)</span>). (b) <span class="math inline">\(df=21-1=20\)</span>, <span class="math inline">\(t_{20}^{\star} = 2.53\)</span> (column with two tails of 0.02, row with <span class="math inline">\(df=20\)</span>). (c) <span class="math inline">\(df=28\)</span>, <span class="math inline">\(t_{28}^{\star} = 2.05\)</span>. (d) <span class="math inline">\(df=11\)</span>, <span class="math inline">\(t_{11}^{\star} = 3.11\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="t_distribution" data-number="7.2" id="t_distribution">
+
+<p><span class="eoce-num">7.2</span> <strong class="eoce-title"><span class="math inline">\(t\)</span>-distribution.</strong> The figure on the right shows three unimodal and symmetric curves: the standard normal (z) distribution, the <span class="math inline">\(t\)</span>-distribution with 5 degrees of freedom, and the <span class="math inline">\(t\)</span>-distribution with 1 degree of freedom. Determine which is which, and explain your reasoning.</p>
+<div class="center">
+<p><img alt="Three distributions are shown, all symmetric, bell-shaped, and centered at zero. The first is shown as a solid line and has the broadest peak of the three distributions, and the tails of this distribution also visually approach zero at about -3 and positive 3. The second curve that is shown as a dashed line has a less broad, slightly sharper peak than the distribution based on solid line. The tails of the distribution with the dashed line has tails that visually approach zero at values of about -4 and positive 4. The third curve is shown as a dotted line and has the sharpest peak of the three distributions. The tails of the dotted line distribution has tails that visually approach zero further out, beyond the limits shown in this plot of -4 and positive 4." class="oi-figure" src="figures/t_distribution.svg" style="width:40%"/></p>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="find_T_pval_1_2_sided" data-number="7.3" id="find_T_pval_1_2_sided">
+
+<p><span class="eoce-num">7.3</span> <strong class="eoce-title">Find the p-value, Part I.</strong> An independent random sample is selected from an approximately normal population with an unknown standard deviation. Find the p-value for the given sample size and test statistic. Also determine if the null hypothesis would be rejected at <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+<ol class="parts" type="a">
+<li><p><span class="math inline">\(n = 11\)</span>, <span class="math inline">\(T = 1.91\)</span></p></li>
+<li><p><span class="math inline">\(n = 17\)</span>, <span class="math inline">\(T = -3.45\)</span></p></li>
+<li><p><span class="math inline">\(n = 7\)</span>, <span class="math inline">\(T = 0.83\)</span></p></li>
+<li><p><span class="math inline">\(n = 28\)</span>, <span class="math inline">\(T = 2.13\)</span></p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) 0.085, do not reject <span class="math inline">\(H_0\)</span>. (b) 0.003, reject <span class="math inline">\(H_0\)</span>. (c) 0.438, do not reject <span class="math inline">\(H_0\)</span>. (d) 0.042, reject <span class="math inline">\(H_0\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="find_T_pval_2_2_sided" data-number="7.4" id="find_T_pval_2_2_sided">
+
+<p><span class="eoce-num">7.4</span> <strong class="eoce-title">Find the p-value, Part II.</strong> An independent random sample is selected from an approximately normal population with an unknown standard deviation. Find the p-value for the given sample size and test statistic. Also determine if the null hypothesis would be rejected at <span class="math inline">\(\alpha = 0.01\)</span>.</p>
+<ol class="parts" type="a">
+<li><p><span class="math inline">\(n = 26\)</span>, <span class="math inline">\(T = 2.485\)</span></p></li>
+<li><p><span class="math inline">\(n = 18\)</span>, <span class="math inline">\(T = 0.5\)</span></p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="work_backwards_1" data-number="7.5" id="work_backwards_1">
+
+<p><span class="eoce-num">7.5</span> <strong class="eoce-title">Working backwards, Part I.</strong> A 95% confidence interval for a population mean, <span class="math inline">\(\mu\)</span>, is given as (18.985, 21.015). This confidence interval is based on a simple random sample of 36 observations. Calculate the sample mean and standard deviation. Assume that all conditions necessary for inference are satisfied. Use the <span class="math inline">\(t\)</span>-distribution in any calculations.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>The mean is the midpoint: <span class="math inline">\(\bar{x} = 20\)</span>. Identify the margin of error: <span class="math inline">\(ME = 1.015\)</span>, then use <span class="math inline">\(t^{\star}_{35} = 2.03\)</span> and <span class="math inline">\(SE=s/\sqrt{n}\)</span> in the formula for margin of error to identify <span class="math inline">\(s = 3\)</span>.<br/>
+</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="work_backwards_2" data-number="7.6" id="work_backwards_2">
+
+<p><span class="eoce-num">7.6</span> <strong class="eoce-title">Working backwards, Part II.</strong> A 90% confidence interval for a population mean is (65, 77). The population distribution is approximately normal and the population standard deviation is unknown. This confidence interval is based on a simple random sample of 25 observations. Calculate the sample mean, the margin of error, and the sample standard deviation.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="ny_sleep_habits_2_sided" data-number="7.7" id="ny_sleep_habits_2_sided">
+
+<p><span class="eoce-num">7.7</span> <strong class="eoce-title">Sleep habits of New Yorkers.</strong> New York is known as “the city that never sleeps". A random sample of 25 New Yorkers were asked how much sleep they get per night. Statistical summaries of these data are shown below. The point estimate suggests New Yorkers sleep less than 8 hours a night on average. Is the result statistically significant?</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">n</th>
+<th style="text-align: right;"><span class="math inline">\(\bar{x}\)</span></th>
+<th style="text-align: right;">s</th>
+<th style="text-align: right;">min</th>
+<th style="text-align: right;">max</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">7.73</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">6.17</td>
+<td style="text-align: right;">9.78</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Write the hypotheses in symbols and in words.</p></li>
+<li><p>Check conditions, then calculate the test statistic, <span class="math inline">\(T\)</span>, and the associated degrees of freedom.</p></li>
+<li><p>Find and interpret the p-value in this context. Drawing a picture may be helpful.</p></li>
+<li><p>What is the conclusion of the hypothesis test?</p></li>
+<li><p>If you were to construct a 90% confidence interval that corresponded to this hypothesis test, would you expect 8 hours to be in the interval?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\mu = 8\)</span> (New Yorkers sleep 8 hrs per night on average.) <span class="math inline">\(H_A\)</span>: <span class="math inline">\(\mu \neq 8\)</span> (New Yorkers sleep less or more than 8 hrs per night on average.) (b) Independence: The sample is random. The min/max suggest there are no concerning outliers. <span class="math inline">\(T = -1.75\)</span>. <span class="math inline">\(df=25-1=24\)</span>. (c)  p-value <span class="math inline">\(= 0.093\)</span>. If in fact the true population mean of the amount New Yorkers sleep per night was 8 hours, the probability of getting a random sample of 25 New Yorkers where the average amount of sleep is 7.73 hours per night or less (or 8.27 hours or more) is 0.093. (d) Since p-value <span class="math inline">\(&gt;\)</span> 0.05, do not reject <span class="math inline">\(H_0\)</span>. The data do not provide strong evidence that New Yorkers sleep more or less than 8 hours per night on average. (e) No, since the p-value is smaller than <span class="math inline">\(1 - 0.90 = 0.10\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="adult_heights" data-number="7.8" id="adult_heights">
+
+<p><span class="eoce-num">7.8</span> <strong class="eoce-title">Heights of adults.</strong> Researchers studying anthropometry collected body girth measurements and skeletal diameter measurements, as well as age, weight, height and gender, for 507 physically active individuals. The histogram below shows the sample distribution of heights in centimeters.<br/>
+</p>
+<div class="center">
+<p><img alt='A histogram is shown for "Height" with values ranging from 140 to 200, with a bin width of 5. The distribution is roughly symmetric with a center at about 170. The bin heights, starting with the bin from 145 to 150, are about 3, 17, 55, 70, 100, 85, 95, 50, 30, 15, and 3.' class="oi-figure" src="figures/adult_heights_hist.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Min</td>
+<td style="text-align: right;">147.2</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q1</td>
+<td style="text-align: right;">163.8</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Median</td>
+<td style="text-align: right;">170.3</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">171.1</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SD</td>
+<td style="text-align: right;">9.4</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q3</td>
+<td style="text-align: right;">177.8</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Max</td>
+<td style="text-align: right;">198.1</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What is the point estimate for the average height of active individuals? What about the median?</p></li>
+<li><p>What is the point estimate for the standard deviation of the heights of active individuals? What about the IQR?</p></li>
+<li><p>Is a person who is 1m 80cm (180 cm) tall considered unusually tall? And is a person who is 1m 55cm (155cm) considered unusually short? Explain your reasoning.</p></li>
+<li><p>The researchers take another random sample of physically active individuals. Would you expect the mean and the standard deviation of this new sample to be the ones given above? Explain your reasoning.</p></li>
+<li><p>The sample means obtained are point estimates for the mean height of all active individuals, if the sample of individuals is equivalent to a simple random sample. What measure do we use to quantify the variability of such an estimate? Compute this quantity using the data from the original sample under the condition that the data are a simple random sample.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Heinz, G., L. J. Peterson, R. W. Johnson, and C. J. Kerk. 2003.
+<em>Journal of Statistics Education</em> 11 (2).</p></div>
+<div class="eoce" data-has-solution="true" data-label="find_mean_2_sided" data-number="7.9" id="find_mean_2_sided">
+
+<p><span class="eoce-num">7.9</span> <strong class="eoce-title">Find the mean.</strong> You are given the following hypotheses: <span class="math display">\[\begin{aligned}
+H_0&amp;: \mu = 60 \\
+H_A&amp;: \mu \neq 60
+\end{aligned}\]</span> We know that the sample standard deviation is 8 and the sample size is 20. For what sample mean would the p-value be equal to 0.05? Assume that all conditions necessary for inference are satisfied.</p>
+<details class="solution"><summary>Show solution</summary>
+<p><span class="math inline">\(T\)</span> is either -2.09 or 2.09. Then <span class="math inline">\(\bar{x}\)</span> is one of the following: <span class="math display">\[\begin{aligned}
+-2.09 &amp;= \frac{\bar{x} - 60}{\frac{8}{\sqrt{20}}} \ \rightarrow \ \bar{x} = 56.26 \\
+2.09 &amp;= \frac{\bar{x} - 60}{\frac{8}{\sqrt{20}}} \ \rightarrow \ \bar{x} = 63.74
+\end{aligned}\]</span></p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="critical_t_vs_z" data-number="7.10" id="critical_t_vs_z">
+
+<p><span class="eoce-num">7.10</span> <strong class="eoce-title"><span class="math inline">\(t^\star\)</span> vs. <span class="math inline">\(z^\star\)</span>.</strong> For a given confidence level, <span class="math inline">\(t^{\star}_{df}\)</span> is larger than <span class="math inline">\(z^{\star}\)</span>. Explain how <span class="math inline">\(t^{*}_{df}\)</span> being slightly larger than <span class="math inline">\(z^{*}\)</span> affects the width of the confidence interval.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="play_piano_2_sided" data-number="7.11" id="play_piano_2_sided">
+
+<p><span class="eoce-num">7.11</span> <strong class="eoce-title">Play the piano.</strong> Georgianna claims that in a small city renowned for its music school, the average child takes less than 5 years of piano lessons. We have a random sample of 20 children from the city, with a mean of 4.6 years of piano lessons and a standard deviation of 2.2 years.</p>
+<ol class="parts" type="a">
+<li><p>Evaluate Georgianna’s claim (or that the opposite might be true) using a hypothesis test.</p></li>
+<li><p>Construct a 95% confidence interval for the number of years students in this city take piano lessons, and interpret it in context of the data.</p></li>
+<li><p>Do your results from the hypothesis test and the confidence interval agree? Explain your reasoning.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) We will conduct a 1-sample <span class="math inline">\(t\)</span>-test. <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\mu = 5\)</span>. <span class="math inline">\(H_A\)</span>: <span class="math inline">\(\mu \neq 5\)</span>. We’ll use <span class="math inline">\(\alpha = 0.05\)</span>. This is a random sample, so the observations are independent. To proceed, we assume the distribution of years of piano lessons is approximately normal. <span class="math inline">\(SE = 2.2 / \sqrt{20} = 0.4919\)</span>. The test statistic is <span class="math inline">\(T = (4.6 - 5) / SE = -0.81\)</span>. <span class="math inline">\(df = 20 - 1 = 19\)</span>. The one-tail area is about 0.21, so the p-value is about 0.42, which is bigger than <span class="math inline">\(\alpha = 0.05\)</span> and we do not reject <span class="math inline">\(H_0\)</span>. That is, we do not have sufficiently strong evidence to reject the notion that the average is 5 years.<br/>
+(b) Using <span class="math inline">\(SE = 0.4919\)</span> and <span class="math inline">\(t_{df = 19}^{\star} = 2.093\)</span>, the confidence interval is (3.57, 5.63). We are 95% confident that the average number of years a child takes piano lessons in this city is 3.57 to 5.63 years.<br/>
+(c) They agree, since we did not reject the null hypothesis and the null value of 5 was in the <span class="math inline">\(t\)</span>-interval.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="auto_exhaust_lead_exposure_2_sided" data-number="7.12" id="auto_exhaust_lead_exposure_2_sided">
+
+<p><span class="eoce-num">7.12</span> <strong class="eoce-title">Auto exhaust and lead exposure.</strong> Researchers interested in lead exposure due to car exhaust sampled the blood of 52 police officers subjected to constant inhalation of automobile exhaust fumes while working traffic enforcement in a primarily urban environment. The blood samples of these officers had an average lead concentration of 124.32 <span class="math inline">\(\mu\)</span>g/l and a SD of 37.74 <span class="math inline">\(\mu\)</span>g/l; a previous study of individuals from a nearby suburb, with no history of exposure, found an average blood level concentration of 35 <span class="math inline">\(\mu\)</span>g/l.</p>
+<ol class="parts" type="a">
+<li><p>Write down the hypotheses that would be appropriate for testing if the police officers appear to have been exposed to a different concentration of lead.</p></li>
+<li><p><span class="anchor" id="auto_exhaust_lead_exposure_2_sided_cond"></span> Explicitly state and check all conditions necessary for inference on these data.</p></li>
+<li><p>Regardless of your answers in part (<a class="xref" href="#auto_exhaust_lead_exposure_2_sided_cond">b</a>), test the hypothesis that the downtown police officers have a higher lead exposure than the group in the previous study. Interpret your results in context.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Mortada, WI, MA Sobh, MM El-Defrawy, and SE Farahat. 2000. <span>“Study
+of Lead Exposure from Automobile Exhaust as a Risk for Nephrotoxicity
+Among Traffic Policemen.”</span> <em>American Journal of Nephrology</em>
+21 (4): 274–79.</p></div>
+<div class="eoce" data-has-solution="true" data-label="car_insurance_savings" data-number="7.13" id="car_insurance_savings">
+
+<p><span class="eoce-num">7.13</span> <strong class="eoce-title">Car insurance savings.</strong> A market researcher wants to evaluate car insurance savings at a competing company. Based on past studies he is assuming that the standard deviation of savings is $100. He wants to collect data such that he can get a margin of error of no more than $10 at a 95% confidence level. How large of a sample should he collect?</p>
+<details class="solution"><summary>Show solution</summary>
+<p>If the sample is large, then the margin of error will be about <span class="math inline">\(1.96 \times 100 / \sqrt{n}\)</span>. We want this value to be less than 10, which leads to <span class="math inline">\(n \geq 384.16\)</span>, meaning we need a sample size of at least 385 (round up for sample size calculations!).</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="sat_scores_CI" data-number="7.14" id="sat_scores_CI">
+
+<p><span class="eoce-num">7.14</span> <strong class="eoce-title">SAT scores.</strong> The standard deviation of SAT scores for students at a particular Ivy League college is 250 points. Two statistics students, Raina and Luke, want to estimate the average SAT score of students at this college as part of a class project. They want their margin of error to be no more than 25 points.</p>
+<ol class="parts" type="a">
+<li><p>Raina wants to use a 90% confidence interval. How large a sample should she collect?</p></li>
+<li><p>Luke wants to use a 99% confidence interval. Without calculating the actual sample size, determine whether his sample should be larger or smaller than Raina’s, and explain your reasoning.</p></li>
+<li><p>Calculate the minimum required sample size for Luke.</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>More nuanced guidelines would consider further relaxing the <em>particularly extreme outlier</em> check when the sample size is very large. However, we’ll leave further discussion here to a future course.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 7 contents</a><a href="../../index.html">Book contents</a></span><a href="7-2-paired-data.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

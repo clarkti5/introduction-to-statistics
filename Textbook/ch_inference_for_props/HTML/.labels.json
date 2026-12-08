@@ -1,0 +1,596 @@
+{
+"singleProportion": {
+"num": "6.1",
+"kind": "Section",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"confIntForPropSection": {
+"num": "6.1.2",
+"kind": "Section",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"seOfPropOfPDBorrowersSupportReg": {
+"num": "6.2",
+"kind": "Guided Practice",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"htForPropSection": {
+"num": "6.1.3",
+"kind": "Section",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"paydayCC_hypotheses_gp": {
+"num": "6.4",
+"kind": "Guided Practice",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"paydayCC_conditions_gp": {
+"num": "6.5",
+"kind": "Guided Practice",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"tire_failure_rate_3_samp_size_calc": {
+"num": "6.8",
+"kind": "Guided Practice",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"veg_coll_students_CLT": {
+"num": "6.1",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"young_americans_CLT_1": {
+"num": "6.2",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"orange_tabbies_CLT": {
+"num": "6.3",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"young_americans_CLT_2": {
+"num": "6.4",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"gender_equality": {
+"num": "6.5",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"elderly_drivers_CI_concept": {
+"num": "6.6",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"fireworks_CI_concept": {
+"num": "6.7",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"greece_life_rating_CI": {
+"num": "6.8",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"study_abroad_CI_decision": {
+"num": "6.9",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"legalize_marijuana_CI_decision": {
+"num": "6.10",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"national_health_plan_HT": {
+"num": "6.11",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"college_worth_it_HT_CI": {
+"num": "6.12",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"taste_test_HT_2_sided": {
+"num": "6.13",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"college_worth_it_CI_sample_size": {
+"num": "6.14",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"national_health_plan_CI_sample_size_replaced": {
+"num": "6.15",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"legalize_marijuana_CI_sample_size": {
+"num": "6.16",
+"kind": "Exercise",
+"sub": null,
+"file": "6-1-inference-for-a-single-proportion.html"
+},
+"differenceOfTwoProportions": {
+"num": "6.2",
+"kind": "Section",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"seForDiffOfProp": {
+"num": "6.2.1",
+"kind": "Section",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"resultsForCPRStudyInSmallSampleSection": {
+"num": "6.1",
+"kind": "Figure",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"mammogramStudySummaryTable": {
+"num": "6.2",
+"kind": "Figure",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"htFormammogramStudySummaryTable": {
+"num": "6.15",
+"kind": "Guided Practice",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"condFormammogramStudySummaryTableNormalInference": {
+"num": "6.16",
+"kind": "Example",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"carWheelBladeManufacturer": {
+"num": "6.19",
+"kind": "Guided Practice",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"quadcopter_david_j": {
+"num": "6.3",
+"kind": "Figure",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"qualityCtrlEngHypothesisEval": {
+"num": "6.20",
+"kind": "Example",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"bladesTwoSampleHTPValueQC": {
+"num": "6.4",
+"kind": "Figure",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"derivingSEForDiffOfTwoMeansExercise": {
+"num": "6.21",
+"kind": "Guided Practice",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"social_experiment_conditions": {
+"num": "6.17",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"heart_transplant_conditions": {
+"num": "6.18",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"gender_color_preference_CI_concept": {
+"num": "6.19",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"government_shutdown_CI_concept": {
+"num": "6.20",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"national_health_plan_CI_replaced": {
+"num": "6.21",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"sleep_OR_CA_CI": {
+"num": "6.22",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"offshore_drill_edu_dontknow_HT": {
+"num": "6.23",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"sleep_OR_CA_HT": {
+"num": "6.24",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"offshore_drill_edu_support_HT": {
+"num": "6.25",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"full_body_scan_HT_Error": {
+"num": "6.26",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"sleep_deprived_driver_HT": {
+"num": "6.27",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"prenatal_vitamin_autism_HT": {
+"num": "6.28",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"hiv_africa_HT": {
+"num": "6.29",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"apple_doctor_HT_concept": {
+"num": "6.30",
+"kind": "Exercise",
+"sub": null,
+"file": "6-2-difference-of-two-proportions.html"
+},
+"oneWayChiSquare": {
+"num": "6.3",
+"kind": "Section",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"juryRepresentationAndCityRepresentationForRace": {
+"num": "6.5",
+"kind": "Figure",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"expectedJuryRepresentationIfNoBias": {
+"num": "6.6",
+"kind": "Figure",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"chiSquareTestStatistic": {
+"num": "6.3.2",
+"kind": "Section",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"exerChiSquareDistributionDescriptionWithMoreDOF": {
+"num": "6.24",
+"kind": "Guided Practice",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"chiSquareDistributionWithInceasingDF": {
+"num": "6.7",
+"kind": "Figure",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"chiSquareAreaAbove6Point25WithDF3": {
+"num": "6.8(a)",
+"kind": "Figure",
+"sub": "a",
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"chiSquareAreaAbove4Point3WithDF2": {
+"num": "6.8(b)",
+"kind": "Figure",
+"sub": "b",
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"chiSquareAreaAbove5Point1WithDF5": {
+"num": "6.8(c)",
+"kind": "Figure",
+"sub": "c",
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"chiSquareAreaAbove11Point7WithDF7": {
+"num": "6.8(d)",
+"kind": "Figure",
+"sub": "d",
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"chiSquareAreaAbove10WithDF4": {
+"num": "6.8(e)",
+"kind": "Figure",
+"sub": "e",
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"chiSquareAreaAbove9Point21WithDF3": {
+"num": "6.8(f)",
+"kind": "Figure",
+"sub": "f",
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"arrayOfFigureAreasForChiSquareDistribution": {
+"num": "6.8",
+"kind": "Figure",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"pValueForAChiSquareTest": {
+"num": "6.3.4",
+"kind": "Section",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"jurorHTPValueShown": {
+"num": "6.9",
+"kind": "Figure",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"sAndP500TimeToPosTrade": {
+"num": "6.10",
+"kind": "Figure",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"sAndP500TimeToPosTrade2": {
+"num": "6.11",
+"kind": "Figure",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"geomFitEvaluationForSP500": {
+"num": "6.12",
+"kind": "Figure",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"DNRejectGeomModelForSP500": {
+"num": "6.36",
+"kind": "Example",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"geomFitPValueForSP500": {
+"num": "6.13",
+"kind": "Figure",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"tf_chisq_1": {
+"num": "6.31",
+"kind": "Exercise",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"tf_chisq_2": {
+"num": "6.32",
+"kind": "Exercise",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"opensource_text_chisq_GOF": {
+"num": "6.33",
+"kind": "Exercise",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"barking_deer_chisq_GOF": {
+"num": "6.34",
+"kind": "Exercise",
+"sub": null,
+"file": "6-3-testing-for-goodness-of-fit-using-chi-square.html"
+},
+"twoWayTablesAndChiSquare": {
+"num": "6.4",
+"kind": "Section",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"ipod_ask_data_summary": {
+"num": "6.14",
+"kind": "Figure",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"iPodExComputeExpAA": {
+"num": "6.38",
+"kind": "Example",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"iPodExComputeExpBB": {
+"num": "6.39",
+"kind": "Guided Practice",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"ipod_ask_data_summary_expected": {
+"num": "6.15",
+"kind": "Figure",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"iPodChiSqTail": {
+"num": "6.16",
+"kind": "Figure",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"diabetes2ExpMetRosiLifestyleIntroExample": {
+"num": "6.41",
+"kind": "Example",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"diabetes2ExpMetRosiLifestyleSummary": {
+"num": "6.17",
+"kind": "Figure",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"quitters_chisq_independence": {
+"num": "6.35",
+"kind": "Exercise",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"full_body_scan_chisq_indep": {
+"num": "6.36",
+"kind": "Exercise",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"offshore_drilling_chisq_indep": {
+"num": "6.37",
+"kind": "Exercise",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"parasitic_worm_chisq": {
+"num": "6.38",
+"kind": "Exercise",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"parasitic_worm_chisq_hyp": {
+"num": "a",
+"kind": "item",
+"sub": null,
+"file": "6-4-testing-for-independence-in-two-way-tables.html"
+},
+"active_learning_HT_concept": {
+"num": "6.39",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"web_ctr_exp_chisq": {
+"num": "6.40",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"ship_gifts_chisq_indep_conditions": {
+"num": "6.41",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"civil_war_HT_CI_2_sided": {
+"num": "6.42",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"college_smokers_CI_sample_size": {
+"num": "6.43",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"acetaminophen_CI_sample_size": {
+"num": "6.44",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"life_after_college_CI": {
+"num": "6.45",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"diabetes_unemp_effect_size": {
+"num": "6.46",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"rps_chisq_GOF": {
+"num": "6.47",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"healthcare_CI_concept": {
+"num": "6.48",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"mobile_browsing_HT_CI": {
+"num": "6.49",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"coffee_depression_chisq_indep": {
+"num": "6.50",
+"kind": "Exercise",
+"sub": null,
+"file": "6-5-chapter-exercises.html"
+},
+"inferenceForCategoricalData": {
+"num": "6",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+},
+"ch_inference_for_props": {
+"num": "6",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+}
+}

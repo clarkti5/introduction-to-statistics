@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 exercises</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 1: Introduction to data</span></header>
+<nav class="pager"><a href="1-4-experiments.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 1 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<main>
+<h1>Chapter 1 exercises</h1>
+<div class="eoce" data-has-solution="true" data-label="seattle_pet_names" data-number="1.35" id="seattle_pet_names">
+
+<p><span class="eoce-num">1.35</span> <strong class="eoce-title">Pet names.</strong> The city of Seattle, WA has an open data portal that includes pets registered in the city. For each registered pet, we have information on the pet’s name and species. The following visualization plots the proportion of dogs with a given name versus the proportion of cats with the same name. The 20 most common cat and dog names are displayed. The diagonal line on the plot is the <span class="math inline">\(x = y\)</span> line; if a name appeared on this line, the name’s popularity would be exactly the same for dogs and cats.</p>
+<ol class="parts" type="a">
+<li><p>Are these data collected as part of an experiment or an observational study?</p></li>
+<li><p>What is the most common dog name? What is the most common cat name?</p></li>
+<li><p>What names are more common for cats than dogs?</p></li>
+<li><p>Is the relationship between the two variables positive or negative? What does this mean in context of the data?</p></li>
+</ol>
+
+<div class="center">
+<p><img alt='A scatterplot is shown, where each point is labeled with a pet name. The horizontal axis represents "Proportion of cats" and runs from 0.002 to 0.010. The vertical axis represents "Proportion of dogs" and runs from 0.002 to 0.010. There is also a diagonal line (y = x), and only two points fall below this line: "Oliver" at about (0.0045, 0.004) and "Lily" at about (0.005, 0.004). There is a slightly positive trend in the data, the most extreme cases (highest proportions for dogs or cats) are "Lucy" at (0.006, 0.0095), "Charlie" at (0.005, 0.009), "Luna" at (0.0065, 0.007), and "Bella" at (0.005, 0.007).' class="oi-figure" src="figures/seattle_pet_names.png" style="width:50.35%"/></p>
+</div>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Observational study. (b) Dog: Lucy. Cat: Luna. (c) Oliver and Lily. (d) Positive, as the popularity of a name for dogs increases, so does the popularity of that name for cats.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="stressed_out_experiment" data-number="1.36" id="stressed_out_experiment">
+
+<p><span class="eoce-num">1.36</span> <strong class="eoce-title">Stressed out, Part II.</strong> In a study evaluating the relationship between stress and muscle cramps, half the subjects are randomly assigned to be exposed to increased stress by being placed into an elevator that falls rapidly and stops abruptly and the other half are left at no or baseline stress.</p>
+<ol class="parts" type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>Can this study be used to conclude a causal relationship between increased stress and muscle cramps?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="chia_weight_lostt" data-number="1.37" id="chia_weight_lostt">
+
+<p><span class="eoce-num">1.37</span> <strong class="eoce-title">Chia seeds and weight loss.</strong> Chia Pets – those terra-cotta figurines that sprout fuzzy green hair – made the chia plant a household name. But chia has gained an entirely new reputation as a diet supplement. In one 2009 study, a team of researchers recruited 38 men and divided them randomly into two groups: treatment or control. They also recruited 38 women, and they randomly placed half of these participants into the treatment group and the other half into the control group. One group was given 25 grams of chia seeds twice a day, and the other was given a placebo. The subjects volunteered to be a part of the study. After 12 weeks, the scientists found no significant difference between the groups in appetite or weight loss.</p>
+<ol class="parts" type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>What are the experimental and control treatments in this study?</p></li>
+<li><p>Has blocking been used in this study? If so, what is the blocking variable?</p></li>
+<li><p>Has blinding been used in this study?</p></li>
+<li><p>Comment on whether or not we can make a causal statement, and indicate whether or not we can generalize the conclusion to the population at large.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Nieman, D. C., E. J. Cayea, M. D. Austin, D. A. Henson, S. R. McAnulty,
+and F. Jin. 2009. <em>Nutrition Research</em> 29 (6): 414–18.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) Experiment. (b) Treatment: 25 grams of chia seeds twice a day, control: placebo. (c) Yes, gender. (d) Yes, single blind since the patients were blinded to the treatment they received. (e) Since this is an experiment, we can make a causal statement. However, since the sample is not random, the causal statement cannot be generalized to the population at large.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="city_council_survey" data-number="1.38" id="city_council_survey">
+
+<p><span class="eoce-num">1.38</span> <strong class="eoce-title">City council survey.</strong> A city council has requested a household survey be conducted in a suburban area of their city. The area is broken into many distinct and unique neighborhoods, some including large homes, some with only apartments, and others a diverse mixture of housing structures. For each part below, identify the sampling methods described, and describe the statistical pros and cons of the method in the city’s context.</p>
+<ol class="parts" type="a">
+<li><p>Randomly sample 200 households from the city.</p></li>
+<li><p>Divide the city into 20 neighborhoods, and sample 10 households from each neighborhood.</p></li>
+<li><p>Divide the city into 20 neighborhoods, randomly sample 3 neighborhoods, and then sample all households from those 3 neighborhoods.</p></li>
+<li><p>Divide the city into 20 neighborhoods, randomly sample 8 neighborhoods, and then randomly sample 50 households from those neighborhoods.</p></li>
+<li><p>Sample the 200 households closest to the city council offices.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="flawed_reasoning" data-number="1.39" id="flawed_reasoning">
+
+<p><span class="eoce-num">1.39</span> <strong class="eoce-title">Flawed reasoning.</strong> Identify the flaw(s) in reasoning in the following scenarios. Explain what the individuals in the study should have done differently if they wanted to make such strong conclusions.</p>
+<ol class="parts" type="a">
+<li><p>Students at an elementary school are given a questionnaire that they are asked to return after their parents have completed it. One of the questions asked is, “Do you find that your work schedule makes it difficult for you to spend time with your kids after school?" Of the parents who replied, 85% said “no". Based on these results, the school officials conclude that a great majority of the parents have no difficulty spending time with their kids after school.</p></li>
+<li><p>A survey is conducted on a simple random sample of 1,000 women who recently gave birth, asking them about whether or not they smoked during pregnancy. A follow-up survey asking if the children have respiratory problems is conducted 3 years later. However, only 567 of these women are reached at the same address. The researcher reports that these 567 women are representative of all mothers.</p></li>
+<li><p>An orthopedist administers a questionnaire to 30 of his patients who do not have any joint problems and finds that 20 of them regularly go running. He concludes that running decreases the risk of joint problems.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Non-responders may have a different response to this question, e.g. parents who returned the surveys likely don’t have difficulty spending time with their children. (b) It is unlikely that the women who were reached at the same address 3 years later are a random sample. These missing responders are probably renters (as opposed to homeowners) which means that they might be in a lower socio- economic status than the respondents. (c) There is no control group in this study, this is an observational study, and there may be confounding variables, e.g. these people may go running because they are generally healthier and/or do other exercises.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="income_education_county" data-number="1.40" id="income_education_county">
+
+<p><span class="eoce-num">1.40</span> <strong class="eoce-title">Income and education in US counties.</strong> The scatterplot below shows the relationship between per capita income (in thousands of dollars) and percent of population with a bachelor’s degree in 3,143 counties in the US in 2010.</p>
+<ol class="parts" type="a">
+<li><p>What are the explanatory and response variables?</p></li>
+<li><p>Describe the relationship between the two variables. Make sure to discuss unusual observations, if any.</p></li>
+<li><p>Can we conclude that having a bachelor’s degree increases one’s income?</p></li>
+</ol>
+<div class="center">
+<p><img alt="A scatterplot is shown, with &quot;Percent with Bachelor's Degree&quot; on the horizontal axis (running 0% to 80%) and &quot;Per Capita Income&quot; on the vertical axis (running $0 to $65,000). Many thousands of points are shown. For those points with Percent with Bachelor's Degree between 0% to 20%, the points typically lie between the vertical ranges of $10,000 and $25,000. For those between 20% to 40% on the horizontal, the points lie mostly between $15,000 and $35,000 on the vertical. For those between 40% and 60%, the points mostly lie between $25,000 and $45,000. There are only about 5 points with percentages larger than 60%, and these all lie above $45,000 on the vertical." class="oi-figure" src="figures/county_income_education_scatterplot.png" style="width:42.9%"/></p>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="eat_better_feel_better" data-number="1.41" id="eat_better_feel_better">
+
+<p><span class="eoce-num">1.41</span> <strong class="eoce-title">Eat better, feel better?</strong> In a public health study on the effects of consumption of fruits and vegetables on psychological well-being in young adults, participants were randomly assigned to three groups: (1) diet-as-usual, (2) an ecological momentary intervention involving text message reminders to increase their fruits and vegetable consumption plus a voucher to purchase them, or (3) a fruit and vegetable intervention in which participants were given two additional daily servings of fresh fruits and vegetables to consume on top of their normal diet. Participants were asked to take a nightly survey on their smartphones. Participants were student volunteers at the University of Otago, New Zealand. At the end of the 14-day study, only participants in the third group showed improvements to their psychological well-being across the 14-days relative to the other groups.</p>
+<ol class="parts" type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>Identify the explanatory and response variables.</p></li>
+<li><p>Comment on whether the results of the study can be generalized to the population.</p></li>
+<li><p>Comment on whether the results of the study can be used to establish causal relationships.</p></li>
+<li><p>A newspaper article reporting on the study states, “The results of this study provide proof that giving young adults fresh fruits and vegetables to eat can have psychological benefits, even over a brief period of time.” How would you suggest revising this statement so that it can be supported by the study?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Conner, Tamlin S, Kate L Brookie, Anitra C Carr, Louise A Mainvil, and
+Margreet CM Vissers. 2017. <span>“Let Them Eat Fruit! The Effect of
+Fruit and Vegetable Consumption on Psychological Well-Being in Young
+Adults: A Randomized Controlled Trial.”</span> <em>PloS One</em> 12 (2):
+e0171206.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) Randomized controlled experiment. (b) Explanatory: treatment group (categorical, with 3 levels). Response variable: Psychological well-being. (c) No, because the participants were volunteers. (d) Yes, because it was an experiment. (e) The statement should say “evidence” instead of “proof”.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="screen_time_well_being" data-number="1.42" id="screen_time_well_being">
+
+<p><span class="eoce-num">1.42</span> <strong class="eoce-title">Screens, teens, and psychological well-being.</strong> In a study of three nationally representative large-scale data sets from Ireland, the United States, and the United Kingdom (n = 17,247), teenagers between the ages of 12 to 15 were asked to keep a diary of their screen time and answer questions about how they felt or acted. The answers to these questions were then used to compute a psychological well-being score. Additional data were collected and included in the analysis, such as each child’s sex and age, and on the mother’s education, ethnicity, psychological distress, and employment. The study concluded that there is little clear-cut evidence that screen time decreases adolescent well-being.</p>
+<ol class="parts" type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>Identify the explanatory variables.</p></li>
+<li><p>Identify the response variable.</p></li>
+<li><p>Comment on whether the results of the study can be generalized to the population, and why.</p></li>
+<li><p>Comment on whether the results of the study can be used to establish causal relationships.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Orben, Amy, and AK Baukney-Przybylski. 2018. <em>Psychological
+Science</em>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="stanford_open_policing" data-number="1.43" id="stanford_open_policing">
+
+<p><span class="eoce-num">1.43</span> <strong class="eoce-title">Stanford Open Policing.</strong> The Stanford Open Policing project gathers, analyzes, and releases records from traffic stops by law enforcement agencies across the United States. Their goal is to help researchers, journalists, and policymakers investigate and improve interactions between police and the public. The following is an excerpt from a summary table created based off of the data collected as part of this project.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Driver’s</td>
+<td style="text-align: right;">No. of stops</td>
+<td colspan="2" style="text-align: center;">% of stopped</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">County</td>
+<td style="text-align: left;">State</td>
+<td style="text-align: left;">race</td>
+<td style="text-align: right;">per year</td>
+<td style="text-align: right;">cars searched</td>
+<td style="text-align: right;">drivers arrested</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Apaice County</td>
+<td style="text-align: left;">Arizona</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: right;">266</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Apaice County</td>
+<td style="text-align: left;">Arizona</td>
+<td style="text-align: left;">Hispanic</td>
+<td style="text-align: right;">1008</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Apaice County</td>
+<td style="text-align: left;">Arizona</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: right;">6322</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cochise County</td>
+<td style="text-align: left;">Arizona</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: right;">1169</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cochise County</td>
+<td style="text-align: left;">Arizona</td>
+<td style="text-align: left;">Hispanic</td>
+<td style="text-align: right;">9453</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cochise County</td>
+<td style="text-align: left;">Arizona</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: right;">10826</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\cdots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\cdots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\cdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\cdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\cdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\cdots\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wood County</td>
+<td style="text-align: left;">Wisconsin</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wood County</td>
+<td style="text-align: left;">Wisconsin</td>
+<td style="text-align: left;">Hispanic</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wood County</td>
+<td style="text-align: left;">Wisconsin</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: right;">1157</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.03</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What variables were collected on each individual traffic stop in order to create to the summary table above?</p></li>
+<li><p>State whether each variable is numerical or categorical. If numerical, state whether it is continuous or discrete. If categorical, state whether it is ordinal or not.</p></li>
+<li><p>Suppose we wanted to evaluate whether vehicle search rates are different for drivers of different races. In this analysis, which variable would be the response variable and which variable would be the explanatory variable?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Pierson, Emma, Camelia Simoiu, Jan Overgoor, Sam Corbett-Davies, Vignesh
+Ramachandran, Cheryl Phillips, and Sharad Goel. 2017. <em>arXiv Preprint
+arXiv:1706.05678</em>.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) Categorical, non-ordinal: County, State, Driver’s race. Numerical, discrete: No. of stops per year. Numerical, continuous: % searched, % drivers arrested. (b) All categorical, non-ordinal. (c) Response: whether the car was searched or not. Explanatory: race of the driver.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="space_launches" data-number="1.44" id="space_launches">
+
+<p><span class="eoce-num">1.44</span> <strong class="eoce-title">Space launches.</strong> The following summary table shows the number of space launches in the US by the type of launching agency and the outcome of the launch (success or failure).</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;">1957 - 1999</td>
+<td colspan="2" style="text-align: center;">2000 - 2018</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: right;">Failure</td>
+<td style="text-align: right;">Success</td>
+<td style="text-align: right;">Failure</td>
+<td style="text-align: right;">Success</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Private</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">295</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">562</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">State</td>
+<td style="text-align: right;">281</td>
+<td style="text-align: right;">3751</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">711</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Startup</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">65</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What variables were collected on each launch in order to create to the summary table above?</p></li>
+<li><p>State whether each variable is numerical or categorical. If numerical, state whether it is continuous or discrete. If categorical, state whether it is ordinal or not.</p></li>
+<li><p>Suppose we wanted to study how the success rate of launches vary between launching agencies and over time. In this analysis, which variable would be the response variable and which variable would be the explanatory variable?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> JSR Launch Vehicle Database, <a href="https://www.openintro.org/redirect.php?go=textbook-space-launches-data">A comprehensive list of suborbital space launches, 2019 Feb 10 Edition</a>.</p></div>
+
+</main>
+<nav class="pager"><a href="1-4-experiments.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 1 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

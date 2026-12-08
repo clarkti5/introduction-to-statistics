@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.5 Poisson distribution</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 4: Distributions of random variables</span></header>
+<nav class="pager"><a href="4-4-negative-binomial-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><a href="4-6-chapter-exercises.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">4.5</span> Poisson distribution</h1>
+<p><span class="anchor" id="poisson"></span></p>
+<div class="box example" data-number="4.50"><p class="box-title">Example 4.50</p><div class="prompt">
+
+<p>There are about 8 million individuals in New York City. How many individuals might we expect to be hospitalized for acute myocardial infarction (AMI), i.e. a heart attack, each day? According to historical records, the average number is about 4.4 individuals. However, we would also like to know the approximate distribution of counts. What would a histogram of the number of AMI occurrences each day look like if we recorded the daily counts over an entire year?</p>
+</div><div class="solution">
+<p><span class="anchor" id="amiIncidencesEachDayOver1YearInNYCExample"></span>A histogram of the number of occurrences of AMI on 365 days for NYC is shown in Figure <a class="xref" href="#amiIncidencesOver100Days">4.12</a>.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a> The sample mean (4.38) is similar to the historical average of 4.4. The sample standard deviation is about 2, and the histogram indicates that about 70% of the data fall between 2.4 and 6.4. The distribution’s shape is unimodal and skewed to the right.</p>
+</div>
+</div>
+<figure id="amiIncidencesOver100Days">
+<p><img alt='A histogram is shown for "AMI Events (by Day)". There are 11 non-zero values shown: a frequency of about 15 at a value of 1, a frequency of 50 at 2, 70 at 3, 85 at 4, 55 at 5, 45 at 6, 25 at 7, 20 at 8, 5 at 9, 5 at 10, and a frequency of about 2 at 11.' class="oi-figure" src="figures/amiIncidencesOver100Days.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 4.12.</span> A histogram of the number of occurrences of AMI on 365 separate days in NYC.</figcaption>
+</figure>
+<p>The <strong>Poisson distribution</strong> is often useful for estimating the number of events in a large population over a unit of time. For instance, consider each of the following events:</p>
+<ul>
+<li><p>having a heart attack,</p></li>
+<li><p>getting married, and</p></li>
+<li><p>getting struck by lightning.</p></li>
+</ul>
+<p>The Poisson distribution helps us describe the number of such events that will occur in a day for a fixed population if the individuals within the population are independent. The Poisson distribution could also be used over another unit of time, such as an hour or a week.</p>
+<p>The histogram in Figure <a class="xref" href="#amiIncidencesOver100Days">4.12</a> approximates a Poisson distribution with rate equal to 4.4. The <strong>rate</strong> for a Poisson distribution is the average number of occurrences in a mostly-fixed population per unit of time. In Example <a class="xref" href="#amiIncidencesEachDayOver1YearInNYCExample">4.50</a>, the time unit is a day, the population is all New York City residents, and the historical rate is 4.4. The parameter in the Poisson distribution is the rate – or how many events we expect to observe – and it is typically denoted by <span class="math inline">\(\lambda\)</span> (the Greek letter <em>lambda</em>) or <span class="math inline">\(\mu\)</span>. Using the rate, we can describe the probability of observing exactly <span class="math inline">\(k\)</span> events in a single unit of time.</p>
+<div class="box onebox">
+<p class="box-title">Poisson distribution</p>
+<p>Suppose we are watching for events and the number of observed events follows a Poisson distribution with rate <span class="math inline">\(\lambda\)</span>. Then <span class="math display">\[\begin{aligned}
+  P(\text{observe $k$ events})
+      = \frac{\lambda^{k} e^{-\lambda}}{k!}
+  
+\end{aligned}\]</span> where <span class="math inline">\(k\)</span> may take a value 0, 1, 2, and so on, and <span class="math inline">\(k!\)</span> represents <span class="math inline">\(k\)</span>-factorial, as described in <a class="xref" href="4-3-binomial-distribution.html#factorial_defined">Section 4.3.1</a>. The letter <span class="math inline">\(e\approx2.718\)</span> is the base of the natural logarithm. The mean and standard deviation of this distribution are <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(\sqrt{\lambda}\)</span>, respectively.</p>
+</div>
+<p>We will leave a rigorous set of conditions for the Poisson distribution to a later course. However, we offer a few simple guidelines that can be used for an initial evaluation of whether the Poisson model would be appropriate.</p>
+<p>A random variable may follow a Poisson distribution if we are looking for the number of events, the population that generates such events is large, and the events occur independently of each other.</p>
+<p>Even when events are not really independent – for instance, Saturdays and Sundays are especially popular for weddings – a Poisson model may sometimes still be reasonable if we allow it to have a different rate for different times. In the wedding example, the rate would be modeled as higher on weekends than on weekdays. The idea of modeling rates for a Poisson distribution against a second variable such as the day of week forms the foundation of some more advanced methods that fall in the realm of <strong>generalized linear models</strong>. In Chapters <a class="xref" href="../../ch_regr_simple_linear/HTML/index.html">8</a> and <a class="xref" href="../../ch_regr_mult_and_log/HTML/index.html">9</a>, we will discuss a foundation of linear models.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="coffee_shop_customers" data-number="4.31" id="coffee_shop_customers">
+
+<p><span class="eoce-num">4.31</span> <strong class="eoce-title">Customers at a coffee shop.</strong> A coffee shop serves an average of 75 customers per hour during the morning rush.</p>
+<ol class="parts" type="a">
+<li><p>Which distribution have we studied that is most appropriate for calculating the probability of a given number of customers arriving within one hour during this time of day?</p></li>
+<li><p>What are the mean and the standard deviation of the number of customers this coffee shop serves in one hour during this time of day?</p></li>
+<li><p>Would it be considered unusually low if only 60 customers showed up to this coffee shop in one hour during this time of day?</p></li>
+<li><p>Calculate the probability that this coffee shop serves 70 customers in one hour during this time of day.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Poisson with <span class="math inline">\(\lambda=75\)</span>. (b) <span class="math inline">\(\mu=\lambda=75\)</span>, <span class="math inline">\(\sigma=\sqrt{\lambda} = 8.66\)</span>. (c) <span class="math inline">\(Z=-1.73\)</span>. Since 60 is within 2 standard deviations of the mean, it would not generally be considered unusual. Note that we often use this rule of thumb even when the normal model does not apply. (d) Using Poisson with <span class="math inline">\(\lambda = 75\)</span>: 0.0402.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="stenographer_typos" data-number="4.32" id="stenographer_typos">
+
+<p><span class="eoce-num">4.32</span> <strong class="eoce-title">Stenographer’s typos.</strong> A very skilled court stenographer makes one typographical error (typo) per hour on average.</p>
+<ol class="parts" type="a">
+<li><p>What probability distribution is most appropriate for calculating the probability of a given number of typos this stenographer makes in an hour?</p></li>
+<li><p>What are the mean and the standard deviation of the number of typos this stenographer makes?</p></li>
+<li><p>Would it be considered unusual if this stenographer made 4 typos in a given hour?</p></li>
+<li><p>Calculate the probability that this stenographer makes at most 2 typos in a given hour.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="cars_in_parking_lot" data-number="4.33" id="cars_in_parking_lot">
+
+<p><span class="eoce-num">4.33</span> <strong class="eoce-title">How many cars show up?</strong> For Monday through Thursday when there isn’t a holiday, the average number of vehicles that visit a particular retailer between 2pm and 3pm each afternoon is 6.5, and the number of cars that show up on any given day follows a Poisson distribution.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability that exactly 5 cars will show up next Monday?</p></li>
+<li><p>What is the probability that 0, 1, or 2 cars will show up next Monday between 2pm and 3pm?</p></li>
+<li><p>There is an average of 11.7 people who visit during those same hours from vehicles. Is it likely that the number of people visiting by car during this hour is also Poisson? Explain.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(\frac{\lambda^k \times e^{-\lambda}}{k!}
+      = \frac{6.5^5 \times e^{-6.5}}{5!}
+      = 0.1454\)</span><br/>
+(b) The probability will come to <span class="math inline">\(0.0015 + 0.0098 + 0.0318 = 0.0431\)</span> (0.0430 if no rounding error).<br/>
+(c) The number of people per car is <span class="math inline">\(11.7 / 6.5 = 1.8\)</span>, meaning people are coming in small clusters. That is, if one person arrives, there’s a chance that they brought one or more other people in their vehicle. This means individuals (the people) are not independent, even if the car arrivals are independent, and this breaks a core assumption for the Poisson distribution. That is, the number of people visiting between 2pm and 3pm would not follow a Poisson distribution.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="lost_baggage" data-number="4.34" id="lost_baggage">
+
+<p><span class="eoce-num">4.34</span> <strong class="eoce-title">Lost baggage.</strong> Occasionally an airline will lose a bag. Suppose a small airline has found it can reasonably model the number of bags lost each weekday using a Poisson model with a mean of 2.2 bags.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability that the airline will lose no bags next Monday?</p></li>
+<li><p>What is the probability that the airline will lose 0, 1, or 2 bags on next Monday?</p></li>
+<li><p>Suppose the airline expands over the course of the next 3 years, doubling the number of flights it makes, and the CEO asks you if it’s reasonable for them to continue using the Poisson model with a mean of 2.2. What is an appropriate recommendation? Explain.</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>These data are simulated. In practice, we should check for an association between successive days.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="4-4-negative-binomial-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><a href="4-6-chapter-exercises.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5 exercises</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 5: Foundations for inference</span></header>
+<nav class="pager"><a href="5-3-hypothesis-testing-for-a-proportion.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 5 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<main>
+<h1>Chapter 5 exercises</h1>
+<div class="eoce" data-has-solution="true" data-label="relax_after_work" data-number="5.27" id="relax_after_work">
+
+<p><span class="eoce-num">5.27</span> <strong class="eoce-title">Relaxing after work.</strong> The General Social Survey asked the question: “After an average work day, about how many hours do you have to relax or pursue activities that you enjoy?" to a random sample of 1,155 Americans. A 95% confidence interval for the mean number of hours spent relaxing or pursuing activities they enjoy was (1.38, 1.92).</p>
+<ol class="parts" type="a">
+<li><p>Interpret this interval in context of the data.</p></li>
+<li><p>Suppose another set of researchers reported a confidence interval with a larger margin of error based on the same sample of 1,155 Americans. How does their confidence level compare to the confidence level of the interval stated above?</p></li>
+<li><p>Suppose next year a new survey asking the same question is conducted, and this time the sample size is 2,500. Assuming that the population characteristics, with respect to how much time people spend relaxing after work, have not changed much within a year. How will the margin of error of the 95% confidence interval constructed based on data from the new survey compare to the margin of error of the interval stated above?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> National Opinion Research Center, <a href="https://www.openintro.org/redirect.php?go=textbook-gss-data">General Social Survey, 2018</a>.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) We are 95% confident that Americans spend an average of 1.38 to 1.92 hours per day relaxing or pursuing activities they enjoy. (b) Their confidence level must be higher as the width of the confidence interval increases as the confidence level increases. (c) The new margin of error will be smaller, since as the sample size increases, the standard error decreases, which will decrease the margin of error.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="minimum_wage_prop_2" data-number="5.28" id="minimum_wage_prop_2">
+
+<p><span class="eoce-num">5.28</span> <strong class="eoce-title">Minimum wage, Part II.</strong> In Exercise <a class="xref" href="5-3-hypothesis-testing-for-a-proportion.html#minimum_wage_prop_1">5.21</a>, we learned that a Rasmussen Reports survey of 1,000 US adults found that 42% believe raising the minimum wage will help the economy. Construct a 99% confidence interval for the true proportion of US adults who believe this.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="errors_food_safety" data-number="5.29" id="errors_food_safety">
+
+<p><span class="eoce-num">5.29</span> <strong class="eoce-title">Testing for food safety.</strong> A food safety inspector is called upon to investigate a restaurant with a few customer reports of poor sanitation practices. The food safety inspector uses a hypothesis testing framework to evaluate whether regulations are not being met. If he decides the restaurant is in gross violation, its license to serve food will be revoked.</p>
+<ol class="parts" type="a">
+<li><p>Write the hypotheses in words.</p></li>
+<li><p>What is a Type 1 Error in this context?</p></li>
+<li><p>What is a Type 2 Error in this context?</p></li>
+<li><p>Which error is more problematic for the restaurant owner? Why?</p></li>
+<li><p>Which error is more problematic for the diners? Why?</p></li>
+<li><p>As a diner, would you prefer that the food safety inspector requires strong evidence or very strong evidence of health concerns before revoking a restaurant’s license? Explain your reasoning.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0\)</span>: The restaurant meets food safety and sanitation regulations. <span class="math inline">\(H_A\)</span>: The restaurant does not meet food safety and sanitation regulations. (b) The food safety inspector concludes that the restaurant does not meet food safety and sanitation regulations and shuts down the restaurant when the restaurant is actually safe. (c) The food safety inspector concludes that the restaurant meets food safety and sanitation regulations and the restaurant stays open when the restaurant is actually not safe. (d) A Type 1 Error may be more problematic for the restaurant owner since his restaurant gets shut down even though it meets the food safety and sanitation regulations. (e) A Type 2 Error may be more problematic for diners since the restaurant deemed safe by the inspector is actually not. (f) Strong evidence. Diners would rather a restaurant that meet the regulations get shut down than a restaurant that doesn’t meet the regulations not get shut down.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="tf_found_inf_prop_friendly" data-number="5.30" id="tf_found_inf_prop_friendly">
+
+<p><span class="eoce-num">5.30</span> <strong class="eoce-title">True or false.</strong> Determine if the following statements are true or false, and explain your reasoning. If false, state how it could be corrected.</p>
+<ol class="parts" type="a">
+<li><p>If a given value (for example, the null hypothesized value of a parameter) is within a 95% confidence interval, it will also be within a 99% confidence interval.</p></li>
+<li><p>Decreasing the significance level (<span class="math inline">\(\alpha\)</span>) will increase the probability of making a Type 1 Error.</p></li>
+<li><p>Suppose the null hypothesis is <span class="math inline">\(p = 0.5\)</span> and we fail to reject <span class="math inline">\(H_0\)</span>. Under this scenario, the true population proportion is 0.5.</p></li>
+<li><p>With large sample sizes, even small differences between the null value and the observed point estimate, a difference often called the effect size, will be identified as statistically significant.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="unemployment_relationship" data-number="5.31" id="unemployment_relationship">
+
+<p><span class="eoce-num">5.31</span> <strong class="eoce-title">Unemployment and relationship problems.</strong> A USA Today/Gallup poll asked a group of unemployed and underemployed Americans if they have had major problems in their relationships with their spouse or another close family member as a result of not having a job (if unemployed) or not having a full-time job (if underemployed). 27% of the 1,145 unemployed respondents and 25% of the 675 underemployed respondents said they had major problems in relationships as a result of their employment status.</p>
+<ol class="parts" type="a">
+<li><p>What are the hypotheses for evaluating if the proportions of unemployed and underemployed people who had relationship problems were different?</p></li>
+<li><p>The p-value for this hypothesis test is approximately 0.35. Explain what this means in context of the hypothesis test and the data.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0: p_{unemp} = p_{underemp}\)</span>: The proportions of unemployed and underemployed people who are having relationship problems are equal. <span class="math inline">\(H_A: p_{unemp} \ne p{underemp}\)</span>: The proportions of unemployed and underemployed people who are having relationship problems are different. (b) If in fact the two population proportions are equal, the probability of observing at least a 2% difference between the sample proportions is approximately 0.35. Since this is a high probability we fail to reject the null hypothesis. The data do not provide convincing evidence that the proportion of of unemployed and underemployed people who are having relationship problems are different.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="nearsighted_updated" data-number="5.32" id="nearsighted_updated">
+
+<p><span class="eoce-num">5.32</span> <strong class="eoce-title">Nearsighted.</strong> It is believed that nearsightedness affects about 8% of all children. In a random sample of 194 children, 21 are nearsighted. Conduct a hypothesis test for the following question: do these data provide evidence that the 8% value is inaccurate?</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="nutrition_labels" data-number="5.33" id="nutrition_labels">
+
+<p><span class="eoce-num">5.33</span> <strong class="eoce-title">Nutrition labels.</strong> The nutrition label on a bag of potato chips says that a one ounce (28 gram) serving of potato chips has 130 calories and contains ten grams of fat, with three grams of saturated fat. A random sample of 35 bags yielded a confidence interval for the number of calories per bag of 128.2 to 139.8 calories. Is there evidence that the nutrition label does not provide an accurate measure of calories in the bags of potato chips?</p>
+<details class="solution"><summary>Show solution</summary>
+<p>Because 130 is inside the confidence interval, we do not have convincing evidence that the true average is any different than what the nutrition label suggests.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="CLT_prop" data-number="5.34" id="CLT_prop">
+
+<p><span class="eoce-num">5.34</span> <strong class="eoce-title">CLT for proportions.</strong> Define the term “sampling distribution" of the sample proportion, and describe how the shape, center, and spread of the sampling distribution change as the sample size increases when <span class="math inline">\(p = 0.1\)</span>.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="prac_stat_sig" data-number="5.35" id="prac_stat_sig">
+
+<p><span class="eoce-num">5.35</span> <strong class="eoce-title">Practical vs. statistical significance.</strong> Determine whether the following statement is true or false, and explain your reasoning: “With large sample sizes, even small differences between the null value and the observed point estimate can be statistically significant.”</p>
+<details class="solution"><summary>Show solution</summary>
+<p>True. If the sample size gets ever larger, then the standard error will become ever smaller. Eventually, when the sample size is large enough and the standard error is tiny, we can find statistically significant yet very small differences between the null value and point estimate (assuming they are not exactly equal).</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="same_obs_diff_n" data-number="5.36" id="same_obs_diff_n">
+
+<p><span class="eoce-num">5.36</span> <strong class="eoce-title">Same observation, different sample size.</strong> Suppose you conduct a hypothesis test based on a sample where the sample size is <span class="math inline">\(n = 50\)</span>, and arrive at a p-value of 0.08. You then refer back to your notes and discover that you made a careless mistake, the sample size should have been <span class="math inline">\(n = 500\)</span>. Will your p-value increase, decrease, or stay the same? Explain.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="gender_pay_gap_medicine" data-number="5.37" id="gender_pay_gap_medicine">
+
+<p><span class="eoce-num">5.37</span> <strong class="eoce-title">Gender pay gap in medicine.</strong> A study examined the average pay for men and women entering the workforce as doctors for 21 different positions.</p>
+<ol class="parts" type="a">
+<li><p><span class="anchor" id="gender_pay_gap_medicine_hypotheses"></span> If each gender was equally paid, then we would expect about half of those positions to have men paid more than women and women would be paid more than men in the other half of positions. Write appropriate hypotheses to test this scenario.</p></li>
+<li><p>Men were, on average, paid more in 19 of those 21 positions. Supposing these 21 positions represent a simple random sample, complete a hypothesis test using your hypotheses from part (<a class="xref" href="#gender_pay_gap_medicine_hypotheses">a</a>).</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> AT, Lo Sasso, Richards MR, Chou CF, and Gerber SE. 2011. <em>Health
+Affairs</em> 30 (2).</p><details class="solution"><summary>Show solution</summary>
+<p>(a) In effect, we’re checking whether men are paid more than women (or vice-versa), and we’d expect these outcomes with either chance under the null hypothesis: <span class="math display">\[\begin{aligned}
+    &amp;H_0: p = 0.5
+    &amp;&amp;H_A: p \neq 0.5
+    
+\end{aligned}\]</span> We’ll use <span class="math inline">\(p\)</span> to represent the fraction of cases where men are paid more than women.<br/>
+(b) Below is the completion of the hypothesis test.</p>
+<ul>
+<li><p>There isn’t a good way to check independence here since the jobs are not a simple random sample. However, independence doesn’t seem unreasonable, since the individuals in each job are different from each other. The success-failure condition is met since we check it using the null proportion: <span class="math inline">\(p_0 n = (1 - p_0) n = 10.5\)</span> is greater than 10.</p></li>
+<li><p>We can compute the sample proportion, <span class="math inline">\(SE\)</span>, and test statistic: <span class="math display">\[\begin{aligned}
+    \hat{p} &amp;= 19 / 21 = 0.905 \\
+    SE &amp;= \sqrt{\frac{0.5 \times (1 - 0.5)}{21}} = 0.109 \\
+    Z &amp;= \frac{0.905 - 0.5}{0.109} = 3.72
+    
+\end{aligned}\]</span> The test statistic <span class="math inline">\(Z\)</span> corresponds to an upper tail area of about 0.0001, so the p-value is 2 times this value: 0.0002.</p></li>
+<li><p>Because the p-value is smaller than 0.05, we reject the notion that all these gender pay disparities are due to chance. Because we observe that men are paid more in a higher proportion of cases and we have rejected <span class="math inline">\(H_0\)</span>, we can conclude that men are being paid higher amounts in ways not explainable by chance alone.</p></li>
+</ul>
+<p>If you’re curious for more info around this topic, including a discussion about adjusting for additional factors that affect pay, please see the following video by Healthcare Triage: <a href="https://www.openintro.org/redirect.php?go=textbook-yt_healthcare_triage_gender_pay_gap">youtu.be/aVhgKSULNQA</a>.</p>
+</details>
+</div>
+
+</main>
+<nav class="pager"><a href="5-3-hypothesis-testing-for-a-proportion.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 5 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

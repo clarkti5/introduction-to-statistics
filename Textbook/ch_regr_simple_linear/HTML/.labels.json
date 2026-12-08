@@ -1,0 +1,470 @@
+{
+"fitting_line_to_data_section": {
+"num": "8.1",
+"kind": "Section",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"perfLinearModel": {
+"num": "8.1",
+"kind": "Figure",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"imperfLinearModel": {
+"num": "8.2",
+"kind": "Figure",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"notGoodAtAllForALinearModel": {
+"num": "8.3",
+"kind": "Figure",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"brushtail_possum": {
+"num": "8.4",
+"kind": "Figure",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"scattHeadLTotalL": {
+"num": "8.5",
+"kind": "Figure",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"scattHeadLTotalLLine": {
+"num": "8.6",
+"kind": "Figure",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"scattHeadLTotalLResidualPlot": {
+"num": "8.7",
+"kind": "Figure",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"sampleLinesAndResPlots": {
+"num": "8.8",
+"kind": "Figure",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"posNegCorPlots": {
+"num": "8.9",
+"kind": "Figure",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"corForNonLinearPlots": {
+"num": "8.10",
+"kind": "Figure",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"visualize_residuals": {
+"num": "8.1",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"trends_in_residuals": {
+"num": "8.2",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"identify_relationships_1": {
+"num": "8.3",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"identify_relationships_2": {
+"num": "8.4",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"exams_grades_correlation": {
+"num": "8.5",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"husbands_wives_correlation": {
+"num": "8.6",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"match_corr_1": {
+"num": "8.7",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"match_corr_2": {
+"num": "8.8",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"speed_height_gender": {
+"num": "8.9",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"guess_correlation": {
+"num": "8.10",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"coast_starlight_corr_units": {
+"num": "8.11",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"crawling_babies_corr_units": {
+"num": "8.12",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"body_measurements_shoulder_height_corr_units": {
+"num": "8.13",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"body_measurements_hip_weight_corr_units": {
+"num": "8.14",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"corr_husband_wife_age": {
+"num": "8.15",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"corr_men_women_salary": {
+"num": "8.16",
+"kind": "Exercise",
+"sub": null,
+"file": "8-1-fitting-a-line-residuals-and-correlation.html"
+},
+"fittingALineByLSR": {
+"num": "8.2",
+"kind": "Section",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"elmhurstScatterW2Lines": {
+"num": "8.11",
+"kind": "Figure",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"whatCanGoWrongWithLinearModel": {
+"num": "8.12",
+"kind": "Figure",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"findingTheLeastSquaresLineSection": {
+"num": "8.2.4",
+"kind": "Section",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"summaryStatsElmhurstRegr": {
+"num": "8.13",
+"kind": "Figure",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"findingTheSlopeOfTheLSRLineForIncomeAndAid": {
+"num": "8.9",
+"kind": "Guided Practice",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"exampleToFindLSRLineOfElmhurstData": {
+"num": "8.10",
+"kind": "Example",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"rOutputForIncomeAidLSRLine": {
+"num": "8.14",
+"kind": "Figure",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"elmhurstScatterWLSROnly": {
+"num": "8.15",
+"kind": "Figure",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"categoricalPredictorsWithTwoLevels": {
+"num": "8.2.8",
+"kind": "Section",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"marioKartNewUsed": {
+"num": "8.16",
+"kind": "Figure",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"marioKartNewUsedRegrSummary": {
+"num": "8.17",
+"kind": "Figure",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"regression_units": {
+"num": "8.17",
+"kind": "Exercise",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"which_higher_scatter": {
+"num": "8.18",
+"kind": "Exercise",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"residual_apple_weight": {
+"num": "8.19",
+"kind": "Exercise",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"residual_sun_cancer": {
+"num": "8.20",
+"kind": "Exercise",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"tourism_spending_reg_conds": {
+"num": "8.21",
+"kind": "Exercise",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"starbucks_cals_carbos": {
+"num": "8.22",
+"kind": "Exercise",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"coast_starlight_reg": {
+"num": "8.23",
+"kind": "Exercise",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"body_measurements_shoulder_height_reg": {
+"num": "8.24",
+"kind": "Exercise",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"murders_poverty_reg": {
+"num": "8.25",
+"kind": "Exercise",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"cat_body_heart_reg": {
+"num": "8.26",
+"kind": "Exercise",
+"sub": null,
+"file": "8-2-least-squares-regression.html"
+},
+"typesOfOutliersInLinearRegression": {
+"num": "8.3",
+"kind": "Section",
+"sub": null,
+"file": "8-3-types-of-outliers-in-linear-regression.html"
+},
+"outlierPlotsExample": {
+"num": "8.17",
+"kind": "Example",
+"sub": null,
+"file": "8-3-types-of-outliers-in-linear-regression.html"
+},
+"outlierPlots": {
+"num": "8.18",
+"kind": "Figure",
+"sub": null,
+"file": "8-3-types-of-outliers-in-linear-regression.html"
+},
+"outliers_1": {
+"num": "8.27",
+"kind": "Exercise",
+"sub": null,
+"file": "8-3-types-of-outliers-in-linear-regression.html"
+},
+"outliers_2": {
+"num": "8.28",
+"kind": "Exercise",
+"sub": null,
+"file": "8-3-types-of-outliers-in-linear-regression.html"
+},
+"urban_homeowners_outlier": {
+"num": "8.29",
+"kind": "Exercise",
+"sub": null,
+"file": "8-3-types-of-outliers-in-linear-regression.html"
+},
+"crawling_babies_outlier": {
+"num": "8.30",
+"kind": "Exercise",
+"sub": null,
+"file": "8-3-types-of-outliers-in-linear-regression.html"
+},
+"inferenceForLinearRegression": {
+"num": "8.4",
+"kind": "Section",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"unemploymentAndChangeInHouse": {
+"num": "8.19",
+"kind": "Figure",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"testStatisticForTheSlope": {
+"num": "8.4.2",
+"kind": "Section",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"midtermUnempRegTable": {
+"num": "8.20",
+"kind": "Figure",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"overallAidIncomeInfAssessOfRegrLineSlope": {
+"num": "8.21",
+"kind": "Example",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"rOutputForIncomeAidLSRLineInInferenceSection": {
+"num": "8.21",
+"kind": "Figure",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"body_measurements_weight_height_inf": {
+"num": "8.31",
+"kind": "Exercise",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"beer_blood_alcohol_inf": {
+"num": "8.32",
+"kind": "Exercise",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"husbands_wives_height_inf": {
+"num": "8.33",
+"kind": "Exercise",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"urban_homeowners_cond": {
+"num": "8.34",
+"kind": "Exercise",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"murders_poverty_inf": {
+"num": "8.35",
+"kind": "Exercise",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"babies_head_gestation_inf": {
+"num": "8.36",
+"kind": "Exercise",
+"sub": null,
+"file": "8-4-inference-for-linear-regression.html"
+},
+"tf_correlation": {
+"num": "8.37",
+"kind": "Exercise",
+"sub": null,
+"file": "8-5-chapter-exercises.html"
+},
+"trees_volume_height_diameter": {
+"num": "8.38",
+"kind": "Exercise",
+"sub": null,
+"file": "8-5-chapter-exercises.html"
+},
+"husbands_wives_age_inf": {
+"num": "8.39",
+"kind": "Exercise",
+"sub": null,
+"file": "8-5-chapter-exercises.html"
+},
+"cat_body_heart_inf": {
+"num": "8.40",
+"kind": "Exercise",
+"sub": null,
+"file": "8-5-chapter-exercises.html"
+},
+"starbucks_cals_protein": {
+"num": "8.41",
+"kind": "Exercise",
+"sub": null,
+"file": "8-5-chapter-exercises.html"
+},
+"helmet_lunch": {
+"num": "8.42",
+"kind": "Exercise",
+"sub": null,
+"file": "8-5-chapter-exercises.html"
+},
+"match_corr_3": {
+"num": "8.43",
+"kind": "Exercise",
+"sub": null,
+"file": "8-5-chapter-exercises.html"
+},
+"rate_my_prof": {
+"num": "8.44",
+"kind": "Exercise",
+"sub": null,
+"file": "8-5-chapter-exercises.html"
+},
+"linRegrForTwoVar": {
+"num": "8",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+},
+"ch_regr_simple_linear": {
+"num": "8",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+}
+}

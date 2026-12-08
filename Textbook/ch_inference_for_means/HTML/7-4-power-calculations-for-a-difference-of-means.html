@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.4 Power calculations for a difference of means</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 7: Inference for numerical data</span></header>
+<nav class="pager"><a href="7-3-difference-of-two-means.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 7 contents</a><a href="../../index.html">Book contents</a></span><a href="7-5-comparing-many-means-with-anova.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">7.4</span> Power calculations for a difference of means</h1>
+<p><span class="anchor" id="PowerForDifferenceOfTwoMeans"></span></p>
+<p>Often times in experiment planning, there are two competing considerations:</p>
+<ul>
+<li><p>We want to collect enough data that we can detect important effects.</p></li>
+<li><p>Collecting data can be expensive, and in experiments involving people, there may be some risk to patients.</p></li>
+</ul>
+<p>In this section, we focus on the context of a clinical trial, which is a health-related experiment where the subject are people, and we will determine an appropriate sample size where we can be 80% sure that we would detect any practically important effects.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<h2 id="section-7.4.1"><span class="sec-num">7.4.1</span> Going through the motions of a test</h2>
+<p>We’re going to go through the motions of a hypothesis test. This will help us frame our calculations for determining an appropriate sample size for the study.</p>
+<div class="box example" data-number="7.31"><p class="box-title">Example 7.31</p><div class="prompt">
+
+<p>Suppose a pharmaceutical company has developed a new drug for lowering blood pressure, and they are preparing a clinical trial (experiment) to test the drug’s effectiveness. They recruit people who are taking a particular standard blood pressure medication. People in the control group will continue to take their current medication through generic-looking pills to ensure blinding. Write down the hypotheses for a two-sided hypothesis test in this context.</p>
+</div><div class="solution">
+<p>Generally, clinical trials use a two-sided alternative hypothesis, so below are suitable hypotheses for this context:</p>
+<dl>
+<dt><span class="math inline">\(H_0\)</span>:</dt>
+<dd>
+<p>The new drug performs exactly as well as the standard medication.<br/>
+<span class="math inline">\(\mu_{trmt} - \mu_{ctrl} = 0\)</span>.</p>
+</dd>
+<dt><span class="math inline">\(H_A\)</span>:</dt>
+<dd>
+<p>The new drug’s performance differs from the standard medication.<br/>
+<span class="math inline">\(\mu_{trmt} - \mu_{ctrl} \neq 0\)</span>.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="box example" data-number="7.32"><p class="box-title">Example 7.32</p><div class="prompt">
+
+<p>The researchers would like to run the clinical trial on patients with systolic blood pressures between 140 and 180 mmHg. Suppose previously published studies suggest that the standard deviation of the patients’ blood pressures will be about 12 mmHg and the distribution of patient blood pressures will be approximately symmetric.<a class="footnote-ref" href="#fn2" id="fnref2" role="doc-noteref"><sup>2</sup></a> If we had 100 patients per group, what would be the approximate standard error for <span class="math inline">\(\bar{x}_{trmt} - \bar{x}_{ctrl}\)</span>?</p>
+</div><div class="solution">
+<p>The standard error is calculated as follows: <span class="math display">\[\begin{aligned}
+  SE_{\bar{x}_{trmt} - \bar{x}_{ctrl}}
+    = \sqrt{\frac{s_{trmt}^2}{n_{trmt}} +
+        \frac{s_{ctrl}^2}{n_{ctrl}}}
+    = \sqrt{\frac{12^2}{100} + \frac{12^2}{100}}
+    = 1.70
+  
+\end{aligned}\]</span> This may be an imperfect estimate of <span class="math inline">\(SE_{\bar{x}_{trmt} - \bar{x}_{ctrl}}\)</span>, since the standard deviation estimate we used may not be perfectly correct for this group of patients. However, it is sufficient for our purposes.</p>
+</div>
+</div>
+<div class="box example" data-number="7.33"><p class="box-title">Example 7.33</p><div class="prompt">
+
+<p>What does the null distribution of <span class="math inline">\(\bar{x}_{trmt} - \bar{x}_{ctrl}\)</span> look like?</p>
+</div><div class="solution">
+<p>The degrees of freedom are greater than 30, so the distribution of <span class="math inline">\(\bar{x}_{trmt} - \bar{x}_{ctrl}\)</span> will be approximately normal. The standard deviation of this distribution (the standard error) would be about 1.70, and under the null hypothesis, its mean would be 0.</p>
+<div class="center">
+<p><img alt='A normal distribution is shown for "x-bar-sub-treatment minus x-bar-sub-control", where the distribution is centered at zero and has a standard deviation of about 1.6. The distribution is labeled as "Null distribution".' class="oi-figure" src="figures/power_null_A_0_1-7.svg" style="width:93%"/></p>
+</div>
+</div>
+</div>
+<div class="box example" data-number="7.34"><p class="box-title">Example 7.34</p><div class="prompt">
+
+<p>For what values of <span class="math inline">\(\bar{x}_{trmt} - \bar{x}_{ctrl}\)</span> would we reject the null hypothesis?</p>
+</div><div class="solution">
+<p>For <span class="math inline">\(\alpha = 0.05\)</span>, we would reject <span class="math inline">\(H_0\)</span> if the difference is in the lower 2.5% or upper 2.5% tail:</p>
+<dl>
+<dt>Lower 2.5%:</dt>
+<dd>
+<p>For the normal model, this is 1.96 standard errors below 0, so any difference smaller than <span class="math inline">\(-1.96 \times 1.70 = -3.332\)</span> mmHg.</p>
+</dd>
+<dt>Upper 2.5%:</dt>
+<dd>
+<p>For the normal model, this is 1.96 standard errors above 0, so any difference larger than <span class="math inline">\(1.96 \times 1.70 = 3.332\)</span> mmHg.</p>
+</dd>
+</dl>
+<p>The boundaries of these <strong>rejection regions</strong> are shown below:</p>
+<div class="center">
+<p><img alt='A normal distribution is shown for "x-bar-sub-treatment minus x-bar-sub-control", where the distribution is centered at zero and has a standard deviation of about 1.6. The distribution is labeled as "Null distribution". Three regions are labeled: the region between about -3.3 and positive 3.3 is labeled as "Do not reject H-sub-0", while the two regions on either side of this central region are labeled with "Reject H-sub-zero".' class="oi-figure" src="figures/power_null_B_0_1-7_with_rejection_region.svg" style="width:93%"/></p>
+</div>
+</div>
+</div>
+<p>Next, we’ll perform some hypothetical calculations to determine the probability we reject the null hypothesis, if the alternative hypothesis were actually true.</p>
+<h2 id="section-7.4.2"><span class="sec-num">7.4.2</span> Computing the power for a 2-sample test</h2>
+<p>When planning a study, we want to know how likely we are to detect an effect we care about. In other words, if there is a real effect, and that effect is large enough that it has practical value, then what’s the probability that we detect that effect? This probability is called the <strong>power</strong>, and we can compute it for different sample sizes or for different <em>effect sizes</em>.</p>
+<p>We first determine what is a practically significant result. Suppose that the company researchers care about finding any effect on blood pressure that is 3 mmHg or larger vs the standard medication. Here, 3 mmHg is the minimum <strong>effect size</strong> of interest, and we want to know how likely we are to detect this size of an effect in the study.</p>
+<div class="box example" data-number="7.35"><p class="box-title">Example 7.35</p><div class="prompt">
+
+<p>Suppose we decided to move forward with 100 patients per treatment group and the new drug reduces blood pressure by an additional 3 mmHg relative to the standard medication. What is the probability that we detect a drop?</p>
+</div><div class="solution">
+<p><span class="anchor" id="PowerFor100AtNeg3"></span>Before we even do any calculations, notice that if <span class="math inline">\(\bar{x}_{trmt} - \bar{x}_{ctrl} = -3\)</span> mmHg, there wouldn’t even be sufficient evidence to reject <span class="math inline">\(H_0\)</span>. That’s not a good sign.</p>
+<p>To calculate the probability that we will reject <span class="math inline">\(H_0\)</span>, we need to determine a few things:</p>
+<ul>
+<li><p>The sampling distribution for <span class="math inline">\(\bar{x}_{trmt} - \bar{x}_{ctrl}\)</span> when the true difference is -3 mmHg. This is the same as the null distribution, except it is shifted to the left by 3:</p>
+<div class="center">
+<p><img alt='A normal distribution is shown for "x-bar-sub-treatment minus x-bar-sub-control", where the distribution is centered at zero and has a standard deviation of about 1.6. The distribution is labeled as "Null distribution". A second normal distribution is also shown centered at -3 with a standard deviation of about 1.6, and this distribution is labeled "Distribution with mu-sub-treatment minus mu-sub-control equals -3". The lines demarking the "reject" regions and the "do-not-reject" regions from an earlier plot are also shown.' class="oi-figure" src="figures/power_null_C_0_1-7_with_alt_at_3.svg" style="width:87%"/></p>
+</div></li>
+<li><p>The rejection regions, which are outside of the dotted lines above.</p></li>
+<li><p>The fraction of the distribution that falls in the rejection region.</p></li>
+</ul>
+<p>In short, we need to calculate the probability that <span class="math inline">\(x &lt; -3.332\)</span> for a normal distribution with mean -3 and standard deviation 1.7. To do so, we first shade the area we want to calculate:</p>
+<div class="center">
+<p><img alt='A normal distribution is shown for "x-bar-sub-treatment minus x-bar-sub-control", where the distribution is centered at zero and has a standard deviation of about 1.6. The distribution is labeled as "Null distribution". A second normal distribution is also shown centered at -3 with a standard deviation of about 1.6, and this distribution is labeled "Distribution with mu-sub-treatment minus mu-sub-control equals -3". The lines demarking the "reject" regions and the "do-not-reject" regions from an earlier plot are also shown, and the region of the second distribution centered at -3 that is below the lower demarkation line at about -3.2 is shaded, representing just under half of that distribution.' class="oi-figure" src="figures/power_null_D_0_1-7_with_alt_at_3_and_shaded.svg" style="width:93%"/></p>
+</div>
+<p>We’ll use a normal approximation, which is good approximation when the degrees of freedom is about 30 or more. We’ll start by calculating the Z-score and find the tail area using either statistical software or the probability table: <span class="math display">\[\begin{aligned}
+  Z = \frac{-3.332 - (-3)}{1.7} = -0.20 \qquad \to \qquad 0.42
+  
+\end{aligned}\]</span> The power for the test is about 42% when <span class="math inline">\(\mu_{trmt} - \mu_{ctrl} = -3\)</span> and each group has a sample size of 100.</p>
+</div>
+</div>
+<p>In Example <a class="xref" href="#PowerFor100AtNeg3">7.35</a>, we ignored the upper rejection region in the calculation, which was in the opposite direction of the hypothetical truth, i.e. -3. The reasoning? There wouldn’t be any value in rejecting the null hypothesis and concluding there was an increase when in fact there was a decrease.</p>
+<p>We’ve also used a normal distribution instead of the <span class="math inline">\(t\)</span>-distribution. This is a convenience, and if the sample size is too small, we’d need to revert back to using the <span class="math inline">\(t\)</span>-distribution. We’ll discuss this a bit further at the end of this section.</p>
+<h2 id="section-7.4.3"><span class="sec-num">7.4.3</span> Determining a proper sample size</h2>
+<p>In the last example, we found that if we have a sample size of 100 in each group, we can only detect an effect size of 3 mmHg with a probability of about 0.42. Suppose the researchers moved forward and only used 100 patients per group, and the data did not support the alternative hypothesis, i.e. the researchers did not reject <span class="math inline">\(H_0\)</span>. This is a very bad situation to be in for a few reasons:</p>
+<ul>
+<li><p>In the back of the researchers’ minds, they’d all be wondering, <em>maybe there is a real and meaningful difference, but we weren’t able to detect it with such a small sample</em>.</p></li>
+<li><p>The company probably invested hundreds of millions of dollars in developing the new drug, so now they are left with great uncertainty about its potential since the experiment didn’t have a great shot at detecting effects that could still be important.</p></li>
+<li><p>Patients were subjected to the drug, and we can’t even say with much certainty that the drug doesn’t help (or harm) patients.</p></li>
+<li><p>Another clinical trial may need to be run to get a more conclusive answer as to whether the drug does hold any practical value, and conducting a second clinical trial may take years and many millions of dollars.</p></li>
+</ul>
+<p>We want to avoid this situation, so we need to determine an appropriate sample size to ensure we can be pretty confident that we’ll detect any effects that are practically important. As mentioned earlier, a change of 3 mmHg was deemed to be the minimum difference that was practically important. As a first step, we could calculate power for several different sample sizes. For instance, let’s try 500 patients per group.</p>
+<div class="box guided-practice" data-number="7.36"><p class="box-title">Guided Practice 7.36</p>
+
+<p>Calculate the power to detect a change of -3 mmHg when using a sample size of 500 per group.</p>
+<ol class="parts" type="a">
+<li><p>Determine the standard error (recall that the standard deviation for patients was expected to be about 12 mmHg).</p></li>
+<li><p>Identify the null distribution and rejection regions.</p></li>
+<li><p>Identify the alternative distribution when <span class="math inline">\(\mu_{trmt} - \mu_{ctrl} = -3\)</span>.</p></li>
+<li><p>Compute the probability we reject the null hypothesis.</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) The standard error is given as <span class="math inline">\(SE = \sqrt{\frac{12^2}{500} + \frac{12^2}{500}} = 0.76\)</span>.<br/>
+(b) &amp; (c) The null distribution, rejection boundaries, and alternative distribution are shown below:<br/>
+<img alt='A normal distribution is shown for "x-bar-sub-treatment minus x-bar-sub-control", where the distribution is centered at zero and has a standard deviation of about 0.76 (note that this is a much smaller than in earlier plots). The distribution is labeled as "Null distribution". A second normal distribution is also shown centered at -3 with a standard deviation of about 0.76, and this distribution is labeled "Distribution with mu-sub-treatment minus mu-sub-control equals -3". The overlap of these two normal distributions is much smaller than in the last plot. Lines are shown demarking "reject" regions for the null distribution are shown at about -1.5 and positive 1.5, and the region of the second distribution centered at -3 that is below the lower demarkation line at about -1.5 is shaded, representing a bit over 95% of the distribution.' class="oi-figure" src="figures/power_null_0_0-76_with_alt_at_3_and_shaded.svg" style="width:70%"/><br/>
+The rejection regions are the areas on the outside of the two dotted lines and are at <span class="math inline">\(\pm 0.76 \times 1.96 = \pm 1.49\)</span>.<br/>
+(d) The area of the alternative distribution where <span class="math inline">\(\mu_{trmt} - \mu_{ctrl} = -3\)</span> has been shaded. We compute the Z-score and find the tail area: <span class="math inline">\(Z = \frac{-1.49 - (-3)}{0.76} = 1.99 \to 0.977\)</span>. With 500 patients per group, we would be about 97.7% sure (or more) that we’d detect any effects that are at least 3 mmHg in size.</p>
+</details>
+</div>
+<p>The researchers decided 3 mmHg was the minimum difference that was practically important, and with a sample size of 500, we can be very certain (97.7% or better) that we will detect any such difference. We now have moved to another extreme where we are exposing an unnecessary number of patients to the new drug in the clinical trial. Not only is this ethically questionable, but it would also cost a lot more money than is necessary to be quite sure we’d detect any important effects.</p>
+<p>The most common practice is to identify the sample size where the power is around 80%, and sometimes 90%. Other values may be reasonable for a specific context, but 80% and 90% are most commonly targeted as a good balance between high power and not exposing too many patients to a new treatment (or wasting too much money).</p>
+<p>We could compute the power of the test at several other possible sample sizes until we find one that’s close to 80%, but there’s a better way. We should solve the problem backwards.</p>
+<div class="box example" data-number="7.37"><p class="box-title">Example 7.37</p><div class="prompt">
+
+<p>What sample size will lead to a power of 80%? Use <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+</div><div class="solution">
+<p><span class="anchor" id="sample_size_for_80_percent_power"></span>We’ll assume we have a large enough sample that the normal distribution is a good approximation for the test statistic, since the normal distribution and the <span class="math inline">\(t\)</span>-distribution look almost identical when the degrees of freedom are moderately large (e.g. <span class="math inline">\(df \geq 30\)</span>). If that doesn’t turn out to be true, then we’d need to make a correction.</p>
+<p>We start by identifying the Z-score that would give us a lower tail of 80%. For a moderately large sample size per group, the Z-score for a lower tail of 80% would be about <span class="math inline">\(Z = 0.84\)</span>.</p>
+<div class="center">
+<p><img alt='A normal distribution is shown for "x-bar-sub-treatment minus x-bar-sub-control", where the distribution is centered at zero and has a standard deviation of about 1.1 (note that this is different than earlier plots). The distribution is labeled as "Null distribution". A second normal distribution is also shown centered at -3 with a standard deviation of about 1.1, and this distribution is labeled "Distribution with mu-sub-treatment minus mu-sub-control equals -3". Lines are shown demarking "reject" regions for the null distribution are shown at about -2.2 and positive 2.2, and the region of the second distribution centered at -3 that is below the lower demarkation line at about -1.5 is shaded, representing a bit over 80% of the distribution. The distance from 0 to the rejection region line at 2.2 is labeled "1.96 times SE", and the distance between the rejection region line and -3 is labeled "0.84 times SE".' class="oi-figure" src="figures/power_best_sample_size.svg" style="width:93%"/></p>
+</div>
+<p>Additionally, the rejection region extends <span class="math inline">\(1.96\times SE\)</span> from the center of the null distribution for <span class="math inline">\(\alpha = 0.05\)</span>. This allows us to calculate the target distance between the center of the null and alternative distributions in terms of the standard error: <span class="math display">\[\begin{aligned}
+  0.84 \times SE + 1.96 \times SE = 2.8 \times SE
+  
+\end{aligned}\]</span> In our example, we want the distance between the null and alternative distributions’ centers to equal the minimum effect size of interest, 3 mmHg, which allows us to set up an equation between this difference and the standard error: <span class="math display">\[\begin{aligned}
+  3 &amp;= 2.8 \times SE \\
+  3 &amp;= 2.8 \times \sqrt{\frac{12^2}{n} + \frac{12^2}{n}} \\
+  n &amp;= \frac{2.8^2}{3^2} \times \left( 12^2 + 12^2 \right)
+    = 250.88 \\
+  
+\end{aligned}\]</span> We should target 251 patients per group in order to achieve 80% power at the 0.05 significance level for this context.</p>
+</div>
+</div>
+<p>The standard error difference of <span class="math inline">\(2.8 \times SE\)</span> is specific to a context where the targeted power is 80% and the significance level is <span class="math inline">\(\alpha = 0.05\)</span>. If the targeted power is 90% or if we use a different significance level, then we’ll use something a little different than <span class="math inline">\(2.8 \times SE\)</span>.</p>
+<p>Had the suggested sample size been relatively small – roughly 30 or smaller – it would have been a good idea to rework the calculations using the degrees of fredom for the smaller sample size under that initial sample size. That is, we would have revised the 0.84 and 1.96 values based on degrees of freedom implied by the initial sample size. The revised sample size target would generally have then been a little larger.</p>
+<div class="box guided-practice" data-number="7.38"><p class="box-title">Guided Practice 7.38</p>
+
+<p>Suppose the targeted power was 90% and we were using <span class="math inline">\(\alpha = 0.01\)</span>. How many standard errors should separate the centers of the null and alternative distribution, where the alternative distribution is centered at the minimum effect size of interest?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>First, find the Z-score such that 90% of the distribution is below it: <span class="math inline">\(Z = 1.28\)</span>. Next, find the cutoffs for the rejection regions: <span class="math inline">\(\pm 2.58\)</span>. Then the difference in centers should be about <span class="math inline">\(1.28 \times SE + 2.58 \times SE = 3.86 \times SE\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="7.39"><p class="box-title">Guided Practice 7.39</p>
+
+<p>What are some considerations that are important in determining what the power should be for an experiment?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Answers will vary, but here are a few important considerations:</p>
+<ul>
+<li><p>Whether there is any risk to patients in the study.</p></li>
+<li><p>The cost of enrolling more patients.</p></li>
+<li><p>The potential downside of not detecting an effect of interest.</p></li>
+</ul>
+</details>
+</div>
+<p>Figure <a class="xref" href="#power_curve_neg-3">7.18</a> shows the power for sample sizes from 20 patients to 5,000 patients when <span class="math inline">\(\alpha = 0.05\)</span> and the true difference is -3. This curve was constructed by writing a program to compute the power for many different sample sizes.</p>
+<figure id="power_curve_neg-3">
+<p><img alt='A line plot is shown with "Sample Size Per Group" on the horizontal axis and "Power" on the vertical axis. The horizontal axis values grow exponentially and has values going from 20 to 50 to 100 to 200 to 500 to 1,000 to 2,000 and finally to 5,000. The line starts t about (20, 0.1) and slowly climbs up to about (50, 0.25), then climbs more quickly up to (100, 0.4), then (200, 0.7), where its growth starts tapering off as nearly flattens at about (500, 0.98). The height of the line is indistinguishable from 1 for sample sizes per group of 1,000 and higher.' class="oi-figure" src="figures/power_curve_neg-3.svg" style="width:90%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.18.</span> The curve shows the power for different sample sizes in the context of the blood pressure example when the true difference is -3. Having more than about 250 to 350 observations doesn’t provide much additional value in detecting an effect when <span class="math inline">\(\alpha = 0.05\)</span>.</figcaption>
+</figure>
+<p>Power calculations for expensive or risky experiments are critical. However, what about experiments that are inexpensive and where the ethical considerations are minimal? For example, if we are doing final testing on a new feature on a popular website, how would our sample size considerations change? As before, we’d want to make sure the sample is big enough. However, suppose the feature has undergone some testing and is known to perform well (e.g. the website’s users seem to enjoy the feature). Then it may be reasonable to run a larger experiment if there’s value from having a more precise estimate of the feature’s effect, such as helping guide the development of the next useful feature.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="increase_corn_yield" data-number="7.33" id="increase_corn_yield">
+
+<p><span class="eoce-num">7.33</span> <strong class="eoce-title">Increasing corn yield.</strong> A large farm wants to try out a new type of fertilizer to evaluate whether it will improve the farm’s corn production. The land is broken into plots that produce an average of 1,215 pounds of corn with a standard deviation of 94 pounds per plot. The owner is interested in detecting any average difference of at least 40 pounds per plot. How many plots of land would be needed for the experiment if the desired power level is 90%? Use <span class="math inline">\(\alpha = 0.05\)</span>. Assume each plot of land gets treated with either the current fertilizer or the new fertilizer.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>Difference we care about: 40. Single tail of 90%: <span class="math inline">\(1.28 \times SE\)</span>. Rejection region bounds: <span class="math inline">\(\pm 1.96 \times SE\)</span> (if 5% significance level). Setting <span class="math inline">\(3.24 \times SE = 40\)</span>, subbing in <span class="math inline">\(SE = \sqrt{\frac{94^2}{n} + 
+\frac{94^2}{n}}\)</span>, and solving for the sample size <span class="math inline">\(n\)</span> gives 116 plots of land for each fertilizer.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="email_outreach_efforts" data-number="7.34" id="email_outreach_efforts">
+
+<p><span class="eoce-num">7.34</span> <strong class="eoce-title">Email outreach efforts.</strong> A medical research group is recruiting people to complete short surveys about their medical history. For example, one survey asks for information on a person’s family history in regards to cancer. Another survey asks about what topics were discussed during the person’s last visit to a hospital. So far, as people sign up, they complete an average of just 4 surveys, and the standard deviation of the number of surveys is about 2.2. The research group wants to try a new interface that they think will encourage new enrollees to complete more surveys, where they will randomize each enrollee to either get the new interface or the current interface. How many new enrollees do they need for each interface to detect an effect size of 0.5 surveys per enrollee, if the desired power level is 80%? Use <span class="math inline">\(\alpha = 0.05\)</span>.</p>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>Even though we don’t cover it explicitly, similar sample size planning is also helpful for observational studies.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>In this particular study, we’d generally measure each patient’s blood pressure at the beginning and end of the study, and then the outcome measurement for the study would be the average change in blood pressure. That is, both <span class="math inline">\(\mu_{trmt}\)</span> and <span class="math inline">\(\mu_{ctrl}\)</span> would represent average differences. This is what you might think of as a 2-sample paired testing structure, and we’d analyze it exactly just like a hypothesis test for a difference in the average change for patients. In the calculations we perform here, we’ll suppose that 12 mmHg is the predicted standard deviation of a patient’s blood pressure difference over the course of the study.<a class="footnote-back" href="#fnref2" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="7-3-difference-of-two-means.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 7 contents</a><a href="../../index.html">Book contents</a></span><a href="7-5-comparing-many-means-with-anova.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

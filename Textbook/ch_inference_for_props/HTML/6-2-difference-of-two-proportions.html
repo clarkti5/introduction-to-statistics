@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.2 Difference of two proportions</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 6: Inference for categorical data</span></header>
+<nav class="pager"><a href="6-1-inference-for-a-single-proportion.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 6 contents</a><a href="../../index.html">Book contents</a></span><a href="6-3-testing-for-goodness-of-fit-using-chi-square.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">6.2</span> Difference of two proportions</h1>
+<p><span class="anchor" id="differenceOfTwoProportions"></span></p>
+<p>We would like to extend the methods from Section <a class="xref" href="6-1-inference-for-a-single-proportion.html#singleProportion">6.1</a> to apply confidence intervals and hypothesis tests to differences in population proportions: <span class="math inline">\(p_1 - p_2\)</span>. In our investigations, we’ll identify a reasonable point estimate of <span class="math inline">\(p_1 - p_2\)</span> based on the sample, and you may have already guessed its form: <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span>. Next, we’ll apply the same processes we used in the single-proportion context: we verify that the point estimate can be modeled using a normal distribution, we compute the estimate’s standard error, and we apply our inferential framework.</p>
+<h2 id="section-6.2.1"><span class="sec-num">6.2.1</span> Sampling distribution of the difference of two proportions</h2>
+<p>Like with <span class="math inline">\(\hat{p}\)</span>, the difference of two sample proportions <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span> can be modeled using a normal distribution when certain conditions are met. First, we require a broader independence condition, and secondly, the success-failure condition must be met by both groups.</p>
+<div class="box onebox" id="seForDiffOfProp">
+<p class="box-title">Conditions for the sampling distribution of <span class="math inline">\(\pmb{\hat{p}_1 -
+        \hat{p}_2}\)</span> to be normal</p>
+<p>The difference <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span> can be modeled using a normal distribution when</p>
+<ul>
+<li><p><em>Independence, extended.</em> The data are independent within and between the two groups. Generally this is satisfied if the data come from two independent random samples or if the data come from a randomized experiment.</p></li>
+<li><p><em>Success-failure condition.</em> The success-failure condition holds for both groups, where we check successes and failures in each group separately.</p></li>
+</ul>
+<p>When these conditions are satisfied, the standard error of <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span> is</p>
+<p><span class="math display">\[\begin{aligned}
+  SE = \sqrt{\frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}}
+  {}
+  
+\end{aligned}\]</span> where <span class="math inline">\(p_1\)</span> and <span class="math inline">\(p_2\)</span> represent the population proportions, and <span class="math inline">\(n_1\)</span> and <span class="math inline">\(n_2\)</span> represent the sample sizes.</p>
+</div>
+<h2 id="section-6.2.2"><span class="sec-num">6.2.2</span> Confidence intervals for <span class="math inline">\(p_1 - p_2\)</span></h2>
+<p>We can apply the generic confidence interval formula for a difference of two proportions, where we use <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span> as the point estimate and substitute the <span class="math inline">\(SE\)</span> formula: <span class="math display">\[\begin{aligned}
+&amp;\text{point estimate} \ \pm\  z^{\star} \times SE
+&amp;&amp;\to
+&amp;&amp;\hat{p}_1 - \hat{p}_2 \ \pm\ 
+    z^{\star} \times
+   \sqrt{\frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}}
+\end{aligned}\]</span> We can also follow the same Prepare, Check, Calculate, Conclude steps for computing a confidence interval or completing a hypothesis test. The details change a little, but the general approach remain the same. Think about these steps when you apply statistical methods.</p>
+<div class="box example" data-number="6.11"><p class="box-title">Example 6.11</p><div class="prompt">
+
+<p>We consider an experiment for patients who underwent cardiopulmonary resuscitation (CPR) for a heart attack and were subsequently admitted to a hospital. These patients were randomly divided into a treatment group where they received a blood thinner or the control group where they did not receive a blood thinner. The outcome variable of interest was whether the patients survived for at least 24 hours. The results are shown in Figure <a class="xref" href="#resultsForCPRStudyInSmallSampleSection">6.1</a>. Check whether we can model the difference in sample proportions using the normal distribution.</p>
+</div><div class="solution">
+<p>We first check for independence: since this is a randomized experiment, this condition is satisfied.</p>
+<p>Next, we check the success-failure condition for each group. We have at least 10 successes and 10 failures in each experiment arm (11, 14, 39, 26), so this condition is also satisfied.</p>
+<p>With both conditions satisfied, the difference in sample proportions can be reasonably modeled using a normal distribution for these data.</p>
+</div>
+</div>
+<figure id="resultsForCPRStudyInSmallSampleSection">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Survived</th>
+<th style="text-align: center;">Died</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Control</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Treatment</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">65</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">90</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 6.1.</span> Results for the CPR study. Patients in the treatment group were given a blood thinner, and patients in the control group were not.</figcaption>
+</figure>
+<div class="box example" data-number="6.12"><p class="box-title">Example 6.12</p><div class="prompt">
+
+<p>Create and interpret a 90% confidence interval of the difference for the survival rates in the CPR study.</p>
+</div><div class="solution">
+<p>We’ll use <span class="math inline">\(p_t\)</span> for the survival rate in the treatment group and <span class="math inline">\(p_c\)</span> for the control group: <span class="math display">\[\begin{aligned}
+  \hat{p}_{t} - \hat{p}_{c}
+    = \frac{14}{40} - \frac{11}{50}
+    = 0.35 - 0.22
+    = 0.13
+  
+\end{aligned}\]</span> We use the standard error formula provided in <a class="xref" href="#seForDiffOfProp">Section 6.2.1</a>. As with the one-sample proportion case, we use the sample estimates of each proportion in the formula in the confidence interval context: <span class="math display">\[\begin{aligned}
+  SE \approx \sqrt{\frac{0.35 (1 - 0.35)}{40} +
+      \frac{0.22 (1 - 0.22)}{50}}
+    = 0.095
+  
+\end{aligned}\]</span> For a 90% confidence interval, we use <span class="math inline">\(z^{\star} = 1.6449\)</span>: <span class="math display">\[\begin{aligned}
+  \text{point estimate} \ \pm\ z^{\star} \times SE
+    \quad \to \quad 0.13 \ \pm\ 1.6449 \times  0.095
+    \quad \to \quad (-0.026, 0.286)
+  
+\end{aligned}\]</span> We are 90% confident that blood thinners have a difference of -2.6% to +28.6% percentage point impact on survival rate for patients who are like those in the study. Because 0% is contained in the interval, we do not have enough information to say whether blood thinners help or harm heart attack patients who have been admitted after they have undergone CPR.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="6.13"><p class="box-title">Guided Practice 6.13</p>
+
+<p>A 5-year experiment was conducted to evaluate the effectiveness of fish oils on reducing cardiovascular events, where each subject was randomized into one of two treatment groups. We’ll consider heart attack outcomes in these patients:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">heart attack</th>
+<th style="text-align: center;">no event</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">fish oil</td>
+<td style="text-align: center;">145</td>
+<td style="text-align: center;">12788</td>
+<td style="text-align: center;">12933</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">placebo</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">12738</td>
+<td style="text-align: center;">12938</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Create a 95% confidence interval for the effect of fish oils on heart attacks for patients who are well-represented by those in the study. Also interpret the interval in the context of the study.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Because the patients were randomized, the subjects are independent, both within and between the two groups. The success-failure condition is also met for both groups as all counts are at least 10. This satisfies the conditions necessary to model the difference in proportions using a normal distribution.</p>
+<p>Compute the sample proportions (<span class="math inline">\(\hat{p}_{\text{fish oil}} = 0.0112\)</span>, <span class="math inline">\(\hat{p}_{\text{placebo}} = 0.0155\)</span>), point estimate of the difference (<span class="math inline">\(0.0112 - 0.0155 = -0.0043\)</span>), and standard error (<span class="math inline">\(SE = \sqrt{\frac{0.0112 \times 0.9888}{12933} +
+      \frac{0.0155 \times 0.9845}{12938}}
+    = 0.00145\)</span>). Next, plug the values into the general formula for a confidence interval, where we’ll use a 95% confidence level with <span class="math inline">\(z^{\star} = 1.96\)</span>: <span class="math display">\[\begin{aligned}
+  -0.0043 \pm 1.96 \times 0.00145
+      \quad \to \quad
+      (-0.0071, -0.0015)
+  
+\end{aligned}\]</span> We are 95% confident that fish oils decreases heart attacks by 0.15 to 0.71 percentage points (off of a baseline of about 1.55%) over a 5-year period for subjects who are similar to those in the study. Because the interval is entirely below 0, the data provide strong evidence that fish oil supplements reduce heart attacks in patients like those in the study.</p>
+</details>
+</div>
+<h2 id="section-6.2.3"><span class="sec-num">6.2.3</span> Hypothesis tests for the difference of two proportions</h2>
+<p>A mammogram is an X-ray procedure used to check for breast cancer. Whether mammograms should be used is part of a controversial discussion, and it’s the topic of our next example where we learn about 2-proportion hypothesis tests when <span class="math inline">\(H_0\)</span> is <span class="math inline">\(p_1 - p_2 = 0\)</span> (or equivalently, <span class="math inline">\(p_1 = p_2\)</span>).</p>
+<p>A 30-year study was conducted with nearly 90,000 female participants. During a 5-year screening period, each woman was randomized to one of two groups: in the first group, women received regular mammograms to screen for breast cancer, and in the second group, women received regular non-mammogram breast cancer exams. No intervention was made during the following 25 years of the study, and we’ll consider death resulting from breast cancer over the full 30-year period. Results from the study are summarized in Figure <a class="xref" href="#mammogramStudySummaryTable">6.2</a>.</p>
+<p>If mammograms are much more effective than non-mammogram breast cancer exams, then we would expect to see additional deaths from breast cancer in the control group. On the other hand, if mammograms are not as effective as regular breast cancer exams, we would expect to see an increase in breast cancer deaths in the mammogram group.</p>
+<figure id="mammogramStudySummaryTable">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"></td>
+<td colspan="3" style="text-align: center;">Death from breast cancer?</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">  </td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Mammogram</td>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">500</td>
+<td style="text-align: center;">44,425</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Control</td>
+<td style="text-align: right;"></td>
+<td style="text-align: center;">505</td>
+<td style="text-align: center;">44,405</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 6.2.</span> Summary results for breast cancer study.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="6.14"><p class="box-title">Guided Practice 6.14</p>
+
+<p>Is this study an experiment or an observational study?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>This is an experiment. Patients were randomized to receive mammograms or a standard breast cancer exam. We will be able to make causal conclusions based on this study.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="6.15" id="htFormammogramStudySummaryTable"><p class="box-title">Guided Practice 6.15</p>
+
+<p> Set up hypotheses to test whether there was a difference in breast cancer deaths in the mammogram and control groups.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(H_0\)</span>: the breast cancer death rate for patients screened using mammograms is the same as the breast cancer death rate for patients in the control, <span class="math inline">\(p_{mgm} - p_{ctrl} = 0\)</span>.<br/>
+<span class="math inline">\(H_A\)</span>: the breast cancer death rate for patients screened using mammograms is different than the breast cancer death rate for patients in the control, <span class="math inline">\(p_{mgm} - p_{ctrl} \neq 0\)</span>.</p>
+</details>
+</div>
+<p>In Example <a class="xref" href="#condFormammogramStudySummaryTableNormalInference">6.16</a>, we will check the conditions for using a normal distribution to analyze the results of the study. The details are very similar to that of confidence intervals. However, when the null hypothesis is that <span class="math inline">\(p_1 - p_2 = 0\)</span>, we use a special proportion called the <strong>pooled proportion</strong> to check the success-failure condition: <span class="math display">\[\begin{aligned}
+\hat{p}_{\textit{pooled}}
+    &amp;= \frac
+        {\text{\# of patients who died from breast cancer in the
+            entire study}}
+        {\text{\# of patients in the entire study}} \\
+    &amp;= \frac{500 + 505}{500 + \text{44,425} + 505 + \text{44,405}} \\
+    &amp;= 0.0112
+\end{aligned}\]</span> This proportion is an estimate of the breast cancer death rate across the entire study, and it’s our best estimate of the proportions <span class="math inline">\(p_{mgm}\)</span> and <span class="math inline">\(p_{ctrl}\)</span> <em>if the null hypothesis is true that <span class="math inline">\(p_{mgm} = p_{ctrl}\)</span></em>. We will also use this pooled proportion when computing the standard error.</p>
+<div class="box example" data-number="6.16"><p class="box-title">Example 6.16</p><div class="prompt">
+
+<p>Is it reasonable to model the difference in proportions using a normal distribution in this study?</p>
+</div><div class="solution">
+<p><span class="anchor" id="condFormammogramStudySummaryTableNormalInference"></span>Because the patients are randomized, they can be treated as independent, both within and between groups. We also must check the success-failure condition for each group. Under the null hypothesis, the proportions <span class="math inline">\(p_{mgm}\)</span> and <span class="math inline">\(p_{ctrl}\)</span> are equal, so we check the success-failure condition with our best estimate of these values under <span class="math inline">\(H_0\)</span>, the pooled proportion from the two samples, <span class="math inline">\(\hat{p}_{\textit{pooled}} = 0.0112\)</span>: <span class="math display">\[\begin{aligned}
+  \hat{p}_{\textit{pooled}} \times n_{mgm}
+      &amp;= 0.0112 \times \text{44,925} = 503
+    &amp; (1 - \hat{p}_{\textit{pooled}}) \times n_{mgm}
+      &amp;= 0.9888 \times \text{44,925} = \text{44,422} \\
+  \hat{p}_{\textit{pooled}} \times n_{ctrl}
+      &amp;= 0.0112 \times \text{44,910} = 503
+    &amp; (1 - \hat{p}_{\textit{pooled}}) \times n_{ctrl}
+      &amp;= 0.9888 \times \text{44,910} = \text{44,407}
+  
+\end{aligned}\]</span> The success-failure condition is satisfied since all values are at least 10. With both conditions satisfied, we can safely model the difference in proportions using a normal distribution.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Use the pooled proportion when <span class="math inline">\(\pmb{H_0}\)</span> is <span class="math inline">\(\pmb{p_1 - p_2 = 0}\)</span></p>
+<p>When the null hypothesis is that the proportions are equal, use the pooled proportion (<span class="math inline">\(\hat{p}_{\textit{pooled}}\)</span>) to verify the success-failure condition and estimate the standard error: <span class="math display">\[\begin{aligned}
+  \hat{p}_{\textit{pooled}}
+    = \frac{\text{number of ``successes''}}
+      {\text{number of cases}}
+    = \frac{\hat{p}_1 n_1 + \hat{p}_2 n_2}{n_1 + n_2}
+  
+\end{aligned}\]</span> Here <span class="math inline">\(\hat{p}_1 n_1\)</span> represents the number of successes in sample 1 since <span class="math display">\[\begin{aligned}
+  \hat{p}_1
+    = \frac{\text{number of successes in sample 1}}{n_1}
+  
+\end{aligned}\]</span> Similarly, <span class="math inline">\(\hat{p}_2 n_2\)</span> represents the number of successes in sample 2.</p>
+</div>
+<p>In Example <a class="xref" href="#condFormammogramStudySummaryTableNormalInference">6.16</a>, the pooled proportion was used to check the success-failure condition.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a> In the next example, we see the second place where the pooled proportion comes into play: the standard error calculation.</p>
+<div class="box example" data-number="6.17"><p class="box-title">Example 6.17</p><div class="prompt">
+
+<p>Compute the point estimate of the difference in breast cancer death rates in the two groups, and use the pooled proportion <span class="math inline">\(\hat{p}_{\textit{pooled}} = 0.0112\)</span> to calculate the standard error.</p>
+</div><div class="solution">
+<p>The point estimate of the difference in breast cancer death rates is <span class="math display">\[\begin{aligned}
+  \hat{p}_{mgm} - \hat{p}_{ctrl}
+    &amp;= \frac{500}{500 + 44,425} - \frac{505}{505 + 44,405} \\
+    &amp;= 0.01113 - 0.01125 \\
+    &amp;= -0.00012
+  
+\end{aligned}\]</span> The breast cancer death rate in the mammogram group was 0.012% less than in the control group. Next, the standard error is calculated <em>using the pooled proportion</em>, <span class="math inline">\(\hat{p}_{\textit{pooled}}\)</span>: <span class="math display">\[\begin{aligned}
+SE = \sqrt{
+      \frac{\hat{p}_{\textit{pooled}}(1-\hat{p}_{\textit{pooled}})}
+          {n_{mgm}}
+      + \frac{\hat{p}_{\textit{pooled}}(1-\hat{p}_{\textit{pooled}})}
+          {n_{ctrl}}
+    }
+    = 0.00070
+\end{aligned}\]</span></p>
+</div>
+</div>
+<div class="box example" data-number="6.18"><p class="box-title">Example 6.18</p><div class="prompt">
+
+<p>Using the point estimate <span class="math inline">\(\hat{p}_{mgm} - \hat{p}_{ctrl} = -0.00012\)</span> and standard error <span class="math inline">\(SE = 0.00070\)</span>, calculate a p-value for the hypothesis test and write a conclusion.</p>
+</div><div class="solution">
+<p>Just like in past tests, we first compute a test statistic and draw a picture: <span class="math display">\[\begin{aligned}
+Z = \frac{\text{point estimate} - \text{null value}}{SE}
+    = \frac{-0.00012 - 0}{0.00070}
+    = -0.17
+\end{aligned}\]</span></p>
+<div class="center">
+<p><img alt="A normal distribution is shown centered at 0 with a standard deviation of 0.0007. The lower tail is shaded below -0.00012 and the upper tail is shaded above 0.00012. Visually, it looks like very roughly 90% of the area under the normal distribution is shaded." class="oi-figure" src="figures/mammogramPValue.svg" style="width:45%"/></p>
+</div>
+<p>The lower tail area is 0.4325, which we double to get the p-value: 0.8650. Because this p-value is larger than 0.05, we do not reject the null hypothesis. That is, the difference in breast cancer death rates is reasonably explained by chance, and we do not observe benefits or harm from mammograms relative to a regular breast exam.</p>
+</div>
+</div>
+<p>Can we conclude that mammograms have no benefits or harm? Here are a few considerations to keep in mind when reviewing the mammogram study as well as any other medical study:</p>
+<ul>
+<li><p>We do not reject the null hypothesis, which means we don’t have sufficient evidence to conclude that mammograms reduce or increase breast cancer deaths.</p></li>
+<li><p>If mammograms are helpful or harmful, the data suggest the effect isn’t very large.</p></li>
+<li><p>Are mammograms more or less expensive than a non-mammogram breast exam? If one option is much more expensive than the other and doesn’t offer clear benefits, then we should lean towards the less expensive option.</p></li>
+<li><p>The study’s authors also found that mammograms led to overdiagnosis of breast cancer, which means some breast cancers were found (or thought to be found) but that these cancers would not cause symptoms during patients’ lifetimes. That is, something else would kill the patient before breast cancer symptoms appeared. This means some patients may have been treated for breast cancer unnecessarily, and this treatment is another cost to consider. It is also important to recognize that overdiagnosis can cause unnecessary physical or emotional harm to patients.</p></li>
+</ul>
+<p>These considerations highlight the complexity around medical care and treatment recommendations. Experts and medical boards who study medical treatments use considerations like those above to provide their best recommendation based on the current evidence.</p>
+<h2 id="section-6.2.4"><span class="sec-num">6.2.4</span> More on 2-proportion hypothesis tests (special topic)</h2>
+<p>When we conduct a 2-proportion hypothesis test, usually <span class="math inline">\(H_0\)</span> is <span class="math inline">\(p_1 - p_2 = 0\)</span>. However, there are rare situations where we want to check for some difference in <span class="math inline">\(p_1\)</span> and <span class="math inline">\(p_2\)</span> that is some value other than 0. For example, maybe we care about checking a null hypothesis where <span class="math inline">\(p_1 - p_2 = 0.1\)</span>. In contexts like these, we generally use <span class="math inline">\(\hat{p}_1\)</span> and <span class="math inline">\(\hat{p}_2\)</span> to check the success-failure condition and construct the standard error.</p>
+<div class="box guided-practice" data-number="6.19" id="carWheelBladeManufacturer"><p class="box-title">Guided Practice 6.19</p>
+
+<p>A quadcopter company is considering a new manufacturer for rotor blades. The new manufacturer would be more expensive, but they claim their higher-quality blades are more reliable, with 3% more blades passing inspection than their competitor. Set up appropriate hypotheses for the test.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(H_0\)</span>: The higher-quality blades will pass inspection 3% more frequently than the standard-quality blades. <span class="math inline">\(p_{highQ} - p_{standard} = 0.03\)</span>. <span class="math inline">\(H_A\)</span>: The higher-quality blades will pass inspection some amount different than 3% more often than the standard-quality blades. <span class="math inline">\(p_{highQ} - p_{standard} \neq 0.03\)</span>.</p>
+</details>
+</div>
+<figure id="quadcopter_david_j">
+<p><img alt="A photo of a Phantom quadcopter drone." class="oi-figure" src="figures/quadcopter_david_j.jpg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 6.3.</span> A Phantom quadcopter.<br/> 
+<span> Photo by David J (<a href="https://www.openintro.org/redirect.php?go=textbook-quadcopter_david_j">http://flic.kr/p/oiWLNu</a>). <a href="https://www.openintro.org/redirect.php?go=textbook-CC_BY_2">CC-BY 2.0 license.</a> This photo has been cropped and a border has been added.</span></figcaption>
+</figure>
+<div class="box example" data-number="6.20"><p class="box-title">Example 6.20</p><div class="prompt">
+
+<p>The quality control engineer from Guided Practice <a class="xref" href="#carWheelBladeManufacturer">6.19</a> collects a sample of blades, examining 1000 blades from each company, and she finds that 899 blades pass inspection from the current supplier and 958 pass inspection from the prospective supplier. Using these data, evaluate the hypotheses from Guided Practice <a class="xref" href="#carWheelBladeManufacturer">6.19</a> with a significance level of 5%.</p>
+</div><div class="solution">
+<p><span class="anchor" id="qualityCtrlEngHypothesisEval"></span>First, we check the conditions. The sample is not necessarily random, so to proceed we must assume the blades are all independent; for this sample we will suppose this assumption is reasonable, but the engineer would be more knowledgeable as to whether this assumption is appropriate. The success-failure condition also holds for each sample. Thus, the difference in sample proportions, <span class="math inline">\(0.958 - 0.899 = 0.059\)</span>, can be said to come from a nearly normal distribution.</p>
+<p>The standard error is computed using the two sample proportions since we do not use a pooled proportion for this context: <span class="math display">\[\begin{aligned}
+  SE
+    = \sqrt{\frac{0.958(1-0.958)}{1000} +
+        \frac{0.899(1-0.899)}{1000}}
+    = 0.0114
+  
+\end{aligned}\]</span> In this hypothesis test, because the null is that <span class="math inline">\(p_1 - p_2 = 0.03\)</span>, the sample proportions were used for the standard error calculation rather than a pooled proportion.</p>
+<p>Next, we compute the test statistic and use it to find the p-value, which is depicted in Figure <a class="xref" href="#bladesTwoSampleHTPValueQC">6.4</a>. <span class="math display">\[\begin{aligned}
+  Z = \frac{\text{point estimate} - \text{null value}}{SE}
+    = \frac{0.059 - 0.03}{0.0114} = 2.54
+  
+\end{aligned}\]</span> Using a standard normal distribution for this test statistic, we identify the right tail area as 0.006, and we double it to get the p-value: 0.012. We reject the null hypothesis because 0.012 is less than 0.05. Since we observed a larger-than-3% increase in blades that pass inspection, we have statistically significant evidence that the higher-quality blades pass inspection <em>more than</em> 3% as often as the currently used blades, exceeding the company’s claims.</p>
+</div>
+</div>
+<figure id="bladesTwoSampleHTPValueQC">
+<p><img alt="A normal distribution is shown that is centered at 0.03 with a standard deviation of 0.0114. Small tail areas on each side are shaded. On the upper end, the tail area above 0.059 is shaded, and this area is annotated with a value signifying the area of that upper tail as 0.006. The corresponding lower tail is also shaded." class="oi-figure" src="figures/bladesTwoSampleHTPValueQC.svg" style="width:45%"/></p>
+
+<figcaption><span class="fig-num">Figure 6.4.</span> Distribution of the test statistic if the null hypothesis was true. The p-value is represented by the shaded areas.</figcaption>
+</figure>
+<h2 id="section-6.2.5"><span class="sec-num">6.2.5</span> Examining the standard error formula (special topic)</h2>
+<p>This subsection covers more theoretical topics that offer deeper insights into the origins of the standard error formula for the difference of two proportions. Ultimately, all of the standard error formulas we encounter in this chapter and in Chapter <a class="xref" href="../../ch_inference_for_means/HTML/index.html">7</a> can be derived from the probability principles of Section <a class="xref" href="../../ch_probability/HTML/3-4-random-variables.html#randomVariablesSection">3.4</a>.</p>
+<p>The formula for the standard error of the difference in two proportions can be deconstructed into the formulas for the standard errors of the individual sample proportions. Recall that the standard error of the individual sample proportions <span class="math inline">\(\hat{p}_1\)</span> and <span class="math inline">\(\hat{p}_2\)</span> are <span class="math display">\[\begin{aligned}
+&amp;SE_{\hat{p}_1} = \sqrt{\frac{{p}_1 (1 - {p}_1)}{n_1}}
+&amp;&amp;SE_{\hat{p}_2} = \sqrt{\frac{{p}_2 (1 - {p}_2)}{n_2}}
+\end{aligned}\]</span> The standard error of the difference of two sample proportions can be deconstructed from the standard errors of the separate sample proportions: <span class="math display">\[\begin{aligned}
+SE_{\hat{p}_{1} - \hat{p}_{2}}
+    = \sqrt{SE_{\hat{p}_1}^2 + SE_{\hat{p}_2}^2}
+    = \sqrt{\frac{{p}_1 (1 - {p}_1)}{n_1}
+        + \frac{{p}_2 (1 - {p}_2)}{n_2}}
+\end{aligned}\]</span> This special relationship follows from probability theory.</p>
+<div class="box guided-practice" data-number="6.21" id="derivingSEForDiffOfTwoMeansExercise"><p class="box-title">Guided Practice 6.21</p>
+
+<p>Prerequisite: Section <a class="xref" href="../../ch_probability/HTML/3-4-random-variables.html#randomVariablesSection">3.4</a>. We can rewrite the equation above in a different way: <span class="math display">\[\begin{aligned}
+SE_{\hat{p}_{1} - \hat{p}_{2}}^2
+  = SE_{\hat{p}_1}^2 + SE_{\hat{p}_2}^2
+\end{aligned}\]</span> Explain where this formula comes from using the formula for the variability of the sum of two random variables.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The standard error squared represents the variance of the estimate. If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are two random variables with variances <span class="math inline">\(\sigma_x^2\)</span> and <span class="math inline">\(\sigma_y^2\)</span>, then the variance of <span class="math inline">\(X - Y\)</span> is <span class="math inline">\(\sigma_x^2 + \sigma_y^2\)</span>. Likewise, the variance corresponding to <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span> is <span class="math inline">\(\sigma_{\hat{p}_1}^2 + \sigma_{\hat{p}_2}^2\)</span>. Because <span class="math inline">\(\sigma_{\hat{p}_1}^2\)</span> and <span class="math inline">\(\sigma_{\hat{p}_2}^2\)</span> are just another way of writing <span class="math inline">\(SE_{\hat{p}_1}^2\)</span> and <span class="math inline">\(SE_{\hat{p}_2}^2\)</span>, the variance associated with <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span> may be written as <span class="math inline">\(SE_{\hat{p}_1}^2 + SE_{\hat{p}_2}^2\)</span>.</p>
+</details>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="social_experiment_conditions" data-number="6.17" id="social_experiment_conditions">
+
+<p><span class="eoce-num">6.17</span> <strong class="eoce-title">Social experiment, Part I.</strong> A “social experiment" conducted by a TV program questioned what people do when they see a very obviously bruised woman getting picked on by her boyfriend. On two different occasions at the same restaurant, the same couple was depicted. In one scenario the woman was dressed “provocatively” and in the other scenario the woman was dressed “conservatively”. The table below shows how many restaurant diners were present under each scenario, and whether or not they intervened.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Scenario</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Provocative</td>
+<td style="text-align: center;">Conservative</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="odd">
+<td rowspan="2" style="text-align: left;"><em>Intervene</em></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">45</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Explain why the sampling distribution of the difference between the proportions of interventions under provocative and conservative scenarios does not follow an approximately normal distribution.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>This is not a randomized experiment, and it is unclear whether people would be affected by the behavior of their peers. That is, independence may not hold. Additionally, there are only 5 interventions under the provocative scenario, so the success-failure condition does not hold. Even if we consider a hypothesis test where we pool the proportions, the success-failure condition will not be satisfied. Since one condition is questionable and the other is not satisfied, the difference in sample proportions will not follow a nearly normal distribution.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="heart_transplant_conditions" data-number="6.18" id="heart_transplant_conditions">
+
+<p><span class="eoce-num">6.18</span> <strong class="eoce-title">Heart transplant success.</strong> The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan. Each patient entering the program was officially designated a heart transplant candidate, meaning that he was gravely ill and might benefit from a new heart. Patients were randomly assigned into treatment and control groups. Patients in the treatment group received a transplant, and those in the control group did not. The table below displays how many patients survived and died in each group.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">control</th>
+<th style="text-align: center;">treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">alive</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">dead</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">45</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Suppose we are interested in estimating the difference in survival rate between the control and treatment groups using a confidence interval. Explain why we cannot construct such an interval using the normal approximation. What might go wrong if we constructed the confidence interval despite this problem?</p>
+<p class="source"><span class="source-label">Source:</span> Turnbull, B., B. Brown, and M. Hu. 1974. <em>Journal of the American
+Statistical Association</em> 69: 74–80.</p></div>
+<div class="eoce" data-has-solution="true" data-label="gender_color_preference_CI_concept" data-number="6.19" id="gender_color_preference_CI_concept">
+
+<p><span class="eoce-num">6.19</span> <strong class="eoce-title">Gender and color preference.</strong> A study asked 1,924 male and 3,666 female undergraduate college students their favorite color. A 95% confidence interval for the difference between the proportions of males and females whose favorite color is black <span class="math inline">\((p_{male} - p_{female})\)</span> was calculated to be (0.02, 0.06). Based on this information, determine if the following statements about undergraduate college students are true or false, and explain your reasoning for each statement you identify as false.</p>
+<ol class="parts" type="a">
+<li><p>We are 95% confident that the true proportion of males whose favorite color is black is 2% lower to 6% higher than the true proportion of females whose favorite color is black.</p></li>
+<li><p>We are 95% confident that the true proportion of males whose favorite color is black is 2% to 6% higher than the true proportion of females whose favorite color is black.</p></li>
+<li><p>95% of random samples will produce 95% confidence intervals that include the true difference between the population proportions of males and females whose favorite color is black.</p></li>
+<li><p>We can conclude that there is a significant difference between the proportions of males and females whose favorite color is black and that the difference between the two sample proportions is too large to plausibly be due to chance.</p></li>
+<li><p>The 95% confidence interval for <span class="math inline">\((p_{female} - p_{male})\)</span> cannot be calculated with only the information given in this exercise.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Ellis, L, and C Ficek. 2001. <em>Personality and Individual
+Differences</em> 31 (8): 1375–79.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) False. The entire confidence interval is above 0. (b) True. (c) True. (d) True. (e) False. It is simply the negated and reordered values: (-0.06,-0.02).</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="government_shutdown_CI_concept" data-number="6.20" id="government_shutdown_CI_concept">
+
+<p><span class="eoce-num">6.20</span> <strong class="eoce-title">Government shutdown.</strong> The United States federal government shutdown of 2018–2019 occurred from December 22, 2018 until January 25, 2019, a span of 35 days. A Survey USA poll of 614 randomly sampled Americans during this time period reported that 48% of those who make less than $40,000 per year and 55% of those who make $40,000 or more per year said the government shutdown has not at all affected them personally. A 95% confidence interval for <span class="math inline">\((p_\text{$&lt;$40K} - p_\text{$\ge$40K})\)</span>, where <span class="math inline">\(p\)</span> is the proportion of those who said the government shutdown has not at all affected them personally, is (-0.16, 0.02). Based on this information, determine if the following statements are true or false, and explain your reasoning if you identify the statement as false.</p>
+<ol class="parts" type="a">
+<li><p>At the 5% significance level, the data provide convincing evidence of a real difference in the proportion who are not affected personally between Americans who make less than $40,000 annually and Americans who make $40,000 annually.</p></li>
+<li><p>We are 95% confident that 16% more to 2% fewer Americans who make less than $40,000 per year are not at all personally affected by the government shutdown compared to those who make $40,000 or more per year.</p></li>
+<li><p>A 90% confidence interval for <span class="math inline">\((p_\text{$&lt;$40K} - p_\text{$\ge$40K})\)</span> would be wider than the <span class="math inline">\((-0.16, 0.02)\)</span> interval.</p></li>
+<li><p>A 95% confidence interval for <span class="math inline">\((p_\text{$\ge$40K} - p_\text{$&lt;$40K})\)</span> is (-0.02, 0.16).</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Survey USA, <a href="https://www.openintro.org/redirect.php?go=textbook-SurveyUSA_24568">News Poll #24568</a>, data collected on April 21, 2019.</p></div>
+<div class="eoce" data-has-solution="true" data-label="national_health_plan_CI_replaced" data-number="6.21" id="national_health_plan_CI_replaced">
+
+<p><span class="eoce-num">6.21</span> <strong class="eoce-title">National Health Plan, Part III.</strong> Exercise <a class="xref" href="6-1-inference-for-a-single-proportion.html#national_health_plan_HT">6.11</a> presents the results of a poll evaluating support for a generically branded “National Health Plan” in the United States. 79% of 347 Democrats and 55% of 617 Independents support a National Health Plan.</p>
+<ol class="parts" type="a">
+<li><p>Calculate a 95% confidence interval for the difference between the proportion of Democrats and Independents who support a National Health Plan <span class="math inline">\((p_{D} - p_{I})\)</span>, and interpret it in this context. We have already checked conditions for you.</p></li>
+<li><p>True or false: If we had picked a random Democrat and a random Independent at the time of this poll, it is more likely that the Democrat would support the National Health Plan than the Independent.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Standard error: <span class="math display">\[\begin{aligned}
+    SE
+      = \sqrt{\frac{0.79(1 - 0.79)}{347} +
+          \frac{0.55(1 - 0.55)}{617}}
+      = 0.03
+    
+\end{aligned}\]</span> Using <span class="math inline">\(z^{\star} = 1.96\)</span>, we get: <span class="math display">\[\begin{aligned}
+    0.79 - 0.55 \pm 1.96 \times 0.03
+      \to (0.181, 0.299)
+    
+\end{aligned}\]</span> We are 95% confident that the proportion of Democrats who support the plan is 18.1% to 29.9% higher than the proportion of Independents who support the plan. (b) True.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="sleep_OR_CA_CI" data-number="6.22" id="sleep_OR_CA_CI">
+
+<p><span class="eoce-num">6.22</span> <strong class="eoce-title">Sleep deprivation, CA vs. OR, Part I.</strong> According to a report on sleep deprivation by the Centers for Disease Control and Prevention, the proportion of California residents who reported insufficient rest or sleep during each of the preceding 30 days is 8.0%, while this proportion is 8.8% for Oregon residents. These data are based on simple random samples of 11,545 California and 4,691 Oregon residents. Calculate a 95% confidence interval for the difference between the proportions of Californians and Oregonians who are sleep deprived and interpret it in context of the data.</p>
+<p class="source"><span class="source-label">Source:</span> CDC, <a href="https://www.openintro.org/redirect.php?go=textbook-Perceived_Insufficient_Rest_or_Sleep_Among_Adults">Perceived Insufficient Rest or Sleep Among Adults — United States, 2008</a></p></div>
+<div class="eoce" data-has-solution="true" data-label="offshore_drill_edu_dontknow_HT" data-number="6.23" id="offshore_drill_edu_dontknow_HT">
+
+<p><span class="eoce-num">6.23</span> <strong class="eoce-title">Offshore drilling, Part I.</strong> A survey asked 827 randomly sampled registered voters in California “Do you support? Or do you oppose? Drilling for oil and natural gas off the Coast of California? Or do you not know enough to say?” Below is the distribution of responses, separated based on whether or not the respondent graduated from college.<br/>
+</p>
+<ol class="parts" type="a">
+<li><p>What percent of college graduates and what percent of the non-college graduates in this sample do not know enough to have an opinion on drilling for oil and natural gas off the Coast of California?</p></li>
+<li><p>Conduct a hypothesis test to determine if the data provide strong evidence that the proportion of college graduates who do not have an opinion on this issue is different than that of non-college graduates.</p></li>
+</ol>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>College Grad</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Support</td>
+<td style="text-align: center;">154</td>
+<td style="text-align: center;">132</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oppose</td>
+<td style="text-align: center;">180</td>
+<td style="text-align: center;">126</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Do not know</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">131</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">438</td>
+<td style="text-align: center;">389</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p class="source"><span class="source-label">Source:</span> Survey USA, <a href="https://www.openintro.org/redirect.php?go=textbook-SurveyUSA_16804">Election Poll #16804</a>, data collected July 8-11, 2010.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) College grads: 23.7%. Non-college grads: 33.7%. (b) Let <span class="math inline">\(p_{CG}\)</span> and <span class="math inline">\(p_{NCG}\)</span> represent the proportion of college graduates and non-college graduates who responded “do not know". <span class="math inline">\(H_0: p_{CG} = p_{NCG}\)</span>. <span class="math inline">\(H_A: p_{CG} \ne p_{NCG}\)</span>. Independence is satisfied (random sample), and the success-failure condition, which we would check using the pooled proportion (<span class="math inline">\(\hat{p}_{\textit{pool}} = 235/827 = 0.284\)</span>), is also satisfied. <span class="math inline">\(Z = -3.18\)</span> <span class="math inline">\(\to\)</span> p-value = 0.0014. Since the p-value is very small, we reject <span class="math inline">\(H_0\)</span>. The data provide strong evidence that the proportion of college graduates who do not have an opinion on this issue is different than that of non-college graduates. The data also indicate that fewer college grads say they “do not know” than non-college grads (i.e. the data indicate the direction after we reject <span class="math inline">\(H_0\)</span>).</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="sleep_OR_CA_HT" data-number="6.24" id="sleep_OR_CA_HT">
+
+<p><span class="eoce-num">6.24</span> <strong class="eoce-title">Sleep deprivation, CA vs. OR, Part II.</strong> Exercise <a class="xref" href="#sleep_OR_CA_CI">6.22</a> provides data on sleep deprivation rates of Californians and Oregonians. The proportion of California residents who reported insufficient rest or sleep during each of the preceding 30 days is 8.0%, while this proportion is 8.8% for Oregon residents. These data are based on simple random samples of 11,545 California and 4,691 Oregon residents.</p>
+<ol class="parts" type="a">
+<li><p>Conduct a hypothesis test to determine if these data provide strong evidence the rate of sleep deprivation is different for the two states. (Reminder: Check conditions)</p></li>
+<li><p>It is possible the conclusion of the test in part (a) is incorrect. If this is the case, what type of error was made?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="offshore_drill_edu_support_HT" data-number="6.25" id="offshore_drill_edu_support_HT">
+
+<p><span class="eoce-num">6.25</span> <strong class="eoce-title">Offshore drilling, Part II.</strong> Results of a poll evaluating support for drilling for oil and natural gas off the coast of California were introduced in Exercise <a class="xref" href="#offshore_drill_edu_dontknow_HT">6.23</a>.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>College Grad</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Support</td>
+<td style="text-align: center;">154</td>
+<td style="text-align: center;">132</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oppose</td>
+<td style="text-align: center;">180</td>
+<td style="text-align: center;">126</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Do not know</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">131</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">438</td>
+<td style="text-align: center;">389</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What percent of college graduates and what percent of the non-college graduates in this sample support drilling for oil and natural gas off the Coast of California?</p></li>
+<li><p>Conduct a hypothesis test to determine if the data provide strong evidence that the proportion of college graduates who support off-shore drilling in California is different than that of non-college graduates.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) College grads: 35.2%. Non-college grads: 33.9%. (b) Let <span class="math inline">\(p_{CG}\)</span> and <span class="math inline">\(p_{NCG}\)</span> represent the proportion of college graduates and non-college grads who support offshore drilling. <span class="math inline">\(H_0: p_{CG} = p_{NCG}\)</span>. <span class="math inline">\(H_A: p_{CG} \ne p_{NCG}\)</span>. Independence is satisfied (random sample), and the success-failure condition, which we would check using the pooled proportion (<span class="math inline">\(\hat{p}_{\textit{pool}} = 286/827 = 0.346\)</span>), is also satisfied. <span class="math inline">\(Z = 0.39\)</span> <span class="math inline">\(\to\)</span> p-value <span class="math inline">\(=0.6966\)</span>. Since the p-value <span class="math inline">\(&gt; \alpha\)</span> (0.05), we fail to reject <span class="math inline">\(H_0\)</span>. The data do not provide strong evidence of a difference between the proportions of college graduates and non-college graduates who support off-shore drilling in California.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="full_body_scan_HT_Error" data-number="6.26" id="full_body_scan_HT_Error">
+
+<p><span class="eoce-num">6.26</span> <strong class="eoce-title">Full body scan, Part I.</strong> A news article reports that “Americans have differing views on two potentially inconvenient and invasive practices that airports could implement to uncover potential terrorist attacks." This news piece was based on a survey conducted among a random sample of 1,137 adults nationwide, where one of the questions on the survey was “Some airports are now using ‘full-body’ digital x-ray machines to electronically screen passengers in airport security lines. Do you think these new x-ray machines should or should not be used at airports?" Below is a summary of responses based on party affiliation.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="3" style="text-align: center;"><em>Party Affiliation</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Republican</td>
+<td style="text-align: center;">Democrat</td>
+<td style="text-align: center;">Independent</td>
+</tr>
+<tr class="odd">
+<td rowspan="3" style="text-align: left;"><em>Answer</em></td>
+<td style="text-align: left;">Should</td>
+<td style="text-align: center;">264</td>
+<td style="text-align: center;">299</td>
+<td style="text-align: center;">351</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Should not</td>
+<td style="text-align: center;">38</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">77</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Don’t know/No answer</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">318</td>
+<td style="text-align: center;">369</td>
+<td style="text-align: center;">450</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Conduct an appropriate hypothesis test evaluating whether there is a difference in the proportion of Republicans and Democrats who think the full- body scans should be applied in airports. Assume that all relevant conditions are met.</p></li>
+<li><p>The conclusion of the test in part (a) may be incorrect, meaning a testing error was made. If an error was made, was it a Type 1 or a Type 2 Error? Explain.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Condon, S. 2010. <em>CBS News</em>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="sleep_deprived_driver_HT" data-number="6.27" id="sleep_deprived_driver_HT">
+
+<p><span class="eoce-num">6.27</span> <strong class="eoce-title">Sleep deprived transportation workers.</strong> The National Sleep Foundation conducted a survey on the sleep habits of randomly sampled transportation workers and a control sample of non-transportation workers. The results of the survey are shown below.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td colspan="4" style="text-align: center;"><em>Transportation Professionals</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Truck</td>
+<td style="text-align: center;">Train</td>
+<td style="text-align: center;">Bus/Taxi/Limo</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"><em>Control</em></td>
+<td style="text-align: center;">Pilots</td>
+<td style="text-align: center;">Drivers</td>
+<td style="text-align: center;">Operators</td>
+<td style="text-align: center;">Drivers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Less than 6 hours of sleep</td>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6 to 8 hours of sleep</td>
+<td style="text-align: center;">193</td>
+<td style="text-align: center;">132</td>
+<td style="text-align: center;">117</td>
+<td style="text-align: center;">119</td>
+<td style="text-align: center;">131</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">More than 8 hours</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;">51</td>
+<td style="text-align: center;">51</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">58</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">292</td>
+<td style="text-align: center;">202</td>
+<td style="text-align: center;">203</td>
+<td style="text-align: center;">180</td>
+<td style="text-align: center;">210</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Conduct a hypothesis test to evaluate if these data provide evidence of a difference between the proportions of truck drivers and non-transportation workers (the control group) who get less than 6 hours of sleep per day, i.e. are considered sleep deprived.</p>
+<p class="source"><span class="source-label">Source:</span> National Sleep Foundation, <a href="https://www.openintro.org/redirect.php?go=textbook-trans_workers_sleep_2012">2012 Sleep in America Poll: Transportation Workers’ Sleep</a>, 2012</p><details class="solution"><summary>Show solution</summary>
+<p>Subscript <span class="math inline">\(_C\)</span> means control group. Subscript <span class="math inline">\(_T\)</span> means truck drivers. <span class="math inline">\(H_0: p_C = p_T\)</span>. <span class="math inline">\(H_A: p _C \ne p_T\)</span>. Independence is satisfied (random samples), as is the success-failure condition, which we would check using the pooled proportion (<span class="math inline">\(\hat{p}_{\textit{pool}} = 70/495 = 0.141\)</span>). <span class="math inline">\(Z = -1.65\)</span> <span class="math inline">\(\to\)</span> p-value <span class="math inline">\(= 0.0989\)</span>. Since the p-value is high (default to alpha = 0.05), we fail to reject <span class="math inline">\(H_0\)</span>. The data do not provide strong evidence that the rates of sleep deprivation are different for non-transportation workers and truck drivers.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="prenatal_vitamin_autism_HT" data-number="6.28" id="prenatal_vitamin_autism_HT">
+
+<p><span class="eoce-num">6.28</span> <strong class="eoce-title">Prenatal vitamins and Autism.</strong> Researchers studying the link between prenatal vitamin use and autism surveyed the mothers of a random sample of children aged 24 - 60 months with autism and conducted another separate random sample for children with typical development. The table below shows the number of mothers in each group who did and did not use prenatal vitamins during the three months before pregnancy (periconceptional period).</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Autism</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Autism</td>
+<td style="text-align: center;">Typical development</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Periconceptional</em></td>
+<td style="text-align: left;">No vitamin</td>
+<td style="text-align: center;">111</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">181</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>prenatal vitamin</em></td>
+<td style="text-align: left;">Vitamin</td>
+<td style="text-align: center;">143</td>
+<td style="text-align: center;">159</td>
+<td style="text-align: center;">302</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">254</td>
+<td style="text-align: center;">229</td>
+<td style="text-align: center;">483</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>State appropriate hypotheses to test for independence of use of prenatal vitamins during the three months before pregnancy and autism.</p></li>
+<li><p>Complete the hypothesis test and state an appropriate conclusion. (Reminder: Verify any necessary conditions for the test.)</p></li>
+<li><p>A New York Times article reporting on this study was titled “Prenatal Vitamins May Ward Off Autism". Do you find the title of this article to be appropriate? Explain your answer. Additionally, propose an alternative title.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Schmidt, R. J., R. L. Hansen, J. Hartiala, H. Allayee, L. C. Schmidt, D.
+J. Tancredi, F. Tassone, and I. Hertz-Picciotto. 2011.
+<em>Epidemiology</em> 22 (4): 476. Rabin, R. C. 2011. <em>New York Times</em>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="hiv_africa_HT" data-number="6.29" id="hiv_africa_HT">
+
+<p><span class="eoce-num">6.29</span> <strong class="eoce-title">HIV in sub-Saharan Africa.</strong> In July 2008 the US National Institutes of Health announced that it was stopping a clinical study early because of unexpected results. The study population consisted of HIV-infected women in sub-Saharan Africa who had been given single dose Nevaripine (a treatment for HIV) while giving birth, to prevent transmission of HIV to the infant. The study was a randomized comparison of continued treatment of a woman (after successful childbirth) with Nevaripine vs Lopinavir, a second drug used to treat HIV. 240 women participated in the study; 120 were randomized to each of the two treatments. Twenty-four weeks after starting the study treatment, each woman was tested to determine if the HIV infection was becoming worse (an outcome called <em>virologic failure</em>). Twenty-six of the 120 women treated with Nevaripine experienced virologic failure, while 10 of the 120 women treated with the other drug experienced virologic failure.</p>
+<ol class="parts" type="a">
+<li><p>Create a two-way table presenting the results of this study.</p></li>
+<li><p>State appropriate hypotheses to test for difference in virologic failure rates between treatment groups.</p></li>
+<li><p>Complete the hypothesis test and state an appropriate conclusion. (Reminder: Verify any necessary conditions for the test.)</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Lockman, S., R. L. Shapiro, L. M. Smeaton, C. Wester, I. Thior, L.
+Stevens, F. Chand, et al. 2007. <em>Obstetrical &amp; Gynecological
+Survey</em> 62 (6): 361.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) Summary of the study:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Virol. failure</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="odd">
+<td rowspan="2" style="text-align: left;"><em>Treatment</em></td>
+<td style="text-align: left;">Nevaripine</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">94</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lopinavir</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">110</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">36</td>
+<td style="text-align: center;">204</td>
+<td style="text-align: center;">240</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>(b) <span class="math inline">\(H_0: p_N = p_L\)</span>. There is no difference in virologic failure rates between the Nevaripine and Lopinavir groups. <span class="math inline">\(H_A: p_N \ne p_L\)</span>. There is some difference in virologic failure rates between the Nevaripine and Lopinavir groups. (c) Random assignment was used, so the observations in each group are independent. If the patients in the study are representative of those in the general population (something impossible to check with the given information), then we can also confidently generalize the findings to the population. The success-failure condition, which we would check using the pooled proportion (<span class="math inline">\(\hat{p}_{pool} = 36/240 = 0.15\)</span>), is satisfied. <span class="math inline">\(Z = 2.89\)</span> <span class="math inline">\(\to\)</span> p-value <span class="math inline">\(=0.0039\)</span>. Since the p-value is low, we reject <span class="math inline">\(H_0\)</span>. There is strong evidence of a difference in virologic failure rates between the Nevaripine and Lopinavir groups. Treatment and virologic failure do not appear to be independent.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="apple_doctor_HT_concept" data-number="6.30" id="apple_doctor_HT_concept">
+
+<p><span class="eoce-num">6.30</span> <strong class="eoce-title">An apple a day keeps the doctor away.</strong> A physical education teacher at a high school wanting to increase awareness on issues of nutrition and health asked her students at the beginning of the semester whether they believed the expression “an apple a day keeps the doctor away”, and 40% of the students responded yes. Throughout the semester she started each class with a brief discussion of a study highlighting positive effects of eating more fruits and vegetables. She conducted the same apple-a-day survey at the end of the semester, and this time 60% of the students responded yes. Can she used a two-proportion method from this section for this analysis? Explain your reasoning.</p>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>For an example of a two-proportion hypothesis test that does not require the success-failure condition to be met, see Section <a class="xref" href="../../ch_summarizing_data/HTML/2-3-case-study-malaria-vaccine.html#caseStudyMalariaVaccine">2.3</a>.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="6-1-inference-for-a-single-proportion.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 6 contents</a><a href="../../index.html">Book contents</a></span><a href="6-3-testing-for-goodness-of-fit-using-chi-square.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

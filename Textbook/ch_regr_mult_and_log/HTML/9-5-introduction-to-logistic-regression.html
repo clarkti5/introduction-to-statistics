@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.5 Introduction to logistic regression</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 9: Multiple and logistic regression</span></header>
+<nav class="pager"><a href="9-4-multiple-regression-case-study-mario-kart.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 9 contents</a><a href="../../index.html">Book contents</a></span><a href="9-6-chapter-exercises.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">9.5</span> Introduction to logistic regression</h1>
+<p><span class="anchor" id="logisticRegression"></span></p>
+<p>In this section we introduce <strong>logistic regression</strong> as a tool for building models when there is a categorical response variable with two levels, e.g. yes and no. Logistic regression is a type of <strong>generalized linear model</strong> (<strong>GLM</strong>) for response variables where regular multiple regression does not work very well. In particular, the response variable in these settings often takes a form where residuals look completely different from the normal distribution.</p>
+<p>GLMs can be thought of as a two-stage modeling approach. We first model the response variable using a probability distribution, such as the binomial or Poisson distribution. Second, we model the parameter of the distribution using a collection of predictors and a special form of multiple regression. Ultimately, the application of a GLM will feel very similar to multiple regression, even if some of the details are different.</p>
+<h2 id="section-9.5.1"><span class="sec-num">9.5.1</span> Resume data</h2>
+<p>We will consider experiment data from a study that sought to understand the effect of race and sex on job application callback rates; details of the study and a link to the data set may be found in Appendix B.9. To evaluate which factors were important, job postings were identified in Boston and Chicago for the study, and researchers created many fake resumes to send off to these jobs to see which would elicit a callback. The researchers enumerated important characteristics, such as years of experience and education details, and they used these characteristics to randomly generate the resumes. Finally, they randomly assigned a name to each resume, where the name would imply the applicant’s sex and race.</p>
+<p>The first names that were used and randomly assigned in this experiment were selected so that they would predominantly be recognized as belonging to Black or White individuals; other races were not considered in this study. While no name would definitively be inferred as pertaining to a Black individual or to a White individual, the researchers conducted a survey to check for racial association of the names; names that did not pass this survey check were excluded from usage in the experiment. You can find the full set of names that did pass the survey test and were ultimately used in the study in Figure <a class="xref" href="#resumeFirstName">9.20</a>. For example, Lakisha was a name that their survey indicated would be interpreted as a Black woman, while Greg was a name that would generally be interpreted to be associated with a White male.</p>
+<figure id="resumeFirstName">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">first_name</td>
+<td style="text-align: left;">race</td>
+<td style="text-align: left;">sex</td>
+<td style="text-align: center;">  </td>
+<td style="text-align: left;">first_name</td>
+<td style="text-align: left;">race</td>
+<td style="text-align: left;">sex</td>
+<td style="text-align: center;">  </td>
+<td style="text-align: left;">first_name</td>
+<td style="text-align: left;">race</td>
+<td style="text-align: left;">sex</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Aisha</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Hakim</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Laurie</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Allison</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Jamal</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Leroy</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Anne</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Jay</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Matthew</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brad</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Jermaine</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Meredith</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brendan</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Jill</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Neil</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brett</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Kareem</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Rasheed</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Carrie</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Keisha</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Sarah</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Darnell</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Kenya</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Tamika</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ebony</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Kristen</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Tanisha</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Emily</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Lakisha</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Todd</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Geoffrey</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Latonya</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Tremayne</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Greg</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Latoya</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Tyrone</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 9.20.</span> List of all 36 unique names along with the commonly inferred race and sex associated with these names.</figcaption>
+</figure>
+<p>The response variable of interest is whether or not there was a callback from the employer for the applicant, and there were 8 attributes that were randomly assigned that we’ll consider, with special interest in the race and sex variables. Race and sex are <strong>protected classes</strong> in the United States, meaning they are not legally permitted factors for hiring or employment decisions. The full set of attributes considered is provided in Figure <a class="xref" href="#resumeVariables">9.21</a>.</p>
+<figure id="resumeVariables">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span><strong>variable</strong></span></th>
+<th style="text-align: left;"><span><strong>description</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>callback</code></td>
+<td style="text-align: left;">Specifies whether the employer called the applicant following submission of the application for the job.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>job_city</code></td>
+<td style="text-align: left;">City where the job was located: Boston or Chicago.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>college_degree</code></td>
+<td style="text-align: left;">An indicator for whether the resume listed a college degree.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>years_experience</code></td>
+<td style="text-align: left;">Number of years of experience listed on the resume.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>honors</code></td>
+<td style="text-align: left;">Indicator for the resume listing some sort of honors, e.g. employee of the month.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>military</code></td>
+<td style="text-align: left;">Indicator for if the resume listed any military experience.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>email_address</code></td>
+<td style="text-align: left;">Indicator for if the resume listed an email address for the applicant.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>race</code></td>
+<td style="text-align: left;">Race of the applicant, implied by their first name listed on the resume.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sex</code></td>
+<td style="text-align: left;">Sex of the applicant (limited to only <code>male</code> and <code>female</code> in this study), implied by the first name listed on the resume.</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 9.21.</span> Descriptions for the <code>callback</code> variable along with 8 other variables in the <code>resume</code> data set. Many of the variables are indicator variables, meaning they take the value 1 if the specified characteristic is present and 0 otherwise.</figcaption>
+</figure>
+<p>All of the attributes listed on each resume were randomly assigned. This means that no attributes that might be favorable or detrimental to employment would favor one demographic over another on these resumes. Importantly, due to the experimental nature of this study, we can infer causation between these variables and the callback rate, if the variable is statistically significant. Our analysis will allow us to compare the practical importance of each of the variables relative to each other.</p>
+<h2 id="section-9.5.2"><span class="anchor" id="modelingTheProbabilityOfAnEvent"></span><span class="sec-num">9.5.2</span> Modeling the probability of an event</h2>
+
+<p>Logistic regression is a generalized linear model where the outcome is a two-level categorical variable. The outcome, <span class="math inline">\(Y_i\)</span>, takes the value 1 (in our application, this represents a callback for the resume) with probability <span class="math inline">\(p_i\)</span> and the value 0 with probability <span class="math inline">\(1 - p_i\)</span>. Because each observation has a slightly different context, e.g. different education level or a different number of years of experience, the probability <span class="math inline">\(p_i\)</span> will differ for each observation. Ultimately, it is this probability that we model in relation to the predictor variables: we will examine which resume characteristics correspond to higher or lower callback rates.</p>
+<div class="box onebox">
+<p class="box-title">Notation for a logistic regression model</p>
+<p>The outcome variable for a GLM is denoted by <span class="math inline">\(Y_i\)</span>, where the index <span class="math inline">\(i\)</span> is used to represent observation <span class="math inline">\(i\)</span>. In the resume application, <span class="math inline">\(Y_i\)</span> will be used to represent whether resume <span class="math inline">\(i\)</span> received a callback (<span class="math inline">\(Y_i=1\)</span>) or not (<span class="math inline">\(Y_i=0\)</span>).</p>
+<p>The predictor variables are represented as follows: <span class="math inline">\(x_{1,i}\)</span> is the value of variable 1 for observation <span class="math inline">\(i\)</span>, <span class="math inline">\(x_{2,i}\)</span> is the value of variable 2 for observation <span class="math inline">\(i\)</span>, and so on.</p>
+</div>
+<p>The logistic regression model relates the probability a resume would receive a callback (<span class="math inline">\(p_i\)</span>) to the predictors <span class="math inline">\(x_{1,i}\)</span>, <span class="math inline">\(x_{2,i}\)</span>, ..., <span class="math inline">\(x_{k,i}\)</span> through a framework much like that of multiple regression: <span class="math display">\[\begin{aligned}
+transformation(p_{i})
+  = \beta_0 +
+      \beta_1x_{1,i} +
+      \beta_2 x_{2,i} +
+      \cdots +
+      \beta_k x_{k,i}
+\end{aligned}\]</span> We want to choose a transformation in the equation that makes practical and mathematical sense. For example, we want a transformation that makes the range of possibilities on the left hand side of the equation equal to the range of possibilities for the right hand side; if there was no transformation for this equation, the left hand side could only take values between 0 and 1, but the right hand side could take values outside of this range. A common transformation for <span class="math inline">\(p_i\)</span> is the <strong>logit transformation</strong>, which may be written as <span class="math display">\[\begin{aligned}
+logit(p_i) = \log_{e}\left( \frac{p_i}{1-p_i} \right)
+\end{aligned}\]</span> The logit transformation is shown in Figure <a class="xref" href="#logitTransformationFigureHoriz">9.22</a>. Below, we rewrite the equation relating <span class="math inline">\(Y_i\)</span> to its predictors using the logit transformation of <span class="math inline">\(p_i\)</span>: <span class="math display">\[\begin{aligned}
+\log_{e}\left( \frac{p_i}{1-p_i} \right)
+  = \beta_0 +
+      \beta_1 x_{1,i} +
+      \beta_2 x_{2,i} +
+      \cdots +
+      \beta_k x_{k,i}
+\end{aligned}\]</span> In our resume example, there are 8 predictor variables, so <span class="math inline">\(k = 8{}\)</span>. While the precise choice of a logit function isn’t intuitive, it is based on theory that underpins generalized linear models, which is beyond the scope of this book. Fortunately, once we fit a model using software, it will start to feel like we’re back in the multiple regression context, even if the interpretation of the coefficients is more complex.</p>
+<figure id="logitTransformationFigureHoriz">
+<p><img alt='The plot is shown showing the values of "logit(p-sub-i)" on the horizontal axis with values ranging from -6 to positive 6, and "p-sub-i" on the vertical axis with values ranging from 0 to 1. The shape of the curve is a sort of "swoop". It starts flat near 0, and curves upwards reaching a maximum slope as it crosses logit of 0 and a proportion of 0.5, at which point the slope starts tapering off again and flattening out as it approaches a value of 1. The following points are annotated on the curve, where the first value of each pair is for the logit value and the second is for the corresponding probability: (-5, 0.007), (-4, 0.018), (-3, 0.05), (-2, 0.12), (-1, 0.27), (0, 0.5), (1, 0.73), (2, 0.88), (3, 0.95), (4, 0.982), (5, 0.993), (6, 0.998).' class="oi-figure" src="figures/logitTransformationFigureHoriz.svg" style="max-width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.22.</span> Values of <span class="math inline">\(p_i\)</span> against values of <span class="math inline">\(logit(p_i)\)</span>.</figcaption>
+</figure>
+<div class="box example" data-number="9.29"><p class="box-title">Example 9.29</p><div class="prompt">
+
+<p>We start by fitting a model with a single predictor: <code>honors</code>. This variable indicates whether the applicant had any type of honors listed on their resume, such as employee of the month. The following logistic regression model was fit using statistical software: <span class="math display">\[\begin{aligned}
+    \log_e \left( \frac{p_i}{1-p_i} \right)
+      = -2.4998{} +
+          0.8668{} \times\text{\texttt{honors}}
+    
+\end{aligned}\]</span> (a) If a resume is randomly selected from the study and it does not have any honors listed, what is the probability resulted in a callback?</p>
+<p>(b) What would the probability be if the resume did list some honors?</p>
+</div><div class="solution">
+<p><span class="anchor" id="logisticExampleWithHonors"></span>(a) If a randomly chosen resume from those sent out is considered, and it does not list honors, then <code>honors</code> takes value 0 and the right side of the model equation equals -2.4998. Solving for <span class="math inline">\(p_i\)</span>: <span class="math inline">\(\frac{e^{-2.4998{}}}{1 + e^{-2.4998{}}}
+      = 0.076{}\)</span>. Just as we labeled a fitted value of <span class="math inline">\(y_i\)</span> with a “hat” in single-variable and multiple regression, we do the same for this probability: <span class="math inline">\(\hat{p}_i = 0.076{}\)</span>.</p>
+<p>(b) If the resume had listed some honors, then the right side of the model equation is <span class="math inline">\(-2.4998{} + 0.8668{} \times 1
+      = -1.6330{}\)</span>, which corresponds to a probability <span class="math inline">\(\hat{p}_i = 0.163{}\)</span>.</p>
+<p>Notice that we could examine -2.4998 and -1.6330 in Figure <a class="xref" href="#logitTransformationFigureHoriz">9.22</a> to estimate the probability before formally calculating the value.</p>
+</div>
+</div>
+<p>To convert from values on the logistic regression scale (e.g. -2.4998 and -1.6330 in Example <a class="xref" href="#logisticExampleWithHonors">9.29</a>), use the following formula, which is the result of solving for <span class="math inline">\(p_i\)</span> in the regression model: <span class="math display">\[\begin{aligned}
+p_i = \frac{e^{\beta_0 + \beta_1 x_{1,i}+\cdots+\beta_k x_{k,i}}{}}
+    {\ 1\ \ +\ \ e^{\beta_0 + \beta_1 x_{1,i}+\cdots+\beta_k x_{k,i}}{}\ }
+\end{aligned}\]</span> As with most applied data problems, we substitute the point estimates for the parameters (the <span class="math inline">\(\beta_i\)</span>) so that we can make use of this formula. In Example <a class="xref" href="#logisticExampleWithHonors">9.29</a>, the probabilities were calculated as <span class="math display">\[\begin{aligned}
+&amp;\frac{\ e^{-2.4998{}}\ }
+    {\ 1\ +\ e^{-2.4998{}}\ }
+  = 0.076{} &amp;&amp;
+\frac{\ e^{-2.4998{} + 0.8668{}}\ }
+    {\ 1\ +\ e^{-2.4998{} + 0.8668{}}\ }
+  = 0.163{}
+\end{aligned}\]</span> While knowing whether a resume listed honors provides some signal when predicting whether or not the employer would call, we would like to account for many different variables at once to understand how each of the different resume characteristics affected the chance of a callback.</p>
+<h2 id="section-9.5.3"><span class="sec-num">9.5.3</span> Building the logistic model with many variables</h2>
+<p>We used statistical software to fit the logistic regression model with all 8 predictors described in Figure <a class="xref" href="#resumeVariables">9.21</a>. Like multiple regression, the result may be presented in a summary table, which is shown in Figure <a class="xref" href="#resumeLogisticModelResults">9.23</a>. The structure of this table is almost identical to that of multiple regression; the only notable difference is that the p-values are calculated using the normal distribution rather than the <span class="math inline">\(t\)</span>-distribution.</p>
+<figure id="resumeLogisticModelResults">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">z value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>z<span class="math inline">\(|\)</span>)</td>
+</tr>
+
+<tr class="even">
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">-2.6632</td>
+<td style="text-align: right;">0.1820</td>
+<td style="text-align: right;">-14.64</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">job_city: <em>Chicago</em></td>
+<td style="text-align: right;">-0.4403</td>
+<td style="text-align: right;">0.1142</td>
+<td style="text-align: right;">-3.85</td>
+<td style="text-align: right;">0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">college_degree</td>
+<td style="text-align: right;">-0.0666</td>
+<td style="text-align: right;">0.1211</td>
+<td style="text-align: right;">-0.55</td>
+<td style="text-align: right;">0.5821</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">years_experience</td>
+<td style="text-align: right;">0.0200</td>
+<td style="text-align: right;">0.0102</td>
+<td style="text-align: right;">1.96</td>
+<td style="text-align: right;">0.0503</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">honors</td>
+<td style="text-align: right;">0.7694</td>
+<td style="text-align: right;">0.1858</td>
+<td style="text-align: right;">4.14</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">military</td>
+<td style="text-align: right;">-0.3422</td>
+<td style="text-align: right;">0.2157</td>
+<td style="text-align: right;">-1.59</td>
+<td style="text-align: right;">0.1127</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">email_address</td>
+<td style="text-align: right;">0.2183</td>
+<td style="text-align: right;">0.1133</td>
+<td style="text-align: right;">1.93</td>
+<td style="text-align: right;">0.0541</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">race: <em>white</em></td>
+<td style="text-align: right;">0.4424</td>
+<td style="text-align: right;">0.1080</td>
+<td style="text-align: right;">4.10</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sex: <em>male</em></td>
+<td style="text-align: right;">-0.1818</td>
+<td style="text-align: right;">0.1376</td>
+<td style="text-align: right;">-1.32</td>
+<td style="text-align: right;">0.1863</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 9.23.</span> Summary table for the full logistic regression model for the resume callback example.</figcaption>
+</figure>
+<p>Just like multiple regression, we could trim some variables from the model. Here we’ll use a statistic called <strong>Akaike information criterion (AIC)</strong>, which is an analog to how we used adjusted R-squared in multiple regression, and we look for models with a lower AIC through a backward elimination strategy. After using this criteria, the <code>college_degree</code> variable is eliminated, giving the smaller model summarized in Figure <a class="xref" href="#resumeLogisticReducedModel">9.24</a>, which is what we’ll rely on for the remainder of this section.</p>
+<figure id="resumeLogisticReducedModel">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">z value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>z<span class="math inline">\(|\)</span>)</td>
+</tr>
+
+<tr class="even">
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">-2.7162</td>
+<td style="text-align: right;">0.1551</td>
+<td style="text-align: right;">-17.51</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">job_city: <em>Chicago</em></td>
+<td style="text-align: right;">-0.4364</td>
+<td style="text-align: right;">0.1141</td>
+<td style="text-align: right;">-3.83</td>
+<td style="text-align: right;">0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">years_experience</td>
+<td style="text-align: right;">0.0206</td>
+<td style="text-align: right;">0.0102</td>
+<td style="text-align: right;">2.02</td>
+<td style="text-align: right;">0.0430</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">honors</td>
+<td style="text-align: right;">0.7634</td>
+<td style="text-align: right;">0.1852</td>
+<td style="text-align: right;">4.12</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">military</td>
+<td style="text-align: right;">-0.3443</td>
+<td style="text-align: right;">0.2157</td>
+<td style="text-align: right;">-1.60</td>
+<td style="text-align: right;">0.1105</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">email_address</td>
+<td style="text-align: right;">0.2221</td>
+<td style="text-align: right;">0.1130</td>
+<td style="text-align: right;">1.97</td>
+<td style="text-align: right;">0.0494</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">race: <em>white</em></td>
+<td style="text-align: right;">0.4429</td>
+<td style="text-align: right;">0.1080</td>
+<td style="text-align: right;">4.10</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sex: <em>male</em></td>
+<td style="text-align: right;">-0.1959</td>
+<td style="text-align: right;">0.1352</td>
+<td style="text-align: right;">-1.45</td>
+<td style="text-align: right;">0.1473</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 9.24.</span> Summary table for the logistic regression model for the resume callback example, where variable selection has been performed using AIC.</figcaption>
+</figure>
+<div class="box example" data-number="9.30"><p class="box-title">Example 9.30</p><div class="prompt">
+
+<p>The <code>race</code> variable had taken only two levels: <code>black</code> and <code>white</code>. Based on the model results, was race a meaningful factor for if a prospective employer would call back?</p>
+</div><div class="solution">
+<p>We see that the p-value for this coefficient is very small (very nearly zero), which implies that race played a statistically significant role in whether a candidate received a callback. Additionally, we see that the coefficient shown corresponds to the level of <code>white</code>, and it is positive. This positive coefficient reflects a positive gain in callback rate for resumes where the candidate’s first name implied they were White. The data provide very strong evidence of racism by prospective employers that favors resumes where the first name is typically interpreted to be White.</p>
+</div>
+</div>
+<p>The coefficient of <span class="math inline">\(\texttt{race}_{\texttt{white}}\)</span> in the full model in Figure <a class="xref" href="#resumeLogisticModelResults">9.23</a>, is nearly identical to the model shown in Figure <a class="xref" href="#resumeLogisticReducedModel">9.24</a>. The predictors in this experiment were thoughtfully laid out so that the coefficient estimates would typically not be much influenced by which other predictors were in the model, which aligned with the motivation of the study to tease out which effects were important to getting a callback. In most observational data, it’s common for point estimates to change a little, and sometimes a lot, depending on which other variables are included in the model.</p>
+<div class="box example" data-number="9.31"><p class="box-title">Example 9.31</p><div class="prompt">
+
+<p>Use the model summarized in Figure <a class="xref" href="#resumeLogisticReducedModel">9.24</a> to estimate the probability of receiving a callback for a job in Chicago where the candidate lists 14 years experience, no honors, no military experience, includes an email address, and has a first name that implies they are a White male.</p>
+</div><div class="solution">
+<p><span class="anchor" id="exampleForResumeAndWhiteQuantified"></span>We can start by writing out the equation using the coefficients from the model, then we can add in the corresponding values of each variable for this individual: <span class="math display">\[\begin{aligned}
+  &amp;log_e \left(\frac{p}{1 - p}\right) \\
+    &amp;\quad= - 2.7162
+        - 0.4364 \times \texttt{job\_city}_{\texttt{Chicago}}
+        + 0.0206 \times \texttt{years\_experience}
+        + 0.7634 \times \texttt{honors} \\
+      &amp;\quad\qquad
+          - 0.3443 \times \texttt{military}
+          + 0.2221 \times \texttt{email}
+          + 0.4429 \times \texttt{race}_{\texttt{white}}
+          - 0.1959 \times \texttt{sex}_{\texttt{male}} \\
+    &amp;\quad= - 2.7162
+        - 0.4364 \times 1
+        + 0.0206 \times 14
+        + 0.7634 \times 0 \\
+      &amp;\quad\qquad
+          - 0.3443 \times 0
+          + 0.2221 \times 1
+          + 0.4429 \times 1
+          - 0.1959 \times 1 \\
+    &amp;\quad= - 2.3955
+  
+\end{aligned}\]</span> We can now back-solve for <span class="math inline">\(p\)</span>: the chance such an individual will receive a callback is about 8.35%.</p>
+</div>
+</div>
+<div class="box example" data-number="9.32"><p class="box-title">Example 9.32</p><div class="prompt">
+
+<p>Compute the probability of a callback for an individual with a name commonly inferred to be from a Black male but who otherwise has the same characteristics as the one described in Example <a class="xref" href="#exampleForResumeAndWhiteQuantified">9.31</a>.</p>
+</div><div class="solution">
+<p>We can complete the same steps for an individual with the same characteristics who is Black, where the only difference in the calculation is that the indicator variable <span class="math inline">\(\texttt{race}_{\texttt{white}}\)</span> will take a value of <code>0</code>. Doing so yields a probability of 0.0553. Let’s compare the results with those of Example <a class="xref" href="#exampleForResumeAndWhiteQuantified">9.31</a>.</p>
+<p>In practical terms, an individual perceived as White based on their first name would need to apply to <span class="math inline">\(\frac{1}{0.0835} \approx 12\)</span> jobs on average to receive a callback, while an individual perceived as Black based on their first name would need to apply to <span class="math inline">\(\frac{1}{0.0553} \approx 18\)</span> jobs on average to receive a callback. That is, applicants who are perceived as Black need to apply to 50% more employers to receive a callback than someone who is perceived as White based on their first name for jobs like those in the study.</p>
+</div>
+</div>
+<p>What we’ve quantified in this section is alarming and disturbing. However, one aspect that makes this racism so difficult to address is that the experiment, as well-designed as it is, cannot send us much signal about which employers are discriminating. It is only possible to say that discrimination is happening, even if we cannot say which particular callbacks – or non-callbacks – represent discrimination. Finding strong evidence of racism for individual cases is a persistent challenge in enforcing anti-discrimination laws.</p>
+<h2 id="section-9.5.4"><span class="anchor" id="logistic_regr_diagnostics_subsection"></span><span class="sec-num">9.5.4</span> Diagnostics for the callback rate model</h2>
+
+<div class="box onebox">
+<p class="box-title">Logistic regression conditions</p>
+<p>There are two key conditions for fitting a logistic regression model:</p>
+<ol>
+<li><p>Each outcome <span class="math inline">\(Y_i\)</span> is independent of the other outcomes.</p></li>
+<li><p>Each predictor <span class="math inline">\(x_i\)</span> is linearly related to logit<span class="math inline">\((p_i)\)</span> if all other predictors are held constant.</p></li>
+</ol>
+</div>
+<p>The first logistic regression model condition – independence of the outcomes – is reasonable for the experiment since characteristics of resumes were randomly assigned to the resumes that were sent out.</p>
+<p>The second condition of the logistic regression model is not easily checked without a fairly sizable amount of data. Luckily, we have 4870 resume submissions in the data set! Let’s first visualize these data by plotting the true classification of the resumes against the model’s fitted probabilities, as shown in Figure <a class="xref" href="#logisticModelPredict">9.25</a>.</p>
+<figure id="logisticModelPredict">
+<p><img alt='Side-by-side dot plot of "Predicted Probability" for two levels of "1 (Callback)" and "0 (No Callback)". The points for each level has predicted probabilities concentrated between 0 and 0.2 with a small fraction of points taking larger values (with non above about 0.3 predicted probability). There is little evident difference between the two groups due to the very large number of points overlaying each other.' class="oi-figure" src="figures/logisticModelPredict.png" style="width:95%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.25.</span> The predicted probability that each of the 4870 resumes results in a callback. Noise (small, random vertical shifts) have been added to each point so points with nearly identical values aren’t plotted exactly on top of one another.</figcaption>
+</figure>
+<p>We’d like to assess the quality of the model. For example, we might ask: if we look at resumes that we modeled as having a 10% chance of getting a callback, do we find about 10% of them actually receive a callback? We can check this for groups of the data by constructing a plot as follows:</p>
+<ol>
+<li><p>Bucket the data into groups based on their predicted probabilities.</p></li>
+<li><p>Compute the average predicted probability for each group.</p></li>
+<li><p>Compute the observed probability for each group, along with a 95% confidence interval.</p></li>
+<li><p>Plot the observed probabilities (with 95% confidence intervals) against the average predicted probabilities for each group.</p></li>
+</ol>
+<p>The points plotted should fall close to the line <span class="math inline">\(y = x\)</span>, since the predicted probabilities should be similar to the observed probabilities. We can use the confidence intervals to roughly gauge whether anything might be amiss. Such a plot is shown in Figure <a class="xref" href="#logisticModelBucketDiag">9.26</a>.</p>
+<figure id="logisticModelBucketDiag">
+<p><img alt='A side-by-side dot plot of "Predicted Probability" for two levels of "1 (Callback)" and "0 (No Callback)" with some additional annotations. The data are bucketed into 10 groups based on their predicted probabilities. Each bucket has a 95% confidence interval plotted at the average value of the predicted probability in the buckets. The plot has an annotation explaining: "Observations are bucketed, then we compute the observed probability in each bucket (y) against the average predicted probability (x) for each of the buckets with 95% confidence intervals." A "y equals x" line is plotted as well, and each of the ten confidence intervals overlaps this line.' class="oi-figure" src="figures/logisticModelBucketDiag.png" style="width:95%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.26.</span> The dashed line is within the confidence bound of the 95% confidence intervals of each of the buckets, suggesting the logistic fit is reasonable.</figcaption>
+</figure>
+<p>Additional diagnostics may be created that are similar to those featured in Section <a class="xref" href="9-3-checking-model-conditions-using-graphs.html#multipleRegressionModelAssumptions">9.3</a>. For instance, we could compute residuals as the observed outcome minus the expected outcome (<span class="math inline">\(e_i = Y_i - \hat{p}_i\)</span>), and then we could create plots of these residuals against each predictor. We might also create a plot like that in Figure <a class="xref" href="#logisticModelBucketDiag">9.26</a> to better understand the deviations.</p>
+<h2 id="section-9.5.5"><span class="sec-num">9.5.5</span> Exploring discrimination between groups of different sizes</h2>
+<p>Any form of discrimination is concerning, and this is why we decided it was so important to discuss this topic using data. The resume study also only examined discrimination in a single aspect: whether a prospective employer would call a candidate who submitted their resume. There was a 50% higher barrier for resumes simply when the candidate had a first name that was perceived to be from a Black individual. It’s unlikely that discrimination would stop there.</p>
+<div class="box example" data-number="9.33"><p class="box-title">Example 9.33</p><div class="prompt">
+
+<p>Let’s consider a sex-imbalanced company that consists of 20% women and 80% men,<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a> and we’ll suppose that the company is very large, consisting of perhaps 20,000 employees. Suppose when someone goes up for promotion at this company, 5 of their colleagues are randomly chosen to provide feedback on their work.</p>
+<p>Now let’s imagine that 10% of the people in the company are prejudiced against the other sex. That is, 10% of men are prejudiced against women, and similarly, 10% of women are prejudiced against men.</p>
+<p>Who is discriminated against more at the company, men or women?</p>
+</div><div class="solution">
+<p><span class="anchor" id="sex_imbalance_leads_to_discrimination"></span>Let’s suppose we took 100 men who have gone up for promotion in the past few years. For these men, <span class="math inline">\(5 \times 100 = 500\)</span> random colleagues will be tapped for their feedback, of which about 20% will be women (100 women). Of these 100 women, 10 are expected to be biased against the man they are reviewing. Then, of the 500 colleagues reviewing them, men will experience discrimination by about 2% of their colleagues when they go up for promotion.</p>
+<p>Let’s do a similar calculation for 100 women who have gone up for promotion in the last few years. They will also have 500 random colleagues providing feedback, of which about 400 (80%) will be men. Of these 400 men, about 40 (10%) hold a bias against women. Of the 500 colleagues providing feedback on the promotion packet for these women, 8% of the colleagues hold a bias against the women.</p>
+</div>
+</div>
+<p>Example <a class="xref" href="#sex_imbalance_leads_to_discrimination">9.33</a> highlights something profound: even in a hypothetical setting where each demographic has the same degree of prejudice against the other demographic, the smaller group experiences the negative effects more frequently. Additionally, if we would complete a handful of examples like the one above with different numbers, we’d learn that the greater the imbalance in the population groups, the more the smaller group is disproportionately impacted.<a class="footnote-ref" href="#fn2" id="fnref2" role="doc-noteref"><sup>2</sup></a> Of course, there are other considerable real-world omissions from the hypothetical example. For example, studies have found instances where people from an oppressed group also discriminate against others within their own oppressed group. As another example, there are also instances where a majority group can be oppressed, with apartheid in South Africa being one such historic example. Ultimately, discrimination is complex, and there are many factors at play beyond the mathematics property we observed in Example <a class="xref" href="#sex_imbalance_leads_to_discrimination">9.33</a>.</p>
+<p>We close this book on this serious topic, and we hope it inspires you to think about the power of reasoning with data. Whether it is with a formal statistical model or by using critical thinking skills to structure a problem, we hope the ideas you have learned will help you do more and do better in life.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="possum_classification_model_select" data-number="9.15" id="possum_classification_model_select">
+
+<p><span class="eoce-num">9.15</span> <strong class="eoce-title">Possum classification, Part I.</strong> The common brushtail possum of the Australia region is a bit cuter than its distant cousin, the American opossum (see Figure <a class="xref" href="../../ch_regr_simple_linear/HTML/8-1-fitting-a-line-residuals-and-correlation.html#brushtail_possum">8.4</a>). We consider 104 brushtail possums from two regions in Australia, where the possums may be considered a random sample from the population. The first region is Victoria, which is in the eastern half of Australia and traverses the southern coast. The second region consists of New South Wales and Queensland, which make up eastern and northeastern Australia. We use logistic regression to differentiate between possums in these two regions. The outcome variable, called <code>population</code>, takes value 1 when a possum is from Victoria and 0 when it is from New South Wales or Queensland. We consider five predictors: <code>sex_male</code> (an indicator for a possum being male), <code>head_length</code>, <code>skull_ width</code>, <code>total_length</code>, and <code>tail_length</code>. Each variable is summarized in a histogram. The full logistic regression model and a reduced model after variable selection are summarized in the table.</p>
+<div class="center">
+<p><img alt='Six plots are shown for the distributions of each predictor variable. For the "sex\_male" categorical variable, about 42 observations are "0 (female)" and 65 are "1 (male)". For the "head\_length (in mm)" variable, a histogram is shown that is approximately bell-shaped, centered at about 93, and has a standard deviation of about 3. For the "skull\_width (in mm)" variable, a histogram is shown for a slightly right-skewed distribution is shown with its peak at about 56 and a standard deviation of about 3. For the "total\_length (in cm)" variable, a histogram is shown with most values ranging from about 80 to 95, with no major outliers. For the "tail\_length (in cm)" variable, a histogram is shown with most data between about 33 and 42, with no major outliers. For the "population" categorical variable, about 58 observations are "0 (Not Victoria)" and 45 are "1 (Victoria)".' class="oi-figure" src="figures/possum_variables.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"></td>
+<td colspan="4" style="text-align: center;"><em>Full Model</em></td>
+<td style="text-align: right;"></td>
+<td colspan="4" style="text-align: center;"><em>Reduced Model</em></td>
+</tr>
+
+<tr class="odd">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">SE</td>
+<td style="text-align: right;">Z</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>Z<span class="math inline">\(|\)</span>)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">SE</td>
+<td style="text-align: right;">Z</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>Z<span class="math inline">\(|\)</span>)</td>
+</tr>
+
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">39.2349</td>
+<td style="text-align: right;">11.5368</td>
+<td style="text-align: right;">3.40</td>
+<td style="text-align: right;">0.0007</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">33.5095</td>
+<td style="text-align: right;">9.9053</td>
+<td style="text-align: right;">3.38</td>
+<td style="text-align: right;">0.0007</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">sex_male</td>
+<td style="text-align: right;">-1.2376</td>
+<td style="text-align: right;">0.6662</td>
+<td style="text-align: right;">-1.86</td>
+<td style="text-align: right;">0.0632</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-1.4207</td>
+<td style="text-align: right;">0.6457</td>
+<td style="text-align: right;">-2.20</td>
+<td style="text-align: right;">0.0278</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">head_length</td>
+<td style="text-align: right;">-0.1601</td>
+<td style="text-align: right;">0.1386</td>
+<td style="text-align: right;">-1.16</td>
+<td style="text-align: right;">0.2480</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">skull_width</td>
+<td style="text-align: right;">-0.2012</td>
+<td style="text-align: right;">0.1327</td>
+<td style="text-align: right;">-1.52</td>
+<td style="text-align: right;">0.1294</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-0.2787</td>
+<td style="text-align: right;">0.1226</td>
+<td style="text-align: right;">-2.27</td>
+<td style="text-align: right;">0.0231</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">total_length</td>
+<td style="text-align: right;">0.6488</td>
+<td style="text-align: right;">0.1531</td>
+<td style="text-align: right;">4.24</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.5687</td>
+<td style="text-align: right;">0.1322</td>
+<td style="text-align: right;">4.30</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">tail_length</td>
+<td style="text-align: right;">-1.8708</td>
+<td style="text-align: right;">0.3741</td>
+<td style="text-align: right;">-5.00</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-1.8057</td>
+<td style="text-align: right;">0.3599</td>
+<td style="text-align: right;">-5.02</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Examine each of the predictors. Are there any outliers that are likely to have a very large influence on the logistic regression model?</p></li>
+<li><p>The summary table for the full model indicates that at least one variable should be eliminated when using the p-value approach for variable selection: <code>head_length</code>. The second component of the table summarizes the reduced model following variable selection. Explain why the remaining estimates change between the two models.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) There are a few potential outliers, e.g. on the left in the <code>total_length</code> variable, but nothing that will be of serious concern in a data set this large. (b) When coefficient estimates are sensitive to which variables are included in the model, this typically indicates that some variables are collinear. For example, a possum’s gender may be related to its head length, which would explain why the coefficient (and p-value) for <code>sex_male</code> changed when we removed the <code>head_length</code> variable. Likewise, a possum’s skull width is likely to be related to its head length, probably even much more closely related than the head length was to gender.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="challenger_disaster_model_select" data-number="9.16" id="challenger_disaster_model_select">
+
+<p><span class="eoce-num">9.16</span> <strong class="eoce-title">Challenger disaster, Part I.</strong> On January 28, 1986, a routine launch was anticipated for the Challenger space shuttle. Seventy-three seconds into the flight, disaster happened: the shuttle broke apart, killing all seven crew members on board. An investigation into the cause of the disaster focused on a critical seal called an O-ring, and it is believed that damage to these O-rings during a shuttle launch may be related to the ambient temperature during the launch. The table below summarizes observational data on O-rings for 23 shuttle missions, where the mission order is based on the temperature at the time of the launch. <em>Temp</em> gives the temperature in Fahrenheit, <em>Damaged</em> represents the number of damaged O- rings, and <em>Undamaged</em> represents the number of O-rings that were not damaged.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: left;">Shuttle Mission</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+
+<tr class="even">
+<td style="text-align: left;">Temperature</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Damaged</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Undamaged</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+
+
+<tr class="odd">
+<td style="text-align: left;">Shuttle Mission</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+
+<tr class="odd">
+<td style="text-align: left;">Temperature</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Damaged</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Undamaged</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Each column of the table above represents a different shuttle mission. Examine these data and describe what you observe with respect to the relationship between temperatures and damaged O-rings.</p></li>
+<li><p>Failures have been coded as 1 for a damaged O-ring and 0 for an undamaged O-ring, and a logistic regression model was fit to these data. A summary of this model is given below. Describe the key components of this summary table in words.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">z value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>z<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">11.6630</td>
+<td style="text-align: right;">3.2963</td>
+<td style="text-align: right;">3.54</td>
+<td style="text-align: right;">0.0004</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Temperature</td>
+<td style="text-align: right;">-0.2162</td>
+<td style="text-align: right;">0.0532</td>
+<td style="text-align: right;">-4.07</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+<li><p>Write out the logistic model using the point estimates of the model parameters.</p></li>
+<li><p>Based on the model, do you think concerns regarding O-rings are justified? Explain.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="possum_classification_predict" data-number="9.17" id="possum_classification_predict">
+
+<p><span class="eoce-num">9.17</span> <strong class="eoce-title">Possum classification, Part II.</strong> A logistic regression model was proposed for classifying common brushtail possums into their two regions in Exercise <a class="xref" href="#possum_classification_model_select">9.15</a>. The outcome variable took value 1 if the possum was from Victoria and 0 otherwise.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">SE</td>
+<td style="text-align: right;">Z</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>Z<span class="math inline">\(|\)</span>)</td>
+</tr>
+
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">33.5095</td>
+<td style="text-align: right;">9.9053</td>
+<td style="text-align: right;">3.38</td>
+<td style="text-align: right;">0.0007</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">sex_male</td>
+<td style="text-align: right;">-1.4207</td>
+<td style="text-align: right;">0.6457</td>
+<td style="text-align: right;">-2.20</td>
+<td style="text-align: right;">0.0278</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">skull_width</td>
+<td style="text-align: right;">-0.2787</td>
+<td style="text-align: right;">0.1226</td>
+<td style="text-align: right;">-2.27</td>
+<td style="text-align: right;">0.0231</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">total_length</td>
+<td style="text-align: right;">0.5687</td>
+<td style="text-align: right;">0.1322</td>
+<td style="text-align: right;">4.30</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">tail_length</td>
+<td style="text-align: right;">-1.8057</td>
+<td style="text-align: right;">0.3599</td>
+<td style="text-align: right;">-5.02</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Write out the form of the model. Also identify which of the variables are positively associated when controlling for other variables.</p></li>
+<li><p>Suppose we see a brushtail possum at a zoo in the US, and a sign says the possum had been captured in the wild in Australia, but it doesn’t say which part of Australia. However, the sign does indicate that the possum is male, its skull is about 63 mm wide, its tail is 37 cm long, and its total length is 83 cm. What is the reduced model’s computed probability that this possum is from Victoria? How confident are you in the model’s accuracy of this probability calculation?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) The logistic model relating <span class="math inline">\(\hat{p}_i\)</span> to the predictors may be written as <span class="math inline">\(\log\left( \frac{\hat{p}_i}{1 - \hat{p}_i} \right) 
+= 33.5095 - 1.4207\times sex\_male_i - 0.2787 \times skull\_width_i 
++ 0.5687 \times total\_length_i - 1.8057 \times tail\_length_i\)</span>. Only <code>total_length</code> has a positive association with a possum being from Victoria. (b) <span class="math inline">\(\hat{p} = 0.0062\)</span>. While the probability is very near zero, we have not run diagnostics on the model. We might also be a little skeptical that the model will remain accurate for a possum found in a US zoo. For example, perhaps the zoo selected a possum with specific characteristics but only looked in one region. On the other hand, it is encouraging that the possum was caught in the wild. (Answers regarding the reliability of the model probability will vary.)</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="challenger_disaster_predict" data-number="9.18" id="challenger_disaster_predict">
+
+<p><span class="eoce-num">9.18</span> <strong class="eoce-title">Challenger disaster, Part II.</strong> Exercise <a class="xref" href="#challenger_disaster_model_select">9.16</a> introduced us to O-rings that were identified as a plausible explanation for the breakup of the Challenger space shuttle 73 seconds into takeoff in 1986. The investigation found that the ambient temperature at the time of the shuttle launch was closely related to the damage of O-rings, which are a critical component of the shuttle. See this earlier exercise if you would like to browse the original data.</p>
+<div class="center">
+<p><img alt='A scatterplot is shown. The horizontal axis is "Temperature (Fahrenheit)" with values ranging from about 53 to 82. The vertical axis is "Probability of damage" with values ranging from about 0 to 0.8. Only one point has a temperature below 55, which has a probability of damage at about 0.8. Three points have temperature between 55 and 65, and these have probabilities of about 0.2. For the couple dozen points with temperature between 65 and 82, probabilities are almost all 0 with only a few values at 0.2.' class="oi-figure" src="figures/challenger_disaster_damage_temp.svg" style="width:60%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>The data provided in the previous exercise are shown in the plot. The logistic model fit to these data may be written as <span class="math display">\[\begin{aligned}
+\log\left( \frac{\hat{p}}{1 - \hat{p}} \right) = 11.6630 - 0.2162\times Temperature
+\end{aligned}\]</span> where <span class="math inline">\(\hat{p}\)</span> is the model-estimated probability that an O-ring will become damaged. Use the model to calculate the probability that an O-ring will become damaged at each of the following ambient temperatures: 51, 53, and 55 degrees Fahrenheit. The model-estimated probabilities for several additional ambient temperatures are provided below, where subscripts indicate the temperature: <span class="math display">\[\begin{aligned}
+&amp;\hat{p}_{57} = 0.341
+    &amp;&amp; \hat{p}_{59} = 0.251
+    &amp;&amp; \hat{p}_{61} = 0.179
+    &amp;&amp; \hat{p}_{63} = 0.124 \\
+&amp;\hat{p}_{65} = 0.084
+    &amp;&amp; \hat{p}_{67} = 0.056
+    &amp;&amp; \hat{p}_{69} = 0.037
+    &amp;&amp; \hat{p}_{71} = 0.024
+\end{aligned}\]</span></p></li>
+<li><p>Add the model-estimated probabilities from part (a) on the plot, then connect these dots using a smooth curve to represent the model-estimated probabilities.</p></li>
+<li><p>Describe any concerns you may have regarding applying logistic regression in this application, and note any assumptions that are required to accept the model’s validity.</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>A more thoughtful example would include non-binary individuals.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>If a proportion <span class="math inline">\(p\)</span> of a company are women and the rest of the company consists of men, then under the hypothetical situation the ratio of rates of discrimination against women vs men would be given by <span class="math inline">\(\frac{1 - p}{p}\)</span>; this ratio is always greater than 1 when <span class="math inline">\(p &lt; 0.5\)</span>.<a class="footnote-back" href="#fnref2" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="9-4-multiple-regression-case-study-mario-kart.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 9 contents</a><a href="../../index.html">Book contents</a></span><a href="9-6-chapter-exercises.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

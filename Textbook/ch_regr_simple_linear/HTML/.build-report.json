@@ -1,0 +1,19 @@
+{
+ "pages": [
+  "index.html",
+  "8-1-fitting-a-line-residuals-and-correlation.html",
+  "8-2-least-squares-regression.html",
+  "8-3-types-of-outliers-in-linear-regression.html",
+  "8-4-inference-for-linear-regression.html",
+  "8-5-chapter-exercises.html"
+ ],
+ "counts": {
+  "sections": 4,
+  "figures": 21,
+  "gp_examples": 23,
+  "eoce": 44
+ },
+ "solutions": 22,
+ "figures": 82,
+ "warnings": []
+}

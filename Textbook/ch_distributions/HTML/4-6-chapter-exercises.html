@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 exercises</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 4: Distributions of random variables</span></header>
+<nav class="pager"><a href="4-5-poisson-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<main>
+<h1>Chapter 4 exercises</h1>
+<div class="eoce" data-has-solution="true" data-label="roulette_winnings" data-number="4.35" id="roulette_winnings">
+
+<p><span class="eoce-num">4.35</span> <strong class="eoce-title">Roulette winnings.</strong> In the game of roulette, a wheel is spun and you place bets on where it will stop. One popular bet is that it will stop on a red slot; such a bet has an 18/38 chance of winning. If it stops on red, you double the money you bet. If not, you lose the money you bet. Suppose you play 3 times, each time with a $1 bet. Let Y represent the total amount won or lost. Write a probability model for Y.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>0 wins (-$3): 0.1458. 1 win (-$1): 0.3936. 2 wins (+$1): 0.3543. 3 wins (+$3): 0.1063.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="speeding_i5_intro" data-number="4.36" id="speeding_i5_intro">
+
+<p><span class="eoce-num">4.36</span> <strong class="eoce-title">Speeding on the I-5, Part I.</strong> The distribution of passenger vehicle speeds traveling on the Interstate 5 Freeway (I-5) in California is nearly normal with a mean of 72.6 miles/hour and a standard deviation of 4.78 miles/hour.</p>
+<ol class="parts" type="a">
+<li><p>What percent of passenger vehicles travel slower than 80 miles/hour?</p></li>
+<li><p>What percent of passenger vehicles travel between 60 and 80 miles/hour?</p></li>
+<li><p>How fast do the fastest 5% of passenger vehicles travel?</p></li>
+<li><p>The speed limit on this stretch of the I-5 is 70 miles/hour. Approximate what percentage of the passenger vehicles travel above the speed limit on this stretch of the I-5.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Johnson, S., and D. Murray. 2010.</p></div>
+<div class="eoce" data-has-solution="true" data-label="university_admissions" data-number="4.37" id="university_admissions">
+
+<p><span class="eoce-num">4.37</span> <strong class="eoce-title">University admissions.</strong> Suppose a university announced that it admitted 2,500 students for the following year’s freshman class. However, the university has dorm room spots for only 1,786 freshman students. If there is a 70% chance that an admitted student will decide to accept the offer and attend this university, what is the approximate probability that the university will not have enough dormitory room spots for the freshman class?</p>
+<details class="solution"><summary>Show solution</summary>
+<p>Want to find the probability that there will be 1,787 or more enrollees. Using the normal approximation, with <span class="math inline">\(\mu = np = 2,500 \times 0.7 = 1750\)</span> and <span class="math inline">\(\sigma = \sqrt{np(1-p)} = \sqrt{2,500 \times 0.7 \times 0.3} \approx 23\)</span>, <span class="math inline">\(Z = 1.61\)</span>, and <span class="math inline">\(P(Z &gt; 1.61) = 0.0537\)</span>. With a 0.5 correction: 0.0559.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="speeding_i5_geometric" data-number="4.38" id="speeding_i5_geometric">
+
+<p><span class="eoce-num">4.38</span> <strong class="eoce-title">Speeding on the I-5, Part II.</strong> Exercise <a class="xref" href="#speeding_i5_intro">4.36</a> states that the distribution of speeds of cars traveling on the Interstate 5 Freeway (I-5) in California is nearly normal with a mean of 72.6 miles/hour and a standard deviation of 4.78 miles/hour. The speed limit on this stretch of the I-5 is 70 miles/hour.</p>
+<ol class="parts" type="a">
+<li><p>A highway patrol officer is hidden on the side of the freeway. What is the probability that 5 cars pass and none are speeding? Assume that the speeds of the cars are independent of each other.</p></li>
+<li><p>On average, how many cars would the highway patrol officer expect to watch until the first car that is speeding? What is the standard deviation of the number of cars he would expect to watch?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="auto_insurance_premiums" data-number="4.39" id="auto_insurance_premiums">
+
+<p><span class="eoce-num">4.39</span> <strong class="eoce-title">Auto insurance premiums.</strong> Suppose a newspaper article states that the distribution of auto insurance premiums for residents of California is approximately normal with a mean of $1,650. The article also states that 25% of California residents pay more than $1,800.</p>
+<ol class="parts" type="a">
+<li><p>What is the Z-score that corresponds to the top 25% (or the <span class="math inline">\(75^{th}\)</span> percentile) of the standard normal distribution?</p></li>
+<li><p>What is the mean insurance cost? What is the cutoff for the 75th percentile?</p></li>
+<li><p>Identify the standard deviation of insurance premiums in California.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(Z=0.67\)</span>. (b) <span class="math inline">\(\mu=\$1650\)</span>, <span class="math inline">\(x=\$1800\)</span>. (c) <span class="math inline">\(0.67 = \frac{1800-1650}{\sigma} \to \sigma=\$223.88\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="sat_scores" data-number="4.40" id="sat_scores">
+
+<p><span class="eoce-num">4.40</span> <strong class="eoce-title">SAT scores.</strong> SAT scores (out of 1600) are distributed normally with a mean of 1100 and a standard deviation of 200. Suppose a school council awards a certificate of excellence to all students who score at least 1350 on the SAT, and suppose we pick one of the recognized students at random. What is the probability this student’s score will be at least 1500? (The material covered in Section <a class="xref" href="../../ch_probability/HTML/3-2-conditional-probability.html#conditionalProbabilitySection">3.2</a> on conditional probability would be useful for this question.)</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="married_women" data-number="4.41" id="married_women">
+
+<p><span class="eoce-num">4.41</span> <strong class="eoce-title">Married women.</strong>  The American Community Survey estimates that 47.1% of women ages 15 years and over are married.</p>
+<ol class="parts" type="a">
+<li><p>We randomly select three women between these ages. What is the probability that the third woman selected is the only one who is married?</p></li>
+<li><p>What is the probability that all three randomly selected women are married?</p></li>
+<li><p>On average, how many women would you expect to sample before selecting a married woman? What is the standard deviation?</p></li>
+<li><p>If the proportion of married women was actually 30%, how many women would you expect to sample before selecting a married woman? What is the standard deviation?</p></li>
+<li><p>Based on your answers to parts (c) and (d), how does decreasing the probability of an event affect the mean and standard deviation of the wait time until success?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> U.S. Census Bureau, 2010 American Community Survey, <a href="https://www.openintro.org/redirect.php?go=textbook-acs_marriage_2010">Marital Status</a>.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\((1-0.471)^2\times0.471 = 0.1318\)</span>. (b) <span class="math inline">\(0.471^3 = 0.1045\)</span>. (c) <span class="math inline">\(\mu = 1/0.471 = 2.12\)</span>, <span class="math inline">\(\sigma=\sqrt{2.38} = 1.54\)</span>. (d) <span class="math inline">\(\mu = 1/0.30 = 3.33\)</span>, <span class="math inline">\(\sigma=2.79\)</span>. (e) When <span class="math inline">\(p\)</span> is smaller, the event is rarer, meaning the expected number of trials before a success and the standard deviation of the waiting time are higher.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="survey_response_rate" data-number="4.42" id="survey_response_rate">
+
+<p><span class="eoce-num">4.42</span> <strong class="eoce-title">Survey response rate.</strong> Pew Research reported that the typical response rate to their surveys is only 9%. If for a particular survey 15,000 households are contacted, what is the probability that at least 1,500 will agree to respond?</p>
+<p class="source"><span class="source-label">Source:</span> Pew Research Center, <a href="https://www.openintro.org/redirect.php?go=textbook-pew_Representativeness_Surveys_2012">Assessing the Representativeness of Public Opinion Surveys</a>, May 15, 2012.</p></div>
+<div class="eoce" data-has-solution="true" data-label="overweight_baggage" data-number="4.43" id="overweight_baggage">
+
+<p><span class="eoce-num">4.43</span> <strong class="eoce-title">Overweight baggage.</strong> Suppose weights of the checked baggage of airline passengers follow a nearly normal distribution with mean 45 pounds and standard deviation 3.2 pounds. Most airlines charge a fee for baggage that weigh in excess of 50 pounds. Determine what percent of airline passengers incur this fee.</p>
+<details class="solution"><summary>Show solution</summary>
+<p><span class="math inline">\(Z = 1.56\)</span>, <span class="math inline">\(P(Z &gt; 1.56) = 0.0594\)</span>, i.e. 6%.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="heights_10_yrs" data-number="4.44" id="heights_10_yrs">
+
+<p><span class="eoce-num">4.44</span> <strong class="eoce-title">Heights of 10 year olds, Part I.</strong> Heights of 10 year olds, regardless of gender, closely follow a normal distribution with mean 55 inches and standard deviation 6 inches.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability that a randomly chosen 10 year old is shorter than 48 inches?</p></li>
+<li><p>What is the probability that a randomly chosen 10 year old is between 60 and 65 inches?</p></li>
+<li><p>If the tallest 10% of the class is considered “very tall”, what is the height cutoff for “very tall"?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="buy_boooks_ebay" data-number="4.45" id="buy_boooks_ebay">
+
+<p><span class="eoce-num">4.45</span> <strong class="eoce-title">Buying books on Ebay.</strong> Suppose you’re considering buying your expensive chemistry textbook on Ebay. Looking at past auctions suggests that the prices of this textbook follow an approximately normal distribution with mean $89 and standard deviation $15.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability that a randomly selected auction for this book closes at more than $100?</p></li>
+<li><p>Ebay allows you to set your maximum bid price so that if someone outbids you on an auction you can automatically outbid them, up to the maximum bid price you set. If you are only bidding on one auction, what are the advantages and disadvantages of setting a bid price too high or too low? What if you are bidding on multiple auctions?</p></li>
+<li><p>If you watched 10 auctions, roughly what percentile might you use for a maximum bid cutoff to be somewhat sure that you will win one of these ten auctions? Is it possible to find a cutoff point that will ensure that you win an auction?</p></li>
+<li><p>If you are willing to track up to ten auctions closely, about what price might you use as your maximum bid price if you want to be somewhat sure that you will buy one of these ten books?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(Z = 0.73\)</span>, <span class="math inline">\(P(Z &gt; 0.73) = 0.2327\)</span>. (b) If you are bidding on only one auction and set a low maximum bid price, someone will probably outbid you. If you set a high maximum bid price, you may win the auction but pay more than is necessary. If bidding on more than one auction, and you set your maximum bid price very low, you probably won’t win any of the auctions. However, if the maximum bid price is even modestly high, you are likely to win multiple auctions. (c) An answer roughly equal to the 10th percentile would be reasonable. Regrettably, no percentile cutoff point guarantees beyond any possible event that you win at least one auction. However, you may pick a higher percentile if you want to be more sure of winning an auction. (d) Answers will vary a little but should correspond to the answer in part (c). We use the 10<span class="math inline">\(^{th}\)</span> percentile: <span class="math inline">\(Z = -1.28 \to \$69.80\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="heights_10_yrs_prob" data-number="4.46" id="heights_10_yrs_prob">
+
+<p><span class="eoce-num">4.46</span> <strong class="eoce-title">Heights of 10 year olds, Part II.</strong> Heights of 10 year olds, regardless of gender, closely follow a normal distribution with mean 55 inches and standard deviation 6 inches.</p>
+<ol class="parts" type="a">
+<li><p>The height requirement for <em>Batman the Ride</em> at Six Flags Magic Mountain is 54 inches. What percent of 10 year olds cannot go on this ride?</p></li>
+<li><p>Suppose there are four 10 year olds. What is the chance that at least two of them will be able to ride <em>Batman the Ride</em>?</p></li>
+<li><p>Suppose you work at the park to help them better understand their customers’ demographics, and you are counting people as they enter the park. What is the chance that the first 10 year old you see who can ride <em>Batman the Ride</em> is the 3rd 10 year old who enters the park?</p></li>
+<li><p>What is the chance that the fifth 10 year old you see who can ride <em>Batman the Ride</em> is the 12th 10 year old who enters the park?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="heights_10_yrs_dist" data-number="4.47" id="heights_10_yrs_dist">
+
+<p><span class="eoce-num">4.47</span> <strong class="eoce-title">Heights of 10 year olds, Part III.</strong> Heights of 10 year olds, regardless of gender, closely follow a normal distribution with mean 55 inches and standard deviation 6 inches.</p>
+<ol class="parts" type="a">
+<li><p>What fraction of 10 year olds are taller than 76 inches?</p></li>
+<li><p><span class="anchor" id="heights_10_yrs_dist_76_inches"></span> If there are 2,000 10 year olds entering Six Flags Magic Mountain in a single day, then compute the expected number of 10 year olds who are at least 76 inches tall. (You may assume the heights of the 10-year olds are independent.)</p></li>
+<li><p>Using the binomial distribution, compute the probability that 0 of the 2,000 10 year olds will be at least 76 inches tall.</p></li>
+<li><p>The number of 10 year olds who enter Six Flags Magic Mountain and are at least 76 inches tall in a given day follows a Poisson distribution with mean equal to the value found in part (<a class="xref" href="#heights_10_yrs_dist_76_inches">b</a>). Use the Poisson distribution to identify the probability no 10 year old will enter the park who is 76 inches or taller.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(Z = 3.5\)</span>, upper tail is 0.0002. (More precise value: 0.000233, but we’ll use 0.0002 for the calculations here.)<br/>
+(b) <span class="math inline">\(0.0002 \times 2000 = 0.4\)</span>. We would expect about 0.4 10 year olds who are 76 inches or taller to show up.<br/>
+(c) <span class="math inline">\({{2000}\choose{0}} (0.0002)^0 (1 - 0.0002)^{2000}
+    = 0.67029\)</span>.<br/>
+(d) <span class="math inline">\(\frac{0.4^0 \times e^{-0.4}}{0!}
+    = \frac{1 \times e^{-0.4}}{1}
+    = 0.67032\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="mc_quiz" data-number="4.48" id="mc_quiz">
+
+<p><span class="eoce-num">4.48</span> <strong class="eoce-title">Multiple choice quiz.</strong> In a multiple choice quiz there are 5 questions and 4 choices for each question (a, b, c, d). Robin has not studied for the quiz at all, and decides to randomly guess the answers. What is the probability that</p>
+<ol class="parts" type="a">
+<li><p>the first question she gets right is the <span class="math inline">\(3^{rd}\)</span> question?</p></li>
+<li><p>she gets exactly 3 or exactly 4 questions right?</p></li>
+<li><p>she gets the majority of the questions right?</p></li>
+</ol>
+</div>
+
+</main>
+<nav class="pager"><a href="4-5-poisson-distribution.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 4 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

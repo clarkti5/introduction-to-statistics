@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.2 Model selection</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 9: Multiple and logistic regression</span></header>
+<nav class="pager"><a href="9-1-introduction-to-multiple-regression.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 9 contents</a><a href="../../index.html">Book contents</a></span><a href="9-3-checking-model-conditions-using-graphs.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">9.2</span> Model selection</h1>
+<p><span class="anchor" id="model_selection_section"></span> <span class="anchor" id="modelSelection"></span></p>
+<p>The best model is not always the most complicated. Sometimes including variables that are not evidently important can actually reduce the accuracy of predictions. In this section, we discuss model selection strategies, which will help us eliminate variables from the model that are found to be less important. It’s common (and hip, at least in the statistical world) to refer to models that have undergone such variable pruning as <strong>parsimonious</strong>.</p>
+<p>In practice, the model that includes all available explanatory variables is often referred to as the <strong>full model</strong>. The full model may not be the best model, and if it isn’t, we want to identify a smaller model that is preferable.</p>
+<h2 id="section-9.2.1"><span class="sec-num">9.2.1</span> Identifying variables in the model that may not be helpful</h2>
+<p>Adjusted <span class="math inline">\(R^2\)</span> describes the strength of a model fit, and it is a useful tool for evaluating which predictors are adding value to the model, where <em>adding value</em> means they are (likely) improving the accuracy in predicting future outcomes.</p>
+<p>Let’s consider two models, which are shown in Tables <a class="xref" href="#loansFullModelModelSelectionSection">9.6</a> and <a class="xref" href="#loansModelAllButIssued">9.7</a>. The first table summarizes the full model since it includes all predictors, while the second does not include the <code>issued</code> variable.</p>
+<figure id="loansFullModelModelSelectionSection">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</td>
+</tr>
+
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">1.9251</td>
+<td style="text-align: right;">0.2102</td>
+<td style="text-align: right;">9.16</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">income_ver: <em>source_only</em></td>
+<td style="text-align: right;">0.9750</td>
+<td style="text-align: right;">0.0991</td>
+<td style="text-align: right;">9.83</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">income_ver: <em>verified</em></td>
+<td style="text-align: right;">2.5374</td>
+<td style="text-align: right;">0.1172</td>
+<td style="text-align: right;">21.65</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">debt_to_income</td>
+<td style="text-align: right;">0.0211</td>
+<td style="text-align: right;">0.0029</td>
+<td style="text-align: right;">7.18</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">credit_util</td>
+<td style="text-align: right;">4.8959</td>
+<td style="text-align: right;">0.1619</td>
+<td style="text-align: right;">30.24</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">bankruptcy</td>
+<td style="text-align: right;">0.3864</td>
+<td style="text-align: right;">0.1324</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">0.0035</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">term</td>
+<td style="text-align: right;">0.1537</td>
+<td style="text-align: right;">0.0039</td>
+<td style="text-align: right;">38.96</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">issued: <em>Jan2018</em></td>
+<td style="text-align: right;">0.0276</td>
+<td style="text-align: right;">0.1081</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.7981</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">issued: <em>Mar2018</em></td>
+<td style="text-align: right;">-0.0397</td>
+<td style="text-align: right;">0.1065</td>
+<td style="text-align: right;">-0.37</td>
+<td style="text-align: right;">0.7093</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">credit_checks</td>
+<td style="text-align: right;">0.2282</td>
+<td style="text-align: right;">0.0182</td>
+<td style="text-align: right;">12.51</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td colspan="3" style="text-align: left;"><span class="math inline">\(R_{adj}^2 = 0.25843\)</span></td>
+<td colspan="2" style="text-align: right;"><span class="math inline">\(df=9990\)</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 9.6.</span> The fit for the full regression model, including the adjusted <span class="math inline">\(R^2\)</span>.</figcaption>
+</figure>
+<figure id="loansModelAllButIssued">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</td>
+</tr>
+
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">1.9213</td>
+<td style="text-align: right;">0.1982</td>
+<td style="text-align: right;">9.69</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">income_ver: <em>source_only</em></td>
+<td style="text-align: right;">0.9740</td>
+<td style="text-align: right;">0.0991</td>
+<td style="text-align: right;">9.83</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">income_ver: <em>verified</em></td>
+<td style="text-align: right;">2.5355</td>
+<td style="text-align: right;">0.1172</td>
+<td style="text-align: right;">21.64</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">debt_to_income</td>
+<td style="text-align: right;">0.0211</td>
+<td style="text-align: right;">0.0029</td>
+<td style="text-align: right;">7.19</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">credit_util</td>
+<td style="text-align: right;">4.8958</td>
+<td style="text-align: right;">0.1619</td>
+<td style="text-align: right;">30.25</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">bankruptcy</td>
+<td style="text-align: right;">0.3869</td>
+<td style="text-align: right;">0.1324</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">0.0035</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">term</td>
+<td style="text-align: right;">0.1537</td>
+<td style="text-align: right;">0.0039</td>
+<td style="text-align: right;">38.97</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">credit_checks</td>
+<td style="text-align: right;">0.2283</td>
+<td style="text-align: right;">0.0182</td>
+<td style="text-align: right;">12.51</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+
+<tr class="odd">
+<td colspan="3" style="text-align: left;"><span class="math inline">\(R_{adj}^2 = 0.25854\)</span></td>
+<td colspan="2" style="text-align: right;"><span class="math inline">\(df=9992\)</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 9.7.</span> The fit for the regression model after dropping the <code>issued</code> variable.</figcaption>
+</figure>
+<div class="box example" data-number="9.16"><p class="box-title">Example 9.16</p><div class="prompt">
+
+<p>Which of the two models is better?</p>
+</div><div class="solution">
+<p>We compare the adjusted <span class="math inline">\(R^2\)</span> of each model to determine which to choose. Since the first model has an <span class="math inline">\(R^2_{adj}\)</span> smaller than the <span class="math inline">\(R^2_{adj}\)</span> of the second model, we prefer the second model to the first.</p>
+</div>
+</div>
+<p>Will the model without <code>issued</code> be better than the model with <code>issued</code>? We cannot know for sure, but based on the adjusted <span class="math inline">\(R^2\)</span>, this is our best assessment.</p>
+<h2 id="section-9.2.2"><span class="sec-num">9.2.2</span> Two model selection strategies</h2>
+<p>Two common strategies for adding or removing variables in a multiple regression model are called <em>backward elimination</em> and <em>forward selection</em>. These techniques are often referred to as <strong>stepwise</strong> model selection strategies, because they add or delete one variable at a time as they “step” through the candidate predictors.</p>
+<p><strong>Backward elimination</strong> starts with the model that includes all potential predictor variables. Variables are eliminated one-at-a-time from the model until we cannot improve the adjusted <span class="math inline">\(R^2\)</span>. The strategy within each elimination step is to eliminate the variable that leads to the largest improvement in adjusted <span class="math inline">\(R^2\)</span>.</p>
+<div class="box example" data-number="9.17"><p class="box-title">Example 9.17</p><div class="prompt">
+
+<p>Results corresponding to the <em>full model</em> for the <code>loans</code> data are shown in Figure <a class="xref" href="#loansFullModelModelSelectionSection">9.6</a>. How should we proceed under the backward elimination strategy?</p>
+</div><div class="solution">
+<p><span class="anchor" id="loansBackwardElimEx"></span>Our baseline adjusted <span class="math inline">\(R^2\)</span> from the full model is <span class="math inline">\(R^2_{adj} = 0.25843\)</span>, and we need to determine whether dropping a predictor will improve the adjusted <span class="math inline">\(R^2\)</span>. To check, we fit models that each drop a different predictor, and we record the adjusted <span class="math inline">\(R^2\)</span>:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Exclude ...</td>
+<td style="text-align: left;"><code>income_ver</code></td>
+<td style="text-align: left;"><code>debt_to_income</code></td>
+<td style="text-align: left;"><code>credit_util</code></td>
+<td style="text-align: left;"><code>bankruptcy</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.22380\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.25468\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.19063\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.25787\)</span></td>
+</tr>
+
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>term</code></td>
+<td style="text-align: left;"><code>issued</code></td>
+<td style="text-align: left;"><code>credit_checks</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.14581\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.25854\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.24689\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The model without <code>issued</code> has the highest adjusted <span class="math inline">\(R^2\)</span> of 0.25854, higher than the adjusted <span class="math inline">\(R^2\)</span> for the full model. Because eliminating <code>issued</code> leads to a model with a higher adjusted <span class="math inline">\(R^2\)</span>, we drop <code>issued</code> from the model.</p>
+<p>Since we eliminated a predictor from the model in the first step, we see whether we should eliminate any additional predictors. Our baseline adjusted <span class="math inline">\(R^2\)</span> is now <span class="math inline">\(R^2_{adj} = 0.25854\)</span>. We now fit new models, which consider eliminating each of the remaining predictors in addition to <code>issued</code>:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Exclude <code>issued</code> and ...</td>
+<td style="text-align: left;"><code>income_ver</code></td>
+<td style="text-align: left;"><code>debt_to_income</code></td>
+<td style="text-align: left;"><code>credit_util</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.22395\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.25479\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.19074\)</span></td>
+</tr>
+
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>bankruptcy</code></td>
+<td style="text-align: left;"><code>term</code></td>
+<td style="text-align: left;"><code>credit_checks</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.25798\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.14592\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.24701\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>None of these models lead to an improvement in adjusted <span class="math inline">\(R^2\)</span>, so we do not eliminate any of the remaining predictors. That is, after backward elimination, we are left with the model that keeps all predictors except <code>issued</code>, which we can summarize using the coefficients from Figure <a class="xref" href="#loansModelAllButIssued">9.7</a>: <span class="math display">\[\begin{aligned}
+  \widehat{rate} &amp;= \ 1.921
+      + 0.974 \times \texttt{income\_ver}_{\texttt{source\_only}}
+      + 2.535 \times \texttt{income\_ver}_{\texttt{verified}} \\
+    &amp;\qquad
+      + 0.021 \times \texttt{debt\_to\_income}
+      + 4.896 \times \texttt{credit\_util}
+      + 0.387 \times \texttt{bankruptcy} \\
+    &amp;\qquad
+      + 0.154 \times \texttt{term}
+      + 0.228 \times \texttt{credit\_check}
+  
+\end{aligned}\]</span></p>
+</div>
+</div>
+<p>The <strong>forward selection</strong> strategy is the reverse of the backward elimination technique. Instead of eliminating variables one-at-a-time, we add variables one-at-a-time until we cannot find any variables that improve the model (as measured by adjusted <span class="math inline">\(R^2\)</span>).</p>
+<div class="box example" data-number="9.18"><p class="box-title">Example 9.18</p><div class="prompt">
+
+<p>Construct a model for the <code>loans</code> data set using the forward selection strategy.</p>
+</div><div class="solution">
+<p><span class="anchor" id="loansForwardElimEx"></span>We start with the model that includes no variables. Then we fit each of the possible models with just one variable. That is, we fit the model including just <code>income_ver</code>, then the model including just <code>debt_to_income</code>, then a model with just <code>credit_util</code>, and so on. Then we examine the adjusted <span class="math inline">\(R^2\)</span> for each of these models:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Add ...</td>
+<td style="text-align: left;"><code>income_ver</code></td>
+<td style="text-align: left;"><code>debt_to_income</code></td>
+<td style="text-align: left;"><code>credit_util</code></td>
+<td style="text-align: left;"><code>bankruptcy</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.05926\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.01946\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.06452\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.00222\)</span></td>
+</tr>
+
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>term</code></td>
+<td style="text-align: left;"><code>issued</code></td>
+<td style="text-align: left;"><code>credit_checks</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.12855\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.00018\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.01711\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>In this first step, we compare the adjusted <span class="math inline">\(R^2\)</span> against a baseline model that has no predictors. The no-predictors model always has <span class="math inline">\(R_{adj}^2 = 0\)</span>. The model with one predictor that has the largest adjusted <span class="math inline">\(R^2\)</span> is the model with the <code>term</code> predictor, and because this adjusted <span class="math inline">\(R^2\)</span> is larger than the adjusted <span class="math inline">\(R^2\)</span> from the model with no predictors (<span class="math inline">\(R_{adj}^2 = 0\)</span>), we will add this variable to our model.</p>
+<p>We repeat the process again, this time considering 2-predictor models where one of the predictors is <code>term</code> and with a new baseline of <span class="math inline">\(R^2_{adj} = 0.12855\)</span>:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Add <code>term</code> and ...</td>
+<td style="text-align: left;"><code>income_ver</code></td>
+<td style="text-align: left;"><code>debt_to_income</code></td>
+<td style="text-align: left;"><code>credit_util</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.16851\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.14368\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.20046\)</span></td>
+</tr>
+
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>bankruptcy</code></td>
+<td style="text-align: left;"><code>issued</code></td>
+<td style="text-align: left;"><code>credit_checks</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.13070\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.12840\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.14294\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The best second predictor, <code>credit_util</code>, has a higher adjusted <span class="math inline">\(R^2\)</span> (0.20046) than the baseline (0.12855), so we also add <code>credit_util</code> to the model.</p>
+<p>Since we have again added a variable to the model, we continue and see whether it would be beneficial to add a third variable:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Add <code>term</code>, <code>credit_util</code>, and ...</td>
+<td style="text-align: left;"><code>income_ver</code></td>
+<td style="text-align: left;"><code>debt_to_income</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.24183\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.20810\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>bankruptcy</code></td>
+<td style="text-align: left;"><code>issued</code></td>
+<td style="text-align: left;"><code>credit_checks</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.20169\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.20031\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.21629\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The model adding <code>income_ver</code> improved adjusted <span class="math inline">\(R^2\)</span> (0.24183 to 0.20046), so we add <code>income_ver</code> to the model.</p>
+<p>We continue on in this way, next adding <code>debt_to_income</code>, then <code>credit_checks</code>, and <code>bankruptcy</code>. At this point, we come again to the <code>issued</code> variable: adding this variable leads to <span class="math inline">\(R_{adj}^2 = 0.25843\)</span>, while keeping all the other variables but excluding <code>issued</code> leads to a higher <span class="math inline">\(R_{adj}^2 = 0.25854\)</span>. This means we do not add <code>issued</code>. In this example, we have arrived at the same model that we identified from backward elimination.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">Model selection strategies</p>
+<p>Backward elimination begins with the model having the largest number of predictors and eliminates variables one-by-one until we are satisfied that all remaining variables are important to the model. Forward selection starts with no variables included in the model, then it adds in variables according to their importance until no other important variables are found.</p>
+</div>
+<p>Backward elimination and forward selection sometimes arrive at different final models. If trying both techniques and this happens, it’s common to choose the model with the larger <span class="math inline">\(R_{adj}^2\)</span>.</p>
+<h2 id="section-9.2.3"><span class="sec-num">9.2.3</span> The p-value approach, an alternative to adjusted <span class="math inline">\(\pmb{R^2}\)</span></h2>
+<p>The p-value may be used as an alternative to <span class="math inline">\(R_{adj}^2\)</span> for model selection:</p>
+<dl>
+<dt>Backward elimination with the p-value approach.</dt>
+<dd>
+<p>In backward elimination, we would identify the predictor corresponding to the largest p-value. If the p-value is above the significance level, usually <span class="math inline">\(\alpha = 0.05\)</span>, then we would drop that variable, refit the model, and repeat the process. If the largest p-value is less than <span class="math inline">\(\alpha = 0.05\)</span>, then we would not eliminate any predictors and the current model would be our best-fitting model.</p>
+</dd>
+<dt>Forward selection with the p-value approach.</dt>
+<dd>
+<p>In forward selection with p-values, we reverse the process. We begin with a model that has no predictors, then we fit a model for each possible predictor, identifying the model where the corresponding predictor’s p-value is smallest. If that p-value is smaller than <span class="math inline">\(\alpha = 0.05\)</span>, we add it to the model and repeat the process, considering whether to add more variables one-at-a-time. When none of the remaining predictors can be added to the model and have a p-value less than 0.05, then we stop adding variables and the current model would be our best-fitting model.</p>
+</dd>
+</dl>
+<div class="box guided-practice" data-number="9.19"><p class="box-title">Guided Practice 9.19</p>
+
+<p>Examine Figure <a class="xref" href="#loansModelAllButIssued">9.7</a>, which considers the model including all variables except the variable for the month the loan was issued. If we were using the p-value approach with backward elimination and we were considering this model, which of these variables would be up for elimination? Would we drop that variable, or would we keep it in the model?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The <code>bankruptcy</code> predictor is up for elimination since it has the largest p-value. However, since that p-value is smaller than 0.05, we would still keep it in the model.</p>
+</details>
+</div>
+<p>While the adjusted <span class="math inline">\(R^2\)</span> and p-value approaches are similar, they sometimes lead to different models, with the <span class="math inline">\(R_{adj}^2\)</span> approach tending to include more predictors in the final model.</p>
+<div class="box onebox">
+<p class="box-title">Adjusted <span class="math inline">\(\pmb{R^2}\)</span> vs p-value approach</p>
+<p>When the sole goal is to improve prediction accuracy, use <span class="math inline">\(R_{adj}^2\)</span>. This is commonly the case in machine learning applications.</p>
+<p>When we care about understanding which variables are statistically significant predictors of the response, or if there is interest in producing a simpler model at the potential cost of a little prediction accuracy, then the p-value approach is preferred.</p>
+</div>
+<p>Regardless of whether you use <span class="math inline">\(R_{adj}^2\)</span> or the p-value approach, or if you use the backward elimination of forward selection strategy, our job is not done after variable selection. We must still verify the model conditions are reasonable.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="baby_weights_model_select_backward" data-number="9.7" id="baby_weights_model_select_backward">
+
+<p><span class="eoce-num">9.7</span> <strong class="eoce-title">Baby weights, Part IV.</strong> Exercise <a class="xref" href="9-1-introduction-to-multiple-regression.html#baby_weights_mlr">9.3</a> considers a model that predicts a newborn’s weight using several predictors (gestation length, parity, age of mother, height of mother, weight of mother, smoking status of mother). The table below shows the adjusted R-squared for the full model as well as adjusted R-squared values for all models we evaluate in the first step of the backwards elimination process.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Adjusted <span class="math inline">\(R^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Full model</td>
+<td style="text-align: right;">0.2541</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">No gestation</td>
+<td style="text-align: right;">0.1031</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">No parity</td>
+<td style="text-align: right;">0.2492</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">No age</td>
+<td style="text-align: right;">0.2547</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">No height</td>
+<td style="text-align: right;">0.2311</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">No weight</td>
+<td style="text-align: right;">0.2536</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">No smoking status</td>
+<td style="text-align: right;">0.2072</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Which, if any, variable should be removed from the model first?</p>
+<details class="solution"><summary>Show solution</summary>
+<p>Remove age.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="absent_from_school_model_select_backward" data-number="9.8" id="absent_from_school_model_select_backward">
+
+<p><span class="eoce-num">9.8</span> <strong class="eoce-title">Absenteeism, Part II.</strong> Exercise <a class="xref" href="9-1-introduction-to-multiple-regression.html#absent_from_school_mlr">9.4</a> considers a model that predicts the number of days absent using three predictors: ethnic background (<code>eth</code>), gender (<code>sex</code>), and learner status (<code>lrn</code>). The table below shows the adjusted R-squared for the model as well as adjusted R-squared values for all models we evaluate in the first step of the backwards elimination process.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Adjusted <span class="math inline">\(R^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Full model</td>
+<td style="text-align: right;">0.0701</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">No ethnicity</td>
+<td style="text-align: right;">-0.0033</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">No sex</td>
+<td style="text-align: right;">0.0676</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">No learner status</td>
+<td style="text-align: right;">0.0723</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Which, if any, variable should be removed from the model first?</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="baby_weights_model_select_forward" data-number="9.9" id="baby_weights_model_select_forward">
+
+<p><span class="eoce-num">9.9</span> <strong class="eoce-title">Baby weights, Part V.</strong> Exercise <a class="xref" href="9-1-introduction-to-multiple-regression.html#baby_weights_mlr">9.3</a> provides regression output for the full model (including all explanatory variables available in the data set) for predicting birth weight of babies. In this exercise we consider a forward-selection algorithm and add variables to the model one-at-a-time. The table below shows the p-value and adjusted <span class="math inline">\(R^2\)</span> of each model where we include only the corresponding predictor. Based on this table, which variable should be added to the model first?</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">variable</th>
+<th style="text-align: center;">gestation</th>
+<th style="text-align: center;">parity</th>
+<th style="text-align: center;">age</th>
+<th style="text-align: center;">height</th>
+<th style="text-align: center;">weight</th>
+<th style="text-align: center;">smoke</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">p-value</td>
+<td style="text-align: center;"><span class="math inline">\(2.2 \times 10^{-16}\)</span></td>
+<td style="text-align: center;">0.1052</td>
+<td style="text-align: center;">0.2375</td>
+<td style="text-align: center;"><span class="math inline">\(2.97 \times 10^{-12}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8.2 \times 10^{-8}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.2 \times 10^{-16}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_{adj}^2\)</span></td>
+<td style="text-align: center;">0.1657</td>
+<td style="text-align: center;">0.0013</td>
+<td style="text-align: center;">0.0003</td>
+<td style="text-align: center;">0.0386</td>
+<td style="text-align: center;">0.0229</td>
+<td style="text-align: center;">0.0569</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<details class="solution"><summary>Show solution</summary>
+<p>Based on the p-value alone, either gestation or smoke should be added to the model first. However, since the adjusted <span class="math inline">\(R^2\)</span> for the model with gestation is higher, it would be preferable to add gestation in the first step of the forward- selection algorithm. (Other explanations are possible. For instance, it would be reasonable to only use the adjusted <span class="math inline">\(R^2\)</span>.)</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="absent_from_school_model_select_forward" data-number="9.10" id="absent_from_school_model_select_forward">
+
+<p><span class="eoce-num">9.10</span> <strong class="eoce-title">Absenteeism, Part III.</strong> Exercise <a class="xref" href="9-1-introduction-to-multiple-regression.html#absent_from_school_mlr">9.4</a> provides regression output for the full model, including all explanatory variables available in the data set, for predicting the number of days absent from school. In this exercise we consider a forward-selection algorithm and add variables to the model one-at-a-time. The table below shows the p-value and adjusted <span class="math inline">\(R^2\)</span> of each model where we include only the corresponding predictor. Based on this table, which variable should be added to the model first?</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">variable</th>
+<th style="text-align: center;">ethnicity</th>
+<th style="text-align: center;">sex</th>
+<th style="text-align: center;">learner status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">p-value</td>
+<td style="text-align: center;">0.0007</td>
+<td style="text-align: center;">0.3142</td>
+<td style="text-align: center;">0.5870</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_{adj}^2\)</span></td>
+<td style="text-align: center;">0.0714</td>
+<td style="text-align: center;">0.0001</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="movie_lovers_pval_select" data-number="9.11" id="movie_lovers_pval_select">
+
+<p><span class="eoce-num">9.11</span> <strong class="eoce-title">Movie lovers, Part I.</strong> Suppose a social scientist is interested in studying what makes audiences love or hate a movie. She collects a random sample of movies (genre, length, cast, director, budget, etc.) as well as a measure of the success of the movie (score on a film review aggregator website). If as part of her research she is interested in finding out which variables are significant predictors of movie success, what type of model selection method should she use?</p>
+<details class="solution"><summary>Show solution</summary>
+<p>She should use p-value selection since she is interested in finding out about significant predictors, not just optimizing predictions.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="movie_lovers_adjrsq_select" data-number="9.12" id="movie_lovers_adjrsq_select">
+
+<p><span class="eoce-num">9.12</span> <strong class="eoce-title">Movie lovers, Part II.</strong> Suppose an online media streaming company is interested in building a movie recommendation system. The website maintains data on the movies in their database (genre, length, cast, director, budget, etc.) and additionally collects data from their subscribers ( demographic information, previously watched movies, how they rated previously watched movies, etc.). The recommendation system will be deemed successful if subscribers actually watch, and rate highly, the movies recommended to them. Should the company use the adjusted <span class="math inline">\(R^2\)</span> or the p-value approach in selecting variables for their recommendation system?</p>
+</div>
+
+</main>
+<nav class="pager"><a href="9-1-introduction-to-multiple-regression.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 9 contents</a><a href="../../index.html">Book contents</a></span><a href="9-3-checking-model-conditions-using-graphs.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.1 Inference for a single proportion</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 6: Inference for categorical data</span></header>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 6 contents</a><a href="../../index.html">Book contents</a></span><a href="6-2-difference-of-two-proportions.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">6.1</span> Inference for a single proportion</h1>
+<p><span class="anchor" id="singleProportion"></span></p>
+<p>We encountered inference methods for a single proportion in Chapter <a class="xref" href="../../ch_foundations_for_inf/HTML/index.html#ch_foundations_for_inf">5</a>, exploring point estimates, confidence intervals, and hypothesis tests. In this section, we’ll do a review of these topics and also how to choose an appropriate sample size when collecting data for single proportion contexts.</p>
+<h2 id="section-6.1.1"><span class="sec-num">6.1.1</span> Identifying when the sample proportion is nearly normal</h2>
+<p>A sample proportion <span class="math inline">\(\hat{p}\)</span> can be modeled using a normal distribution when the sample observations are independent and the sample size is sufficiently large.</p>
+<div class="box onebox">
+<p class="box-title">Sampling distribution of <span class="math inline">\(\pmb{\hat{p}}\)</span></p>
+<p>The sampling distribution for <span class="math inline">\(\hat{p}\)</span> based on a sample of size <span class="math inline">\(n\)</span> from a population with a true proportion <span class="math inline">\(p\)</span> is nearly normal when:</p>
+<ol>
+<li><p>The sample’s observations are independent, e.g. are from a simple random sample.</p></li>
+<li><p>We expected to see at least 10 successes and 10 failures in the sample, i.e. <span class="math inline">\(np\geq10\)</span> and <span class="math inline">\(n(1-p)\geq10\)</span>. This is called the <strong>success-failure condition</strong>.</p></li>
+</ol>
+<p>When these conditions are met, then the sampling distribution of <span class="math inline">\(\hat{p}\)</span> is nearly normal with mean <span class="math inline">\(p\)</span> and standard error <span class="math inline">\(SE = \sqrt{\frac{\ p(1-p)\ }{n}}\)</span>.</p>
+</div>
+<p>Typically we don’t know the true proportion <span class="math inline">\(p\)</span>, so we substitute some value to check conditions and estimate the standard error. For confidence intervals, the sample proportion <span class="math inline">\(\hat{p}\)</span> is used to check the success-failure condition and compute the standard error. For hypothesis tests, typically the null value – that is, the proportion claimed in the null hypothesis – is used in place of <span class="math inline">\(p\)</span>.</p>
+<h2 id="section-6.1.2"><span class="anchor" id="confIntForPropSection"></span><span class="sec-num">6.1.2</span> Confidence intervals for a proportion</h2>
+
+<p>A confidence interval provides a range of plausible values for the parameter <span class="math inline">\(p\)</span>, and when <span class="math inline">\(\hat{p}\)</span> can be modeled using a normal distribution, the confidence interval for <span class="math inline">\(p\)</span> takes the form <span class="math display">\[\begin{aligned}
+\hat{p} \pm z^{\star} \times SE
+\end{aligned}\]</span></p>
+<div class="box example" data-number="6.1"><p class="box-title">Example 6.1</p><div class="prompt">
+
+<p>A simple random sample of 826 payday loan borrowers was surveyed to better understand their interests around regulation and costs. 70% of the responses supported new regulations on payday lenders. Is it reasonable to model <span class="math inline">\(\hat{p} = 0.70{}\)</span> using a normal distribution?</p>
+</div><div class="solution">
+<p>The data are a random sample, so the observations are independent and representative of the population of interest.</p>
+<p>We also must check the success-failure condition, which we do using <span class="math inline">\(\hat{p}\)</span> in place of <span class="math inline">\(p\)</span> when computing a confidence interval: <span class="math display">\[\begin{aligned}
+  \text{Support: }
+      n p &amp;
+          \approx 826{} \times 0.70{}
+      = 578
+  &amp;\text{Not: }
+      n (1 - p) &amp;
+        \approx 826{} \times (1 - 0.70{})
+      = 248
+  
+\end{aligned}\]</span> Since both values are at least 10, we can use the normal distribution to model <span class="math inline">\(\hat{p}\)</span>.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="6.2" id="seOfPropOfPDBorrowersSupportReg"><p class="box-title">Guided Practice 6.2</p>
+
+<p> Estimate the standard error of <span class="math inline">\(\hat{p} = 0.70{}\)</span>. Because <span class="math inline">\(p\)</span> is unknown and the standard error is for a confidence interval, use <span class="math inline">\(\hat{p}\)</span> in place of <span class="math inline">\(p\)</span> in the formula.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(SE = \sqrt{\frac{p(1-p)}{n}} \approx
+    \sqrt{\frac{0.70{} (1 - 0.70{})}
+        {826{}}} = 0.016{}\)</span>.</p>
+</details>
+</div>
+<div class="box example" data-number="6.3"><p class="box-title">Example 6.3</p><div class="prompt">
+
+<p>Construct a 95% confidence interval for <span class="math inline">\(p\)</span>, the proportion of payday borrowers who support increased regulation for payday lenders.</p>
+</div><div class="solution">
+<p>Using the point estimate 0.70, <span class="math inline">\(z^{\star} = 1.96\)</span> for a 95% confidence interval, and the standard error <span class="math inline">\(SE = 0.016{}\)</span> from Guided Practice <a class="xref" href="#seOfPropOfPDBorrowersSupportReg">6.2</a>, the confidence interval is <span class="math display">\[\begin{aligned}
+  \text{point estimate} \ \pm\ z^{\star} \times SE
+      \quad\to\quad
+      0.70{} \ \pm\ 1.96 \times 0.016{}
+      \quad\to\quad
+      (0.669{}, 0.731{})
+  
+\end{aligned}\]</span> We are 95% confident that the true proportion of payday borrowers who supported regulation at the time of the poll was between 0.669 and 0.731.</p>
+</div>
+</div>
+<p>For additional one-proportion confidence interval examples, see Section <a class="xref" href="../../ch_foundations_for_inf/HTML/5-2-confidence-intervals-for-a-proportion.html#confidenceIntervals">5.2</a>.</p>
+<h2 id="section-6.1.3"><span class="anchor" id="htForPropSection"></span><span class="sec-num">6.1.3</span> Hypothesis testing for a proportion</h2>
+
+<p>One possible regulation for payday lenders is that they would be required to do a credit check and evaluate debt payments against the borrower’s finances. We would like to know: would borrowers support this form of regulation?</p>
+<div class="box guided-practice" data-number="6.4" id="paydayCC_hypotheses_gp"><p class="box-title">Guided Practice 6.4</p>
+
+<p>Set up hypotheses to evaluate whether borrowers have a majority support or majority opposition for this type of regulation.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(H_0\)</span>: <span class="math inline">\(p = 0.50\)</span>. <span class="math inline">\(H_A\)</span>: <span class="math inline">\(p \neq 0.50\)</span>.</p>
+</details>
+</div>
+<p>To apply the normal distribution framework in the context of a hypothesis test for a proportion, the independence and success-failure conditions must be satisfied. In a hypothesis test, the success-failure condition is checked using the null proportion: we verify <span class="math inline">\(np_0\)</span> and <span class="math inline">\(n(1-p_0)\)</span> are at least 10, where <span class="math inline">\(p_0\)</span> is the null value.</p>
+<div class="box guided-practice" data-number="6.5" id="paydayCC_conditions_gp"><p class="box-title">Guided Practice 6.5</p>
+
+<p>Do payday loan borrowers support a regulation that would require lenders to pull their credit report and evaluate their debt payments? From a random sample of 826 borrowers, 51% said they would support such a regulation. Is it reasonable to model <span class="math inline">\(\hat{p} = 0.51{}\)</span> using a normal distribution for a hypothesis test here?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Independence holds since the poll is based on a random sample. The success-failure condition also holds, which is checked using the null value (<span class="math inline">\(p_0 = 0.5\)</span>) from <span class="math inline">\(H_0\)</span>: <span class="math inline">\(np_0 = 826{} \times 0.5 = 413\)</span>, <span class="math inline">\(n(1 - p_0) = 826{} \times 0.5 = 413\)</span>.</p>
+</details>
+</div>
+<div class="box example" data-number="6.6"><p class="box-title">Example 6.6</p><div class="prompt">
+
+<p>Using the hypotheses and data from Guided Practice <a class="xref" href="#paydayCC_hypotheses_gp">6.4</a> and <a class="xref" href="#paydayCC_conditions_gp">6.5</a>, evaluate whether the poll provides convincing evidence that a majority of payday loan borrowers support a new regulation that would require lenders to pull credit reports and evaluate debt payments.</p>
+</div><div class="solution">
+<p>With hypotheses already set up and conditions checked, we can move onto calculations. The standard error in the context of a one-proportion hypothesis test is computed using the null value, <span class="math inline">\(p_0\)</span>: <span class="math display">\[\begin{aligned}
+  SE = \sqrt{\frac{p_0 (1 - p_0)}{n}}
+      = \sqrt{\frac{0.5 (1 - 0.5)}{826{}}}
+      = 0.017{}
+  
+\end{aligned}\]</span> A picture of the normal model is shown below with the p-value represented by the shaded region.</p>
+<div class="center">
+<p><img alt="A normal distribution is shown with a center of 0.5 and a standard deviation of 0.017. Two tails are shaded: The region above 0.51 and a region in the corresponding lower tail. Visually, it looks like a little over half of the area under the normal curve is shaded." class="oi-figure" src="figures/paydayCC_norm_pvalue.svg" style="width:50%"/></p>
+</div>
+<p>Based on the normal model, the test statistic can be computed as the Z-score of the point estimate: <span class="math display">\[\begin{aligned}
+  Z = \frac{\text{point estimate} - \text{null value}}{SE}
+      = \frac{0.51{} - 0.50}{0.017{}}
+      = 0.59{}
+  
+\end{aligned}\]</span> The single tail area is 0.2776, and the p-value, represented by both tail areas together, is 0.5552. Because the p-value is larger than 0.05, we do not reject <span class="math inline">\(H_0\)</span>. The poll does not provide convincing evidence that a majority of payday loan borrowers support or oppose regulations around credit checks and evaluation of debt payments.</p>
+</div>
+</div>
+<p>For additional one-proportion hypothesis test examples, see Section <a class="xref" href="../../ch_foundations_for_inf/HTML/5-3-hypothesis-testing-for-a-proportion.html#hypothesisTesting">5.3</a>.</p>
+<h2 id="section-6.1.4"><span class="sec-num">6.1.4</span> When one or more conditions aren’t met</h2>
+<p>We’ve spent a lot of time discussing conditions for when <span class="math inline">\(\hat{p}\)</span> can be reasonably modeled by a normal distribution. What happens when the success-failure condition fails? What about when the independence condition fails? In either case, the general ideas of confidence intervals and hypothesis tests remain the same, but the strategy or technique used to generate the interval or p-value change.</p>
+<p>When the success-failure condition isn’t met for a hypothesis test, we can simulate the null distribution of <span class="math inline">\(\hat{p}\)</span> using the null value, <span class="math inline">\(p_0\)</span>. The simulation concept is similar to the ideas used in the malaria case study presented in Section <a class="xref" href="../../ch_summarizing_data/HTML/2-3-case-study-malaria-vaccine.html#caseStudyMalariaVaccine">2.3</a>, and an online section outlines this strategy:</p>
+<div class="center">
+<p><a href="https://www.openintro.org/redirect.php?go=stat_sim_prop_ht">www.openintro.org/r?go=stat_sim_prop_ht</a></p>
+</div>
+<p>For a confidence interval when the success-failure condition isn’t met, we can use what’s called the <strong>Clopper-Pearson interval</strong>. The details are beyond the scope of this book. However, there are many internet resources covering this topic.</p>
+<p>The independence condition is a more nuanced requirement. When it isn’t met, it is important to understand how and why it isn’t met. For example, if we took a cluster sample (see Section <a class="xref" href="../../ch_intro_to_data/HTML/1-3-sampling-principles-and-strategies.html#section_obs_data_sampling">1.3</a>), suitable statistical methods are available but would be beyond the scope of even most second or third courses in statistics. On the other hand, we’d be stretched to find any method that we could confidently apply to correct the inherent biases of data from a convenience sample.</p>
+<p>While this book is scoped to well-constrained statistical problems, do remember that this is just the first book in what is a large library of statistical methods that are suitable for a very wide range of data and contexts.</p>
+<h2 id="section-6.1.5"><span class="sec-num">6.1.5</span> Choosing a sample size when estimating a proportion</h2>
+<p>When collecting data, we choose a sample size suitable for the purpose of the study. Often times this means choosing a sample size large enough that the <strong>margin of error</strong> – which is the part we add and subtract from the point estimate in a confidence interval – is sufficiently small that the sample is useful. For example, our task might be to find a sample size <span class="math inline">\(n\)</span> so that the sample proportion is within <span class="math inline">\(\pm 0.04\)</span> of the actual proportion in a 95% confidence interval.</p>
+<div class="box example" data-number="6.7"><p class="box-title">Example 6.7</p><div class="prompt">
+
+<p>A university newspaper is conducting a survey to determine what fraction of students support a $200 per year increase in fees to pay for a new football stadium. How big of a sample is required to ensure the margin of error is smaller than 0.04 using a 95% confidence level?</p>
+</div><div class="solution">
+<p>The margin of error for a sample proportion is <span class="math display">\[\begin{aligned}
+  z^{\star} \sqrt{\frac{p (1 - p)}{n}}
+  
+\end{aligned}\]</span> Our goal is to find the smallest sample size <span class="math inline">\(n\)</span> so that this margin of error is smaller than <span class="math inline">\(0.04\)</span>. For a 95% confidence level, the value <span class="math inline">\(z^{\star}\)</span> corresponds to 1.96: <span class="math display">\[\begin{aligned}
+  1.96\times \sqrt{\frac{p(1-p)}{n}} \ &lt; \ 0.04
+  
+\end{aligned}\]</span> There are two unknowns in the equation: <span class="math inline">\(p\)</span> and <span class="math inline">\(n\)</span>. If we have an estimate of <span class="math inline">\(p\)</span>, perhaps from a prior survey, we could enter in that value and solve for <span class="math inline">\(n\)</span>. If we have no such estimate, we must use some other value for <span class="math inline">\(p\)</span>. It turns out that the margin of error is largest when <span class="math inline">\(p\)</span> is 0.5, so we typically use this <em>worst case value</em> if no estimate of the proportion is available: <span class="math display">\[\begin{aligned}
+    1.96\times \sqrt{\frac{0.5(1-0.5)}{n}} &amp;\ &lt; \ 0.04 \\
+    1.96^2\times \frac{0.5(1-0.5)}{n} &amp;\ &lt; \ 0.04^2 \\
+    1.96^2\times \frac{0.5(1-0.5)}{0.04^2} &amp;\ &lt; \ n \\
+    600.25 &amp;\ &lt; \  n
+  
+\end{aligned}\]</span> We would need over 600.25 participants, which means we need 601 participants or more, to ensure the sample proportion is within 0.04 of the true proportion with 95% confidence.</p>
+</div>
+</div>
+<p>When an estimate of the proportion is available, we use it in place of the worst case proportion value, 0.5.</p>
+<div class="box guided-practice" data-number="6.8" id="tire_failure_rate_3_samp_size_calc"><p class="box-title">Guided Practice 6.8</p>
+
+<p>A manager is about to oversee the mass production of a new tire model in her factory, and she would like to estimate what proportion of these tires will be rejected through quality control. The quality control team has monitored the last three tire models produced by the factory, failing 1.7% of tires in the first model, 6.2% of the second model, and 1.3% of the third model. The manager would like to examine enough tires to estimate the failure rate of the new tire model to within about 1% with a 90% confidence level. There are three different failure rates to choose from. Perform the sample size computation for each separately, and identify three sample sizes to consider.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>For a 90% confidence interval, <span class="math inline">\(z^{\star} = 1.6449\)</span>, and since an estimate of the proportion 0.017 is available, we’ll use it in the margin of error formula: <span class="math display">\[\begin{aligned}
+  1.6449\times \sqrt{\frac{0.017(1-0.017)}{n}} &amp;\ &lt; \ 0.01
+    \qquad\to\qquad
+      \frac{0.017(1-0.017)}{n} \ &lt; \ 
+          \left(\frac{0.01}{1.6449}\right)^2
+    \qquad\to\qquad
+      452.15 \ &lt; \ n
+  
+\end{aligned}\]</span> For sample size calculations, we always round up, so the first tire model suggests 453 tires would be sufficient.</p>
+<p>A similar computation can be accomplished using 0.062 and 0.013 for <span class="math inline">\(p\)</span>, and you should verify that using these proportions results in minimum sample sizes of 1574 and 348 tires, respectively.</p>
+</details>
+</div>
+<div class="box example" data-number="6.9"><p class="box-title">Example 6.9</p><div class="prompt">
+
+<p>The sample sizes vary widely in Guided Practice <a class="xref" href="#tire_failure_rate_3_samp_size_calc">6.8</a>. Which of the three would you suggest using? What would influence your choice?</p>
+</div><div class="solution">
+<p>We could examine which of the old models is most like the new model, then choose the corresponding sample size. Or if two of the previous estimates are based on small samples while the other is based on a larger sample, we might consider the value corresponding to the larger sample. There are also other reasonable approaches.</p>
+<p>Also observe that the success-failure condition would need to be checked in the final sample. For instance, if we sampled <span class="math inline">\(n = 1584\)</span> tires and found a failure rate of 0.5%, the normal approximation would not be reasonable, and we would require more advanced statistical methods for creating the confidence interval.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="6.10"><p class="box-title">Guided Practice 6.10</p>
+
+<p>Suppose we want to continually track the support of payday borrowers for regulation on lenders, where we would conduct a new poll every month. Running such frequent polls is expensive, so we decide a wider margin of error of 5% for each individual survey would be acceptable. Based on the original sample of borrowers where 70% supported some form of regulation, how big should our monthly sample be for a margin of error of 0.05 with 95% confidence?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We complete the same computations as before, except now we use <span class="math inline">\(0.70{}\)</span> instead of <span class="math inline">\(0.5\)</span> for <span class="math inline">\(p\)</span>: <span class="math display">\[\begin{aligned}
+   1.96\times \sqrt{\frac{p(1-p)}{n}}
+       \approx 1.96\times
+           \sqrt{\frac{0.70{}(1-0.70{})}
+               {n}}
+       &amp;\leq 0.05
+     \qquad\to\qquad
+       n \geq 322.7
+  
+\end{aligned}\]</span> A sample size of 323 or more would be reasonable. (Reminder: always round up for sample size calculations!) Given that we plan to track this poll over time, we also may want to periodically repeat these calculations to ensure that we’re being thoughtful in our sample size recommendations in case the baseline rate fluctuates.</p>
+</details>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="veg_coll_students_CLT" data-number="6.1" id="veg_coll_students_CLT">
+
+<p><span class="eoce-num">6.1</span> <strong class="eoce-title">Vegetarian college students.</strong> Suppose that 8% of college students are vegetarians. Determine if the following statements are true or false, and explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p>The distribution of the sample proportions of vegetarians in random samples of size 60 is approximately normal since <span class="math inline">\(n \ge 30\)</span>.</p></li>
+<li><p>The distribution of the sample proportions of vegetarian college students in random samples of size 50 is right skewed.</p></li>
+<li><p>A random sample of 125 college students where 12% are vegetarians would be considered unusual.</p></li>
+<li><p>A random sample of 250 college students where 12% are vegetarians would be considered unusual.</p></li>
+<li><p>The standard error would be reduced by one-half if we increased the sample size from 125 to 250.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) False. Doesn’t satisfy success-failure condition. (b) True. The success-failure condition is not satisfied. In most samples we would expect <span class="math inline">\(\hat{p}\)</span> to be close to 0.08, the true population proportion. While <span class="math inline">\(\hat{p}\)</span> can be much above 0.08, it is bound below by 0, suggesting it would take on a right skewed shape. Plotting the sampling distribution would confirm this suspicion. (c) False. <span class="math inline">\(SE_{\hat{p}} = 0.0243\)</span>, and <span class="math inline">\(\hat{p} = 0.12\)</span> is only <span class="math inline">\(\frac{0.12 - 0.08}{0.0243} = 1.65\)</span> SEs away from the mean, which would not be considered unusual. (d) True. <span class="math inline">\(\hat{p}=0.12\)</span> is 2.32 standard errors away from the mean, which is often considered unusual. (e) False. Decreases the SE by a factor of <span class="math inline">\(1/\sqrt{2}\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="young_americans_CLT_1" data-number="6.2" id="young_americans_CLT_1">
+
+<p><span class="eoce-num">6.2</span> <strong class="eoce-title">Young Americans, Part I.</strong> About 77% of young adults think they can achieve the American dream. Determine if the following statements are true or false, and explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p>The distribution of sample proportions of young Americans who think they can achieve the American dream in samples of size 20 is left skewed.</p></li>
+<li><p>The distribution of sample proportions of young Americans who think they can achieve the American dream in random samples of size 40 is approximately normal since <span class="math inline">\(n \ge 30\)</span>.</p></li>
+<li><p>A random sample of 60 young Americans where 85% think they can achieve the American dream would be considered unusual.</p></li>
+<li><p>A random sample of 120 young Americans where 85% think they can achieve the American dream would be considered unusual.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Vaughn, A. 2011. <em>Los Angeles Times</em>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="orange_tabbies_CLT" data-number="6.3" id="orange_tabbies_CLT">
+
+<p><span class="eoce-num">6.3</span> <strong class="eoce-title">Orange tabbies.</strong> Suppose that 90% of orange tabby cats are male. Determine if the following statements are true or false, and explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p>The distribution of sample proportions of random samples of size 30 is left skewed.</p></li>
+<li><p>Using a sample size that is 4 times as large will reduce the standard error of the sample proportion by one-half.</p></li>
+<li><p>The distribution of sample proportions of random samples of size 140 is approximately normal.</p></li>
+<li><p>The distribution of sample proportions of random samples of size 280 is approximately normal.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) True. See the reasoning of 6.1(b). (b) True. We take the square root of the sample size in the SE formula. (c) True. The independence and success-failure conditions are satisfied. (d) True. The independence and success-failure conditions are satisfied.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="young_americans_CLT_2" data-number="6.4" id="young_americans_CLT_2">
+
+<p><span class="eoce-num">6.4</span> <strong class="eoce-title">Young Americans, Part II.</strong> About 25% of young Americans have delayed starting a family due to the continued economic slump. Determine if the following statements are true or false, and explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p>The distribution of sample proportions of young Americans who have delayed starting a family due to the continued economic slump in random samples of size 12 is right skewed.</p></li>
+<li><p>In order for the distribution of sample proportions of young Americans who have delayed starting a family due to the continued economic slump to be approximately normal, we need random samples where the sample size is at least 40.</p></li>
+<li><p>A random sample of 50 young Americans where 20% have delayed starting a family due to the continued economic slump would be considered unusual.</p></li>
+<li><p>A random sample of 150 young Americans where 20% have delayed starting a family due to the continued economic slump would be considered unusual.</p></li>
+<li><p>Tripling the sample size will reduce the standard error of the sample proportion by one-third.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Demos.org. 2011.</p></div>
+<div class="eoce" data-has-solution="true" data-label="gender_equality" data-number="6.5" id="gender_equality">
+
+<p><span class="eoce-num">6.5</span> <strong class="eoce-title">Gender equality.</strong> The General Social Survey asked a random sample of 1,390 Americans the following question: “On the whole, do you think it should or should not be the government’s responsibility to promote equality between men and women?” 82% of the respondents said it “should be”. At a 95% confidence level, this sample has 2% margin of error. Based on this information, determine if the following statements are true or false, and explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p>We are 95% confident that between 80% and 84% of Americans in this sample think it’s the government’s responsibility to promote equality between men and women.</p></li>
+<li><p>We are 95% confident that between 80% and 84% of all Americans think it’s the government’s responsibility to promote equality between men and women.</p></li>
+<li><p>If we considered many random samples of 1,390 Americans, and we calculated 95% confidence intervals for each, 95% of these intervals would include the true population proportion of Americans who think it’s the government’s responsibility to promote equality between men and women.</p></li>
+<li><p>In order to decrease the margin of error to 1%, we would need to quadruple (multiply by 4) the sample size.</p></li>
+<li><p>Based on this confidence interval, there is sufficient evidence to conclude that a majority of Americans think it’s the government’s responsibility to promote equality between men and women.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> National Opinion Research Center, <a href="https://www.openintro.org/redirect.php?go=textbook-gss-data">General Social Survey, 2018</a>.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) False. A confidence interval is constructed to estimate the population proportion, not the sample proportion. (b) True. 95% CI: <span class="math inline">\(82\%\ \pm\ 2\%\)</span>. (c) True. By the definition of the confidence level. (d) True. Quadrupling the sample size decreases the SE and ME by a factor of <span class="math inline">\(1/\sqrt{4}\)</span>. (e) True. The 95% CI is entirely above 50%.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="elderly_drivers_CI_concept" data-number="6.6" id="elderly_drivers_CI_concept">
+
+<p><span class="eoce-num">6.6</span> <strong class="eoce-title">Elderly drivers.</strong> The Marist Poll published a report stating that 66% of adults nationally think licensed drivers should be required to retake their road test once they reach 65 years of age. It was also reported that interviews were conducted on 1,018 American adults, and that the margin of error was 3% using a 95% confidence level.</p>
+<ol class="parts" type="a">
+<li><p>Verify the margin of error reported by The Marist Poll.</p></li>
+<li><p>Based on a 95% confidence interval, does the poll provide convincing evidence that <em>more than</em> 70% of the population think that licensed drivers should be required to retake their road test once they turn 65?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Marist Poll, <a href="https://www.openintro.org/redirect.php?go=textbook-drivers_at_65_2011">Road Rules: Re-Testing Drivers at Age 65?</a>, March 4, 2011</p></div>
+<div class="eoce" data-has-solution="true" data-label="fireworks_CI_concept" data-number="6.7" id="fireworks_CI_concept">
+
+<p><span class="eoce-num">6.7</span> <strong class="eoce-title">Fireworks on July 4<span class="math inline">\(^{\text{th}}\)</span>.</strong> A local news outlet reported that 56% of 600 randomly sampled Kansas residents planned to set off fireworks on July <span class="math inline">\(4^{th}\)</span>. Determine the margin of error for the 56% point estimate using a 95% confidence level.</p>
+<p class="source"><span class="source-label">Source:</span> Survey USA, <a href="https://www.openintro.org/redirect.php?go=textbook-SurveyUSA_19333">News Poll #19333</a>, data collected on June 27, 2012.</p><details class="solution"><summary>Show solution</summary>
+<p>With a random sample, independence is satisfied. The success-failure condition is also satisfied. <span class="math inline">\(ME = z^{\star} \sqrt{ \frac{\hat{p} (1-\hat{p})} {n} } 
+= 1.96 \sqrt{ \frac{0.56 \times  0.44}{600} }= 0.0397 \approx 4\%\)</span></p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="greece_life_rating_CI" data-number="6.8" id="greece_life_rating_CI">
+
+<p><span class="eoce-num">6.8</span> <strong class="eoce-title">Life rating in Greece.</strong> Greece has faced a severe economic crisis since the end of 2009. A Gallup poll surveyed 1,000 randomly sampled Greeks in 2011 and found that 25% of them said they would rate their lives poorly enough to be considered “suffering”.</p>
+<ol class="parts" type="a">
+<li><p>Describe the population parameter of interest. What is the value of the point estimate of this parameter?</p></li>
+<li><p>Check if the conditions required for constructing a confidence interval based on these data are met.</p></li>
+<li><p>Construct a 95% confidence interval for the proportion of Greeks who are “suffering".</p></li>
+<li><p>Without doing any calculations, describe what would happen to the confidence interval if we decided to use a higher confidence level.</p></li>
+<li><p>Without doing any calculations, describe what would happen to the confidence interval if we used a larger sample.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Gallup World, <a href="https://www.openintro.org/redirect.php?go=textbook-1_in_10_suffering_2011">More Than One in 10 “Suffering" Worldwide</a>, data collected throughout 2011.</p></div>
+<div class="eoce" data-has-solution="true" data-label="study_abroad_CI_decision" data-number="6.9" id="study_abroad_CI_decision">
+
+<p><span class="eoce-num">6.9</span> <strong class="eoce-title">Study abroad.</strong> A survey on 1,509 high school seniors who took the SAT and who completed an optional web survey shows that 55% of high school seniors are fairly certain that they will participate in a study abroad program in college.</p>
+<ol class="parts" type="a">
+<li><p>Is this sample a representative sample from the population of all high school seniors in the US? Explain your reasoning.</p></li>
+<li><p>Let’s suppose the conditions for inference are met. Even if your answer to part (a) indicated that this approach would not be reliable, this analysis may still be interesting to carry out (though not report). Construct a 90% confidence interval for the proportion of high school seniors (of those who took the SAT) who are fairly certain they will participate in a study abroad program in college, and interpret this interval in context.</p></li>
+<li><p>What does “90% confidence" mean?</p></li>
+<li><p>Based on this interval, would it be appropriate to claim that the majority of high school seniors are fairly certain that they will participate in a study abroad program in college?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> studentPOLL, <a href="https://www.openintro.org/redirect.php?go=textbook-Interests_in_Study_Abroad_2008">College-Bound Students’ Interests in Study Abroad and Other International Learning Activities</a>, January 2008</p><details class="solution"><summary>Show solution</summary>
+<p>(a) No. The sample only represents students who took the SAT, and this was also an online survey. (b) (0.5289, 0.5711). We are 90% confident that 53% to 57% of high school seniors who took the SAT are fairly certain that they will participate in a study abroad program in college. (c) 90% of such random samples would produce a 90% confidence interval that includes the true proportion. (d) Yes. The interval lies entirely above 50%.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="legalize_marijuana_CI_decision" data-number="6.10" id="legalize_marijuana_CI_decision">
+
+<p><span class="eoce-num">6.10</span> <strong class="eoce-title">Legalization of marijuana, Part I.</strong> The General Social Survey asked 1,578 US residents: “Do you think the use of marijuana should be made legal, or not?” 61% of the respondents said it should be made legal.</p>
+<ol class="parts" type="a">
+<li><p>Is 61% a sample statistic or a population parameter? Explain.</p></li>
+<li><p>Construct a 95% confidence interval for the proportion of US residents who think marijuana should be made legal, and interpret it in the context of the data.</p></li>
+<li><p>A critic points out that this 95% confidence interval is only accurate if the statistic follows a normal distribution, or if the normal model is a good approximation. Is this true for these data? Explain.</p></li>
+<li><p>A news piece on this survey’s findings states, “Majority of Americans think marijuana should be legalized.” Based on your confidence interval, is this news piece’s statement justified?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> National Opinion Research Center, <a href="https://www.openintro.org/redirect.php?go=textbook-gss-data">General Social Survey, 2018</a>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="national_health_plan_HT" data-number="6.11" id="national_health_plan_HT">
+
+<p><span class="eoce-num">6.11</span> <strong class="eoce-title">National Health Plan, Part I.</strong> A <em>Kaiser Family Foundation</em> poll for US adults in 2019 found that 79% of Democrats, 55% of Independents, and 24% of Republicans supported a generic “National Health Plan”. There were 347 Democrats, 298 Republicans, and 617 Independents surveyed.</p>
+<ol class="parts" type="a">
+<li><p>A political pundit on TV claims that a majority of Independents support a National Health Plan. Do these data provide strong evidence to support this type of statement?</p></li>
+<li><p>Would you expect a confidence interval for the proportion of Independents who oppose the public option plan to include 0.5? Explain.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Kaiser Family Foundation, <a href="https://www.openintro.org/redirect.php?go=textbook-kff_nat_health_plan_2019">The Public On Next Steps For The ACA And Proposals To Expand Coverage</a>, data collected between Jan 9-14, 2019.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) We want to check for a majority (or minority), so we use the following hypotheses: <span class="math display">\[\begin{aligned}
+    &amp;H_0: p = 0.5
+    &amp;&amp;H_A: p \neq 0.5
+    
+\end{aligned}\]</span> We have a sample proportion of <span class="math inline">\(\hat{p} = 0.55\)</span> and a sample size of <span class="math inline">\(n = 617\)</span> independents.<br/>
+Since this is a random sample, independence is satisfied. The success-failure condition is also satisfied: <span class="math inline">\(617 \times 0.5\)</span> and <span class="math inline">\(617 \times (1 - 0.5)\)</span> are both at least 10 (we use the null proportion <span class="math inline">\(p_0 = 0.5\)</span> for this check in a one-proportion hypothesis test).<br/>
+Therefore, we can model <span class="math inline">\(\hat{p}\)</span> using a normal distribution with a standard error of <span class="math display">\[\begin{aligned}
+    SE = \sqrt{\frac{p(1 - p)}{n}}
+      = 0.02
+    
+\end{aligned}\]</span> (We use the null proportion <span class="math inline">\(p_0 = 0.5\)</span> to compute the standard error for a one-proportion hypothesis test.) Next, we compute the test statistic: <span class="math display">\[\begin{aligned}
+    Z = \frac{0.55 - 0.5}{0.02} = 2.5
+    
+\end{aligned}\]</span> This yields a one-tail area of 0.0062, and a p-value of <span class="math inline">\(2 \times 0.0062 = 0.0124\)</span>.<br/>
+Because the p-value is smaller than 0.05, we reject the null hypothesis. We have strong evidence that the support is different from 0.5, and since the data provide a point estimate above 0.5, we have strong evidence to support this claim by the TV pundit.<br/>
+(b) No. Generally we expect a hypothesis test and a confidence interval to align, so we would expect the confidence interval to show a range of plausible values entirely above 0.5. However, if the confidence level is misaligned (e.g. a 99% confidence level and a <span class="math inline">\(\alpha = 0.05\)</span> significance level), then this is no longer generally true.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="college_worth_it_HT_CI" data-number="6.12" id="college_worth_it_HT_CI">
+
+<p><span class="eoce-num">6.12</span> <strong class="eoce-title">Is college worth it? Part I.</strong> Among a simple random sample of 331 American adults who do not have a four-year college degree and are not currently enrolled in school, 48% said they decided not to go to college because they could not afford school.</p>
+<ol class="parts" type="a">
+<li><p>A newspaper article states that only a minority of the Americans who decide not to go to college do so because they cannot afford it and uses the point estimate from this survey as evidence. Conduct a hypothesis test to determine if these data provide strong evidence supporting this statement.</p></li>
+<li><p>Would you expect a confidence interval for the proportion of American adults who decide not to go to college because they cannot afford it to include 0.5? Explain.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Pew Research Center Publications, <a href="https://www.openintro.org/redirect.php?go=textbook-college_worth_it_2011">Is College Worth It?</a>, data collected between March 15-29, 2011.</p></div>
+<div class="eoce" data-has-solution="true" data-label="taste_test_HT_2_sided" data-number="6.13" id="taste_test_HT_2_sided">
+
+<p><span class="eoce-num">6.13</span> <strong class="eoce-title">Taste test.</strong> Some people claim that they can tell the difference between a diet soda and a regular soda in the first sip. A researcher wanting to test this claim randomly sampled 80 such people. He then filled 80 plain white cups with soda, half diet and half regular through random assignment, and asked each person to take one sip from their cup and identify the soda as diet or regular. 53 participants correctly identified the soda.</p>
+<ol class="parts" type="a">
+<li><p>Do these data provide strong evidence that these people are any better or worse than random guessing at telling the difference between diet and regular soda?</p></li>
+<li><p>Interpret the p-value in this context.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0: p = 0.5\)</span>. <span class="math inline">\(H_A: p \neq 0.5\)</span>. Independence (random sample) is satisfied, as is the success-failure conditions (using <span class="math inline">\(p_0 = 0.5\)</span>, we expect 40 successes and 40 failures). <span class="math inline">\(Z = 2.91\)</span> <span class="math inline">\(\to\)</span> the one tail area is 0.0018, so the p-value is 0.0036. Since the p-value <span class="math inline">\(&lt; 0.05\)</span>, we reject the null hypothesis. Since we rejected <span class="math inline">\(H_0\)</span> and the point estimate suggests people are better than random guessing, we can conclude the rate of correctly identifying a soda for these people is significantly better than just by random guessing. (b) If in fact people cannot tell the difference between diet and regular soda and they were randomly guessing, the probability of getting a random sample of 80 people where 53 or more identify a soda correctly (or 53 or more identify a soda incorrectly) would be 0.0036.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="college_worth_it_CI_sample_size" data-number="6.14" id="college_worth_it_CI_sample_size">
+
+<p><span class="eoce-num">6.14</span> <strong class="eoce-title">Is college worth it? Part II.</strong> Exercise <a class="xref" href="#college_worth_it_HT_CI">6.12</a> presents the results of a poll where 48% of 331 Americans who decide to not go to college do so because they cannot afford it.</p>
+<ol class="parts" type="a">
+<li><p>Calculate a 90% confidence interval for the proportion of Americans who decide to not go to college because they cannot afford it, and interpret the interval in context.</p></li>
+<li><p>Suppose we wanted the margin of error for the 90% confidence level to be about 1.5%. How large of a survey would you recommend?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="national_health_plan_CI_sample_size_replaced" data-number="6.15" id="national_health_plan_CI_sample_size_replaced">
+
+<p><span class="eoce-num">6.15</span> <strong class="eoce-title">National Health Plan, Part II.</strong> Exercise <a class="xref" href="#national_health_plan_HT">6.11</a> presents the results of a poll evaluating support for a generic “National Health Plan” in the US in 2019, reporting that 55% of Independents are supportive. If we wanted to estimate this number to within 1% with 90% confidence, what would be an appropriate sample size?</p>
+<details class="solution"><summary>Show solution</summary>
+<p>Because a sample proportion (<span class="math inline">\(\hat{p} = 0.55\)</span>) is available, we use this for the sample size calculations. The margin of error for a 90% confidence interval is <span class="math inline">\(1.6449 \times SE = 1.6449 \times \sqrt{\frac{p(1 - p)}{n}}\)</span>. We want this to be less than 0.01, where we use <span class="math inline">\(\hat{p}\)</span> in place of <span class="math inline">\(p\)</span>: <span class="math display">\[\begin{aligned}
+1.6449 \times \sqrt{\frac{0.55(1 - 0.55)}{n}} \leq 0.01 \\
+1.6449^2 \frac{0.55(1 - 0.55)}{0.01^2} \leq n
+\end{aligned}\]</span> From this, we get that <span class="math inline">\(n\)</span> must be at least 6697.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="legalize_marijuana_CI_sample_size" data-number="6.16" id="legalize_marijuana_CI_sample_size">
+
+<p><span class="eoce-num">6.16</span> <strong class="eoce-title">Legalize Marijuana, Part II.</strong> As discussed in Exercise <a class="xref" href="#legalize_marijuana_CI_decision">6.10</a>, the General Social Survey reported a sample where about 61% of US residents thought marijuana should be made legal. If we wanted to limit the margin of error of a 95% confidence interval to 2%, about how many Americans would we need to survey?</p>
+</div>
+
+</main>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 6 contents</a><a href="../../index.html">Book contents</a></span><a href="6-2-difference-of-two-proportions.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

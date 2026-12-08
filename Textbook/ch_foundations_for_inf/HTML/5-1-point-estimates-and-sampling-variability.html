@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.1 Point estimates and sampling variability</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 5: Foundations for inference</span></header>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 5 contents</a><a href="../../index.html">Book contents</a></span><a href="5-2-confidence-intervals-for-a-proportion.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">5.1</span> Point estimates and sampling variability</h1>
+<p><span class="anchor" id="pointEstimates"></span></p>
+<p>Companies such as Pew Research frequently conduct polls as a way to understand the state of public opinion or knowledge on many topics, including politics, scientific understanding, brand recognition, and more. The ultimate goal in taking a poll is generally to use the responses to estimate the opinion or knowledge of the broader population.</p>
+<h2 id="section-5.1.1"><span class="sec-num">5.1.1</span> Point estimates and error</h2>
+<p>Suppose a poll suggested the US President’s approval rating is 45%. We would consider 45% to be a <strong>point estimate</strong> of the approval rating we might see if we collected responses from the entire population. This entire-population response proportion is generally referred to as the <strong>parameter</strong> of interest. When the parameter is a proportion, it is often denoted by <span class="math inline">\(p\)</span>, and we often refer to the sample proportion as <span class="math inline">\(\hat{p}\)</span> (pronounced <em>p-hat</em><a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a>). Unless we collect responses from every individual in the population, <span class="math inline">\(p\)</span> remains unknown, and we use <span class="math inline">\(\hat{p}\)</span> as our estimate of <span class="math inline">\(p\)</span>. The difference we observe from the poll versus the parameter is called the <strong>error</strong> in the estimate. Generally, the error consists of two aspects: sampling error and bias.</p>
+<p><strong>Sampling error</strong>, sometimes called <em>sampling uncertainty</em>, describes how much an estimate will tend to vary from one sample to the next. For instance, the estimate from one sample might be 1% too low while in another it may be 3% too high. Much of statistics, including much of this book, is focused on understanding and quantifying sampling error, and we will find it useful to consider a sample’s size to help us quantify this error; the <strong>sample size</strong> is often represented by the letter <span class="math inline">\(n\)</span>.</p>
+<p><strong>Bias</strong> describes a systematic tendency to over- or under-estimate the true population value. For example, if we were taking a student poll asking about support for a new college stadium, we’d probably get a biased estimate of the stadium’s level of student support by wording the question as, <em>Do you support your school by supporting funding for the new stadium?</em> We try to minimize bias through thoughtful data collection procedures, which were discussed in Chapter <a class="xref" href="../../ch_intro_to_data/HTML/index.html#ch_intro_to_data">1</a> and are the topic of many other books.</p>
+<h2 id="section-5.1.2"><span class="anchor" id="simulationForUnderstandingVariabilitySection"></span><span class="sec-num">5.1.2</span> Understanding the variability of a point estimate</h2>
+
+<p>Suppose the proportion of American adults who support the expansion of solar energy is <span class="math inline">\(p = 0.88{}\)</span>, which is our parameter of interest.<a class="footnote-ref" href="#fn2" id="fnref2" role="doc-noteref"><sup>2</sup></a> If we were to take a poll of 1000 American adults on this topic, the estimate would not be perfect, but how close might we expect the sample proportion in the poll would be to 88%? We want to understand, <em>how does the sample proportion <span class="math inline">\(\hat{p}\)</span> behave when the true population proportion is 0.88</em>.<a class="footnote-ref" href="#fn3" id="fnref3" role="doc-noteref"><sup>3</sup></a> Let’s find out! We can simulate responses we would get from a simple random sample of 1000 American adults, which is only possible because we know the actual support for expanding solar energy is 0.88. Here’s how we might go about constructing such a simulation:</p>
+<ol>
+<li><p>There were about 250 million American adults in 2018. On 250 million pieces of paper, write “support” on 88% of them and “not” on the other 12%.</p></li>
+<li><p>Mix up the pieces of paper and pull out 1000 pieces to represent our sample of 1000 American adults.</p></li>
+<li><p>Compute the fraction of the sample that say “support”.</p></li>
+</ol>
+<p>Any volunteers to conduct this simulation? Probably not. Running this simulation with 250 million pieces of paper would be time-consuming and very costly, but we can simulate it using computer code; we’ve written a short program in Figure <a class="xref" href="#solarPollSimulationCodeR">5.1</a> in case you are curious what the computer code looks like. In this simulation, the sample gave a point estimate of <span class="math inline">\(\hat{p}_1 = 0.894\)</span>. We know the population proportion for the simulation was <span class="math inline">\(p = 0.88{}\)</span>, so we know the estimate had an error of <span class="math inline">\(0.894 - 0.88{} = \text{+0.014}\)</span>.</p>
+<figure id="solarPollSimulationCodeR">
+<p><code># 1. Create a set of 250 million entries, where 88% of them are "support"</code><br/>
+<code>#    and 12% are "not".</code><br/>
+<code>pop_size &lt;- 250000000</code><br/>
+<code>possible_entries &lt;- c(rep("support", 0.88 * pop_size), rep("not", 0.12 * pop_size))</code><br/>
+<code># 2. Sample 1000 entries without replacement.</code><br/>
+<code>sampled_entries &lt;- sample(possible_entries, size = 1000)</code><br/>
+<code># 3. Compute p-hat: count the number that are "support", then divide by</code><br/>
+<code>#    the sample size.</code><br/>
+<code>sum(sampled_entries == "support") / 1000</code></p>
+
+<figcaption><span class="fig-num">Figure 5.1.</span> For those curious, this is code for a single <span class="math inline">\(\hat{p}\)</span> simulation using the statistical software called <strong>R</strong>. Each line that starts with <code>#</code> is a <strong>code comment</strong>, which is used to describe in regular language what the code is doing. We’ve provided software labs in <strong>R</strong> at <a href="https://www.openintro.org/redirect.php?go=os">openintro.org/book/os</a> for anyone interested in learning more.</figcaption>
+</figure>
+<p>One simulation isn’t enough to get a great sense of the distribution of estimates we might expect in the simulation, so we should run more simulations. In a second simulation, we get <span class="math inline">\(\hat{p}_2 = 0.885\)</span>, which has an error of +0.005. In another, <span class="math inline">\(\hat{p}_3 = 0.878\)</span> for an error of -0.002. And in another, an estimate of <span class="math inline">\(\hat{p}_4 = 0.859\)</span> with an error of -0.021. With the help of a computer, we’ve run the simulation 10,000 times and created a histogram of the results from all 10,000 simulations in Figure <a class="xref" href="#sampling_10k_prop_88p">5.2</a>. This distribution of sample proportions is called a <strong>sampling distribution</strong>. We can characterize this sampling distribution as follows:</p>
+<dl>
+<dt>Center.</dt>
+<dd>
+<p>The center of the distribution is <span class="math inline">\(\bar{x}_{\hat{p}} = 0.88{}0\)</span>, which is the same as the parameter. Notice that the simulation mimicked a simple random sample of the population, which is a straightforward sampling strategy that helps avoid sampling bias.</p>
+</dd>
+<dt>Spread.</dt>
+<dd>
+<p>The standard deviation of the distribution is <span class="math inline">\(s_{\hat{p}} = 0.010{}\)</span>. When we’re talking about a sampling distribution or the variability of a point estimate, we typically use the term <strong>standard error</strong> rather than <em>standard deviation</em>, and the notation <span class="math inline">\(SE_{\hat{p}}\)</span> is used for the standard error associated with the sample proportion.</p>
+</dd>
+<dt>Shape.</dt>
+<dd>
+<p>The distribution is symmetric and bell-shaped, and it <em>resembles a normal distribution</em>.</p>
+</dd>
+</dl>
+<p>These findings are encouraging! When the population proportion is <span class="math inline">\(p = 0.88{}\)</span> and the sample size is <span class="math inline">\(n = 1000{}\)</span>, the sample proportion <span class="math inline">\(\hat{p}\)</span> tends to give a pretty good estimate of the population proportion. We also have the interesting observation that the histogram resembles a normal distribution.</p>
+<figure id="sampling_10k_prop_88p">
+<p><img alt="A histogram is shown for 10,000 sample proportions where each sample is taken from a population where the population proportion is 0.88 and the sample size is $n = 1000$. The distribution is bell-shaped (appears nearly normal), is centered at 0.88 and has a standard deviation of about 0.01." class="oi-figure" src="figures/sampling_10k_prop_88p.svg" style="width:80%"/></p>
+
+<figcaption><span class="fig-num">Figure 5.2.</span> A histogram of 10,000 sample proportions, where each sample is taken from a population where the population proportion is 0.88 and the sample size is <span class="math inline">\(n = 1000{}\)</span>.</figcaption>
+</figure>
+<div class="box onebox">
+<p class="box-title">Sampling distributions are never observed, but we keep them in mind</p>
+<p>In real-world applications, we never actually observe the sampling distribution, yet it is useful to always think of a point estimate as coming from such a hypothetical distribution. Understanding the sampling distribution will help us characterize and make sense of the point estimates that we do observe.</p>
+</div>
+<div class="box example" data-number="5.1"><p class="box-title">Example 5.1</p><div class="prompt">
+
+<p>If we used a much smaller sample size of <span class="math inline">\(n = 50\)</span>, would you guess that the standard error for <span class="math inline">\(\hat{p}\)</span> would be larger or smaller than when we used <span class="math inline">\(n = 1000{}\)</span>?</p>
+</div><div class="solution">
+<p><span class="anchor" id="smallerSampleWhatHappensToPropErrorExercise"></span> Intuitively, it seems like more data is better than less data, and generally that is correct! The typical error when <span class="math inline">\(p = 0.88{}\)</span> and <span class="math inline">\(n = 50\)</span> would be larger than the error we would expect when <span class="math inline">\(n = 1000{}\)</span>.</p>
+</div>
+</div>
+<p>Example <a class="xref" href="#smallerSampleWhatHappensToPropErrorExercise">5.1</a> highlights an important property we will see again and again: a bigger sample tends to provide a more precise point estimate than a smaller sample.</p>
+<h2 id="section-5.1.3"><span class="sec-num">5.1.3</span> Central Limit Theorem</h2>
+<p>The distribution in Figure <a class="xref" href="#sampling_10k_prop_88p">5.2</a> looks an awful lot like a normal distribution. That is no anomaly; it is the result of a general principle called the</p>
+<p><strong>Central Limit Theorem</strong>.</p>
+<div class="box onebox">
+<p class="box-title">Central Limit Theorem and the success-failure condition</p>
+<p>When observations are independent and the sample size is sufficiently large, the sample proportion <span class="math inline">\(\hat{p}\)</span> will tend to follow a normal distribution with the following mean and standard error:<span class="math display">\[\begin{aligned}
+    \mu_{\hat{p}} &amp;= p
+    &amp;SE_{\hat{p}} &amp;= \sqrt{\frac{p (1 - p)}{n}}
+  
+\end{aligned}\]</span> In order for the Central Limit Theorem to hold, the sample size is typically considered sufficiently large when <span class="math inline">\(np \geq 10\)</span> and <span class="math inline">\(n(1-p) \geq 10\)</span>, which is called the <strong>success-failure condition</strong>.</p>
+</div>
+<p>The Central Limit Theorem is incredibly important, and it provides a foundation for much of statistics. As we begin applying the Central Limit Theorem, be mindful of the two technical conditions: the observations must be independent, and the sample size must be sufficiently large such that <span class="math inline">\(np \geq 10\)</span> and <span class="math inline">\(n(1-p) \geq 10\)</span>.</p>
+<div class="box example" data-number="5.2"><p class="box-title">Example 5.2</p><div class="prompt">
+
+<p>Earlier we estimated the mean and standard error of <span class="math inline">\(\hat{p}\)</span> using simulated data when <span class="math inline">\(p = 0.88{}\)</span> and <span class="math inline">\(n = 1000{}\)</span>. Confirm that the Central Limit Theorem applies and the sampling distribution is approximately normal.</p>
+</div><div class="solution">
+<p><span class="anchor" id="sample_p88_n1000_confirm_normal"></span></p>
+<dl>
+<dt>Independence.</dt>
+<dd>
+<p>There are <span class="math inline">\(n = 1000{}\)</span> observations for each sample proportion <span class="math inline">\(\hat{p}\)</span>, and each of those observations are independent draws. <em>The most common way for observations to be considered independent is if they are from a simple random sample.</em></p>
+</dd>
+<dt>Success-failure condition.</dt>
+<dd>
+<p>We can confirm the sample size is sufficiently large by checking the success-failure condition and confirming the two calculated values are greater than 10: <span class="math display">\[\begin{aligned}
+    np &amp;= 1000{} \times 0.88{}
+        = 880{}
+        \geq 10
+    &amp;n(1-p) &amp;= 1000{} \times (1 - 0.88{})
+        = 120{}
+        \geq 10
+    
+\end{aligned}\]</span></p>
+</dd>
+</dl>
+<p>The independence and success-failure conditions are both satisfied, so the Central Limit Theorem applies, and it’s reasonable to model <span class="math inline">\(\hat{p}\)</span> using a normal distribution.</p>
+</div>
+</div>
+<div class="box onebox">
+<p class="box-title">How to verify sample observations are independent</p>
+<p>Subjects in an experiment are considered independent if they undergo random assignment to the treatment groups.</p>
+<p>If the observations are from a simple random sample, then they are independent.</p>
+<p>If a sample is from a seemingly random process, e.g. an occasional error on an assembly line, checking independence is more difficult. In this case, use your best judgement.</p>
+</div>
+<p>An additional condition that is sometimes added for samples from a population is that they are no larger than 10% of the population. When the sample exceeds 10% of the population size, the methods we discuss tend to overestimate the sampling error slightly versus what we would get using more advanced methods.<a class="footnote-ref" href="#fn4" id="fnref4" role="doc-noteref"><sup>4</sup></a> This is very rarely an issue, and when it is an issue, our methods tend to be conservative, so we consider this additional check as optional.</p>
+<div class="box example" data-number="5.3"><p class="box-title">Example 5.3</p><div class="prompt">
+
+<p>Compute the theoretical mean and standard error of <span class="math inline">\(\hat{p}\)</span> when <span class="math inline">\(p = 0.88{}\)</span> and <span class="math inline">\(n = 1000{}\)</span>, according to the Central Limit Theorem.</p>
+</div><div class="solution">
+<p><span class="anchor" id="sample_p88_n1000_mean_se"></span> The mean of the <span class="math inline">\(\hat{p}\)</span>’s is simply the population proportion: <span class="math inline">\(\mu_{\hat{p}} = 0.88{}\)</span>.</p>
+<p>The calculation of the standard error of <span class="math inline">\(\hat{p}\)</span> uses the following formula: <span class="math display">\[\begin{aligned}
+SE_{\hat{p}}
+    = \sqrt{\frac{p (1 - p)}{n}}
+    = \sqrt{\frac{0.88{} (1 - 0.88{})}
+        {1000{}}}
+    = 0.010{}
+\end{aligned}\]</span></p>
+</div>
+</div>
+<div class="box example" data-number="5.4"><p class="box-title">Example 5.4</p><div class="prompt">
+
+<p>Estimate how frequently the sample proportion <span class="math inline">\(\hat{p}\)</span> should be within 0.02 (2%) of the population value, <span class="math inline">\(p = 0.88{}\)</span>. Based on Examples <a class="xref" href="#sample_p88_n1000_confirm_normal">5.2</a> and <a class="xref" href="#sample_p88_n1000_mean_se">5.3</a>, we know that the distribution is approximately <span class="math inline">\(N(\mu_{\hat{p}} = 0.88{}, SE_{\hat{p}} = 0.010{})\)</span>.</p>
+</div><div class="solution">
+<p><span class="anchor" id="sampling_10k_prop_887p-prop_from_867_to_907"></span> After so much practice in Section <a class="xref" href="../../ch_distributions/HTML/4-1-normal-distribution.html#normalDist">4.1</a>, this normal distribution example will hopefully feel familiar! We would like to understand the fraction of <span class="math inline">\(\hat{p}\)</span>’s between 0.86 and 0.90:</p>
+<div class="center">
+<p><img alt="A normal distribution centered at 0.88 with a standard deviation of 0.01 is shown, where the region between 0.86 and 0.90 has been shaded." class="oi-figure" src="figures/p-hat_from_86_and_90.svg" style="width:35%"/></p>
+</div>
+<p>With <span class="math inline">\(\mu_{\hat{p}} = 0.88{}\)</span> and <span class="math inline">\(SE_{\hat{p}} = 0.010{}\)</span>, we can compute the Z-score for both the left and right cutoffs: <span class="math display">\[\begin{aligned}
+Z_{0.86}
+  &amp;= \frac{0.86 - 0.88{}}{0.010{}}
+  = -2
+&amp;Z_{0.90}
+  &amp;= \frac{0.90 - 0.88{}}{0.010{}}
+  = 2
+\end{aligned}\]</span> We can use either statistical software, a graphing calculator, or a table to find the areas to the tails, and in any case we will find that they are each 0.0228. The total tail areas are <span class="math inline">\(2 \times 0.0228 = 0.0456\)</span>, which leaves the shaded area of 0.9544. That is, about 95.44% of the sampling distribution in Figure <a class="xref" href="#sampling_10k_prop_88p">5.2</a> is within <span class="math inline">\(\pm0.02\)</span> of the population proportion, <span class="math inline">\(p = 0.88{}\)</span>.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="5.5"><p class="box-title">Guided Practice 5.5</p>
+
+<p>In Example <a class="xref" href="#smallerSampleWhatHappensToPropErrorExercise">5.1</a> we discussed how a smaller sample would tend to produce a less reliable estimate. Explain how this intuition is reflected in the formula for <span class="math inline">\(SE_{\hat{p}} = \sqrt{\frac{p (1 - p)}{n}}\)</span>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Since the sample size <span class="math inline">\(n\)</span> is in the denominator (on the bottom) of the fraction, a bigger sample size means the entire expression when calculated will tend to be smaller. That is, a larger sample size would correspond to a smaller standard error.</p>
+</details>
+</div>
+<h2 id="section-5.1.4"><span class="anchor" id="apply_clt_real_world_setting"></span><span class="sec-num">5.1.4</span> Applying the Central Limit Theorem to a real-world setting</h2>
+
+<p>We do not actually know the population proportion unless we conduct an expensive poll of all individuals in the population. Our earlier value of <span class="math inline">\(p = 0.88\)</span> was based on poll conducted by Pew Research of 1000 American adults that found <span class="math inline">\(\hat{p} = 0.887{}\)</span> of them favored expanding solar energy. The researchers might have wondered: does the sample proportion from the poll approximately follow a normal distribution? We can check the conditions from the Central Limit Theorem:</p>
+<dl>
+<dt>Independence.</dt>
+<dd>
+<p>The poll is a simple random sample of American adults, which means that the observations are independent.</p>
+</dd>
+<dt>Success-failure condition.</dt>
+<dd>
+<p>To check this condition, we need the population proportion, <span class="math inline">\(p\)</span>, to check if both <span class="math inline">\(np\)</span> and <span class="math inline">\(n(1-p)\)</span> are greater than 10. However, we do not actually know <span class="math inline">\(p\)</span>, which is exactly why the pollsters would take a sample! In cases like these, we often use <span class="math inline">\(\hat{p}\)</span> as our next best way to check the success-failure condition: <span class="math display">\[\begin{aligned}
+    n\hat{p}
+        &amp;= 1000{} \times 0.887{}
+        = 887{}
+    &amp;n (1 - \hat{p})
+        &amp;= 1000{} \times (1 - 0.887{})
+        = 113{}
+    
+\end{aligned}\]</span> The sample proportion <span class="math inline">\(\hat{p}\)</span> acts as a reasonable substitute for <span class="math inline">\(p\)</span> during this check, and each value in this case is well above the minimum of 10.</p>
+</dd>
+</dl>
+<p>This <strong>substitution approximation</strong> of using <span class="math inline">\(\hat{p}\)</span> in place of <span class="math inline">\(p\)</span> is also useful when computing the standard error of the sample proportion: <span class="math display">\[\begin{aligned}
+SE_{\hat{p}}
+    = \sqrt{\frac{p (1 - p)}{n}}
+    \approx \sqrt{\frac{\hat{p} (1 - \hat{p})}{n}}
+    = \sqrt{\frac{0.887{}
+        (1 - 0.887{})}{1000{}}}
+    = 0.010{}
+\end{aligned}\]</span> This substitution technique is sometimes referred to as the “plug-in principle”. In this case, <span class="math inline">\(SE_{\hat{p}}\)</span> didn’t change enough to be detected using only 3 decimal places versus when we completed the calculation with 0.88 earlier. The computed standard error tends to be reasonably stable even when observing slightly different proportions in one sample or another.</p>
+<h2 id="section-5.1.5"><span class="sec-num">5.1.5</span> More details regarding the Central Limit Theorem</h2>
+<p>We’ve applied the Central Limit Theorem in numerous examples so far this chapter:</p>
+<blockquote>
+<p><span> <em>When observations are independent and the sample size is sufficiently large, the distribution of <span class="math inline">\(\hat{p}\)</span> resembles a normal distribution with <span class="math display">\[\begin{aligned}
+  \mu_{\hat{p}} &amp;= p
+  &amp;SE_{\hat{p}} &amp;= \sqrt{\frac{p (1 - p)}{n}}
+\end{aligned}\]</span> The sample size is considered sufficiently large when <span class="math inline">\(n p \geq 10\)</span> and <span class="math inline">\(n (1 - p) \geq 10\)</span>.</em> </span></p>
+</blockquote>
+<p>In this section, we’ll explore the success-failure condition and seek to better understand the Central Limit Theorem.</p>
+<p>An interesting question to answer is, <em>what happens when <span class="math inline">\(np &lt; 10\)</span> or <span class="math inline">\(n(1-p) &lt; 10\)</span>?</em> As we did in Section <a class="xref" href="#simulationForUnderstandingVariabilitySection">5.1.2</a>, we can simulate drawing samples of different sizes where, say, the true proportion is <span class="math inline">\(p = 0.25\)</span>. Here’s a sample of size 10:</p>
+<div class="center">
+<p>no, no, yes, yes, no, no, no, no, no, no</p>
+</div>
+<p>In this sample, we observe a sample proportion of yeses of <span class="math inline">\(\hat{p} = \frac{2}{10} = 0.2\)</span>. We can simulate many such proportions to understand the sampling distribution of <span class="math inline">\(\hat{p}\)</span> when <span class="math inline">\(n = 10\)</span> and <span class="math inline">\(p = 0.25\)</span>, which we’ve plotted in Figure <a class="xref" href="#sampling_10_prop_25p">5.3</a> alongside a normal distribution with the same mean and variability. These distributions have a number of important differences.</p>
+<figure id="sampling_10_prop_25p">
+<p><img alt="There are two plots. The first plot is a histogram of 10,000 simulations of p-hat when the sample size is n equals 10 and the population proportion is p equals 0.25. The possible values are 0.0, 0.1, 0.2, and so on up to 1.0, though the graph only shows values up to 0.8. The distribution is centered at about 0.25, and is slightly right-skewed. The frequencies are about 500 for 0.0, 1900 for 0.1, 2800 for 0.2, 2400 for 0.3, 1500 for 0.4, 500 for 0.5, 100 for 0.6, and the bin heights for the remaining values have bin heights that are not visually distinguishable from zero. The second plot shows a normal distribution centered at 0.25 with a standard deviation of 0.137. The plot has a vertical line located at 0.0, which makes it more visually evident that a portion of the area under the normal distribution -- about 5% of this area -- represents values below 0.0." class="oi-figure" src="figures/sampling_10_prop_25p.svg" style="width:97%"/></p>
+
+<figcaption><span class="fig-num">Figure 5.3.</span> Left: simulations of <span class="math inline">\(\hat{p}\)</span> when the sample size is <span class="math inline">\(n = 10\)</span> and the population proportion is <span class="math inline">\(p = 0.25\)</span>. Right: a normal distribution with the same mean (0.25) and standard deviation (0.137).</figcaption>
+</figure>
+<figure id="clt_prop_grid_1">
+<p><img alt="Sampling distributions are shown for several scenarios for parameters p and n. The graphs are arranged in a grid of 5 rows representing proportions 0.1, 0.2, 0.5, 0.8, and 0.9 and 2 columns of sample sizes n equals 10 and 25. In each graph, the distribution is centered at the proportion. Given that these are proportions based on relatively small sample sizes, the bins do look relatively discrete (jumpy from one to the next), though less so for the distributions based on n equals 25. In cases where the true underlying proportion is near the lower bound of 0 or the upper bound of 1, the distribution tends to skew away from that boundary. This is most noticeable for both the distributions representing proportions closer to either boundary and for the smaller sample size. One distribution stands out among the 10 shown: the sample with p equals 0.5 and n equals 25, which shows a bell-shaped distribution resembling the normal distribution, though the data are still somewhat discrete." class="oi-figure" src="figures/clt_prop_grid_1.svg" style="max-width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 5.4.</span> Sampling distributions for several scenarios of <span class="math inline">\(p\)</span> and <span class="math inline">\(n\)</span>.<br/>
+Rows: <span class="math inline">\(p = 0.10\)</span>, <span class="math inline">\(p = 0.20\)</span>, <span class="math inline">\(p = 0.50\)</span>, <span class="math inline">\(p = 0.80\)</span>, and <span class="math inline">\(p = 0.90\)</span>.<br/>
+Columns: <span class="math inline">\(n = 10\)</span> and <span class="math inline">\(n = 25\)</span>.</figcaption>
+</figure>
+<figure id="clt_prop_grid_2">
+<p><img alt="Sampling distributions are shown for several scenarios for parameters p and n. The graphs are arranged in a grid of 5 rows representing proportions 0.1, 0.2, 0.5, 0.8, and 0.9 and 3 columns of sample sizes n equals 50, 100, and 250. Relative to the previous figure, which considered similar proportion scenarios but with n equals 10 and 25, the data in these graphs looks less discrete -- that is, they appear to almost be continuous. This is most evident for the largest sample sizes. Nearly all of the graphs shown also closely resemble the normal distribution, in some cases with the larger sample sizes that it resembles it so closely that there are not substantial visual differences. One aspect less evident -- but still present -- in the last figure but that continues into and becomes much more obvious in this figure, is that the distributions of the sample proportions tend to have a much smaller standard deviation with the larger sample sizes. That is, the sample proportion distributions for larger sample sizes tend to be smaller than they were for smaller sample sizes. Also, the variability within a graph also appears to be largest for the proportion p equals 0.5 than it is for the other proportions when considering a single proportion -- and this property is apparent upon inspection of a distribution based on any of the considered sample sizes." class="oi-figure" src="figures/clt_prop_grid_2.png" style="max-width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 5.5.</span> Sampling distributions for several scenarios of <span class="math inline">\(p\)</span> and <span class="math inline">\(n\)</span>.<br/>
+Rows: <span class="math inline">\(p = 0.10\)</span>, <span class="math inline">\(p = 0.20\)</span>, <span class="math inline">\(p = 0.50\)</span>, <span class="math inline">\(p = 0.80\)</span>, and <span class="math inline">\(p = 0.90\)</span>.<br/>
+Columns: <span class="math inline">\(n = 50\)</span>, <span class="math inline">\(n = 100\)</span>, and <span class="math inline">\(n = 250\)</span>.</figcaption>
+</figure>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Unimodal?</th>
+<th style="text-align: center;">Smooth?</th>
+<th style="text-align: center;">Symmetric?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Normal: <span class="math inline">\(N(0.25, 0.14)\)</span></td>
+<td style="text-align: center;"><span style="color: #1a4ccc"><strong>Yes</strong></span></td>
+<td style="text-align: center;"><span style="color: #1a4ccc"><strong>Yes</strong></span></td>
+<td style="text-align: center;"><span style="color: #1a4ccc"><strong>Yes</strong></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(n = 10\)</span>, <span class="math inline">\(p = 0.25\)</span></td>
+<td style="text-align: center;"><span style="color: #1a4ccc"><strong>Yes</strong></span></td>
+<td style="text-align: center;"><span style="color: #994c1a"><em>No</em></span></td>
+<td style="text-align: center;"><span style="color: #994c1a"><em>No</em></span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Notice that the success-failure condition was not satisfied when <span class="math inline">\(n = 10\)</span> and <span class="math inline">\(p = 0.25\)</span>: <span class="math display">\[\begin{aligned}
+n p = 10 \times 0.25 = 2.5 &amp;&amp;
+    n (1 - p) = 10 \times 0.75 = 7.5
+\end{aligned}\]</span> This single sampling distribution does not show that the success-failure condition is the perfect guideline, but we have found that the guideline did correctly identify that a normal distribution might not be appropriate.</p>
+<p>We can complete several additional simulations, shown in Figures <a class="xref" href="#clt_prop_grid_1">5.4</a> and <a class="xref" href="#clt_prop_grid_2">5.5</a>, and we can see some trends:</p>
+<ol>
+<li><p>When either <span class="math inline">\(np\)</span> or <span class="math inline">\(n(1 - p)\)</span> is small, the distribution is more <strong>discrete</strong>, i.e. <em>not continuous</em>.</p></li>
+<li><p>When <span class="math inline">\(np\)</span> or <span class="math inline">\(n(1-p)\)</span> is smaller than 10, the skew in the distribution is more noteworthy.</p></li>
+<li><p>The larger both <span class="math inline">\(np\)</span> <em>and</em> <span class="math inline">\(n(1 - p)\)</span>, the more normal the distribution. This may be a little harder to see for the larger sample size in these plots as the variability also becomes much smaller.</p></li>
+<li><p>When <span class="math inline">\(np\)</span> and <span class="math inline">\(n(1 - p)\)</span> are both very large, the distribution’s discreteness is hardly evident, and the distribution looks much more like a normal distribution.</p></li>
+</ol>
+<p>So far we’ve only focused on the skew and discreteness of the distributions. We haven’t considered how the mean and standard error of the distributions change. Take a moment to look back at the graphs, and pay attention to three things:</p>
+<ol>
+<li><p>The centers of the distribution are always at the population proportion, <span class="math inline">\(p\)</span>, that was used to generate the simulation. Because the sampling distribution of <span class="math inline">\(\hat{p}\)</span> is always centered at the population parameter <span class="math inline">\(p\)</span>, it means the sample proportion <span class="math inline">\(\hat{p}\)</span> is <strong>unbiased</strong> when the data are independent and drawn from such a population.</p></li>
+<li><p>For a particular population proportion <span class="math inline">\(p\)</span>, the variability in the sampling distribution decreases as the sample size <span class="math inline">\(n\)</span> becomes larger. This will likely align with your intuition: an estimate based on a larger sample size will tend to be more accurate.</p></li>
+<li><p>For a particular sample size, the variability will be largest when <span class="math inline">\(p = 0.5\)</span>. The differences may be a little subtle, so take a close look. This reflects the role of the proportion <span class="math inline">\(p\)</span> in the standard error formula: <span class="math inline">\(SE = \sqrt{\frac{p (1 - p)}{n}}\)</span>. The standard error is largest when <span class="math inline">\(p = 0.5\)</span>.</p></li>
+</ol>
+<p>At no point will the distribution of <span class="math inline">\(\hat{p}\)</span> look <em>perfectly</em> normal, since <span class="math inline">\(\hat{p}\)</span> will always take discrete values (<span class="math inline">\(x / n\)</span>). It is always a matter of degree, and we will use the standard success-failure condition with minimums of 10 for <span class="math inline">\(np\)</span> and <span class="math inline">\(n (1 - p)\)</span> as our guideline within this book.</p>
+<h2 id="section-5.1.6"><span class="sec-num">5.1.6</span> Extending the framework for other statistics</h2>
+<p>The strategy of using a sample statistic to estimate a parameter is quite common, and it’s a strategy that we can apply to other statistics besides a proportion. For instance, if we want to estimate the average salary for graduates from a particular college, we could survey a random sample of recent graduates; in that example, we’d be using a sample mean <span class="math inline">\(\bar{x}\)</span> to estimate the population mean <span class="math inline">\(\mu\)</span> for all graduates. As another example, if we want to estimate the difference in product prices for two websites, we might take a random sample of products available on both sites, check the prices on each, and then compute the average difference; this strategy certainly would give us some idea of the actual difference through a point estimate.</p>
+<p>While this chapter emphasizes a single proportion context, we’ll encounter many different contexts throughout this book where these methods will be applied. The principles and general ideas are the same, even if the details change a little. We’ve also sprinkled some other contexts into the exercises to help you start thinking about how the ideas generalize.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="identify_parameter_1" data-number="5.1" id="identify_parameter_1">
+
+<p><span class="eoce-num">5.1</span> <strong class="eoce-title">Identify the parameter, Part I.</strong> For each of the following situations, state whether the parameter of interest is a mean or a proportion. It may be helpful to examine whether individual responses are numerical or categorical.</p>
+<ol class="parts" type="a">
+<li><p>In a survey, one hundred college students are asked how many hours per week they spend on the Internet.</p></li>
+<li><p>In a survey, one hundred college students are asked: “What percentage of the time you spend on the Internet is part of your course work?"</p></li>
+<li><p>In a survey, one hundred college students are asked whether or not they cited information from Wikipedia in their papers.</p></li>
+<li><p>In a survey, one hundred college students are asked what percentage of their total weekly spending is on alcoholic beverages.</p></li>
+<li><p>In a sample of one hundred recent college graduates, it is found that 85 percent expect to get a job within one year of their graduation date.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Mean. Each student reports a numerical value: a number of hours. (b) Mean. Each student reports a number, which is a percentage, and we can average over these percentages. (c) Proportion. Each student reports Yes or No, so this is a categorical variable and we use a proportion. (d) Mean. Each student reports a number, which is a percentage like in part (b). (e) Proportion. Each student reports whether or not s/he expects to get a job, so this is a categorical variable and we use a proportion.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="identify_parameter_2" data-number="5.2" id="identify_parameter_2">
+
+<p><span class="eoce-num">5.2</span> <strong class="eoce-title">Identify the parameter, Part II.</strong> For each of the following situations, state whether the parameter of interest is a mean or a proportion.</p>
+<ol class="parts" type="a">
+<li><p>A poll shows that 64% of Americans personally worry a great deal about federal spending and the budget deficit.</p></li>
+<li><p>A survey reports that local TV news has shown a 17% increase in revenue within a two year period while newspaper revenues decreased by 6.4% during this time period.</p></li>
+<li><p>In a survey, high school and college students are asked whether or not they use geolocation services on their smart phones.</p></li>
+<li><p>In a survey, smart phone users are asked whether or not they use a web-based taxi service.</p></li>
+<li><p>In a survey, smart phone users are asked how many times they used a web-based taxi service over the last year.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="comp_chips_quality_ctrl_prop" data-number="5.3" id="comp_chips_quality_ctrl_prop">
+
+<p><span class="eoce-num">5.3</span> <strong class="eoce-title">Quality control.</strong> As part of a quality control process for computer chips, an engineer at a factory randomly samples 212 chips during a week of production to test the current rate of chips with severe defects. She finds that 27 of the chips are defective.</p>
+<ol class="parts" type="a">
+<li><p>What population is under consideration in the data set?</p></li>
+<li><p>What parameter is being estimated?</p></li>
+<li><p><span class="anchor" id="comp_chips_quality_ctrl_prop_pt_est"></span>What is the point estimate for the parameter?</p></li>
+<li><p><span class="anchor" id="comp_chips_quality_ctrl_prop_se_name"></span>What is the name of the statistic we use to measure the uncertainty of the point estimate?</p></li>
+<li><p><span class="anchor" id="comp_chips_quality_ctrl_prop_se_calc_w_pt_est"></span>Compute the value from part (<a class="xref" href="#comp_chips_quality_ctrl_prop_se_name">d</a>) for this context.</p></li>
+<li><p>The historical rate of defects is 10%. Should the engineer be surprised by the observed rate of defects during the current week?</p></li>
+<li><p>Suppose the true population value was found to be 10%. If we use this proportion to recompute the value in part (<a class="xref" href="#comp_chips_quality_ctrl_prop_se_calc_w_pt_est">e</a>) using <span class="math inline">\(p = 0.1\)</span> instead of <span class="math inline">\(\hat{p}\)</span>, does the resulting value change much?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) The sample is from all computer chips manufactured at the factory during the week of production. We might be tempted to generalize the population to represent all weeks, but we should exercise caution here since the rate of defects may change over time. (b) The fraction of computer chips manufactured at the factory during the week of production that had defects. (c) Estimate the parameter using the data: <span class="math inline">\(\hat{p} = \frac{27}{212} = 0.127\)</span>. (d) <em>Standard error</em> (or <span class="math inline">\(SE\)</span>). (e) Compute the <span class="math inline">\(SE\)</span> using <span class="math inline">\(\hat{p} = 0.127\)</span> in place of <span class="math inline">\(p\)</span>: <span class="math inline">\(SE
+      \approx \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}
+      = \sqrt{\frac{0.127(1 - 0.127)}{212}}
+      = 0.023\)</span>. (f) The standard error is the standard deviation of <span class="math inline">\(\hat{p}\)</span>. A value of 0.10 would be about one standard error away from the observed value, which would not represent a very uncommon deviation. (Usually beyond about 2 standard errors is a good rule of thumb.) The engineer should not be surprised. (g) Recomputed standard error using <span class="math inline">\(p = 0.1\)</span>: <span class="math inline">\(SE = \sqrt{\frac{0.1(1 - 0.1)}{212}}
+      = 0.021\)</span>. This value isn’t very different, which is typical when the standard error is computed using relatively similar proportions (and even sometimes when those proportions are quite different!).</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="us_emergency_expense_prop" data-number="5.4" id="us_emergency_expense_prop">
+
+<p><span class="eoce-num">5.4</span> <strong class="eoce-title">Unexpected expense.</strong> In a random sample 765 adults in the United States, 322 say they could not cover a $400 unexpected expense without borrowing money or going into debt.</p>
+<ol class="parts" type="a">
+<li><p>What population is under consideration in the data set?</p></li>
+<li><p>What parameter is being estimated?</p></li>
+<li><p><span class="anchor" id="us_emergency_expense_prop_pt_est"></span>What is the point estimate for the parameter?</p></li>
+<li><p><span class="anchor" id="us_emergency_expense_prop_se_name"></span>What is the name of the statistic we use to measure the uncertainty of the point estimate?</p></li>
+<li><p><span class="anchor" id="us_emergency_expense_prop_se_calc_w_pt_est"></span>Compute the value from part (<a class="xref" href="#us_emergency_expense_prop_se_name">d</a>) for this context.</p></li>
+<li><p>A cable news pundit thinks the value is actually 50%. Should she be surprised by the data?</p></li>
+<li><p>Suppose the true population value was found to be 40%. If we use this proportion to recompute the value in part (<a class="xref" href="#us_emergency_expense_prop_se_calc_w_pt_est">e</a>) using <span class="math inline">\(p = 0.4\)</span> instead of <span class="math inline">\(\hat{p}\)</span>, does the resulting value change much?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="repeated_water_samples_prop" data-number="5.5" id="repeated_water_samples_prop">
+
+<p><span class="eoce-num">5.5</span> <strong class="eoce-title">Repeated water samples.</strong> A nonprofit wants to understand the fraction of households that have elevated levels of lead in their drinking water. They expect at least 5% of homes will have elevated levels of lead, but not more than about 30%. They randomly sample 800 homes and work with the owners to retrieve water samples, and they compute the fraction of these homes with elevated lead levels. They repeat this 1,000 times and build a distribution of sample proportions.</p>
+<ol class="parts" type="a">
+<li><p>What is this distribution called?</p></li>
+<li><p>Would you expect the shape of this distribution to be symmetric, right skewed, or left skewed? Explain your reasoning.</p></li>
+<li><p>If the proportions are distributed around 8%, what is the variability of the distribution?</p></li>
+<li><p>What is the formal name of the value you computed in (c)?</p></li>
+<li><p>Suppose the researchers’ budget is reduced, and they are only able to collect 250 observations per sample, but they can still collect 1,000 samples. They build a new distribution of sample proportions. How will the variability of this new distribution compare to the variability of the distribution when each sample contained 800 observations?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Sampling distribution. (b) If the population proportion is in the 5-30% range, the success-failure condition would be satisfied and the sampling distribution would be symmetric. (c) We use the formula for the standard error: <span class="math inline">\(SE
+      = \sqrt{\frac{p (1 - p)}{n}}
+      = \sqrt{\frac{0.08 (1 - 0.08)}{800}}
+      = 0.0096\)</span>. (d) Standard error. (e) The distribution will tend to be more variable when we have fewer observations per sample.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="repeated_student_samples_prop" data-number="5.6" id="repeated_student_samples_prop">
+
+<p><span class="eoce-num">5.6</span> <strong class="eoce-title">Repeated student samples.</strong> Of all freshman at a large college, 16% made the dean’s list in the current year. As part of a class project, students randomly sample 40 students and check if those students made the list. They repeat this 1,000 times and build a distribution of sample proportions.</p>
+<ol class="parts" type="a">
+<li><p>What is this distribution called?</p></li>
+<li><p>Would you expect the shape of this distribution to be symmetric, right skewed, or left skewed? Explain your reasoning.</p></li>
+<li><p>Calculate the variability of this distribution.</p></li>
+<li><p>What is the formal name of the value you computed in (c)?</p></li>
+<li><p>Suppose the students decide to sample again, this time collecting 90 students per sample, and they again collect 1,000 samples. They build a new distribution of sample proportions. How will the variability of this new distribution compare to the variability of the distribution when each sample contained 40 observations?</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>Not to be confused with <em>phat</em>, the slang term used for something cool, like this book.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>We haven’t actually conducted a census to measure this value perfectly. However, a very large sample has suggested the actual level of support is about 88%.<a class="footnote-back" href="#fnref2" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>88% written as a proportion would be 0.88. It is common to switch between proportion and percent. However, formulas presented in this book always refer to the proportion, not the percent.<a class="footnote-back" href="#fnref3" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>For example, we could use what’s called the <strong>finite population correction factor</strong>: if the sample is of size <span class="math inline">\(n\)</span> and the population size is <span class="math inline">\(N\)</span>, then we can multiply the typical standard error formula by <span class="math inline">\(\sqrt{\frac{N-n}{N-1}}\)</span> to obtain a smaller, more precise estimate of the actual standard error. When <span class="math inline">\(n &lt; 0.1 \times N\)</span>, this correction factor is relatively small.<a class="footnote-back" href="#fnref4" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 5 contents</a><a href="../../index.html">Book contents</a></span><a href="5-2-confidence-intervals-for-a-proportion.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

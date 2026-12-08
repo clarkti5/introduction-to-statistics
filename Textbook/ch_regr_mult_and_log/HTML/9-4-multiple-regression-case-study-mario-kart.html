@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.4 Multiple regression case study: Mario Kart</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 9: Multiple and logistic regression</span></header>
+<nav class="pager"><a href="9-3-checking-model-conditions-using-graphs.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 9 contents</a><a href="../../index.html">Book contents</a></span><a href="9-5-introduction-to-logistic-regression.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">9.4</span> Multiple regression case study: Mario Kart</h1>
+<p><span class="anchor" id="mario_kart_case_study"></span></p>
+<p>We’ll consider Ebay auctions of a video game called <em>Mario Kart</em> for the Nintendo Wii. The outcome variable of interest is the total price of an auction, which is the highest bid plus the shipping cost. We will try to determine how total price is related to each characteristic in an auction while simultaneously controlling for other variables. For instance, all other characteristics held constant, are longer auctions associated with higher or lower prices? And, on average, how much more do buyers tend to pay for additional Wii wheels (plastic steering wheels that attach to the Wii controller) in auctions? Multiple regression will help us answer these and other questions.</p>
+<h2 id="section-9.4.1"><span class="sec-num">9.4.1</span> Data set and the full model</h2>
+<p>The <code>mariokart</code> data set includes results from 141 auctions. Four observations from this data set are shown in Figure <a class="xref" href="#marioKartDataMatrix">9.13</a>, and descriptions for each variable are shown in Figure <a class="xref" href="#marioKartVariables">9.14</a>. Notice that the condition and stock photo variables are indicator variables, similar to <code>bankruptcy</code> in the <code>loan</code> data set.</p>
+<figure id="marioKartDataMatrix">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">price</th>
+<th style="text-align: right;">cond_new</th>
+<th style="text-align: right;">stock_photo</th>
+<th style="text-align: left;">duration</th>
+<th style="text-align: right;">wheels</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">51.55</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">37.04</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">38.76</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">141</td>
+<td style="text-align: right;">54.51</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 9.13.</span> Four observations from the <code>mariokart</code> data set.</figcaption>
+</figure>
+<figure id="marioKartVariables">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span><strong>variable</strong></span></th>
+<th style="text-align: left;"><span><strong>description</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>price</code></td>
+<td style="text-align: left;">Final auction price plus shipping costs, in US dollars.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cond_new</code></td>
+<td style="text-align: left;">Indicator variable for if the game is new (<code>1</code>) or used (<code>0</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>stock_photo</code></td>
+<td style="text-align: left;">Indicator variable for if the auction’s main photo is a stock photo.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>duration</code></td>
+<td style="text-align: left;">The length of the auction, in days, taking values from 1 to 10.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>wheels</code></td>
+<td style="text-align: left;">The number of Wii wheels included with the auction. A <em>Wii wheel</em> is an optional steering wheel accessory that holds the Wii controller.</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 9.14.</span> Variables and their descriptions for the <code>mariokart</code> data set.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="9.20" id="condNewVarForMarioKartOnly"><p class="box-title">Guided Practice 9.20</p>
+
+<p> We fit a linear regression model with the game’s condition as a predictor of auction price. Results of this model are summarized below:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</td>
+</tr>
+
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">42.8711</td>
+<td style="text-align: right;">0.8140</td>
+<td style="text-align: right;">52.67</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">cond_new</td>
+<td style="text-align: right;">10.8996</td>
+<td style="text-align: right;">1.2583</td>
+<td style="text-align: right;">8.66</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td colspan="2" style="text-align: right;"><span class="math inline">\(df=139\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Write down the equation for the model, note whether the slope is statistically different from zero, and interpret the coefficient.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The equation for the line may be written as <span class="math display">\[\begin{aligned}
+  \widehat{price}
+      &amp;= 42.87 + 10.90\times cond\_new
+  
+\end{aligned}\]</span> Examining the regression output in Guided Practice <a class="xref" href="#condNewVarForMarioKartOnly">9.20</a>, we can see that the p-value for <code>cond_new</code> is very close to zero, indicating there is strong evidence that the coefficient is different from zero when using this simple one-variable model.</p>
+<p>The <code>cond_new</code> is a two-level categorical variable that takes value 1 when the game is new and value 0 when the game is used. This means the 10.90 model coefficient predicts an extra $10.90 for those games that are new versus those that are used.</p>
+</details>
+</div>
+<p>Sometimes there are underlying structures or relationships between predictor variables. For instance, new games sold on Ebay tend to come with more Wii wheels, which may have led to higher prices for those auctions. We would like to fit a model that includes all potentially important variables simultaneously. This would help us evaluate the relationship between a predictor variable and the outcome while controlling for the potential influence of other variables.</p>
+<p>We want to construct a model that accounts for not only the game condition, as in Guided Practice <a class="xref" href="#condNewVarForMarioKartOnly">9.20</a>, but simultaneously accounts for three other variables: <span class="math display">\[\begin{aligned}
+\widehat{\texttt{price}}
+    &amp;= \beta_0 + \beta_1\times \texttt{cond\_new} +
+        \beta_2\times \texttt{stock\_photo} \\
+    &amp;\qquad\  + \beta_3 \times  \texttt{duration} +
+        \beta_4 \times  \texttt{wheels}
+\end{aligned}\]</span> Figure <a class="xref" href="#MarioKartFullModelOutput">9.15</a> summarizes the full model. Using this output, we identify the point estimates of each coefficient.</p>
+<figure id="MarioKartFullModelOutput">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</td>
+</tr>
+
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">36.2110</td>
+<td style="text-align: right;">1.5140</td>
+<td style="text-align: right;">23.92</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">cond_new</td>
+<td style="text-align: right;">5.1306</td>
+<td style="text-align: right;">1.0511</td>
+<td style="text-align: right;">4.88</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">stock_photo</td>
+<td style="text-align: right;">1.0803</td>
+<td style="text-align: right;">1.0568</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">0.3085</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">duration</td>
+<td style="text-align: right;">-0.0268</td>
+<td style="text-align: right;">0.1904</td>
+<td style="text-align: right;">-0.14</td>
+<td style="text-align: right;">0.8882</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">wheels</td>
+<td style="text-align: right;">7.2852</td>
+<td style="text-align: right;">0.5547</td>
+<td style="text-align: right;">13.13</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td colspan="2" style="text-align: right;"><span class="math inline">\(df=136\)</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 9.15.</span> Output for the regression model where <code>price</code> is the outcome and <code>cond_new</code>, <code>stock_photo</code>, <code>duration</code>, and <code>wheels</code> are the predictors.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="9.21" id="eqForMultRegrOfTotalPrForAllPredWithCoef"><p class="box-title">Guided Practice 9.21</p>
+
+<p>Write out the model’s equation using the point estimates from Figure <a class="xref" href="#MarioKartFullModelOutput">9.15</a>. How many predictors are there in this model?</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(\widehat{price}
+    = 36.21
+        + 5.13 \times \texttt{cond\_new}
+        + 1.08 \times \texttt{stock\_photo}
+        - 0.03 \times \texttt{duration}
+        + 7.29 \times \texttt{wheels}\)</span>, with the <span class="math inline">\(k=4\)</span> predictors.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="9.22"><p class="box-title">Guided Practice 9.22</p>
+
+<p>What does <span class="math inline">\(\beta_4\)</span>, the coefficient of variable <span class="math inline">\(x_4\)</span> (Wii wheels), represent? What is the point estimate of <span class="math inline">\(\beta_4\)</span>?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>It is the average difference in auction price for each additional Wii wheel included when holding the other variables constant. The point estimate is <span class="math inline">\(b_4 = 7.29\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="9.23" id="computeMultipleRegressionResidualForMarioKart"><p class="box-title">Guided Practice 9.23</p>
+
+<p>Compute the residual of the first observation in Figure <a class="xref" href="#marioKartDataMatrix">9.13</a> using the equation identified in Guided Practice <a class="xref" href="#eqForMultRegrOfTotalPrForAllPredWithCoef">9.21</a>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(e_i = y_i - \hat{y_i} = 51.55 - 49.62 = 1.93\)</span>, where 49.62 was computed using the variables values from the observation and the equation identified in Guided Practice <a class="xref" href="#eqForMultRegrOfTotalPrForAllPredWithCoef">9.21</a>.</p>
+</details>
+</div>
+<div class="box example" data-number="9.24"><p class="box-title">Example 9.24</p><div class="prompt">
+
+<p>We estimated a coefficient for <code>cond_new</code> in Section <a class="xref" href="#condNewVarForMarioKartOnly">9.20</a> of <span class="math inline">\(b_1 = 10.90\)</span> with a standard error of <span class="math inline">\(SE_{b_1} = 1.26\)</span> when using simple linear regression. Why might there be a difference between that estimate and the one in the multiple regression setting?</p>
+</div><div class="solution">
+<p><span class="anchor" id="colinearityOfCondNewAndStockPhoto"></span>If we examined the data carefully, we would see that there is collinearity among some predictors. For instance, when we estimated the connection of the outcome <code>price</code> and predictor <code>cond_new</code> using simple linear regression, we were unable to control for other variables like the number of Wii wheels included in the auction. That model was biased by the confounding variable <code>wheels</code>. When we use both variables, this particular underlying and unintentional bias is reduced or eliminated (though bias from other confounding variables may still remain).</p>
+</div>
+</div>
+<h2 id="section-9.4.2"><span class="sec-num">9.4.2</span> Model selection</h2>
+<p>Let’s revisit the model for the Mario Kart auction and complete model selection using backwards selection. Recall that the full model took the following form: <span class="math display">\[\begin{aligned}
+\widehat{price} = 36.21
+    + 5.13 \times \texttt{cond\_new}
+    + 1.08 \times \texttt{stock\_photo}
+    - 0.03 \times \texttt{duration}
+    + 7.29 \times \texttt{wheels}
+\end{aligned}\]</span></p>
+<div class="box example" data-number="9.25"><p class="box-title">Example 9.25</p><div class="prompt">
+
+<p>Results corresponding to the full model for the <code>mariokart</code> data were shown in Figure <a class="xref" href="#MarioKartFullModelOutput">9.15</a>. For this model, we consider what would happen if dropping each of the variables in the model:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Exclude ...</td>
+<td style="text-align: left;"><code>cond_new</code></td>
+<td style="text-align: left;"><code>stock_photo</code></td>
+<td style="text-align: left;"><code>duration</code></td>
+<td style="text-align: left;"><code>wheels</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.6626\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.7107\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.7128\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.3487\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>For the full model, <span class="math inline">\(R_{adj}^2 = 0.7108\)</span>. How should we proceed under the backward elimination strategy?</p>
+</div><div class="solution">
+<p><span class="anchor" id="backwardEliminationExampleWMarioKartData"></span>The third model without <code>duration</code> has the highest <span class="math inline">\(R_{adj}^2\)</span> of 0.7128, so we compare it to <span class="math inline">\(R_{adj}^2\)</span> for the full model. Because eliminating <code>duration</code> leads to a model with a higher <span class="math inline">\(R_{adj}^2\)</span>, we drop <code>duration</code> from the model.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="9.26"><p class="box-title">Guided Practice 9.26</p>
+
+<p>In Example <a class="xref" href="#backwardEliminationExampleWMarioKartData">9.25</a>, we eliminated the <code>duration</code> variable, which resulted in a model with <span class="math inline">\(R_{adj}^2 = 0.7128\)</span>. Let’s look at if we would eliminate another variable from the model using backwards elimination:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Exclude <code>duration</code> and ...</td>
+<td style="text-align: left;"><code>cond_new</code></td>
+<td style="text-align: left;"><code>stock_photo</code></td>
+<td style="text-align: left;"><code>wheels</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.6587\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.7124\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.3414\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Should we eliminate any additional variable, and if so, which variable should we eliminate?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Removing any of the three remaining variables would lead to a decrease in <span class="math inline">\(R_{adj}^2\)</span>, so we should not remove any additional variables from the model after we removed <code>duration</code>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="9.27" id="totPrPredictionUsedStockPhotoTwoWheels"><p class="box-title">Guided Practice 9.27</p>
+
+<p>After eliminating the auction’s duration from the model, we are left with the following reduced model: <span class="math display">\[\begin{aligned}
+\widehat{price} &amp;= \ 36.05
+    + 5.18 \times \text{\texttt{cond\_new}}
+    + 1.12 \times \text{\texttt{stock\_photo}}
+    + 7.30 \times \text{\texttt{wheels}}
+\end{aligned}\]</span> How much would you predict for the total price for the Mario Kart game if it was used, used a stock photo, and included two wheels and put up for auction during the time period that the Mario Kart data were collected?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We would plug in <code>0</code> for <code>cond_new</code> <code>1</code> for <code>stock_photo</code>, and <code>2</code> for <code>wheels</code> into the equation, which would return $51.77, which is the total price we would expect for the auction.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="9.28"><p class="box-title">Guided Practice 9.28</p>
+
+<p>Would you be surprised if the seller from Guided Practice <a class="xref" href="#totPrPredictionUsedStockPhotoTwoWheels">9.27</a> didn’t get the exact price predicted?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>No. The model provides the <em>average</em> auction price we would expect, and the price for one auction to the next will continue to vary a bit (but less than what our prediction would be without the model).</p>
+</details>
+</div>
+<h2 id="section-9.4.3"><span class="sec-num">9.4.3</span> Checking model conditions using graphs</h2>
+<p>Let’s take a closer look at the diagnostics for the Mario Kart model to check if the model we have identified is reasonable.</p>
+<dl>
+<dt>Check for outliers.</dt>
+<dd>
+<p>A histogram of the residuals is shown in Figure <a class="xref" href="#mkDiagResHist">9.16</a>. With a data set well over a hundred, we’re primarily looking for major outliers. While one minor outlier appears on the upper end, it is not a concern for this large of a data set.</p>
+<figure id="mkDiagResHist">
+<p><img alt='A histogram is shown for "Residuals". The distribution is centered at 0, is slightly right skewed, and has a standard deviation of about 4.' class="oi-figure" src="figures/mkDiagResHist.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.16.</span> Histogram of the residuals. No clear outliers are evident.</figcaption>
+</figure>
+</dd>
+<dt>Absolute values of residuals against fitted values.</dt>
+<dd>
+<p>A plot of the absolute value of the residuals against their corresponding fitted values (<span class="math inline">\(\hat{y}_i\)</span>) is shown in Figure <a class="xref" href="#mkDiagnosticEvsAbsF">9.17</a>. We don’t see any obvious deviations from constant variance in this example.</p>
+<figure id="mkDiagnosticEvsAbsF">
+<p><img alt='Scatterplot of "Absolute Value of Residuals" (vertical axis) against "Fitted Values" (horizontal axis). The fitted values range from $35 to $65, and the absolute value of the residuals range from $0 to about $10, with no apparent pattern across the range of fitted values.' class="oi-figure" src="figures/mkDiagnosticEvsAbsF.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.17.</span> Absolute value of the residuals against the fitted values. No patterns are evident.</figcaption>
+</figure>
+</dd>
+<dt>Residuals in order of their data collection.</dt>
+<dd>
+<p>A plot of the residuals in the order their corresponding auctions were observed is shown in Figure <a class="xref" href="#mkDiagnosticInOrder">9.18</a>. Here we see no structure that indicates a problem.</p>
+<figure id="mkDiagnosticInOrder">
+<p><img alt='Scatterplot of "Residuals" (vertical axis) against "Order of Collection" (horizontal axis). The order of collection runs from 1 to about 140, and the residuals range from -$10 to about positive $10, with no apparent pattern across the range of fitted values.' class="oi-figure" src="figures/mkDiagnosticInOrder.svg" style="width:55%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.18.</span> Residuals in the order that their corresponding observations were collected. There are no evident patterns.</figcaption>
+</figure>
+</dd>
+<dt>Residuals against each predictor variable.</dt>
+<dd>
+<p>We consider a plot of the residuals against the <code>cond_new</code> variable, the residuals against the <code>stock_photo</code> variable, and the residuals against the <code>wheels</code> variable. These plots are shown in Figure <a class="xref" href="#mkDiagnosticEvsVariables">9.19</a>. For the two-level condition variable, we are guaranteed not to see any remaining trend, and instead we are checking that the variability doesn’t fluctuate across groups, which it does not. However, looking at the stock photo variable, we find that there is some difference in the variability of the residuals in the two groups. Additionally, when we consider the residuals against the <code>wheels</code> variable, we see some possible structure. There appears to be curvature in the residuals, indicating the relationship is probably not linear.</p>
+<figure id="mkDiagnosticEvsVariables">
+<p><img alt='Three plots are shown for "Residuals" against different predictor variables "Condition", "Photo Type", and "Number of Wheels". Condition plot: A side-by-side box plot is shown for the condition levels of "Used" and "New". The median of "Used" is at $0 while the median of "New" is at about -$2. The boxes in each box plot ranges from about -$3 to positive $3, and the whiskers of each box plot runs from about -$10 to positive $10. There are a couple of points slightly beyond the whiskers. Photo Type plot: A side-by-side box plot is shown for the photo type levels of "Unique Photo" and "Stock Photo". The median of "Unique Photos" is at $0 while the median of "Stock Photo" is at about -$1. The boxes in each box plot ranges from about -$3 to positive $3. The whiskers of "Unique Photo" box plot ranges from about -$8 to positive $7, and the whiskers of "Stock Photo" box plot ranges from about -$11 to positive $11. There are a couple of points slightly beyond the whiskers. Number of Wheels plot: A scatterplot is shown for "Residuals" (vertical axis) against "Number of Wheels" (horizontal axis) with values from 0 to 4. For 0 wheels, the residuals largely range from -$8 to positive $10. For 1 wheel, the residuals largely range from -$10 to positive $5. For 2 wheels, the residuals largely range from -$8 to positive $10. There are two points with 3 wheels that have residuals of $6 and $11, and one point with 4 wheels that has a residual of about $0.' class="oi-figure" src="figures/mkDiagnosticEvsVariables.svg" style="width:90%"/></p>
+
+<figcaption><span class="fig-num">Figure 9.19.</span> For the condition and stock photo variables, we check for differences in the distribution shape or variability of the residuals. In the case of the stock photos variable, we see a little less variability in the unique photo group than the stock photo group. For numerical predictors, we also check for trends or other structure. We see some slight bowing in the residuals against the <code>wheels</code> variable in the bottom plot.</figcaption>
+</figure>
+</dd>
+</dl>
+<p>As with the <code>loans</code> analysis, we would summarize diagnostics when reporting the model results. In the case of this auction data, we would report that there appears to be non-constant variance in the stock photo variable and that there may be a nonlinear relationship between the total price and the number of wheels included for an auction. This information would be important to buyers and sellers who may review the analysis, and omitting this information could be a setback to the very people who the model might assist.<br/>
+<strong>Note: there are no exercises for this section.</strong></p>
+
+</main>
+<nav class="pager"><a href="9-3-checking-model-conditions-using-graphs.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 9 contents</a><a href="../../index.html">Book contents</a></span><a href="9-5-introduction-to-logistic-regression.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

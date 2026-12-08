@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8 exercises</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 8: Introduction to linear regression</span></header>
+<nav class="pager"><a href="8-4-inference-for-linear-regression.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 8 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<main>
+<h1>Chapter 8 exercises</h1>
+<div class="eoce" data-has-solution="true" data-label="tf_correlation" data-number="8.37" id="tf_correlation">
+
+<p><span class="eoce-num">8.37</span> <strong class="eoce-title">True / False.</strong> Determine if the following statements are true or false. If false, explain why.</p>
+<ol class="parts" type="a">
+<li><p>A correlation coefficient of -0.90 indicates a stronger linear relationship than a correlation of 0.5.</p></li>
+<li><p>Correlation is a measure of the association between any two variables.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) True. (b) False, correlation is a measure of the linear association between any two numerical variables.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="trees_volume_height_diameter" data-number="8.38" id="trees_volume_height_diameter">
+
+<p><span class="eoce-num">8.38</span> <strong class="eoce-title">Trees.</strong> The scatterplots below show the relationship between height, diameter, and volume of timber in 31 felled black cherry trees. The diameter of the tree is measured 4.5 feet above the ground.</p>
+<div class="center">
+<p><img alt='A scatterplot is shown with around 30 points. The horizontal axis is for "Height, in feet" and takes values between 60 and 90 feet. The vertical axis is for "Volume, in cubic feet" and takes values between 8 and 80 cubic feet. For the five points with heights smaller than 70 feet, volumes range from about 8 to 25 cubic feet. For the fifteen points with heights between 70 and 80 feet, volumes mostly range from about 15 to 50 cubic feet. For the ten points with heights larger than 80 feet, volumes mostly range from about 20 to 65 cubic feet, with one outlier with a height of about 88 feet and a volume of about 80 cubic feet.' class="oi-figure" src="figures/trees_volume_height.svg" style="width:46%"/> <img alt='A scatterplot is shown with around 30 points. The horizontal axis is for "Diameter, in inches" and takes values between 8 and 22 inches. The vertical axis is for "Volume, in cubic feet" and takes values between 8 and 80 cubic feet. About 15 points with circumferences smaller than 12 inches, volumes range from about 8 to 25 cubic feet. For the approximately ten points with circumferences between 12 and 16 feet, volumes range from 22 to 35 cubic feet. For the 6 points with circumferences larger than 16 inches, volumes range from 40 to 60 cubic feet, with one outlier with a circumference of 22 inches and a volume of about 80 cubic feet.' class="oi-figure" src="figures/trees_volume_diameter.svg" style="width:46%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>Describe the relationship between volume and height of these trees.</p></li>
+<li><p>Describe the relationship between volume and diameter of these trees.</p></li>
+<li><p>Suppose you have height and diameter measurements for another black cherry tree. Which of these variables would be preferable to use to predict the volume of timber in this tree using a simple linear regression model? Explain your reasoning.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Source: R Dataset, <a href="https://www.openintro.org/redirect.php?go=textbook-R_datasets_trees">stat.ethz.ch/R-manual/R-patched/library/datasets/html/trees.html</a></p></div>
+<div class="eoce" data-has-solution="true" data-label="husbands_wives_age_inf" data-number="8.39" id="husbands_wives_age_inf">
+
+<p><span class="eoce-num">8.39</span> <strong class="eoce-title">Husbands and wives, Part III.</strong> Exercise <a class="xref" href="8-4-inference-for-linear-regression.html#husbands_wives_height_inf">8.33</a> presents a scatterplot displaying the relationship between husbands’ and wives’ ages in a random sample of 170 married couples in Britain, where both partners’ ages are below 65 years. Given below is summary output of the least squares fit for predicting wife’s age from husband’s age.</p>
+<div class="center">
+<p><img alt='A scatterplot is shown with about 150 points. The horizontal axis is for "Hus, in inches" and takes values between 8 and 22 inches. The vertical axis is for "Volume, in cubic feet" and takes values between 8 and 80 cubic feet. About 15 points with circumferences smaller than 12 inches, volumes range from about 8 to 25 cubic feet. For the approximately ten points with circumferences between 12 and 16 feet, volumes range from 22 to 35 cubic feet. For the 6 points with circumferences larger than 16 inches, volumes range from 40 to 60 cubic feet, with one outlier with a circumference of 22 inches and a volume of about 80 cubic feet.' class="oi-figure" src="figures/husbands_wives_age.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">1.5740</td>
+<td style="text-align: right;">1.1501</td>
+<td style="text-align: right;">1.37</td>
+<td style="text-align: right;">0.1730</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">age_husband</td>
+<td style="text-align: right;">0.9112</td>
+<td style="text-align: right;">0.0259</td>
+<td style="text-align: right;">35.25</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="odd">
+<td colspan="5" style="text-align: right;"><span class="math inline">\(df = 168\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>We might wonder, is the age difference between husbands and wives consistent across ages? If this were the case, then the slope parameter would be <span class="math inline">\(\beta_1 = 1\)</span>. Use the information above to evaluate if there is strong evidence that the difference in husband and wife ages differs for different ages.</p></li>
+<li><p>Write the equation of the regression line for predicting wife’s age from husband’s age.</p></li>
+<li><p>Interpret the slope and intercept in context.</p></li>
+<li><p>Given that <span class="math inline">\(R^2 = 0.88\)</span>, what is the correlation of ages in this data set?</p></li>
+<li><p>You meet a married man from Britain who is 55 years old. What would you predict his wife’s age to be? How reliable is this prediction?</p></li>
+<li><p>You meet another married man from Britain who is 85 years old. Would it be wise to use the same linear model to predict his wife’s age? Explain.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) The point estimate and standard error are <span class="math inline">\(b_1 = 0.9112\)</span> and <span class="math inline">\(SE = 0.0259\)</span>. We can compute a T-score: <span class="math inline">\(T = (0.9112 - 1)/0.0259 = -3.43\)</span>. Using <span class="math inline">\(df=168\)</span>, the p-value is about 0.001, which is less than <span class="math inline">\(\alpha = 0.05\)</span>. That is, the data provide strong evidence that the average difference between husbands’ and wives’ ages has actually changed over time. (b) <span class="math inline">\(\widehat{age}_W = 1.5740 + 0.9112 \times age_{H}\)</span>. (c) Slope: For each additional year in husband’s age, the model predicts an additional 0.9112 years in wife’s age. This means that wives’ ages tend to be lower for later ages, suggesting the average gap of husband and wife age is larger for older people. Intercept: Men who are 0 years old are expected to have wives who are on average 1.5740 years old. The intercept here is meaningless and serves only to adjust the height of the line. (d) <span class="math inline">\(R = \sqrt{0.88} = 0.94\)</span>. The regression of wives’ ages on husbands’ ages has a positive slope, so the correlation coefficient will be positive. (e) <span class="math inline">\(\widehat{age}_W = 1.5740 + 0.9112 \times 55 = 51.69\)</span>. Since <span class="math inline">\(R^2\)</span> is pretty high, the prediction based on this regression model is reliable. (f) No, we shouldn’t use the same model to predict an 85 year old man’s wife’s age. This would require extrapolation. The scatterplot from an earlier exercise shows that husbands in this data set are approximately 20 to 65 years old. The regression model may not be reasonable outside of this range.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="cat_body_heart_inf" data-number="8.40" id="cat_body_heart_inf">
+
+<p><span class="eoce-num">8.40</span> <strong class="eoce-title">Cats, Part II.</strong> Exercise <a class="xref" href="8-2-least-squares-regression.html#cat_body_heart_reg">8.26</a> presents regression output from a model for predicting the heart weight (in g) of cats from their body weight (in kg). The coefficients are estimated using a dataset of 144 domestic cat. The model output is also provided below.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">-0.357</td>
+<td style="text-align: right;">0.692</td>
+<td style="text-align: right;">-0.515</td>
+<td style="text-align: right;">0.607</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">body wt</td>
+<td style="text-align: right;">4.034</td>
+<td style="text-align: right;">0.250</td>
+<td style="text-align: right;">16.119</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="math display">\[s = 1.452 \qquad R^2 = 64.66\% \qquad R^2_{adj} = 64.41\%\]</span></p>
+</div>
+<ol class="parts" type="a">
+<li><p>We see that the point estimate for the slope is positive. What are the hypotheses for evaluating whether body weight is positively associated with heart weight in cats?</p></li>
+<li><p>State the conclusion of the hypothesis test from part (a) in context of the data.</p></li>
+<li><p>Calculate a 95% confidence interval for the slope of body weight, and interpret it in context of the data.</p></li>
+<li><p>Do your results from the hypothesis test and the confidence interval agree? Explain.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="starbucks_cals_protein" data-number="8.41" id="starbucks_cals_protein">
+
+<p><span class="eoce-num">8.41</span> <strong class="eoce-title">Nutrition at Starbucks, Part II.</strong> Exercise <a class="xref" href="8-2-least-squares-regression.html#starbucks_cals_carbos">8.22</a> introduced a data set on nutrition information on Starbucks food menu items. Based on the scatterplot and the residual plot provided, describe the relationship between the protein content and calories of these menu items, and determine if a simple linear model is appropriate to predict amount of protein from the number of calories.</p>
+<div class="center">
+<p><img alt='A scatterplot is shown with about 75 points and an overlaid regression line that trends upward along with a residual plot. The horizontal axis represents "Calories" and has values ranging from about 100 to 500. The vertical axis represents "Protein, in grams" and has values ranging from 0 to about 30. Scatterplot: About 15 points are shown with fewer than 200 calories, and these have between about 0 and 5 grams of protein. About 30 points are shown with 200 to 400 calories, and these mostly have between 5 and 30 grams of protein. About 20 points are shown with more than 400 calories, and these mostly have between 5 and 30 grams of carbs. Residual plot: About 15 points are shown with fewer than 200 calories, and these have residuals roughly between -5 and positive 2. About 30 points are shown with 200 to 400 calories, and these residuals largely range from about -10 to positive 20. About 20 points are shown with more than 400 calories, and the residuals for these points mostly range between -10 and positive 8.' class="oi-figure" src="figures/starbucks_cals_protein.svg" style="width:35%"/></p>
+</div>
+<details class="solution"><summary>Show solution</summary>
+<p>There is an upwards trend. However, the variability is higher for higher calorie counts, and it looks like there might be two clusters of observations above and below the line on the right, so we should be cautious about fitting a linear model to these data.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="helmet_lunch" data-number="8.42" id="helmet_lunch">
+
+<p><span class="eoce-num">8.42</span> <strong class="eoce-title">Helmets and lunches.</strong> The scatterplot shows the relationship between socioeconomic status measured as the percentage of children in a neighborhood receiving reduced-fee lunches at school (<span><code>lunch</code></span>) and the percentage of bike riders in the neighborhood wearing helmets (<span><code>helmet</code></span>). The average percentage of children receiving reduced-fee lunches is 30.8% with a standard deviation of 26.7% and the average percentage of bike riders wearing helmets is 38.8% with a standard deviation of 16.9%.</p>
+<ol class="parts" type="a">
+<li><p>If the <span class="math inline">\(R^2\)</span> for the least-squares regression line for these data is <span class="math inline">\(72\%\)</span>, what is the correlation between <span><code>lunch</code></span> and <span><code>helmet</code></span>?</p></li>
+<li><p>Calculate the slope and intercept for the least-squares regression line for these data.</p></li>
+<li><p>Interpret the intercept of the least-squares regression line in the context of the application.</p></li>
+<li><p>Interpret the slope of the least-squares regression line in the context of the application.</p></li>
+<li><p>What would the value of the residual be for a neighborhood where 40% of the children receive reduced-fee lunches and 40% of the bike riders wear helmets? Interpret the meaning of this residual in the context of the application.</p></li>
+</ol>
+<p><span class="math inline">\(\:\)</span><br/>
+</p>
+<div class="center">
+<p><img alt='A scatterplot is shown with 12 points. The horizontal axis is for "Rate of Receiving a Reduced-Fee Lunch" and takes values between 0% and 82%. The vertical axis is for "Rate of Wearing a Helmet" and takes values between about 3% and 58%. Eight points have a reduced-fee lunch rate smaller than 25%, and these points have helmet wearing rates between about 20% and 58%. Two points have a reduced-fee lunch rate of about 50%, and these points have helmet wearing rates about 21% and 22%. Two points have a reduced-fee lunch rate of 75% and 82%, and these points have helmet wearing rates of 5% and 3%, respectively.' class="oi-figure" src="figures/helmet_lunch.svg" style="max-width:100%"/><br/>
+</p>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="match_corr_3" data-number="8.43" id="match_corr_3">
+
+<p><span class="eoce-num">8.43</span> <strong class="eoce-title">Match the correlation, Part III.</strong> Match each correlation to the corresponding scatterplot.</p>
+<ol class="parts" type="a">
+<li><p><span class="math inline">\(r = -0.72\)</span></p></li>
+<li><p><span class="math inline">\(r = 0.07\)</span></p></li>
+<li><p><span class="math inline">\(r = 0.86\)</span></p></li>
+<li><p><span class="math inline">\(r = 0.99\)</span></p></li>
+</ol>
+<p><img alt="A scatterplot is shown. The left third of the data has values that range in the bottom half of the range in the vertical direction. The middle third of the data has values that mostly range in the middle 50% of the vertical direction. The right third of the data has values that range in the upper half of the range in the vertical direction." class="oi-figure" src="figures/scatter_1.svg" style="width:24.5%"/> <img alt='A scatterplot is shown. The pattern resembles an arch, where the left third of the arch has been cut off. The peak of this "arch" of data is about a third of the way into the horizontal range.' class="oi-figure" src="figures/scatter_2.svg" style="width:24.5%"/> <img alt='A scatterplot is shown, with what appears to be a stable upward trend in the data. If we were to imagine a line drawn against the data, the residuals would generally have a standard deviation equal to only about 5% of the vertical range of the data. That is, the data would be very "tightly packed" around the regression line.' class="oi-figure" src="figures/scatter_3.svg" style="width:24.5%"/> <img alt="A scatterplot is shown. There is no clear pattern in the data when looking from left to right." class="oi-figure" src="figures/scatter_4.svg" style="width:24.5%"/></p>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(r = -0.72 \to (2)\)</span> (b) <span class="math inline">\(r = 0.07 \to (4)\)</span> (c) <span class="math inline">\(r = 0.86 \to (1)\)</span> (d) <span class="math inline">\(r = 0.99 \to (3)\)</span></p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="rate_my_prof" data-number="8.44" id="rate_my_prof">
+
+<p><span class="eoce-num">8.44</span> <strong class="eoce-title">Rate my professor.</strong> Many college courses conclude by giving students the opportunity to evaluate the course and the instructor anonymously. However, the use of these student evaluations as an indicator of course quality and teaching effectiveness is often criticized because these measures may reflect the influence of non-teaching related characteristics, such as the physical appearance of the instructor. Researchers at University of Texas, Austin collected data on teaching evaluation score (higher score means better) and standardized beauty score (a score of 0 means average, negative score means below average, and a positive score means above average) for a sample of 463 professors. The scatterplot below shows the relationship between these variables, and regression output is provided for predicting teaching evaluation score from beauty score.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">4.010</td>
+<td style="text-align: right;">0.0255</td>
+<td style="text-align: right;">157.21</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">beauty</td>
+<td style="text-align: right;"><strong><span style="color: white"> Cell 1</span></strong></td>
+<td style="text-align: right;">0.0322</td>
+<td style="text-align: right;">4.13</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Given that the average standardized beauty score is -0.0883 and average teaching evaluation score is 3.9983, calculate the slope. Alternatively, the slope may be computed using just the information provided in the model summary table.</p></li>
+<li><p>Do these data provide convincing evidence that the slope of the relationship between teaching evaluation and beauty is positive? Explain your reasoning.</p></li>
+<li><p>List the conditions required for linear regression and check if each one is satisfied for this model based on the following diagnostic plots.</p></li>
+</ol>
+<p><span class="math inline">\(\:\)</span><br/>
+<img alt='A scatterplot is shown for several hundred points. The horizontal axis is for a "Beauty" score and takes values between -1.8 and positive 2. The vertical axis is for "Teaching evaluation" and takes values between 2 and 5. For beauty scores smaller than 0, the Teaching Evaluation scores range mostly between 2.5 and 4.8, with no obvious trend in this region of the data. For beauty scores between 0 and 1, the Teaching Evaluation scores range mostly between 3 and 4.7. For beauty scores between 1 and 2, the Teaching Evaluation scores range mostly between 3.2 and 4.8.' class="oi-figure" src="figures/rate_my_prof_eval_beauty.svg" style="max-width:100%"/><br/>
+</p>
+<div class="center">
+<p><img alt='A residual plot is shown for several hundred points. The horizontal axis is for a "Beauty" score and takes values between -1.8 and positive 2. The vertical axis is for "Residuals" and takes values between -1.5 and positive 1. For beauty scores smaller than 0, the residuals range mostly between -1.2 and positive 1. For beauty scores between 0 and 1, the residuals range mostly between -1.2 and positive 0.8. For beauty scores between 1 and 2, which has somewhat fewer points, the residuals range mostly between -1.0 and positive 0.5.' class="oi-figure" src="figures/rate_my_prof_residuals.svg" style="width:32%"/> <img alt="A histogram is shown for residuals, where bins range between -2 and 1.5. The distribution is centered at zero and very slightly skewed to the left." class="oi-figure" src="figures/rate_my_prof_residuals_hist.svg" style="width:32%"/> <img alt='A scatterplot is shown. The horizontal axis is for "Order of data collection" and takes values between 1 and about 450. The vertical axis is for "Residuals" and takes values between about -1.5 and positive 1. The residuals mostly lie between -1.2 and 0.9 across the range with no discernible pattern.' class="oi-figure" src="figures/rate_my_prof_residuals_order.svg" style="width:32%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> Hamermesh, Daniel S, and Amy Parker. 2005. <span>“Beauty in the
+Classroom: Instructors’ Pulchritude and Putative Pedagogical
+Productivity.”</span> <em>Economics of Education Review</em> 24 (4):
+369–76.</p></div>
+
+</main>
+<nav class="pager"><a href="8-4-inference-for-linear-regression.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 8 contents</a><a href="../../index.html">Book contents</a></span><span></span></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

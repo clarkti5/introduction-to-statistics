@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.4 Random variables</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 3: Probability</span></header>
+<nav class="pager"><a href="3-3-sampling-from-a-small-population.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 3 contents</a><a href="../../index.html">Book contents</a></span><a href="3-5-continuous-distributions.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">3.4</span> Random variables</h1>
+<p><span class="anchor" id="randomVariablesSection"></span></p>
+<p>It’s often useful to model a process using what’s called a <strong>random variable</strong>. Such a model allows us to apply a mathematical framework and statistical principles for better understanding and predicting outcomes in the real world.</p>
+<div class="box example" data-number="3.54"><p class="box-title">Example 3.54</p><div class="prompt">
+
+<p>Two books are assigned for a statistics class: a textbook and its corresponding study guide. The university bookstore determined 20% of enrolled students do not buy either book, 55% buy the textbook only, and 25% buy both books, and these percentages are relatively constant from one term to another. If there are 100 students enrolled, how many books should the bookstore expect to sell to this class?</p>
+</div><div class="solution">
+<p><span class="anchor" id="bookStoreSales"></span> Around 20 students will not buy either book (0 books total), about 55 will buy one book (55 books total), and approximately 25 will buy two books (totaling 50 books for these 25 students). The bookstore should expect to sell about 105 books for this class.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="3.55"><p class="box-title">Guided Practice 3.55</p>
+
+<p>Would you be surprised if the bookstore sold slightly more or less than 105 books?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>If they sell a little more or a little less, this should not be a surprise. Hopefully Chapter <a class="xref" href="../../ch_intro_to_data/HTML/index.html#introductionToData">1</a> helped make clear that there is natural variability in observed data. For example, if we would flip a coin 100 times, it will not usually come up heads exactly half the time, but it will probably be close.</p>
+</details>
+</div>
+<div class="box example" data-number="3.56"><p class="box-title">Example 3.56</p><div class="prompt">
+
+<p>The textbook costs $137 and the study guide $33. How much revenue should the bookstore expect from this class of 100 students?</p>
+</div><div class="solution">
+<p><span class="anchor" id="bookStoreRev"></span> About 55 students will just buy a textbook, providing revenue of <span class="math display">\[\begin{aligned}
+\$137 \times  55 = \$7,535
+\end{aligned}\]</span> The roughly 25 students who buy both the textbook and the study guide would pay a total of <span class="math display">\[\begin{aligned}
+(\$137 + \$33) \times  25 = \$170 \times  25 = \$4,250
+\end{aligned}\]</span> Thus, the bookstore should expect to generate about <span class="math inline">\(\$7,535 + \$4,250 = \$11,785\)</span> from these 100 students for this one class. However, there might be some <em>sampling variability</em> so the actual amount may differ by a little bit.</p>
+</div>
+</div>
+<figure id="bookCostDist">
+<p><img alt='A probability distribution, which appears similar to a histogram. The horizontal axis is "Cost" and runs from $0 to $170. The vertical axis is Probability. There are three bars: a bar with height 0.2 at $0, a bar with height 0.55 with height $137, and a bar with height 0.25 at $170. A red triangle is shown at the mean, located at $117.85.' class="oi-figure" src="figures/bookCostDist.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.18.</span> Probability distribution for the bookstore’s revenue from one student. The triangle represents the average revenue per student.</figcaption>
+</figure>
+<div class="box example" data-number="3.57"><p class="box-title">Example 3.57</p><div class="prompt">
+
+<p>What is the average revenue per student for this course?</p>
+</div><div class="solution">
+<p><span class="anchor" id="revFromStudent"></span> The expected total revenue is $11,785, and there are 100 students. Therefore the expected revenue per student is <span class="math inline">\(\$11,785/100 =  \$117.85\)</span>.</p>
+</div>
+</div>
+<h2 id="section-3.4.1"><span class="sec-num">3.4.1</span> Expectation</h2>
+<p>We call a variable or process with a numerical outcome a <strong>random variable</strong>, and we usually represent this random variable with a capital letter such as <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, or <span class="math inline">\(Z\)</span>. The amount of money a single student will spend on her statistics books is a random variable, and we represent it by <span class="math inline">\(X\)</span>.</p>
+<div class="box onebox">
+<p class="box-title">Random variable</p>
+<p>A random process or variable with a numerical outcome.</p>
+</div>
+<p>The possible outcomes of <span class="math inline">\(X\)</span> are labeled with a corresponding lower case letter <span class="math inline">\(x\)</span> and subscripts. For example, we write <span class="math inline">\(x_1=\$0\)</span>, <span class="math inline">\(x_2=\$137\)</span>, and <span class="math inline">\(x_3=\$170\)</span>, which occur with probabilities <span class="math inline">\(0.20\)</span>, <span class="math inline">\(0.55\)</span>, and <span class="math inline">\(0.25\)</span>. The distribution of <span class="math inline">\(X\)</span> is summarized in Figure <a class="xref" href="#bookCostDist">3.18</a> and Figure <a class="xref" href="#statSpendDist">3.19</a>.</p>
+<figure id="statSpendDist">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_i\)</span></td>
+<td style="text-align: center;">$0</td>
+<td style="text-align: center;">$137</td>
+<td style="text-align: center;">$170</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(P(X=x_i)\)</span></td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.55</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 3.19.</span> The probability distribution for the random variable <span class="math inline">\(X\)</span>, representing the bookstore’s revenue from a single student.</figcaption>
+</figure>
+<p>We computed the average outcome of <span class="math inline">\(X\)</span> as $117.85 in Example <a class="xref" href="#revFromStudent">3.57</a>. We call this average the <strong>expected value</strong> of <span class="math inline">\(X\)</span>, denoted by <span class="math inline">\(E(X)\)</span>. The expected value of a random variable is computed by adding each outcome weighted by its probability: <span class="math display">\[\begin{aligned}
+E(X) &amp;= 0 \times  P(X=0) + 137 \times  P(X=137) + 170 \times  P(X=170) \\
+    &amp;= 0 \times  0.20 + 137 \times  0.55 + 170 \times  0.25 = 117.85
+\end{aligned}\]</span></p>
+<div class="box onebox">
+<p class="box-title">Expected value of a Discrete Random Variable</p>
+<p>If <span class="math inline">\(X\)</span> takes outcomes <span class="math inline">\(x_1\)</span>, ..., <span class="math inline">\(x_k\)</span> with probabilities <span class="math inline">\(P(X=x_1)\)</span>, ..., <span class="math inline">\(P(X=x_k)\)</span>, the expected value of <span class="math inline">\(X\)</span> is the sum of each outcome multiplied by its corresponding probability: <span class="math display">\[\begin{aligned}
+E(X)
+  &amp;= x_1 \times P(X = x_1) + \cdots + x_k\times P(X = x_k) \\
+  &amp;= \sum_{i = 1}^{k} x_i P(X = x_i)
+\end{aligned}\]</span> The Greek letter <span class="math inline">\(\mu\)</span> may be used in place of the notation <span class="math inline">\(E(X)\)</span>.</p>
+</div>
+<p>The expected value for a random variable represents the average outcome. For example, <span class="math inline">\(E(X)=117.85\)</span> represents the average amount the bookstore expects to make from a single student, which we could also write as <span class="math inline">\(\mu=117.85\)</span>.</p>
+<p>It is also possible to compute the expected value of a continuous random variable (see Section <a class="xref" href="3-5-continuous-distributions.html#contDist">3.5</a>). However, it requires a little calculus and we save it for a later class.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>In physics, the expectation holds the same meaning as the center of gravity. The distribution can be represented by a series of weights at each outcome, and the mean represents the balancing point. This is represented in Figures <a class="xref" href="#bookCostDist">3.18</a> and <a class="xref" href="#bookWts">3.20</a>. The idea of a center of gravity also expands to continuous probability distributions. Figure <a class="xref" href="#contBalance">3.21</a> shows a continuous probability distribution balanced atop a wedge placed at the mean.</p>
+<figure id="bookWts">
+<p><img alt="A bar is hung by a string, and three weights are hanging on the bar at three different locations. The weights are located at the locations 0, 137, and 170 and have weights proportional to the probabilities 0.2, 0.55, and 0.25, respectively. The weights are balanced, because the string that is suspending the bar is located at the mean of the distribution, 117.85." class="oi-figure" src="figures/bookWts.svg" style="width:72%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.20.</span> A weight system representing the probability distribution for <span class="math inline">\(X\)</span>. The string holds the distribution at the mean to keep the system balanced.</figcaption>
+</figure>
+<figure id="contBalance">
+<p><img alt="A distribution that is skewed to the right is displayed, similar to how a histogram would appear if the bins were so small as to blend together and look continuous. This distribution is balancing atop a triangle located at the mean of the distribution." class="oi-figure" src="figures/contBalance.svg" style="width:68%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.21.</span> A continuous distribution can also be balanced at its mean.</figcaption>
+</figure>
+<h2 id="section-3.4.2"><span class="sec-num">3.4.2</span> Variability in random variables</h2>
+<p>Suppose you ran the university bookstore. Besides how much revenue you expect to generate, you might also want to know the volatility (variability) in your revenue.</p>
+<p>The variance and standard deviation can be used to describe the variability of a random variable. Section <a class="xref" href="../../ch_summarizing_data/HTML/2-1-examining-numerical-data.html#variability">2.1.4</a> introduced a method for finding the variance and standard deviation for a data set. We first computed deviations from the mean (<span class="math inline">\(x_i - \mu\)</span>), squared those deviations, and took an average to get the variance. In the case of a random variable, we again compute squared deviations. However, we take their sum weighted by their corresponding probabilities, just like we did for the expectation. This weighted sum of squared deviations equals the variance, and we calculate the standard deviation by taking the square root of the variance, just as we did in Section <a class="xref" href="../../ch_summarizing_data/HTML/2-1-examining-numerical-data.html#variability">2.1.4</a>.</p>
+<div class="box onebox">
+<p class="box-title">General variance formula</p>
+<p>If <span class="math inline">\(X\)</span> takes outcomes <span class="math inline">\(x_1\)</span>, ..., <span class="math inline">\(x_k\)</span> with probabilities <span class="math inline">\(P(X=x_1)\)</span>, ..., <span class="math inline">\(P(X=x_k)\)</span> and expected value <span class="math inline">\(\mu=E(X)\)</span>, then the variance of <span class="math inline">\(X\)</span>, denoted by <span class="math inline">\(Var(X)\)</span> or the symbol <span class="math inline">\(\sigma^2\)</span>, is <span class="math display">\[\begin{aligned}
+\sigma^2 &amp;= (x_1-\mu)^2\times P(X=x_1) + \cdots \\
+    &amp; \qquad\quad\cdots+ (x_k-\mu)^2\times P(X=x_k) \\
+    &amp;= \sum_{j=1}^{k} (x_j - \mu)^2 P(X=x_j)
+\end{aligned}\]</span> The standard deviation of <span class="math inline">\(X\)</span>, labeled <span class="math inline">\(\sigma\)</span>, is the square root of the variance.</p>
+</div>
+<div class="box example" data-number="3.58"><p class="box-title">Example 3.58</p><div class="prompt">
+
+<p>Compute the expected value, variance, and standard deviation of <span class="math inline">\(X\)</span>, the revenue of a single statistics student for the bookstore.</p>
+</div><div class="solution">
+<p>It is useful to construct a table that holds computations for each outcome separately, then add up the results.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_i\)</span></td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$137</td>
+<td style="text-align: right;">$170</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(P(X=x_i)\)</span></td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_i \times  P(X=x_i)\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">75.35</td>
+<td style="text-align: right;">42.50</td>
+<td style="text-align: right;">117.85</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Thus, the expected value is <span class="math inline">\(\mu=117.85\)</span>, which we computed earlier. The variance can be constructed by extending this table:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_i\)</span></td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$137</td>
+<td style="text-align: right;">$170</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(P(X=x_i)\)</span></td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_i \times  P(X=x_i)\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">75.35</td>
+<td style="text-align: right;">42.50</td>
+<td style="text-align: right;">117.85</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x_i - \mu\)</span></td>
+<td style="text-align: right;">-117.85</td>
+<td style="text-align: right;">19.15</td>
+<td style="text-align: right;">52.15</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((x_i-\mu)^2\)</span></td>
+<td style="text-align: right;">13888.62</td>
+<td style="text-align: right;">366.72</td>
+<td style="text-align: right;">2719.62</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((x_i-\mu)^2\times P(X=x_i)\)</span></td>
+<td style="text-align: right;">2777.7</td>
+<td style="text-align: right;">201.7</td>
+<td style="text-align: right;">679.9</td>
+<td style="text-align: right;">3659.3</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The variance of <span class="math inline">\(X\)</span> is <span class="math inline">\(\sigma^2 = 3659.3\)</span>, which means the standard deviation is <span class="math inline">\(\sigma = \sqrt{3659.3} = \$60.49\)</span>.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="3.59"><p class="box-title">Guided Practice 3.59</p>
+
+<p>The bookstore also offers a chemistry textbook for $159 and a book supplement for $41. From past experience, they know about 25% of chemistry students just buy the textbook while 60% buy both the textbook and supplement.</p>
+<ol>
+<li><p>What proportion of students don’t buy either book? Assume no students buy the supplement without the textbook.</p></li>
+<li><p>Let <span class="math inline">\(Y\)</span> represent the revenue from a single student. Write out the probability distribution of <span class="math inline">\(Y\)</span>, i.e. a table for each outcome and its associated probability.</p></li>
+<li><p>Compute the expected revenue from a single chemistry student.</p></li>
+<li><p>Find the standard deviation to describe the variability associated with the revenue from a single student.</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) 100% - 25% - 60% = 15% of students do not buy any books for the class. Part (b) is represented by the first two lines in the table below. The expectation for part (c) is given as the total on the line <span class="math inline">\(y_i\times P(Y=y_i)\)</span>. The result of part (d) is the square-root of the variance listed on in the total on the last line: <span class="math inline">\(\sigma = \sqrt{Var(Y)} = \$69.28\)</span>.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(i\)</span> (scenario)</th>
+<th style="text-align: right;">1 (<code>noBook</code>)</th>
+<th style="text-align: right;">2 (<code>textbook</code>)</th>
+<th style="text-align: right;">3 (<code>both</code>)</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(y_i\)</span></td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">159.00</td>
+<td style="text-align: right;">200.00</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(P(Y=y_i)\)</span></td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(y_i\times P(Y=y_i)\)</span></td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">39.75</td>
+<td style="text-align: right;">120.00</td>
+<td style="text-align: right;"><span class="math inline">\(E(Y) = 159.75\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(y_i-E(Y)\)</span></td>
+<td style="text-align: right;">-159.75</td>
+<td style="text-align: right;">-0.75</td>
+<td style="text-align: right;">40.25</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\((y_i-E(Y))^2\)</span></td>
+<td style="text-align: right;">25520.06</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">1620.06</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\((y_i-E(Y))^2\times P(Y)\)</span></td>
+<td style="text-align: right;">3828.0</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">972.0</td>
+<td style="text-align: right;"><span class="math inline">\(Var(Y) \approx 4800\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</details>
+</div>
+<h2 id="section-3.4.3"><span class="sec-num">3.4.3</span> Linear combinations of random variables</h2>
+<p>So far, we have thought of each variable as being a complete story in and of itself. Sometimes it is more appropriate to use a combination of variables. For instance, the amount of time a person spends commuting to work each week can be broken down into several daily commutes. Similarly, the total gain or loss in a stock portfolio is the sum of the gains and losses in its components.</p>
+<div class="box example" data-number="3.60"><p class="box-title">Example 3.60</p><div class="prompt">
+
+<p>John travels to work five days a week. We will use <span class="math inline">\(X_1\)</span> to represent his travel time on Monday, <span class="math inline">\(X_2\)</span> to represent his travel time on Tuesday, and so on. Write an equation using <span class="math inline">\(X_1\)</span>, ..., <span class="math inline">\(X_5\)</span> that represents his travel time for the week, denoted by <span class="math inline">\(W\)</span>.</p>
+</div><div class="solution">
+<p>His total weekly travel time is the sum of the five daily values: <span class="math display">\[\begin{aligned}
+W = X_1 + X_2 + X_3 + X_4 + X_5
+\end{aligned}\]</span> Breaking the weekly travel time <span class="math inline">\(W\)</span> into pieces provides a framework for understanding each source of randomness and is useful for modeling <span class="math inline">\(W\)</span>.</p>
+</div>
+</div>
+<div class="box example" data-number="3.61"><p class="box-title">Example 3.61</p><div class="prompt">
+
+<p>It takes John an average of 18 minutes each day to commute to work. What would you expect his average commute time to be for the week?</p>
+</div><div class="solution">
+<p>We were told that the average (i.e. expected value) of the commute time is 18 minutes per day: <span class="math inline">\(E(X_i) = 18\)</span>. To get the expected time for the sum of the five days, we can add up the expected time for each individual day: <span class="math display">\[\begin{aligned}
+E(W) &amp;= E(X_1 + X_2 + X_3 + X_4 + X_5) \\
+    &amp;= E(X_1) + E(X_2) + E(X_3) + E(X_4) + E(X_5) \\
+    &amp;= 18 + 18 + 18 + 18 + 18 = 90\text{ minutes}
+\end{aligned}\]</span> The expectation of the total time is equal to the sum of the expected individual times. More generally, the expectation of a sum of random variables is always the sum of the expectation for each random variable.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="3.62" id="elenaIsSellingATVAndBuyingAToasterOvenAtAnAuction"><p class="box-title">Guided Practice 3.62</p>
+
+<p>Elena is selling a TV at a cash auction and also intends to buy a toaster oven in the auction. If <span class="math inline">\(X\)</span> represents the profit for selling the TV and <span class="math inline">\(Y\)</span> represents the cost of the toaster oven, write an equation that represents the net change in Elena’s cash.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>She will make <span class="math inline">\(X\)</span> dollars on the TV but spend <span class="math inline">\(Y\)</span> dollars on the toaster oven: <span class="math inline">\(X-Y\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.63"><p class="box-title">Guided Practice 3.63</p>
+
+<p>Based on past auctions, Elena figures she should expect to make about $175 on the TV and pay about $23 for the toaster oven. In total, how much should she expect to make or spend?</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(E(X-Y) = E(X) - E(Y) = 175 - 23 = \$152\)</span>. She should expect to make about $152.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.64" id="explainWhyThereIsUncertaintyInTheSum"><p class="box-title">Guided Practice 3.64</p>
+
+<p> Would you be surprised if John’s weekly commute wasn’t exactly 90 minutes or if Elena didn’t make exactly $152? Explain.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>No, since there is probably some variability. For example, the traffic will vary from one day to next, and auction prices will vary depending on the quality of the merchandise and the interest of the attendees.</p>
+</details>
+</div>
+<p>Two important concepts concerning combinations of random variables have so far been introduced. First, a final value can sometimes be described as the sum of its parts in an equation. Second, intuition suggests that putting the individual average values into this equation gives the average value we would expect in total. This second point needs clarification – it is guaranteed to be true in what are called <em>linear combinations of random variables</em>.</p>
+<p>A <strong>linear combination</strong> of two random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is a fancy phrase to describe a combination <span class="math display">\[\begin{aligned}
+aX + bY
+\end{aligned}\]</span> where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are some fixed and known numbers. For John’s commute time, there were five random variables – one for each work day – and each random variable could be written as having a fixed coefficient of 1: <span class="math display">\[\begin{aligned}
+1X_1 + 1 X_2 + 1 X_3 + 1 X_4 + 1 X_5
+\end{aligned}\]</span> For Elena’s net gain or loss, the <span class="math inline">\(X\)</span> random variable had a coefficient of +1 and the <span class="math inline">\(Y\)</span> random variable had a coefficient of -1.</p>
+<p>When considering the average of a linear combination of random variables, it is safe to plug in the mean of each random variable and then compute the final result. For a few examples of nonlinear combinations of random variables – cases where we cannot simply plug in the means – see the footnote.<a class="footnote-ref" href="#fn2" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="box onebox">
+<p class="box-title">Linear combinations of random variables and the average result</p>
+<p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are random variables, then a linear combination of the random variables is given by <span class="math display">\[\begin{aligned}
+aX + bY
+\end{aligned}\]</span> where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are some fixed numbers. To compute the average value of a linear combination of random variables, plug in the average of each individual random variable and compute the result: <span class="math display">\[\begin{aligned}
+a\times E(X) + b\times E(Y)
+\end{aligned}\]</span> Recall that the expected value is the same as the mean, e.g. <span class="math inline">\(E(X) = \mu_X\)</span>.</p>
+</div>
+<div class="box example" data-number="3.65"><p class="box-title">Example 3.65</p><div class="prompt">
+
+<p>Leonard has invested $6000 in Caterpillar Inc (stock ticker: CAT) and $2000 in Exxon Mobil Corp (XOM). If <span class="math inline">\(X\)</span> represents the change in Caterpillar’s stock next month and <span class="math inline">\(Y\)</span> represents the change in Exxon Mobil’s stock next month, write an equation that describes how much money will be made or lost in Leonard’s stocks for the month.</p>
+</div><div class="solution">
+<p>For simplicity, we will suppose <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are not in percents but are in decimal form (e.g. if Caterpillar’s stock increases 1%, then <span class="math inline">\(X=0.01\)</span>; or if it loses 1%, then <span class="math inline">\(X=-0.01\)</span>). Then we can write an equation for Leonard’s gain as <span class="math display">\[\begin{aligned}
+  \$6000\times X + \$2000\times Y
+  
+\end{aligned}\]</span> If we plug in the change in the stock value for <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, this equation gives the change in value of Leonard’s stock portfolio for the month. A positive value represents a gain, and a negative value represents a loss.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="3.66" id="expectedChangeInLeonardsStockPortfolio"><p class="box-title">Guided Practice 3.66</p>
+
+<p> Caterpillar stock has recently been rising at 2.0% and Exxon Mobil’s at 0.2% per month, respectively. Compute the expected change in Leonard’s stock portfolio for next month.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(E(\$6000\times X + \$2000\times Y) =
+    \$6000\times 0.020 + \$2000\times 0.002 = \$124\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.67"><p class="box-title">Guided Practice 3.67</p>
+
+<p>You should have found that Leonard expects a positive gain in Guided Practice <a class="xref" href="#expectedChangeInLeonardsStockPortfolio">3.66</a>. However, would you be surprised if he actually had a loss this month?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>No. While stocks tend to rise over time, they are often volatile in the short term.</p>
+</details>
+</div>
+<h2 id="section-3.4.4"><span class="anchor" id="var_lin_combo_of_RVs"></span><span class="sec-num">3.4.4</span> Variability in linear combinations of random variables</h2>
+
+<p>Quantifying the average outcome from a linear combination of random variables is helpful, but it is also important to have some sense of the uncertainty associated with the total outcome of that combination of random variables. The expected net gain or loss of Leonard’s stock portfolio was considered in Guided Practice <a class="xref" href="#expectedChangeInLeonardsStockPortfolio">3.66</a>. However, there was no quantitative discussion of the volatility of this portfolio. For instance, while the average monthly gain might be about $124 according to the data, that gain is not guaranteed. Figure <a class="xref" href="#changeInLeonardsStockPortfolioFor36Months">3.22</a> shows the monthly changes in a portfolio like Leonard’s during a three year period. The gains and losses vary widely, and quantifying these fluctuations is important when investing in stocks.</p>
+<figure id="changeInLeonardsStockPortfolioFor36Months">
+<p><img alt='A dot plot is overlaid on a box plot for a variable "Monthly Returns Over 3 Years". The box portion spans about -200 to 450, with the median line at about 200. The whiskers extend to the lower end at about -600 and at the upper end at about 1050. There is one point beyond the lower whisker located at about -1400. The the dot plot, the points are pretty evenly distributed across the locations of the box-and-whiskers portion of the box plot, with the one exception being the point at -1400.' class="oi-figure" src="figures/changeInLeonardsStockPortfolioFor36Months.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.22.</span> The change in a portfolio like Leonard’s for 36 months, where $6000 is in Caterpillar’s stock and $2000 is in Exxon Mobil’s.</figcaption>
+</figure>
+<p>Just as we have done in many previous cases, we use the variance and standard deviation to describe the uncertainty associated with Leonard’s monthly returns. To do so, the variances of each stock’s monthly return will be useful, and these are shown in Figure <a class="xref" href="#sumStatOfCATXOM">3.23</a>. The stocks’ returns are nearly independent.</p>
+<figure id="sumStatOfCATXOM">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Mean (<span class="math inline">\(\bar{x}\)</span>)</th>
+<th style="text-align: right;">Standard deviation (<span class="math inline">\(s\)</span>)</th>
+<th style="text-align: right;">Variance (<span class="math inline">\(s^2\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CAT</td>
+<td style="text-align: right;">0.0204</td>
+<td style="text-align: right;">0.0757</td>
+<td style="text-align: right;">0.0057</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">XOM</td>
+<td style="text-align: right;">0.0025</td>
+<td style="text-align: right;">0.0455</td>
+<td style="text-align: right;">0.0021</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 3.23.</span> The mean, standard deviation, and variance of the CAT and XOM stocks. These statistics were estimated from historical stock data, so notation used for sample statistics has been used.</figcaption>
+</figure>
+<p>Here we use an equation from probability theory to describe the uncertainty of Leonard’s monthly returns; we leave the proof of this method to a dedicated probability course. The variance of a linear combination of random variables can be computed by plugging in the variances of the individual random variables and squaring the coefficients of the random variables: <span class="math display">\[\begin{aligned}
+Var(aX + bY) = a^2\times Var(X) + b^2\times Var(Y)
+\end{aligned}\]</span> It is important to note that this equality assumes the random variables are independent; if independence doesn’t hold, then a modification to this equation would be required that we leave as a topic for a future course to cover. This equation can be used to compute the variance of Leonard’s monthly return: <span class="math display">\[\begin{aligned}
+Var(6000\times X + 2000\times Y)
+    &amp;= 6000^2\times Var(X) + 2000^2\times Var(Y) \\
+    &amp;= 36,000,000\times 0.0057 + 4,000,000\times 0.0021 \\
+    &amp;\approx 213,600
+\end{aligned}\]</span> The standard deviation is computed as the square root of the variance: <span class="math inline">\(\sqrt{213,600} = \$463\)</span>. While an average monthly return of $124 on an $8000 investment is nothing to scoff at, the monthly returns are so volatile that Leonard should not expect this income to be very stable.</p>
+<div class="box onebox">
+<p class="box-title">Variability of linear combinations of random variables</p>
+<p>The variance of a linear combination of random variables may be computed by squaring the constants, substituting in the variances for the random variables, and computing the result: <span class="math display">\[\begin{aligned}
+Var(aX + bY) = a^2\times Var(X) + b^2\times Var(Y)
+\end{aligned}\]</span> This equation is valid as long as the random variables are independent of each other. The standard deviation of the linear combination may be found by taking the square root of the variance.</p>
+</div>
+<div class="box example" data-number="3.68"><p class="box-title">Example 3.68</p><div class="prompt">
+
+<p>Suppose John’s daily commute has a standard deviation of 4 minutes. What is the uncertainty in his total commute time for the week?</p>
+</div><div class="solution">
+<p><span class="anchor" id="sdOfJohnsCommuteWeeklyTime"></span> The expression for John’s commute time was <span class="math display">\[\begin{aligned}
+X_1 + X_2 + X_3 + X_4 + X_5
+\end{aligned}\]</span> Each coefficient is 1, and the variance of each day’s time is <span class="math inline">\(4^2=16\)</span>. Thus, the variance of the total weekly commute time is <span class="math display">\[\begin{aligned}
+&amp;\text{variance }= 1^2 \times  16 + 1^2 \times  16 + 1^2 \times  16 + 1^2 \times  16 + 1^2 \times  16 = 5\times 16 = 80 \\
+&amp;\text{standard deviation } = \sqrt{\text{variance}} = \sqrt{80} = 8.94
+\end{aligned}\]</span> The standard deviation for John’s weekly work commute time is about 9 minutes.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="3.69"><p class="box-title">Guided Practice 3.69</p>
+
+<p>The computation in Example <a class="xref" href="#sdOfJohnsCommuteWeeklyTime">3.68</a> relied on an important assumption: the commute time for each day is independent of the time on other days of that week. Do you think this is valid? Explain.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>One concern is whether traffic patterns tend to have a weekly cycle (e.g. Fridays may be worse than other days). If that is the case, and John drives, then the assumption is probably not reasonable. However, if John walks to work, then his commute is probably not affected by any weekly traffic cycle.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.70" id="elenaIsSellingATVAndBuyingAToasterOvenAtAnAuctionVariability"><p class="box-title">Guided Practice 3.70</p>
+
+<p> Consider Elena’s two auctions from Guided Practice <a class="xref" href="#elenaIsSellingATVAndBuyingAToasterOvenAtAnAuction">3.62</a>. Suppose these auctions are approximately independent and the variability in auction prices associated with the TV and toaster oven can be described using standard deviations of $25 and $8. Compute the standard deviation of Elena’s net gain.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The equation for Elena can be written as <span class="math display">\[\begin{aligned}
+(1)\times X + (-1)\times Y
+\end{aligned}\]</span> The variances of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are 625 and 64. We square the coefficients and plug in the variances: <span class="math display">\[\begin{aligned}
+(1)^2\times Var(X) + (-1)^2\times Var(Y) = 1\times 625 + 1\times 64 = 689
+\end{aligned}\]</span> The variance of the linear combination is 689, and the standard deviation is the square root of 689: about $26.25.</p>
+</details>
+</div>
+<p>Consider again Guided Practice <a class="xref" href="#elenaIsSellingATVAndBuyingAToasterOvenAtAnAuctionVariability">3.70</a>. The negative coefficient for <span class="math inline">\(Y\)</span> in the linear combination was eliminated when we squared the coefficients. This generally holds true: negatives in a linear combination will have no impact on the variability computed for a linear combination, but they do impact the expected value computations.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="college_smokers" data-number="3.29" id="college_smokers">
+
+<p><span class="eoce-num">3.29</span> <strong class="eoce-title">College smokers.</strong> At a university, 13% of students smoke.</p>
+<ol class="parts" type="a">
+<li><p>Calculate the expected number of smokers in a random sample of 100 students from this university.</p></li>
+<li><p>The university gym opens at 9 am on Saturday mornings. One Saturday morning at 8:55 am there are 27 students outside the gym waiting for it to open. Should you use the same approach from part (a) to calculate the expected number of smokers among these 27 students?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) 13. (b) No, these 27 students are not a random sample from the university’s student population. For example, it might be argued that the proportion of smokers among students who go to the gym at 9 am on a Saturday morning would be lower than the proportion of smokers in the university as a whole.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="ace_of_clubs" data-number="3.30" id="ace_of_clubs">
+
+<p><span class="eoce-num">3.30</span> <strong class="eoce-title">Ace of clubs wins.</strong> Consider the following card game with a well-shuffled deck of cards. If you draw a red card, you win nothing. If you get a spade, you win $5. For any club, you win $10 plus an extra $20 for the ace of clubs.</p>
+<ol class="parts" type="a">
+<li><p>Create a probability model for the amount you win at this game. Also, find the expected winnings for a single game and the standard deviation of the winnings.</p></li>
+<li><p>What is the maximum amount you would be willing to pay to play this game? Explain your reasoning.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="hearts" data-number="3.31" id="hearts">
+
+<p><span class="eoce-num">3.31</span> <strong class="eoce-title">Hearts win.</strong> In a new card game, you start with a well-shuffled full deck and draw 3 cards without replacement. If you draw 3 hearts, you win $50. If you draw 3 black cards, you win $25. For any other draws, you win nothing.</p>
+<ol class="parts" type="a">
+<li><p>Create a probability model for the amount you win at this game, and find the expected winnings. Also compute the standard deviation of this distribution.</p></li>
+<li><p>If the game costs $5 to play, what would be the expected value and standard deviation of the net profit (or loss)? <em>(Hint: profit = winnings <span class="math inline">\(-\)</span> cost; <span class="math inline">\(X-5\)</span>)</em></p></li>
+<li><p>If the game costs $5 to play, should you play this game? Explain.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) E(X) = 3.59. SD(X) = 9.64. (b) E(X) = -1.41. SD(X) = 9.64. (c) No, the expected net profit is negative, so on average you expect to lose money.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="worth_it" data-number="3.32" id="worth_it">
+
+<p><span class="eoce-num">3.32</span> <strong class="eoce-title">Is it worth it?</strong> Andy is always looking for ways to make money fast. Lately, he has been trying to make money by gambling. Here is the game he is considering playing: The game costs $2 to play. He draws a card from a deck. If he gets a number card (2-10), he wins nothing. For any face card ( jack, queen or king), he wins $3. For any ace, he wins $5, and he wins an <em>extra</em> $20 if he draws the ace of clubs.</p>
+<ol class="parts" type="a">
+<li><p>Create a probability model and find Andy’s expected profit per game.</p></li>
+<li><p>Would you recommend this game to Andy as a good way to make money? Explain.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="portfolio_return" data-number="3.33" id="portfolio_return">
+
+<p><span class="eoce-num">3.33</span> <strong class="eoce-title">Portfolio return.</strong> A portfolio’s value increases by 18% during a financial boom and by 9% during normal times. It decreases by 12% during a recession. What is the expected return on this portfolio if each scenario is equally likely?</p>
+<details class="solution"><summary>Show solution</summary>
+<p>5% increase in value.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="baggage_fees" data-number="3.34" id="baggage_fees">
+
+<p><span class="eoce-num">3.34</span> <strong class="eoce-title">Baggage fees.</strong> An airline charges the following baggage fees: $25 for the first bag and $35 for the second. Suppose 54% of passengers have no checked luggage, 34% have one piece of checked luggage and 12% have two pieces. We suppose a negligible portion of people check more than two bags.</p>
+<ol class="parts" type="a">
+<li><p>Build a probability model, compute the average revenue per passenger, and compute the corresponding standard deviation.</p></li>
+<li><p>About how much revenue should the airline expect for a flight of 120 passengers? With what standard deviation? Note any assumptions you make and if you think they are justified.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="roulette_american" data-number="3.35" id="roulette_american">
+
+<p><span class="eoce-num">3.35</span> <strong class="eoce-title">American roulette.</strong> The game of American roulette involves spinning a wheel with 38 slots: 18 red, 18 black, and 2 green. A ball is spun onto the wheel and will eventually land in a slot, where each slot has an equal chance of capturing the ball. Gamblers can place bets on red or black. If the ball lands on their color, they double their money. If it lands on another color, they lose their money. Suppose you bet $1 on red. What’s the expected value and standard deviation of your winnings?</p>
+<details class="solution"><summary>Show solution</summary>
+<p>E = -0.0526. SD = 0.9986.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="roulette_european" data-number="3.36" id="roulette_european">
+
+<p><span class="eoce-num">3.36</span> <strong class="eoce-title">European roulette.</strong> The game of European roulette involves spinning a wheel with 37 slots: 18 red, 18 black, and 1 green. A ball is spun onto the wheel and will eventually land in a slot, where each slot has an equal chance of capturing the ball. Gamblers can place bets on red or black. If the ball lands on their color, they double their money. If it lands on another color, they lose their money.</p>
+<ol class="parts" type="a">
+<li><p>Suppose you play roulette and bet $3 on a single round. What is the expected value and standard deviation of your total winnings?</p></li>
+<li><p>Suppose you bet $1 in three different rounds. What is the expected value and standard deviation of your total winnings?</p></li>
+<li><p>How do your answers to parts (a) and (b) compare? What does this say about the riskiness of the two games?</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p><span class="math inline">\(\mu = \int xf(x)dx\)</span> where <span class="math inline">\(f(x)\)</span> represents a function for the density curve.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are random variables, consider the following combinations: <span class="math inline">\(X^{1+Y}\)</span>, <span class="math inline">\(X\times Y\)</span>, <span class="math inline">\(X/Y\)</span>. In such cases, plugging in the average value for each random variable and computing the result will not generally lead to an accurate average value for the end result.<a class="footnote-back" href="#fnref2" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="3-3-sampling-from-a-small-population.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 3 contents</a><a href="../../index.html">Book contents</a></span><a href="3-5-continuous-distributions.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

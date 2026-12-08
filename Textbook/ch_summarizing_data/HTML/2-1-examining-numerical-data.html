@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.1 Examining numerical data</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 2: Summarizing data</span></header>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 2 contents</a><a href="../../index.html">Book contents</a></span><a href="2-2-considering-categorical-data.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">2.1</span> Examining numerical data</h1>
+<p><span class="anchor" id="numericalData"></span></p>
+<p>In this section we will explore techniques for summarizing numerical variables. For example, consider the <code>loan_amount</code> variable from the <code>loan50</code> data set, which represents the loan size for all 50 loans in the data set. This variable is numerical since we can sensibly discuss the numerical difference of the size of two loans. On the other hand, area codes and zip codes are not numerical, but rather they are categorical variables.</p>
+<p>Throughout this section and the next, we will apply these methods using the <code>loan50</code> and <code>county</code> data sets, which were introduced in Section <a class="xref" href="../../ch_intro_to_data/HTML/1-2-data-basics.html#dataBasics">1.2</a>. If you’d like to review the variables from either data set, see Figures <a class="xref" href="../../ch_intro_to_data/HTML/1-2-data-basics.html#loan50DF">1.3</a> and <a class="xref" href="../../ch_intro_to_data/HTML/1-2-data-basics.html#countyDF">1.5</a>.</p>
+<h2 id="section-2.1.1"><span class="anchor" id="scatterPlots"></span><span class="sec-num">2.1.1</span> Scatterplots for paired data</h2>
+
+<p>A <strong>scatterplot</strong> provides a case-by-case view of data for two numerical variables. In Figure <a class="xref" href="../../ch_intro_to_data/HTML/1-2-data-basics.html#multiunitsVsOwnership">1.8</a>, a scatterplot was used to examine the homeownership rate against the fraction of housing units that were part of multi-unit properties (e.g. apartments) in the <code>county</code> data set. Another scatterplot is shown in Figure <a class="xref" href="#loan50_amt_vs_income">2.1</a>, comparing the total income of a borrower (<code>total_income</code>) and the amount they borrowed (<code>loan_amount</code>) for the <code>loan50</code> data set. In any scatterplot, each point represents a single case. Since there are 50 cases in <code>loan50</code>, there are 50 points in Figure <a class="xref" href="#loan50_amt_vs_income">2.1</a>.</p>
+<figure id="loan50_amt_vs_income">
+<p><img alt='A scatterplot is shown with "Total Income" along the horizontal axis (range from $0 to $325,000) and "Loan Amount" along the vertical axis (range from $0 to $40,000). The points lie in a range from $2,000 to $33,000 in loan amount when total income is smaller than $150,000 (representing most of the points). The range of loan amounts is higher when total income is greater than $175,000, with the range of observations being about $15,000 to $40,000.' class="oi-figure" src="figures/loan50_amt_vs_income.svg" style="width:80%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.1.</span> A scatterplot of <code>total_income</code> versus <code>loan_amount</code> for the <code>loan50</code> data set.</figcaption>
+</figure>
+<p>Looking at Figure <a class="xref" href="#loan50_amt_vs_income">2.1</a>, we see that there are many borrowers with an income below $100,000 on the left side of the graph, while there are a handful of borrowers with income above $250,000.</p>
+<div class="box example" data-number="2.1"><p class="box-title">Example 2.1</p><div class="prompt">
+
+<p>Figure <a class="xref" href="#medianHHIncomePoverty">2.2</a> shows a plot of median household income against the poverty rate for 3,142 counties. What can be said about the relationship between these variables?</p>
+</div><div class="solution">
+<p>The relationship is evidently <strong>nonlinear</strong>, as highlighted by the dashed line. This is different from previous scatterplots we’ve seen, which show relationships that do not show much, if any, curvature in the trend.</p>
+</div>
+</div>
+<figure id="medianHHIncomePoverty">
+<p><img alt='A scatterplot of a few thousand points is shown with "Poverty Rate" along the horizontal axis (range from 0% to 55%) and "Median Household Income" along the vertical axis (range from $0 to $130,000). A curved trend line is overlaid on the points starting higher on the left and decreasing as it moves right, but it starts flattening the further right it goes. Below 10% poverty rate, points range from about $40,000 to $130,000. Between 10% to 20%, the range is lower at about $25,000 to close to $100,000. For 20% to 30%, the points ranges from about $22,000 to just over $60,000. For 30% to 50%, the trend is mostly flat with values ranging from about $20,000 to $50,000.' class="oi-figure" src="figures/medianHHIncomePoverty.png" style="width:80%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.2.</span> A scatterplot of the median household income against the poverty rate for the <code>county</code> data set. A statistical model has also been fit to the data and is shown as a dashed line.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="2.2"><p class="box-title">Guided Practice 2.2</p>
+
+<p>What do scatterplots reveal about the data, and how are they useful?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Answers may vary. Scatterplots are helpful in quickly spotting associations relating variables, whether those associations come in the form of simple trends or whether those relationships are more complex.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="2.3"><p class="box-title">Guided Practice 2.3</p>
+
+<p>Describe two variables that would have a horseshoe-shaped association in a scatterplot (<span class="math inline">\(\cap\)</span> or <span class="math inline">\(\frown\)</span>).</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Consider the case where your vertical axis represents something “good” and your horizontal axis represents something that is only good in moderation. Health and water consumption fit this description: we require some water to survive, but consume too much and it becomes toxic and can kill a person.</p>
+</details>
+</div>
+<h2 id="section-2.1.2"><span class="anchor" id="dotPlot"></span><span class="sec-num">2.1.2</span> Dot plots and the mean</h2>
+
+<p>Sometimes two variables are one too many: only one variable may be of interest. In these cases, a dot plot provides the most basic of displays. A <strong>dot plot</strong> is a one-variable scatterplot; an example using the interest rate of 50 loans is shown in Figure <a class="xref" href="#loan_int_rate_dot_plot">2.3</a>. A stacked version of this dot plot is shown in Figure <a class="xref" href="#loan_int_rate_dot_plot_stacked">2.4</a>.</p>
+<figure id="loan_int_rate_dot_plot">
+<p><img alt='A dot plot is shown for the variable "Interest Rate". There is a horizontal axis ranging from about 5% to a bit over 25%, and then several points are shown horizontally above the axis, scattered over the range. There is a higher density of points between 5% to 11%, with a moderate density of points from 12% to about 20%, and then a few more observations at about 22%, 25%, and 26%. A red triangle is also shown at approximately 12%.' class="oi-figure" src="figures/loan_int_rate_dot_plot.svg" style="width:76%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.3.</span> A dot plot of <code>interest_rate</code> for the <code>loan50</code> data set. The distribution’s mean is shown as a red triangle.</figcaption>
+</figure>
+<figure id="loan_int_rate_dot_plot_stacked">
+<p><img alt='A stacked dot plot is shown for the variable "Interest Rate". There is a horizontal axis ranging from about 5% to a bit over 25%, and then several stacks of points are shown at values 5%, 6%, 7%, and so on. There are 3 points stacked at 5%, 3 points stacked at 6%, 5 at 7%, 4 at 8%, 5 at 9%, 8 at 10%, 5 at 11%, 1 at 11%, 3 at 12%, then 1 each at 14%, 15%, and 16%, 3 at 17%, 2 at 18%, and then 1 each at 19%, 20%, 21%, 25%, and 26%. A red triangle is also shown at approximately 12%.' class="oi-figure" src="figures/loan_int_rate_dot_plot_stacked.svg" style="width:76%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.4.</span> A stacked dot plot of <code>interest_rate</code> for the <code>loan50</code> data set. The rates have been rounded to the nearest percent in this plot, and the distribution’s mean is shown as a red triangle.</figcaption>
+</figure>
+<p>The <strong>mean</strong>, often called the <strong>average</strong>, is a common way to measure the center of a <strong>distribution</strong> of data. To compute the mean interest rate, we add up all the interest rates and divide by the number of observations: <span class="math display">\[\begin{aligned}
+\bar{x}
+    = \frac{\text{10.90\%} + \text{9.92\%} + \text{26.30\%} +
+        \cdots + \text{6.08\%}}{50{}}
+    = 11.57{}\%
+\end{aligned}\]</span> The sample mean is often labeled <span class="math inline">\(\bar{x}\)</span>. The letter <span class="math inline">\(x\)</span> is being used as a generic placeholder for the variable of interest, <code>interest_rate</code>, and the bar over the <span class="math inline">\(x\)</span> communicates we’re looking at the average interest rate, which for these 50 loans was 11.57%. It is useful to think of the mean as the balancing point of the distribution, and it’s shown as a triangle in Figures <a class="xref" href="#loan_int_rate_dot_plot">2.3</a> and <a class="xref" href="#loan_int_rate_dot_plot_stacked">2.4</a>.</p>
+<div class="box onebox">
+<p class="box-title">Mean</p>
+<p>The sample mean can be computed as the sum of the observed values divided by the number of observations: <span class="math display">\[\begin{aligned}
+\bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n}
+\end{aligned}\]</span> where <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, <span class="math inline">\(\dots\)</span>, <span class="math inline">\(x_n\)</span> represent the <span class="math inline">\(n\)</span> observed values.</p>
+</div>
+<div class="box guided-practice" data-number="2.4"><p class="box-title">Guided Practice 2.4</p>
+
+<p>Examine the equation for the mean. What does <span class="math inline">\(x_1\)</span> correspond to? And <span class="math inline">\(x_2\)</span>? Can you infer a general meaning to what <span class="math inline">\(x_i\)</span> might represent?</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(x_1\)</span> corresponds to the interest rate for the first loan in the sample (10.90%), <span class="math inline">\(x_2\)</span> to the second loan’s interest rate (9.92%), and <span class="math inline">\(x_i\)</span> corresponds to the interest rate for the <span class="math inline">\(i^{th}\)</span> loan in the data set. For example, if <span class="math inline">\(i = 4\)</span>, then we’re examining <span class="math inline">\(x_4\)</span>, which refers to the fourth observation in the data set.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="2.5"><p class="box-title">Guided Practice 2.5</p>
+
+<p>What was <span class="math inline">\(n\)</span> in this sample of loans?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The sample size was <span class="math inline">\(n = 50\)</span>.</p>
+</details>
+</div>
+<p>The <code>loan50</code> data set represents a sample from a larger population of loans made through Lending Club. We could compute a mean for this population in the same way as the sample mean. However, the population mean has a special label: <span class="math inline">\(\mu\)</span>.</p>
+<p>The symbol <span class="math inline">\(\mu\)</span> is the Greek letter <em>mu</em> and represents the average of all observations in the population. Sometimes a subscript, such as <span class="math inline">\(_x\)</span>, is used to represent which variable the population mean refers to, e.g. <span class="math inline">\(\mu_x\)</span>. Often times it is too expensive to measure the population mean precisely, so we often estimate <span class="math inline">\(\mu\)</span> using the sample mean, <span class="math inline">\(\bar{x}\)</span>.</p>
+<div class="box example" data-number="2.6"><p class="box-title">Example 2.6</p><div class="prompt">
+
+<p>The average interest rate across all loans in the population can be estimated using the sample data. Based on the sample of 50 loans, what would be a reasonable estimate of <span class="math inline">\(\mu_x\)</span>, the mean interest rate for all loans in the full data set?</p>
+</div><div class="solution">
+<p>The sample mean, 11.57%, provides a rough estimate of <span class="math inline">\(\mu_x\)</span>. While it’s not perfect, this is our single best guess of the average interest rate of all the loans in the population under study.</p>
+<p>In Chapter <a class="xref" href="../../ch_foundations_for_inf/HTML/index.html">5</a> and beyond, we will develop tools to characterize the accuracy of <em>point estimates</em> like the sample mean. As you might have guessed, point estimates based on larger samples tend to be more accurate than those based on smaller samples.</p>
+</div>
+</div>
+<div class="box example" data-number="2.7"><p class="box-title">Example 2.7</p><div class="prompt">
+
+<p>The mean is useful because it allows us to rescale or standardize a metric into something more easily interpretable and comparable. Provide 2 examples where the mean is useful for making comparisons.</p>
+</div><div class="solution">
+<p>1. We would like to understand if a new drug is more effective at treating asthma attacks than the standard drug. A trial of 1500 adults is set up, where 500 receive the new drug, and 1000 receive a standard drug in the control group:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">New drug</th>
+<th style="text-align: center;">Standard drug</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Number of patients</td>
+<td style="text-align: center;">500</td>
+<td style="text-align: center;">1000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total asthma attacks</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">300</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Comparing the raw counts of 200 to 300 asthma attacks would make it appear that the new drug is better, but this is an artifact of the imbalanced group sizes. Instead, we should look at the average number of asthma attacks per patient in each group: <span class="math display">\[\begin{aligned}
+  &amp; \text{New drug: } 200 / 500 = 0.4 &amp;&amp; \text{Standard drug: } 300 / 1000 = 0.3
+  
+\end{aligned}\]</span> The standard drug has a lower average number of asthma attacks per patient than the average in the treatment group.</p>
+<p>2. Emilio opened a food truck last year where he sells burritos, and his business has stabilized over the last 3 months. Over that 3 month period, he has made $11,000 while working 625 hours. Emilio’s average hourly earnings provides a useful statistic for evaluating whether his venture is, at least from a financial perspective, worth it: <span class="math display">\[\begin{aligned}
+  \frac{\$11000}{625\text{ hours}} = \$17.60\text{ per hour}
+  
+\end{aligned}\]</span> By knowing his average hourly wage, Emilio now has put his earnings into a standard unit that is easier to compare with many other jobs that he might consider.</p>
+</div>
+</div>
+<div class="box example" data-number="2.8"><p class="box-title">Example 2.8</p><div class="prompt">
+
+<p>Suppose we want to compute the average income per person in the US. To do so, we might first think to take the mean of the per capita incomes across the 3,142 counties in the <code>county</code> data set. What would be a better approach?</p>
+</div><div class="solution">
+<p><span class="anchor" id="wtdMeanOfIncome"></span> The <code>county</code> data set is special in that each county actually represents many individual people. If we were to simply average across the <code>income</code> variable, we would be treating counties with 5,000 and 5,000,000 residents equally in the calculations. Instead, we should compute the total income for each county, add up all the counties’ totals, and then divide by the number of people in all the counties. If we completed these steps with the <code>county</code> data, we would find that the per capita income for the US is $30,861. Had we computed the <em>simple</em> mean of per capita income across counties, the result would have been just $26,093!</p>
+<p>This example used what is called a <strong>weighted mean</strong>. For more information on this topic, check out the following online supplement regarding weighted means <a href="https://www.openintro.org/redirect.php?go=stat_wtd_mean">openintro.org/d?file=stat_wtd_mean</a>.</p>
+</div>
+</div>
+<h2 id="section-2.1.3"><span class="anchor" id="histogramsAndShape"></span><span class="sec-num">2.1.3</span> Histograms and shape</h2>
+
+<p>Dot plots show the exact value for each observation. This is useful for small data sets, but they can become hard to read with larger samples. Rather than showing the value of each observation, we prefer to think of the value as belonging to a <em>bin</em>. For example, in the <code>loan50</code> data set, we created a table of counts for the number of loans with interest rates between 5.0% and 7.5%, then the number of loans with rates between 7.5% and 10.0%, and so on. Observations that fall on the boundary of a bin (e.g. 10.00%) are allocated to the lower bin. This tabulation is shown in Figure <a class="xref" href="#binnedIntRateAmountTable">2.5</a>. These binned counts are plotted as bars in Figure <a class="xref" href="#loan50IntRateHist">2.6</a> into what is called a <strong>histogram</strong>, which resembles a more heavily binned version of the stacked dot plot shown in Figure <a class="xref" href="#loan_int_rate_dot_plot_stacked">2.4</a>.</p>
+<figure id="binnedIntRateAmountTable">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Interest Rate</th>
+<th style="text-align: center;">5.0% - 7.5%</th>
+<th style="text-align: center;">7.5% - 10.0%</th>
+<th style="text-align: center;">10.0% - 12.5%</th>
+<th style="text-align: center;">12.5% - 15.0%</th>
+<th style="text-align: center;"><span class="math inline">\(\cdots\)</span></th>
+<th style="text-align: center;">25.0% - 27.5%</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Count</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span class="math inline">\(\cdots\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 2.5.</span> Counts for the binned <code>interest_rate</code> data.</figcaption>
+</figure>
+<figure id="loan50IntRateHist">
+<p><img alt='A histogram with a horizontal axis of "Interest Rate" and a vertical axis showing the frequency of occurrence of different bins of interest rate. The first bin is from 5%-7.5% with a frequency (count) of 11 observations, 7.5%-10% has a frequency of 15, 10%-12.5% has 8, 12.5%-15% has 4, 15%-17.5% has 5, 17.5%-20% has 4, and then the 20%-22.5%, 22.5%-25%, and 25%-27.5% bins each have a frequency of 1.' class="oi-figure" src="figures/loan50IntRateHist.svg" style="width:76%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.6.</span> A histogram of <code>interest_rate</code>. This distribution is strongly skewed to the right. </figcaption>
+</figure>
+<p>Histograms provide a view of the <strong>data density</strong>. Higher bars represent where the data are relatively more common. For instance, there are many more loans with rates between 5% and 10% than loans with rates between 20% and 25% in the data set. The bars make it easy to see how the density of the data changes relative to the interest rate.</p>
+<p>Histograms are especially convenient for understanding the shape of the data distribution<span class="anchor" id="shapeFirstDiscussed"></span>. Figure <a class="xref" href="#loan50IntRateHist">2.6</a> suggests that most loans have rates under 15%, while only a handful of loans have rates above 20%. When data trail off to the right in this way and has a longer right tail, the shape is said to be <strong>right skewed</strong>.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Data sets with the reverse characteristic – a long, thinner tail to the left – are said to be <strong>left skewed</strong>. We also say that such a distribution has a long left tail. Data sets that show roughly equal trailing off in both directions are called <strong>symmetric</strong>.</p>
+<div class="box onebox">
+<p class="box-title">Long tails to identify skew</p>
+<p>When data trail off in one direction, the distribution has a <strong>long tail</strong>. If a distribution has a long left tail, it is left skewed. If a distribution has a long right tail, it is right skewed.</p>
+</div>
+<div class="box guided-practice" data-number="2.9"><p class="box-title">Guided Practice 2.9</p>
+
+<p>Take a look at the dot plots in Figures <a class="xref" href="#loan_int_rate_dot_plot">2.3</a> and <a class="xref" href="#loan_int_rate_dot_plot_stacked">2.4</a>. Can you see the skew in the data? Is it easier to see the skew in this histogram or the dot plots?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The skew is visible in all three plots, though the flat dot plot is the least useful. The stacked dot plot and histogram are helpful visualizations for identifying skew.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="2.10"><p class="box-title">Guided Practice 2.10</p>
+
+<p>Besides the mean (since it was labeled), what can you see in the dot plots that you cannot see in the histogram?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The interest rates for individual loans.</p>
+</details>
+</div>
+<p>In addition to looking at whether a distribution is skewed or symmetric, histograms can be used to identify modes. A <strong>mode</strong> is represented by a prominent peak in the distribution. There is only one prominent peak in the histogram of <code>loan_amount</code>.</p>
+<p>A definition of <em>mode</em> sometimes taught in math classes is the value with the most occurrences in the data set. However, for many real-world data sets, it is common to have <em>no</em> observations with the same value in a data set, making this definition impractical in data analysis.</p>
+<p>Figure <a class="xref" href="#singleBiMultiModalPlots">2.7</a> shows histograms that have one, two, or three prominent peaks. Such distributions are called <strong>unimodal</strong>, <strong>bimodal</strong>, and <strong>multimodal</strong>, respectively. Any distribution with more than 2 prominent peaks is called multimodal. Notice that there was one prominent peak in the unimodal distribution with a second less prominent peak that was not counted since it only differs from its neighboring bins by a few observations.</p>
+<figure id="singleBiMultiModalPlots">
+<p><img alt="Three histograms are shown. The first histogram shows bins of width 2 between 0 to 18 (this is along the horizontal axis), and the frequencies are 3, 16, 16, 7, 11, 6, 4, 1, and 1. The second histogram, representing a different data set, shows bins of width 2 with values ranging from 0 to 20, where the bin counts in order are 2, 9, 5, 2, 2, 2, 2, 10, 19, and 9. The third histogram, representing yet another data set, shows bins of width 2 with values ranging from 0 to 22, where the bin counts in order are 10, 8, 4, 3, 1, 20, 15, 3, 15, 18, and 5." class="oi-figure" src="figures/singleBiMultiModalPlots.svg" style="width:90%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.7.</span> Counting only prominent peaks, the distributions are (left to right) unimodal, bimodal, and multimodal. Note that we’ve said the left plot is unimodal intentionally. This is because we are counting <em>prominent</em> peaks, not just any peak.</figcaption>
+</figure>
+<div class="box example" data-number="2.11"><p class="box-title">Example 2.11</p><div class="prompt">
+
+<p>Figure <a class="xref" href="#loan50IntRateHist">2.6</a> reveals only one prominent mode in the interest rate. Is the distribution unimodal, bimodal, or multimodal?</p>
+</div><div class="solution">
+<p>Unimodal. Remember that <em>uni</em> stands for 1 (think <em>uni</em>cycles). Similarly, <em>bi</em> stands for 2 (think <em>bi</em>cycles). We’re hoping a <em>multicycle</em> will be invented to complete this analogy.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="2.12"><p class="box-title">Guided Practice 2.12</p>
+
+<p>Height measurements of young students and adult teachers at a K-3 elementary school were taken. How many modes would you expect in this height data set?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>There might be two height groups visible in the data set: one of the students and one of the adults. That is, the data are probably bimodal.</p>
+</details>
+</div>
+<p>Looking for modes isn’t about finding a clear and correct answer about the number of modes in a distribution, which is why <em>prominent</em> is not rigorously defined in this book. The most important part of this examination is to better understand your data.</p>
+<h2 id="section-2.1.4"><span class="anchor" id="variability"></span><span class="sec-num">2.1.4</span> Variance and standard deviation</h2>
+
+<p>The mean was introduced as a method to describe the center of a data set, and variability in the data is also important. Here, we introduce two measures of variability: the variance and the standard deviation. Both of these are very useful in data analysis, even though their formulas are a bit tedious to calculate by hand. The standard deviation is the easier of the two to comprehend, and it roughly describes how far away the typical observation is from the mean.</p>
+<p>We call the distance of an observation from its mean its <strong>deviation</strong>. Below are the deviations for the <span class="math inline">\(1^{st}_{}\)</span>, <span class="math inline">\(2^{nd}_{}\)</span>, <span class="math inline">\(3^{rd}\)</span>, and <span class="math inline">\(50^{th}_{}\)</span> observations in the <code>interest_rate</code> variable: <span class="math display">\[\begin{aligned}
+x_1^{}-\bar{x} &amp;= 10.90 - 11.57{} = -0.67 \text{ } \\
+x_2^{}-\bar{x} &amp;= 9.92 - 11.57{} = -1.65 \\
+x_3^{}-\bar{x} &amp;= 26.30 - 11.57{} = 14.73 \\
+            &amp;\ \vdots \\
+x_{50}^{}-\bar{x} &amp;= 6.08 - 11.57{} = -5.49
+\end{aligned}\]</span> If we square these deviations and then take an average, the result is equal to the sample <strong>variance</strong><span class="anchor" id="varianceIsDefined"></span>, denoted by <span class="math inline">\(s_{}^2\)</span>: <span class="math display">\[\begin{aligned}
+s_{}^2 &amp;= \frac{(-0.67)_{}^2 + (-1.65)_{}^2 + (14.73)_{}^2 + \cdots + (-5.49)_{}^2}{50{}-1} \\
+    &amp;= \frac{0.45 + 2.72 + 216.97 + \cdots + 30.14}{49} \\
+    &amp;= 25.52{}
+\end{aligned}\]</span> We divide by <span class="math inline">\(n - 1\)</span>, rather than dividing by <span class="math inline">\(n\)</span>, when computing a sample’s variance; there’s some mathematical nuance here, but the end result is that doing this makes this statistic slightly more reliable and useful.</p>
+<p>Notice that squaring the deviations does two things. First, it makes large values relatively much larger, seen by comparing <span class="math inline">\((-0.67)^2\)</span>, <span class="math inline">\((-1.65)^2\)</span>, <span class="math inline">\((14.73)^2\)</span>, and <span class="math inline">\((-5.49)^2\)</span>. Second, it gets rid of any negative signs.</p>
+<p>The <strong>standard deviation</strong> is defined as the square root of the variance: <span class="math display">\[\begin{aligned}
+s = \sqrt{25.52{}} = 5.05{}
+\end{aligned}\]</span> While often omitted, a subscript of <span class="math inline">\(_x\)</span> may be added to the variance and standard deviation, i.e. <span class="math inline">\(s_x^2\)</span> and <span class="math inline">\(s_x^{}\)</span>, if it is useful as a reminder that these are the variance and standard deviation of the observations represented by <span class="math inline">\(x_1^{}\)</span>, <span class="math inline">\(x_2^{}\)</span>, ..., <span class="math inline">\(x_n^{}\)</span>.</p>
+<div class="box onebox">
+<p class="box-title">Variance and standard deviation</p>
+<p>The variance is the average squared distance from the mean. The standard deviation is the square root of the variance. The standard deviation is useful when considering how far the data are distributed from the mean.</p>
+<p>The standard deviation represents the typical deviation of observations from the mean. Usually about 70% of the data will be within one standard deviation of the mean and about 95% will be within two standard deviations. However, as seen in Figures <a class="xref" href="#sdRuleForIntRate">2.8</a> and <a class="xref" href="#severalDiffDistWithSdOf1">2.9</a>, these percentages are not strict rules.</p>
+</div>
+<p>Like the mean, the population values for variance and standard deviation have special symbols: <span class="math inline">\(\sigma_{}^2\)</span> for the variance and <span class="math inline">\(\sigma\)</span> for the standard deviation. The symbol <span class="math inline">\(\sigma\)</span> is the Greek letter <em>sigma</em>.</p>
+<figure id="sdRuleForIntRate">
+<p><img alt="A dot plot of 50 observations is shown with values ranging from about 5% to 26%. The data set is the same as that shown in the dot plot in Figure 2.3, where the data is more dense from 5% to about 11%, has medium density from about 12% to 20%, and then there are a few more values scattered in the 20% to 27% range. Shading is shown to represent the regions within 1, 2, and 3 standard deviations. The region within 1 standard deviation is from 6.5% to 16.7%, representing 34 of the 50 data points. The region within 2 standard deviation runs left off of the chart (but would be from about 1.4%) to 21.8% and contains 48 of the 50 data points. The third standard deviation is shown to extend out to 26.9%, and all 50 observations are contained within the 3 standard deviations." class="oi-figure" src="figures/sdRuleForIntRate.svg" style="width:73%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.8.</span> For the <code>interest_rate</code> variable, 34 of the 50 loans (68%) had interest rates within 1 standard deviation of the mean, and 48 of the 50 loans (96%) had rates within 2 standard deviations. Usually about 70% of the data are within 1 standard deviation of the mean and 95% within 2 standard deviations, though this is far from a hard rule.</figcaption>
+</figure>
+<figure id="severalDiffDistWithSdOf1">
+<p><img alt="Three histograms are shown (upper, middle, lower). Each distribution also shows shading -- dark gray between -1 to 1, lighter gray between -2 and 2, and light gray between -3 and 3, and then very light gray further out. The upper plot shows only two bins with non-zero values and of equal height at -1 and 1. middle plot shows a bell-shaped curve, where most of the higher bin values are between -1 and 1, middling heights are between -2 to -1 and 1 to 2, and the data trails off in each direction with ever-smaller values further out. The lower histogram shows no data below about -1.6, a quick increase to a peak at about -0.7 and then a slow decline of values to about half the max height at 1 and further trails off to ever smaller values to a horizontal location of 3 and beyond." class="oi-figure" src="figures/severalDiffDistWithSdOf1.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.9.</span> Three very different population distributions with the same mean <span class="math inline">\(\mu=0\)</span> and standard deviation <span class="math inline">\(\sigma=1\)</span>.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="2.13"><p class="box-title">Guided Practice 2.13</p>
+<p>In <a class="xref" href="#shapeFirstDiscussed">Section 2.1.3</a>, the concept of shape of a distribution was introduced. A good description of the shape of a distribution should include modality and whether the distribution is symmetric or skewed to one side. Using Figure <a class="xref" href="#severalDiffDistWithSdOf1">2.9</a> as an example, explain why such a description is important.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Figure <a class="xref" href="#severalDiffDistWithSdOf1">2.9</a> shows three distributions that look quite different, but all have the same mean, variance, and standard deviation. Using modality, we can distinguish between the first plot (bimodal) and the last two (unimodal). Using skewness, we can distinguish between the last plot (right skewed) and the first two. While a picture, like a histogram, tells a more complete story, we can use modality and shape (symmetry/skew) to characterize basic information about a distribution.</p>
+</details>
+</div>
+<div class="box example" data-number="2.14"><p class="box-title">Example 2.14</p><div class="prompt">
+
+<p>Describe the distribution of the <code>interest_rate</code> variable using the histogram in Figure <a class="xref" href="#loan50IntRateHist">2.6</a>. The description should incorporate the center, variability, and shape of the distribution, and it should also be placed in context. Also note any especially unusual cases.</p>
+</div><div class="solution">
+<p>The distribution of interest rates is unimodal and skewed to the high end. Many of the rates fall near the mean at 11.57%, and most fall within one standard deviation (5.05%) of the mean. There are a few exceptionally large interest rates in the sample that are above 20%.</p>
+</div>
+</div>
+<p>In practice, the variance and standard deviation are sometimes used as a means to an end, where the “end” is being able to accurately estimate the uncertainty associated with a sample statistic. For example, in Chapter <a class="xref" href="../../ch_foundations_for_inf/HTML/index.html">5</a> the standard deviation is used in calculations that help us understand how much a sample mean varies from one sample to the next.</p>
+<h2 id="section-2.1.5"><span class="sec-num">2.1.5</span> Box plots, quartiles, and the median</h2>
+<p>A <strong>box plot</strong> summarizes a data set using five statistics while also plotting unusual observations. Figure <a class="xref" href="#loan_int_rate_box_plot_layout">2.10</a> provides a vertical dot plot alongside a box plot of the <code>interest_rate</code> variable from the <code>loan50</code> data set.</p>
+<figure id="loan_int_rate_box_plot_layout">
+<p><img alt='What is shown in a a dot plot adjacent to what is called a "box plot". The data values are the same ones used in past dot plots, where the data shows greatest density from 5% to 11%, moderate density from 12% to 20%, and then a few more values at about 22%, 25%, and 26%. The box plot adjacent to the data shows a box that would encapsulate the middle 50% of the data, from about 8% to 13%. The median is also annotated with a line through the center of the box. From here, the data extend out with "whiskers" up to a distance up to $1.5 IQR$ below and above the box to capture as much data as possible. There are two observations that extend beyond this range at 25% and 26%.' class="oi-figure" src="figures/loan_int_rate_box_plot_layout.svg" style="width:86%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.10.</span> A vertical dot plot, where points have been horizontally stacked, next to a labeled box plot for the interest rates of the 50 loans.</figcaption>
+</figure>
+<p>The first step in building a box plot is drawing a dark line denoting the <strong>median</strong>, which splits the data in half. Figure <a class="xref" href="#loan_int_rate_box_plot_layout">2.10</a> shows 50% of the data falling below the median and other 50% falling above the median. There are 50 loans in the data set (an even number) so the data are perfectly split into two groups of 25. We take the median in this case to be the average of the two observations closest to the <span class="math inline">\(50^{th}\)</span> percentile, which happen to be the same value in this data set: <span class="math inline">\((\text{9.93\%{}} + \text{9.93\%{}}) / 2
+  = \text{9.93\%{}}\)</span>. When there are an odd number of observations, there will be exactly one observation that splits the data into two halves, and in such a case that observation is the median (no average needed).</p>
+<div class="box onebox">
+<p class="box-title">Median: the number in the middle</p>
+<p>If the data are ordered from smallest to largest, the <strong>median</strong> is the observation right in the middle. If there are an even number of observations, there will be two values in the middle, and the median is taken as their average.</p>
+</div>
+<p>The second step in building a box plot is drawing a rectangle to represent the middle 50% of the data. The total length of the box, shown vertically in Figure <a class="xref" href="#loan_int_rate_box_plot_layout">2.10</a>, is called the <strong>interquartile range</strong> (IQR, for short). It, like the standard deviation, is a measure of variability in data. The more variable the data, the larger the standard deviation and IQR tend to be. The two boundaries of the box are called the <strong>first quartile</strong> (the <span class="math inline">\(25^{th}\)</span> percentile, i.e. 25% of the data fall below this value) and the <strong>third quartile</strong> (the <span class="math inline">\(75^{th}\)</span> percentile), and these are often labeled <span class="math inline">\(Q_1\)</span> and <span class="math inline">\(Q_3\)</span>, respectively.</p>
+<div class="box onebox">
+<p class="box-title">Interquartile range (IQR)</p>
+<p>The IQR is the length of the box in a box plot. It is computed as <span class="math display">\[\begin{aligned}
+  IQR = Q_3 - Q_1
+  
+\end{aligned}\]</span> where <span class="math inline">\(Q_1\)</span> and <span class="math inline">\(Q_3\)</span> are the <span class="math inline">\(25^{th}\)</span> and <span class="math inline">\(75^{th}\)</span> percentiles.</p>
+</div>
+<div class="box guided-practice" data-number="2.15"><p class="box-title">Guided Practice 2.15</p>
+
+<p>What percent of the data fall between <span class="math inline">\(Q_1\)</span> and the median? What percent is between the median and <span class="math inline">\(Q_3\)</span>?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Since <span class="math inline">\(Q_1\)</span> and <span class="math inline">\(Q_3\)</span> capture the middle 50% of the data and the median splits the data in the middle, 25% of the data fall between <span class="math inline">\(Q_1\)</span> and the median, and another 25% falls between the median and <span class="math inline">\(Q_3\)</span>.</p>
+</details>
+</div>
+<p>Extending out from the box, the <strong>whiskers</strong> attempt to capture the data outside of the box. However, their reach is never allowed to be more than <span class="math inline">\(1.5\times IQR\)</span>. They capture everything within this reach. In Figure <a class="xref" href="#loan_int_rate_box_plot_layout">2.10</a>, the upper whisker does not extend to the last two points, which is beyond <span class="math inline">\(Q_3 + 1.5\times IQR\)</span>, and so it extends only to the last point below this limit. The lower whisker stops at the lowest value, 5.31%, since there is no additional data to reach; the lower whisker’s limit is not shown in the figure because the plot does not extend down to <span class="math inline">\(Q_1 - 1.5\times IQR\)</span>. In a sense, the box is like the body of the box plot and the whiskers are like its arms trying to reach the rest of the data.</p>
+<p>Any observation lying beyond the whiskers is labeled with a dot. The purpose of labeling these points – instead of extending the whiskers to the minimum and maximum observed values – is to help identify any observations that appear to be unusually distant from the rest of the data. Unusually distant observations are called <strong>outliers</strong>. In this case, it would be reasonable to classify the interest rates of 24.85% and 26.30% as outliers since they are numerically distant from most of the data.</p>
+<div class="box onebox">
+<p class="box-title">Outliers are extreme</p>
+<p>An <strong>outlier</strong> is an observation that appears extreme relative to the rest of the data.</p>
+<p>Examining data for outliers serves many useful purposes, including</p>
+<ol>
+<li><p>Identifying strong skew in the distribution.</p></li>
+<li><p>Identifying possible data collection or data entry errors.</p></li>
+<li><p>Providing insight into interesting properties of the data.</p></li>
+</ol>
+</div>
+<div class="box guided-practice" data-number="2.16"><p class="box-title">Guided Practice 2.16</p>
+
+<p>Using Figure <a class="xref" href="#loan_int_rate_box_plot_layout">2.10</a>, estimate the following values for <code>interest_rate</code> in the <code>loan50</code> data set:<br/>
+(a) <span class="math inline">\(Q_1\)</span>, (b) <span class="math inline">\(Q_3\)</span>, and (c) IQR.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>These visual estimates will vary a little from one person to the next: <span class="math inline">\(Q_1=\)</span> 8%, <span class="math inline">\(Q_3=\)</span> 14%, <span class="math inline">\(\text{IQR} = Q_3 - Q_1 = 6\%\)</span>. (The true values: <span class="math inline">\(Q_1= 7.96{}\%\)</span>, <span class="math inline">\(Q_3 = 13.72{}\%\)</span>, <span class="math inline">\(\text{IQR} = 5.76{}\%\)</span>.)</p>
+</details>
+</div>
+<h2 id="section-2.1.6"><span class="sec-num">2.1.6</span> Robust statistics</h2>
+<p>How are the sample statistics of the <code>interest_rate</code> data set affected by the observation, 26.3%? What would have happened if this loan had instead been only 15%? What would happen to these summary statistics if the observation at 26.3% had been even larger, say 35%? These scenarios are plotted alongside the original data in Figure <a class="xref" href="#loan_int_rate_robust_ex">2.11</a>, and sample statistics are computed under each scenario in Figure <a class="xref" href="#robustOrNotTable">2.12</a>.</p>
+<figure id="loan_int_rate_robust_ex">
+<p><img alt="Three dot plots are shown in the same plot. The largest observation from the original data set (discussed in previous dot plots) at about 26% is moved to 15% in the second dot plot and instead to 35% in the third dot plot." class="oi-figure" src="figures/loan_int_rate_robust_ex.svg" style="width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 2.11.</span> Dot plots of the original interest rate data and two modified data sets.</figcaption>
+</figure>
+<figure id="robustOrNotTable">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"></th>
+<th colspan="2" style="text-align: center;"><strong>robust</strong></th>
+<th style="text-align: center;"></th>
+<th colspan="2" style="text-align: center;"><strong>not robust</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">scenario</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">median</td>
+<td style="text-align: center;">IQR</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(\bar{x}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">original <code>interest_rate</code> data</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">9.93%</td>
+<td style="text-align: center;">5.76%</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">11.57%</td>
+<td style="text-align: center;">5.05%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">move 26.3% <span class="math inline">\(\to\)</span> 15%</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">9.93%</td>
+<td style="text-align: center;">5.76%</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">11.34%</td>
+<td style="text-align: center;">4.61%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">move 26.3% <span class="math inline">\(\to\)</span> 35%</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">9.93%</td>
+<td style="text-align: center;">5.76%</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">11.74%</td>
+<td style="text-align: center;">5.68%</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 2.12.</span> A comparison of how the median, IQR, mean (<span class="math inline">\(\bar{x}\)</span>), and standard deviation (<span class="math inline">\(s\)</span>) change had an extreme observations from the <code>interest_rate</code> variable been different.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="2.17" id="interestRateWhichIsMoreRobust"><p class="box-title">Guided Practice 2.17</p>
+
+<p> (a) Which is more affected by extreme observations, the mean or median? Figure <a class="xref" href="#robustOrNotTable">2.12</a> may be helpful. (b) Is the standard deviation or IQR more affected by extreme observations?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) Mean is affected more. (b) Standard deviation is affected more. Complete explanations are provided in the material following Guided Practice <a class="xref" href="#interestRateWhichIsMoreRobust">2.17</a>.</p>
+</details>
+</div>
+<p>The median and IQR are called <strong>robust statistics</strong> because extreme observations have little effect on their values: moving the most extreme value generally has little influence on these statistics. On the other hand, the mean and standard deviation are more heavily influenced by changes in extreme observations, which can be important in some situations.</p>
+<div class="box example" data-number="2.18"><p class="box-title">Example 2.18</p><div class="prompt">
+
+<p>The median and IQR did not change under the three scenarios in Figure <a class="xref" href="#robustOrNotTable">2.12</a>. Why might this be the case?</p>
+</div><div class="solution">
+<p>The median and IQR are only sensitive to numbers near <span class="math inline">\(Q_1\)</span>, the median, and <span class="math inline">\(Q_3\)</span>. Since values in these regions are stable in the three data sets, the median and IQR estimates are also stable.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="2.19"><p class="box-title">Guided Practice 2.19</p>
+
+<p>The distribution of loan amounts in the <code>loan50</code> data set is right skewed, with a few large loans lingering out into the right tail. If you were wanting to understand the typical loan size, should you be more interested in the mean or median?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Answers will vary! If we’re looking to simply understand what a typical individual loan looks like, the median is probably more useful. However, if the goal is to understand something that scales well, such as the total amount of money we might need to have on hand if we were to offer 1,000 loans, then the mean would be more useful.</p>
+</details>
+</div>
+<h2 id="section-2.1.7"><span class="anchor" id="transformingDataSubsection"></span><span class="sec-num">2.1.7</span> Transforming data (special topic)</h2>
+
+<p>When data are very strongly skewed, we sometimes transform them so they are easier to model.</p>
+<figure id="county_pop_transformed">
+<div class="subfig" style="width:46%">
+<p><img alt="A histogram with a horizontal axis of Population with possible data ranging from 0 to about 10 million. The first bar representing 0 to 400,000 shows a frequency (bar height) of about 3000, the second bar for 400,000 to 800,000 shows about frequency of about 100. All other bars are sufficiently small that they are virtually indistinguishable from 0." class="oi-figure" src="figures/county_pop_transformed_i.svg" style="width:100%"/> <span class="anchor" id="county_pop_transformed_i"></span></p>
+<p class="subfig-label">(a)</p>
+</div>
+<div class="subfig" style="width:46%">
+<p><img alt="A histogram is shown where the horizontal axis represents log-base-10 of the population. The horizontal axis runs from about 2 to 7, and frequency (bin/box height) peaks at a little over 1000. The data show an approximate bell shape, peaking in the middle between 4 to 4.5, then showing lower frequencies the further out from 4-4.5 with frequencies being close to zero outside of 2.5 to 6.5." class="oi-figure" src="figures/county_pop_transformed_log.svg" style="width:100%"/> <span class="anchor" id="county_pop_transformed_log"></span></p>
+<p class="subfig-label">(b)</p>
+</div>
+
+<figcaption><span class="fig-num">Figure 2.13.</span> <a class="xref" href="#county_pop_transformed_i">(a)</a> A histogram of the populations of all US counties. <a class="xref" href="#county_pop_transformed_log">(b)</a> A histogram of log<span class="math inline">\(_{10}\)</span>-transformed county populations. For this plot, the x-value corresponds to the power of 10, e.g. “4” on the x-axis corresponds to <span class="math inline">\(10^4 =\)</span> 10,000.</figcaption>
+</figure>
+<div class="box example" data-number="2.20"><p class="box-title">Example 2.20</p><div class="prompt">
+
+<p>Consider the histogram of county populations shown in Figure <a class="xref" href="#county_pop_transformed_i">2.13(a)</a>, which shows extreme skew. What isn’t useful about this plot?</p>
+</div><div class="solution">
+<p>Nearly all of the data fall into the left-most bin, and the extreme skew obscures many of the potentially interesting details in the data.</p>
+</div>
+</div>
+<p>There are some standard transformations that may be useful for strongly right skewed data where much of the data is positive but clustered near zero. A <strong>transformation</strong> is a rescaling of the data using a function. For instance, a plot of the logarithm (base 10) of county populations results in the new histogram in Figure <a class="xref" href="#county_pop_transformed_log">2.13(b)</a>. This data is symmetric, and any potential outliers appear much less extreme than in the original data set. By reigning in the outliers and extreme skew, transformations like this often make it easier to build statistical models against the data.</p>
+<p>Transformations can also be applied to one or both variables in a scatterplot. A scatterplot of the population change from 2010 to 2017 against the population in 2010 is shown in Figure <a class="xref" href="#county_pop_change_v_pop_transform_i">2.14(a)</a>. In this first scatterplot, it’s hard to decipher any interesting patterns because the population variable is so strongly skewed. However, if we apply a log<span class="math inline">\(_{10}\)</span> transformation to the population variable, as shown in Figure <a class="xref" href="#county_pop_change_v_pop_transform_log">2.14(b)</a>, a positive association between the variables is revealed. In fact, we may be interested in fitting a trend line to the data when we explore methods around fitting regression lines in Chapter <a class="xref" href="../../ch_regr_simple_linear/HTML/index.html">8</a>.</p>
+<figure id="county_pop_change_v_pop_transform_main">
+<div class="subfig" style="width:47%">
+<p><img alt="A scatterplot of the population on the horizontal axis (ranging from 0 to 10 million) and population change as a percent on the vertical axis (ranging from -35% to positive 40%). The data is particularly concentrated on the left of the graph below 1 million, where the data with populations below 1 million have populations changes that are mostly clustered between about -10% and positive 15%. There are a relatively small number of observations with population greater than 1 million, and these all have population changes between roughly -3% and positive 10%. There is no discernible trend in the data." class="oi-figure" src="figures/county_pop_change_v_pop_transform_i.png" style="width:100%"/> <span class="anchor" id="county_pop_change_v_pop_transform_i"></span></p>
+<p class="subfig-label">(a)</p>
+</div>
+<div class="subfig" style="width:47%">
+<p><img alt="A scatterplot of the log-base-10 of the population on the horizontal axis (ranging from 2 to 7) and population change as a percent on the vertical axis (-35% to positive 40%). The data well distributed between about 3 and 6 on the horizontal axis and shows a cloud of points with a slight upward trend. Between 3 and 4 on the horizontal, nearly all points take values between -10% and positive 10%. Between 4 and 5 on the horizontal, nearly all points take vertical values between -8% and positive 15%. Between 5 and 6 on the horizontal, nearly all points take vertical values between -5% and positive 18%." class="oi-figure" src="figures/county_pop_change_v_pop_transform_log.png" style="width:100%"/> <span class="anchor" id="county_pop_change_v_pop_transform_log"></span></p>
+<p class="subfig-label">(b)</p>
+</div>
+
+<figcaption><span class="fig-num">Figure 2.14.</span> <a class="xref" href="#county_pop_change_v_pop_transform_i">(a)</a> Scatterplot of population change against the population before the change. <a class="xref" href="#county_pop_change_v_pop_transform_log">(b)</a> A scatterplot of the same data but where the population size has been log-transformed.</figcaption>
+</figure>
+<p>Transformations other than the logarithm can be useful, too. For instance, the square root (<span class="math inline">\(\sqrt{\text{original observation}}\)</span>) and inverse (<span class="math inline">\(\frac{1}{\text{original observation}}\)</span>) are commonly used by data scientists. Common goals in transforming data are to see the data structure differently, reduce skew, assist in modeling, or straighten a nonlinear relationship in a scatterplot.</p>
+<h2 id="section-2.1.8"><span class="sec-num">2.1.8</span> Mapping data (special topic)</h2>
+<p>The <code>county</code> data set offers many numerical variables that we could plot using dot plots, scatterplots, or box plots, but these miss the true nature of the data. Rather, when we encounter geographic data, we should create an <strong>intensity map</strong>, where colors are used to show higher and lower values of a variable. Figures <a class="xref" href="#countyIntensityMaps1">2.15</a> and <a class="xref" href="#countyIntensityMaps2">2.16</a> shows intensity maps for poverty rate in percent (<code>poverty</code>), unemployment rate (<code>unemployment_rate</code>), homeownership rate in percent (<code>homeownership</code>), and median household income (<code>median_hh_income</code>). The color key indicates which colors correspond to which values. The intensity maps are not generally very helpful for getting precise values in any given county, but they are very helpful for seeing geographic trends and generating interesting research questions or hypotheses.</p>
+<div class="box example" data-number="2.21"><p class="box-title">Example 2.21</p><div class="prompt">
+
+<p>What interesting features are evident in the <code>poverty</code> and <code>unemployment_rate</code> intensity maps?</p>
+</div><div class="solution">
+<p><span class="anchor" id="map_example_poverty_and_unemployment"></span> Poverty rates are evidently higher in a few locations. Notably, the deep south shows higher poverty rates, as does much of Arizona and New Mexico. High poverty rates are evident in the Mississippi flood plains a little north of New Orleans and also in a large section of Kentucky.</p>
+<p>The unemployment rate follows similar trends, and we can see correspondence between the two variables. In fact, it makes sense for higher rates of unemployment to be closely related to poverty rates. One observation that stand out when comparing the two maps: the poverty rate is much higher than the unemployment rate, meaning while many people may be working, they are not making enough to break out of poverty.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="2.22"><p class="box-title">Guided Practice 2.22</p>
+
+<p>What interesting features are evident in the <code>median_hh_income</code> intensity map in Figure <a class="xref" href="#countyMedIncomeMap">2.16(b)</a>?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Note: answers will vary. There is some correspondence between high earning and metropolitan areas, where we can see darker spots (higher median household income), though there are several exceptions. You might look for large cities you are familiar with and try to spot them on the map as dark spots.</p>
+</details>
+</div>
+<figure id="countyIntensityMaps1">
+<div class="subfig" style="width:100%">
+<p><img alt="An intensity map of the United States is shown for poverty, where each county is colored a shade representing a value between 2% and over 25% for the poverty rate. See Example 2.21 for an additional summary of this graph." class="oi-figure" src="figures/countyPovertyMap.png" style="width:100%"/> <span class="anchor" id="countyPovertyMap"></span></p>
+<p class="subfig-label">(a)</p>
+</div>
+<div class="subfig" style="width:100%">
+<p><img alt="An intensity map of the United States is shown for unemployment rate, where each county is colored a shade representing a value between 2% and over 7% for the unemployment rate. See Example 2.21 for an additional summary of this graph." class="oi-figure" src="figures/countyUnemploymentRateMap.png" style="width:100%"/> <span class="anchor" id="countyUnemploymentRateMap"></span></p>
+<p class="subfig-label">(b)</p>
+</div>
+
+<figcaption><span class="fig-num">Figure 2.15.</span> <a class="xref" href="#countyPovertyMap">(a)</a> Intensity map of poverty rate (percent). <a class="xref" href="#countyUnemploymentRateMap">(b)</a> Map of the unemployment rate (percent).</figcaption>
+</figure>
+<figure id="countyIntensityMaps2">
+<div class="subfig" style="width:100%">
+<p><img alt="An intensity map of the United States is shown for homeownership rate, where each county is colored a shade representing a value between below 55% and over 91% for the homeownership rate. The data look mostly random but may be slightly lower in the west, especially along the California coast, and shading representing slightly higher values in the upper midwest as well as in Florida." class="oi-figure" src="figures/countyHomeownershipMap.png" style="width:100%"/> <span class="anchor" id="countyHomeownershipMap"></span></p>
+<p class="subfig-label">(a)</p>
+</div>
+<div class="subfig" style="width:100%">
+<p><img alt="An intensity map of the United States is shown for median household income, where each county is colored a shade representing a value between below $19,000 and over $75,000. The shading appears quite random in any particular region. However, some metro areas in California and near New York City and Boston appear to have higher median household incomes. The Mississippi Delta leading down into Louisiana and Mississippi show evidently lower median household income values." class="oi-figure" src="figures/countyMedIncomeMap.png" style="width:100%"/> <span class="anchor" id="countyMedIncomeMap"></span></p>
+<p class="subfig-label">(b)</p>
+</div>
+
+<figcaption><span class="fig-num">Figure 2.16.</span> <a class="xref" href="#countyHomeownershipMap">(a)</a> Intensity map of homeownership rate (percent). <a class="xref" href="#countyMedIncomeMap">(b)</a> Intensity map of median household income ($1000s).</figcaption>
+</figure>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="mammal_life_spans" data-number="2.1" id="mammal_life_spans">
+
+<p><span class="eoce-num">2.1</span> <strong class="eoce-title">Mammal life spans.</strong> Data were collected on life spans (in years) and gestation lengths (in days) for 62 mammals. A scatterplot of life span versus length of gestation is shown below.</p>
+<ol class="parts" type="a">
+<li><p>What type of an association is apparent between life span and length of gestation?</p></li>
+<li><p>What type of an association would you expect to see if the axes of the plot were reversed, i.e. if we plotted length of gestation versus life span?</p></li>
+<li><p>Are life span and length of gestation independent? Explain your reasoning.</p></li>
+</ol>
+<div class="center">
+<p><img alt='A scatterplot of 62 points is shown. The variable "Gestation" is shown along the horizontal axis with a range of 0 days to about 650 days. The variable "Life Span" is shown along the vertical axis with a range of 0 years to 100 years. The a large cluster of points is shown between 0 to 250 gestational days and 0 to 30 years. Outside of this cluster, there is one point at approximately (10, 50). There is another cluster of points between 250 and 450 gestational days and 25 and 50 years. Beyond the points so far described are three points located at (250 days, 100 years), (640 days, 70 years), and (650 days, 45 years).' class="oi-figure" src="figures/mammal_life_spans_scatterplot.svg" style="width:47.3%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> Allison, T., and D. V. Cicchetti. 1975. <em>Arch. Hydrobiol</em> 75:
+442.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) Positive association: mammals with longer gestation periods tend to live longer as well. (b) Association would still be positive. (c) No, they are not independent. See part (a).</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="association_plots" data-number="2.2" id="association_plots">
+
+<p><span class="eoce-num">2.2</span> <strong class="eoce-title">Associations.</strong> Indicate which of the plots show (a) a positive association, (b) a negative association, or (c) no association. Also determine if the positive and negative associations are linear or nonlinear. Each part may refer to more than one plot.</p>
+<div class="center">
+<p><img alt="Four scatterplots are shown and are labeled 1, 2, 3, and 4. There are no label axes on these plots, as only the patterns of the points in the plots are important for this exercise. In plot 1, the points are moderately clustered in the lower left corner of the plot and remain clustered looking further right in the plot, where the points follow steadily upwards to the top-right corner. In plot 2, the points appear to be scattered almost randomly all around the rectangular plotting region. Plot 3 shows points clustered tightly in the lower left corner and the data points remain clustered even as moving right, with the data trending upwards gradually and then more steeply as it reaches the right side of the plot. Plot 4, when looking on the left portion, shows data moderately clustered in the upper-left corner, which then steadily trends downward to the lower-right corner of the plot." class="oi-figure" src="figures/association_plots.svg" style="width:95%"/></p>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="reproducing_bacteria" data-number="2.3" id="reproducing_bacteria">
+
+<p><span class="eoce-num">2.3</span> <strong class="eoce-title">Reproducing bacteria.</strong> Suppose that there is only sufficient space and nutrients to support one million bacterial cells in a petri dish. You place a few bacterial cells in this petri dish, allow them to reproduce freely, and record the number of bacterial cells in the dish over time. Sketch a plot representing the relationship between number of bacterial cells and time.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>The graph below shows a ramp up period. There may also be a period of exponential growth at the start before the size of the petri dish becomes a factor in slowing growth.<br/>
+<img alt='A graph is shown with a horizontal axis of "time" and a vertical axis labeled "number of bacteria cells". A curve is shown rising steeply on the left, and as it moves right, it rises more slow until it nearly stops rising as it reaches right side of the graph.' class="oi-figure" src="figures/reproducing_bacteria_sketch.svg" style="width:25%"/></p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="office_productivity" data-number="2.4" id="office_productivity">
+
+<p><span class="eoce-num">2.4</span> <strong class="eoce-title">Office productivity.</strong> Office productivity is relatively low when the employees feel no stress about their work or job security. However, high levels of stress can also lead to reduced employee productivity. Sketch a plot to represent the relationship between stress and productivity.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="parameters_stats" data-number="2.5" id="parameters_stats">
+
+<p><span class="eoce-num">2.5</span> <strong class="eoce-title">Parameters and statistics.</strong> Identify which value represents the sample mean and which value represents the claimed population mean.</p>
+<ol class="parts" type="a">
+<li><p>American households spent an average of about $52 in 2007 on Halloween merchandise such as costumes, decorations and candy. To see if this number had changed, researchers conducted a new survey in 2008 before industry numbers were reported. The survey included 1,500 households and found that average Halloween spending was $58 per household.</p></li>
+<li><p>The average GPA of students in 2001 at a private university was 3.37. A survey on a sample of 203 students from this university yielded an average GPA of 3.59 a decade later.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Population mean, <span class="math inline">\(\mu_{2007} = 52\)</span>; sample mean, <span class="math inline">\(\bar{x}_{2008} = 58\)</span>. (b) Population mean, <span class="math inline">\(\mu_{2001} = 3.37\)</span>; sample mean, <span class="math inline">\(\bar{x}_{2012} = 3.59\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="college_sleeping" data-number="2.6" id="college_sleeping">
+
+<p><span class="eoce-num">2.6</span> <strong class="eoce-title">Sleeping in college.</strong> A recent article in a college newspaper stated that college students get an average of 5.5 hrs of sleep each night. A student who was skeptical about this value decided to conduct a survey by randomly sampling 25 students. On average, the sampled students slept 6.25 hours per night. Identify which value represents the sample mean and which value represents the claimed population mean.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="days_off_mining" data-number="2.7" id="days_off_mining">
+
+<p><span class="eoce-num">2.7</span> <strong class="eoce-title">Days off at a mining plant.</strong> Workers at a particular mining site receive an average of 35 days paid vacation, which is lower than the national average. The manager of this plant is under pressure from a local union to increase the amount of paid time off. However, he does not want to give more days off to the workers because that would be costly. Instead he decides he should fire 10 employees in such a way as to raise the average number of days off that are reported by his employees. In order to achieve this goal, should he fire employees who have the most number of days off, least number of days off, or those who have about the average number of days off?</p>
+<details class="solution"><summary>Show solution</summary>
+<p>Any 10 employees whose average number of days off is between the minimum and the mean number of days off for the entire workforce at this plant.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-number="2.8">
+
+<p><span class="eoce-num">2.8</span> <strong class="eoce-title">Medians and IQRs.</strong> For each part, compare distributions (1) and (2) based on their medians and IQRs. You do not need to calculate these statistics; simply state how the medians and IQRs compare. Make sure to explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p>(1) 3, 5, 6, 7, 9<br/>
+(2) 3, 5, 6, 7, 20</p></li>
+<li><p>(1) 3, 5, 6, 7, 9<br/>
+(2) 3, 5, 7, 8, 9</p></li>
+<li><p>(1) 1, 2, 3, 4, 5<br/>
+(2) 6, 7, 8, 9, 10</p></li>
+<li><p>(1) 0, 10, 50, 60, 100<br/>
+(2) 0, 100, 500, 600, 1000</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-number="2.9">
+
+<p><span class="eoce-num">2.9</span> <strong class="eoce-title">Means and SDs.</strong> For each part, compare distributions (1) and (2) based on their means and standard deviations. You do not need to calculate these statistics; simply state how the means and the standard deviations compare. Make sure to explain your reasoning. <em>Hint:</em> It may be useful to sketch dot plots of the distributions.</p>
+<ol class="parts" type="a">
+<li><p>(1) 3, 5, 5, 5, 8, 11, 11, 11, 13<br/>
+(2) 3, 5, 5, 5, 8, 11, 11, 11, 20<br/>
+</p></li>
+<li><p>(1) -20, 0, 0, 0, 15, 25, 30, 30<br/>
+(2) -40, 0, 0, 0, 15, 25, 30, 30</p></li>
+<li><p>(1) 0, 2, 4, 6, 8, 10<br/>
+(2) 20, 22, 24, 26, 28, 30</p></li>
+<li><p>(1) 100, 200, 300, 400, 500<br/>
+(2) 0, 50, 300, 550, 600</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Dist 2 has a higher mean since <span class="math inline">\(20 &gt; 13\)</span>, and a higher standard deviation since 20 is further from the rest of the data than 13. (b) Dist 1 has a higher mean since <span class="math inline">\(-20 &gt; -40\)</span>, and Dist 2 has a higher standard deviation since -40 is farther away from the rest of the data than -20. (c) Dist 2 has a higher mean since all values in this distribution are higher than those in Dist 1, but both distribution have the same standard deviation since they are equally variable around their respective means. (d) Both distributions have the same mean since they’re both centered at 300, but Dist 2 has a higher standard deviation since the observations are farther from the mean than in Dist 1.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-number="2.10">
+
+<p><span class="eoce-num">2.10</span> <strong class="eoce-title">Mix-and-match.</strong> Describe the distribution in the histograms below and match them to the box plots.<br/>
+</p>
+<div class="center">
+<p><img alt="Six plots are shown, three histograms labeled a, b, and c, and 3 box plots labeled 1, 2, and 3. Plot (a) shows a histogram with horizontal range for the data of 50 to 70. The data are bell-shaped and centered in the plot, with only a little data reaching close to the lower end of 50 and the upper end of 70. Plot (b) shows another histogram, where the horizontal axis extends from 0 to 100, and the histogram bins are relatively steady in their height in the first bin near zero across the plot to the last bin near 100. Plot (c) is a histogram with a horizontal axis running from 0 to about 7. The first few bins rise quickly to a peak at the horizontal location of 1 and then fall until reaching 2 and then decline much more gradually until about 4, where the bins are near zero and stay near zero for larger values. Plot (1) is a box plot. The vertical axis for the box plot spans from 0 to about 7. The lower whisker is at 0, the box spans about 1 to 2, with the center line for the box plot at about 1.4. The upper whisker extends up to about 3.5, and then there are several points marked individually extending further upwards to about 7. Plot (2) is a box plot with a vertical axis spanning about 50 to 70. The box for the plot is centered at 60 and runs from about 58 to 62. The whiskers span about 52 to 68. There are 2 individually points shown below 52 and about 4 points shown above 68. Plot (3) is a box plot spanning from 0 to 100. The box is centered at about 50, and the box spans about 25 to 75. The whiskers extend down to 0 and up to 100." class="oi-figure" src="figures/hist_box_match.svg" style="max-width:100%"/></p>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="air_quality_durham" data-number="2.11" id="air_quality_durham">
+
+<p><span class="eoce-num">2.11</span> <strong class="eoce-title">Air quality.</strong> Daily air quality is measured by the air quality index (AQI) reported by the Environmental Protection Agency. This index reports the pollution level and what associated health effects might be a concern. The index is calculated for five major air pollutants regulated by the Clean Air Act and takes values from 0 to 300, where a higher value indicates lower air quality. AQI was reported for a sample of 91 days in 2011 in Durham, NC. The relative frequency histogram below shows the distribution of the AQI values on these days.<br/>
+</p>
+<ol class="parts" type="a">
+<li><p>Estimate the median AQI value of this sample.</p></li>
+<li><p>Would you expect the mean AQI value of this sample to be higher or lower than the median? Explain your reasoning.</p></li>
+<li><p>Estimate Q1, Q3, and IQR for the distribution.</p></li>
+<li><p>Would any of the days in this sample be considered to have an unusually low or high AQI? Explain your reasoning.</p></li>
+</ol>
+<div class="center">
+<p><img alt='A histogram of "Daily AQI", where the horizontal axis for the data runs from about 5 to 65. The bin width is 5, there are 12 bins from 5 to 60, and the vertical axis shows proportions. The heights of the 12 bins, in order from left to right, are about 0.02 (for the bin 5 to 10), 0.06, 0.20, 0.06, 0.20, 0.15, 0.07, 0.04, 0.07, 0.08, 0.03, and 0.02 for the last bin for 60 to 65.' class="oi-figure" src="figures/air_quality_durham_rel_freq_hist.svg" style="width:45%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> US Environmental Protection Agency, <a href="https://www.openintro.org/redirect.php?go=textbook-airdata_2011">AirData, 2011.</a></p><details class="solution"><summary>Show solution</summary>
+<p>(a) About 30. (b) Since the distribution is right skewed the mean is higher than the median. (c) Q1: between 15 and 20, Q3: between 35 and 40, IQR: about 20. (d) Values that are considered to be unusually low or high lie more than 1.5<span class="math inline">\(\times\)</span>IQR away from the quartiles. Upper fence: Q3 + 1.5 <span class="math inline">\(\times\)</span> IQR = <span class="math inline">\(37.5 + 1.5 \times 20 = 67.5\)</span>; Lower fence: Q1 - 1.5 <span class="math inline">\(\times\)</span> IQR = <span class="math inline">\(17.5 - 1.5 \times 20 =  -12.5\)</span>; The lowest AQI recorded is not lower than 5 and the highest AQI recorded is not higher than 65, which are both within the fences. Therefore none of the days in this sample would be considered to have an unusually low or high AQI.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="estimate_mean_median_simple" data-number="2.12" id="estimate_mean_median_simple">
+
+<p><span class="eoce-num">2.12</span> <strong class="eoce-title">Median vs. mean.</strong> Estimate the median for the 400 observations shown in the histogram, and note whether you expect the mean to be higher or lower than the median.</p>
+<div class="center">
+<p><img alt="A histogram is shown, with the horizontal axis for the data runs from 40 to 100, with a bin size width of 5. The frequencies for the bins are as follows, where counts are approximate: 2 (for bin 40 to 45), 4, 2, 10, 20, 25, 50, 75, 70, 85, 45, and 10 for the last bin from 95 to 100." class="oi-figure" src="figures/estimate_mean_median_simple.svg" style="width:60%"/></p>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="hist_vs_box" data-number="2.13" id="hist_vs_box">
+
+<p><span class="eoce-num">2.13</span> <strong class="eoce-title">Histograms vs. box plots.</strong> Compare the two plots below. What characteristics of the distribution are apparent in the histogram and not in the box plot? What characteristics are apparent in the box plot but not in the histogram?</p>
+<div class="center">
+<p><img alt="Two plots are shown, first a histogram and second a box plot. The data for each plot runs from about 0 to 30. The histogram has bins of width 2. The bins, starting at the lower values, shows an initial peak at about the horizontal location of 5, then declines to near the horizontal axis at 10, before rising again between 10 and 14, and then lower values again for bins between 15 to 30. The box plot has its box centered at 10 and runs from about 5 to 12. The whiskers reach out to about 2 and up to about 22. There are a few points above the upper whisker." class="oi-figure" src="figures/hist_vs_box.svg" style="width:60%"/></p>
+</div>
+<details class="solution"><summary>Show solution</summary>
+<p>The histogram shows that the distribution is bimodal, which is not apparent in the box plot. The box plot makes it easy to identify more precise values of observations outside of the whiskers.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="dist_shape_fb_friends" data-number="2.14" id="dist_shape_fb_friends">
+
+<p><span class="eoce-num">2.14</span> <strong class="eoce-title">Facebook friends.</strong> Facebook data indicate that 50% of Facebook users have 100 or more friends, and that the average friend count of users is 190. What do these findings suggest about the shape of the distribution of number of friends of Facebook users?</p>
+<p class="source"><span class="source-label">Source:</span> Backstrom, Lars. 2011. <em>Facebook Data Team’s Notes</em>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="dist_shape_pets_dist_height" data-number="2.15" id="dist_shape_pets_dist_height">
+
+<p><span class="eoce-num">2.15</span> <strong class="eoce-title">Distributions and appropriate statistics, Part I.</strong> For each of the following, state whether you expect the distribution to be symmetric, right skewed, or left skewed. Also specify whether the mean or median would best represent a typical observation in the data, and whether the variability of observations would be best represented using the standard deviation or IQR. Explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p>Number of pets per household.</p></li>
+<li><p>Distance to work, i.e. number of miles between work and home.</p></li>
+<li><p>Heights of adult males.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) The distribution of number of pets per household is likely right skewed as there is a natural boundary at 0 and only a few people have many pets. Therefore the center would be best described by the median, and variability would be best described by the IQR. (b) The distribution of number of distance to work is likely right skewed as there is a natural boundary at 0 and only a few people live a very long distance from work. Therefore the center would be best described by the median, and variability would be best described by the IQR. (c) The distribution of heights of males is likely symmetric. Therefore the center would be best described by the mean, and variability would be best described by the standard deviation.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="dist_shape_housing_alcohol_salary" data-number="2.16" id="dist_shape_housing_alcohol_salary">
+
+<p><span class="eoce-num">2.16</span> <strong class="eoce-title">Distributions and appropriate statistics, Part II.</strong> For each of the following, state whether you expect the distribution to be symmetric, right skewed, or left skewed. Also specify whether the mean or median would best represent a typical observation in the data, and whether the variability of observations would be best represented using the standard deviation or IQR. Explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p>Housing prices in a country where 25% of the houses cost below $350,000, 50% of the houses cost below $450,000, 75% of the houses cost below $1,000,000 and there are a meaningful number of houses that cost more than $6,000,000.</p></li>
+<li><p>Housing prices in a country where 25% of the houses cost below $300,000, 50% of the houses cost below $600,000, 75% of the houses cost below $900,000 and very few houses that cost more than $1,200,000.</p></li>
+<li><p>Number of alcoholic drinks consumed by college students in a given week. Assume that most of these students don’t drink since they are under 21 years old, and only a few drink excessively.</p></li>
+<li><p>Annual salaries of the employees at a Fortune 500 company where only a few high level executives earn much higher salaries than all the other employees.</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="income_coffee_shop" data-number="2.17" id="income_coffee_shop">
+
+<p><span class="eoce-num">2.17</span> <strong class="eoce-title">Income at the coffee shop.</strong> The first histogram below shows the distribution of the yearly incomes of 40 patrons at a college coffee shop. Suppose two new people walk into the coffee shop: one making $225,000 and the other $250,000. The second histogram shows the new income distribution. Summary statistics are also provided.<br/>
+<img alt="Two histograms are shown and are labeled 1 and 2. Plot 1 has a horizontal axis from $60,000 to $70,000. The bins, from left to right, generally rise steadily from frequencies of 2 to 3 at $60,000 to $62,000 and up to a peak of about 7 to 8 between $64,000 to $66,000. From here, the bin counts steadily decline down to about 2 for the last bin, $69,000 to $70,000. Plot (2) shows a histogram, with the horizontal axis running from about $60,000 to $260,000. The width of the bins are $1,000, like in the first plot, and the first 10 bins reflect those described in Plot (1). Two additional bins are shown at about $225,000 and $250,000, each with a bin height of 1." class="oi-figure" src="figures/income_coffee_shop.svg" style="width:57%"/></p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">(1)</th>
+<th style="text-align: right;">(2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">n</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Min.</td>
+<td style="text-align: right;">60,680</td>
+<td style="text-align: right;">60,680</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1st Qu.</td>
+<td style="text-align: right;">63,620</td>
+<td style="text-align: right;">63,710</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Median</td>
+<td style="text-align: right;">65,240</td>
+<td style="text-align: right;">65,350</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Mean</td>
+<td style="text-align: right;">65,090</td>
+<td style="text-align: right;">73,300</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3rd Qu.</td>
+<td style="text-align: right;">66,160</td>
+<td style="text-align: right;">66,540</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Max.</td>
+<td style="text-align: right;">69,890</td>
+<td style="text-align: right;">250,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">SD</td>
+<td style="text-align: right;">2,122</td>
+<td style="text-align: right;">37,321</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Would the mean or the median best represent what we might think of as a typical income for the 42 patrons at this coffee shop? What does this say about the robustness of the two measures?</p></li>
+<li><p>Would the standard deviation or the IQR best represent the amount of variability in the incomes of the 42 patrons at this coffee shop? What does this say about the robustness of the two measures?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) The median is a much better measure of the typical amount earned by these 42 people. The mean is much higher than the income of 40 of the 42 people. This is because the mean is an arithmetic average and gets affected by the two extreme observations. The median does not get effected as much since it is robust to outliers. (b) The IQR is a much better measure of variability in the amounts earned by nearly all of the 42 people. The standard deviation gets affected greatly by the two high salaries, but the IQR is robust to these extreme observations.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="midrange" data-number="2.18" id="midrange">
+
+<p><span class="eoce-num">2.18</span> <strong class="eoce-title">Midrange.</strong> The <em>midrange</em> of a distribution is defined as the average of the maximum and the minimum of that distribution. Is this statistic robust to outliers and extreme skew? Explain your reasoning</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="county_commute_times" data-number="2.19" id="county_commute_times">
+
+<p><span class="eoce-num">2.19</span> <strong class="eoce-title">Commute times.</strong> The US census collects data on time it takes Americans to commute to work, among many other variables. The histogram below shows the distribution of average commute times in 3,142 US counties in 2010. Also shown below is a spatial intensity map of the same data.</p>
+<div class="center">
+<p><img alt='A histogram is shown, where the horizontal axis is for the variable "Mean work travel in minutes" spans approximately 0 to 50, with the vertical axis representing frequency with a peak value of about 200. The bins start with small bin heights on the left side, and the bin heights start increasing at about 10 and then rapidly ascend by 15 before leveling off and reaching a peak at about 22. The bins begin declining again about 24 gradually and then more rapidly around 26 to 29. At 30, the bins continue declining, but at a slower pace, before they level off near a height of 0 at about 35.' class="oi-figure" src="figures/county_commute_times_hist.svg" style="width:48%"/> <img alt="A spatial intensity map is shown of the United States. The legend for the shading runs from values of 4 to about 33. The shading for the eastern half of the country suggests slightly higher values, while the western portion of the upper midwest (North Dakota, South Dakota, and Nebraska) shows lower values. Other specific regions that show patterns of higher values than surrounding areas are in lower Florida and northern California." class="oi-figure" src="figures/county_commute_times_map.png" style="width:48%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>Describe the numerical distribution and comment on whether or not a log transformation may be advisable for these data.</p></li>
+<li><p>Describe the spatial distribution of commuting times using the map above.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) The distribution is unimodal and symmetric with a mean of about 25 minutes and a standard deviation of about 5 minutes. There does not appear to be any counties with unusually high or low mean travel times. Since the distribution is already unimodal and symmetric, a log transformation is not necessary. (b) Answers will vary. There are pockets of longer travel time around DC, Southeastern NY, Chicago, Minneapolis, Los Angeles, and many other big cities. There is also a large section of shorter average commute times that overlap with farmland in the Midwest. Many farmers’ homes are adjacent to their farmland, so their commute would be brief, which may explain why the average commute time for these counties is relatively low.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="county_hispanic_pop" data-number="2.20" id="county_hispanic_pop">
+
+<p><span class="eoce-num">2.20</span> <strong class="eoce-title">Hispanic population.</strong> The US census collects data on race and ethnicity of Americans, among many other variables. The histogram below shows the distribution of the percentage of the population that is Hispanic in 3,142 counties in the US in 2010. Also shown is a histogram of logs of these values.</p>
+<div class="center">
+<p><img alt='A histogram is shown for the variable "Percent Hispanic", where the horizontal axis runs from 0 to 100. The first bin, from 0 to 5, is dramatically higher than all other bins at about 2000. From here, the bins descend rapidly: about 500 between 5 and 10, 200 between 10 and 15, 100 between 15 and 20, then then trail off with the bins being nearly indistinguishable from a height of 0 for bins about 50%.' class="oi-figure" src="figures/county_hispanic_pop_hist.svg" style="width:48%"/> <img alt='A histogram is shown for the transformed variable, "log-base-e of Percent Hispanic", where the horizontal axis runs from about -2.5 to 4.5. The bins are very close to 0 in frequency until -1, then the rise slightly to about -0.5, before sharply rising to a peak at about 0.5. From here, the bins steadily decline towards a frequency of 0 at the horizontal location of 4.5.' class="oi-figure" src="figures/county_hispanic_pop_log_hist.svg" style="width:48%"/> <img alt='A spatial intensity map is shown of the United States. The legend for the shading runs from values of 0% to a peak of "greater than 40%". A large portion of the eastern and central portion of the country -- east of Texas, east of Colorado, east of Utah, and east of Idaho -- is shaded mostly with values below 10%. Florida is an exception to this rule, where a handful of counties show higher values. Higher values are particularly prominent in Texas, New Mexico, Arizona, and California, which mostly shows shading for values of at least 20%. Nevada, Idaho, Oregon, and Washington shows values averaging around 10-20%.' class="oi-figure" src="figures/county_hispanic_pop_map.png" style="width:48%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>Describe the numerical distribution and comment on why we might want to use log-transformed values in analyzing or modeling these data.</p></li>
+<li><p>What features of the distribution of the Hispanic population in US counties are apparent in the map but not in the histogram? What features are apparent in the histogram but not the map?</p></li>
+<li><p>Is one visualization more appropriate or helpful than the other? Explain your reasoning.</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>Other ways to describe data that are right skewed: <strong>skewed to the right</strong>, <strong>skewed to the high end</strong>, or <strong>skewed to the positive end</strong>.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 2 contents</a><a href="../../index.html">Book contents</a></span><a href="2-2-considering-categorical-data.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

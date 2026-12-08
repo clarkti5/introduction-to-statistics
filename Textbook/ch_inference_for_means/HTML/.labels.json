@@ -1,0 +1,764 @@
+{
+"oneSampleMeansWithTDistribution": {
+"num": "7.1",
+"kind": "Section",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"x_bar_conditions": {
+"num": "7.1.2",
+"kind": "Section",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"outliers_and_ss_condition_ex": {
+"num": "7.1",
+"kind": "Example",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"introducingTheTDistribution": {
+"num": "7.1.3",
+"kind": "Section",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"tDistCompareToNormalDist": {
+"num": "7.1",
+"kind": "Figure",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"tDistConvergeToNormalDist": {
+"num": "7.2",
+"kind": "Figure",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"tDistDF18LeftTail2Point10": {
+"num": "7.3",
+"kind": "Figure",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"tDistDF20RightTail1Point65": {
+"num": "7.4",
+"kind": "Figure",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"oneSampleTConfidenceIntervals": {
+"num": "7.1.4",
+"kind": "Section",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"rissosDolphin": {
+"num": "7.5",
+"kind": "Figure",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"summaryStatsOfHgInMuscleOfRissosDolphins": {
+"num": "7.6",
+"kind": "Figure",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"croakerWhiteFishPacificExerConditions": {
+"num": "7.10",
+"kind": "Guided Practice",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"croakerWhiteFishPacificExerSEDFTStar": {
+"num": "7.11",
+"kind": "Example",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"croakerWhiteFish90ci": {
+"num": "7.12",
+"kind": "Guided Practice",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"oneSampleTTests": {
+"num": "7.1.5",
+"kind": "Section",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"run10SampTimeHistogram": {
+"num": "7.7",
+"kind": "Figure",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"identify_critical_t": {
+"num": "7.1",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"t_distribution": {
+"num": "7.2",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"find_T_pval_1_2_sided": {
+"num": "7.3",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"find_T_pval_2_2_sided": {
+"num": "7.4",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"work_backwards_1": {
+"num": "7.5",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"work_backwards_2": {
+"num": "7.6",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"ny_sleep_habits_2_sided": {
+"num": "7.7",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"adult_heights": {
+"num": "7.8",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"find_mean_2_sided": {
+"num": "7.9",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"critical_t_vs_z": {
+"num": "7.10",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"play_piano_2_sided": {
+"num": "7.11",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"auto_exhaust_lead_exposure_2_sided": {
+"num": "7.12",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"auto_exhaust_lead_exposure_2_sided_cond": {
+"num": "b",
+"kind": "item",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"car_insurance_savings": {
+"num": "7.13",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"sat_scores_CI": {
+"num": "7.14",
+"kind": "Exercise",
+"sub": null,
+"file": "7-1-one-sample-means-with-the-t-distribution.html"
+},
+"pairedData": {
+"num": "7.2",
+"kind": "Section",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"textbooksDF": {
+"num": "7.8",
+"kind": "Figure",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"diffInTextbookPricesF18": {
+"num": "7.9",
+"kind": "Figure",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"textbooksSummaryStats": {
+"num": "7.10",
+"kind": "Figure",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"htSetupTextbookPriceDiff": {
+"num": "7.17",
+"kind": "Example",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"SEAndTScoreTextbookPriceDiff": {
+"num": "7.18",
+"kind": "Example",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"air_quality_shortened": {
+"num": "7.15",
+"kind": "Exercise",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"tf_paired": {
+"num": "7.16",
+"kind": "Exercise",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"paired_or_not_1": {
+"num": "7.17",
+"kind": "Exercise",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"paired_or_not_2": {
+"num": "7.18",
+"kind": "Exercise",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"global_warming_v2_1": {
+"num": "7.19",
+"kind": "Exercise",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"hs_beyond_1": {
+"num": "7.20",
+"kind": "Exercise",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"global_warming_v2_2": {
+"num": "7.21",
+"kind": "Exercise",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"hs_beyond_2": {
+"num": "7.22",
+"kind": "Exercise",
+"sub": null,
+"file": "7-2-paired-data.html"
+},
+"differenceOfTwoMeans": {
+"num": "7.3",
+"kind": "Section",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"statsSheepEscStudy": {
+"num": "7.11",
+"kind": "Figure",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"ConditionsForTwoSampleTDist": {
+"num": "7.3.1",
+"kind": "Section",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"stemCellTherapyForHearts": {
+"num": "7.12",
+"kind": "Figure",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"babySmokeDF": {
+"num": "7.13",
+"kind": "Figure",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"babySmokeHTForWeight": {
+"num": "7.23",
+"kind": "Example",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"babySmokePlotOfTwoGroupsToExamineSkew": {
+"num": "7.14",
+"kind": "Figure",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"babySmokeCalcForWeight": {
+"num": "7.24",
+"kind": "Guided Practice",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"SumStatsBirthWeightNewbornsSmoke": {
+"num": "7.15",
+"kind": "Figure",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"babySmokeHTForWeightComputePValueAndEvalHT": {
+"num": "7.25",
+"kind": "Example",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"babySmokeHTIDingHowToDetectDifferences": {
+"num": "7.27",
+"kind": "Guided Practice",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"summaryStatsForTwoVersionsOfExams": {
+"num": "7.16",
+"kind": "Figure",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"htSetupForEvaluatingTwoExamVersions": {
+"num": "7.28",
+"kind": "Guided Practice",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"conditionsForTDistForEvaluatingTwoExamVersions": {
+"num": "7.29",
+"kind": "Guided Practice",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"pValueOfTwoTailAreaOfExamVersionsWhereDFIs26": {
+"num": "7.17",
+"kind": "Figure",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"pooledStandardDeviations": {
+"num": "7.3.4",
+"kind": "Section",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"friday_13th_traffic": {
+"num": "7.23",
+"kind": "Exercise",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"diamonds_1": {
+"num": "7.24",
+"kind": "Exercise",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"friday_13th_accident": {
+"num": "7.25",
+"kind": "Exercise",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"diamonds_2": {
+"num": "7.26",
+"kind": "Exercise",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"chick_wts_linseed_horsebean": {
+"num": "7.27",
+"kind": "Exercise",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"fuel_eff_city": {
+"num": "7.28",
+"kind": "Exercise",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"chick_wts_casein_soybean": {
+"num": "7.29",
+"kind": "Exercise",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"fuel_eff_hway": {
+"num": "7.30",
+"kind": "Exercise",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"prison_isolation_T": {
+"num": "7.31",
+"kind": "Exercise",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"tf_compare_means": {
+"num": "7.32",
+"kind": "Exercise",
+"sub": null,
+"file": "7-3-difference-of-two-means.html"
+},
+"PowerForDifferenceOfTwoMeans": {
+"num": "7.4",
+"kind": "Section",
+"sub": null,
+"file": "7-4-power-calculations-for-a-difference-of-means.html"
+},
+"PowerFor100AtNeg3": {
+"num": "7.35",
+"kind": "Example",
+"sub": null,
+"file": "7-4-power-calculations-for-a-difference-of-means.html"
+},
+"sample_size_for_80_percent_power": {
+"num": "7.37",
+"kind": "Example",
+"sub": null,
+"file": "7-4-power-calculations-for-a-difference-of-means.html"
+},
+"power_curve_neg-3": {
+"num": "7.18",
+"kind": "Figure",
+"sub": null,
+"file": "7-4-power-calculations-for-a-difference-of-means.html"
+},
+"increase_corn_yield": {
+"num": "7.33",
+"kind": "Exercise",
+"sub": null,
+"file": "7-4-power-calculations-for-a-difference-of-means.html"
+},
+"email_outreach_efforts": {
+"num": "7.34",
+"kind": "Exercise",
+"sub": null,
+"file": "7-4-power-calculations-for-a-difference-of-means.html"
+},
+"anovaAndRegrWithCategoricalVariables": {
+"num": "7.5",
+"kind": "Section",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"firstExampleForThreeStatisticsClassesAndANOVA": {
+"num": "7.40",
+"kind": "Example",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"toyANOVA": {
+"num": "7.19",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"mlbBat18DataMatrix": {
+"num": "7.20",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"mlbBat18Variables": {
+"num": "7.21",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"nullHypForOBPAgainstPosition": {
+"num": "7.42",
+"kind": "Guided Practice",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"mlbHRPerABSummaryTable": {
+"num": "7.22",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"mlbANOVABoxPlot": {
+"num": "7.23",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"multCompExIncDiscOfClassrooms": {
+"num": "7.44",
+"kind": "Example",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"fDist2And423Shaded": {
+"num": "7.24",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"anovaSummaryTableForOBPAgainstPosition": {
+"num": "7.25",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"mlbANOVADiagNormalityGroups": {
+"num": "7.26",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"multipleComparisonsAndControllingTheType1ErrorRate": {
+"num": "7.5.6",
+"kind": "Section",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"summaryStatisticsForClassTestData": {
+"num": "7.27",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"classDataSBSBoxPlot": {
+"num": "7.28",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"exerExaminingAnovaSummaryTableForMidtermData": {
+"num": "7.48",
+"kind": "Guided Practice",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"anovaSummaryTableForMidtermData": {
+"num": "7.29",
+"kind": "Figure",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"multipleComparisonsOfThreeStatClasses": {
+"num": "7.49",
+"kind": "Example",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"fitb_anova": {
+"num": "7.35",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"which_test_anova": {
+"num": "7.36",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"chick_wts_anova": {
+"num": "7.37",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"teach_descriptive_stats": {
+"num": "7.38",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"coffee_depression_phys_act": {
+"num": "7.39",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"student_performance_sections": {
+"num": "7.40",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"gpa_major": {
+"num": "7.41",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"work_hours_education": {
+"num": "7.42",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"tf_anova_1": {
+"num": "7.43",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"child_care_hours": {
+"num": "7.44",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"prison_isolation_anova": {
+"num": "7.45",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"prison_isolation_anova_test_conclusion": {
+"num": "b",
+"kind": "item",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"tf_anova_2": {
+"num": "7.46",
+"kind": "Exercise",
+"sub": null,
+"file": "7-5-comparing-many-means-with-anova.html"
+},
+"gaming_distracted_eating_intake": {
+"num": "7.47",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"gaming_distracted_eating_recall": {
+"num": "7.48",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"sample_size_pairing": {
+"num": "7.49",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"college_credits": {
+"num": "7.50",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"hen_eggs": {
+"num": "7.51",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"forest_mgmt_tree_growth": {
+"num": "7.52",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"tech_exp_resizing": {
+"num": "7.53",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"tech_exp_resizing_target_se": {
+"num": "a",
+"kind": "item",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"tech_exp_resizing_original_se": {
+"num": "b",
+"kind": "item",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"tech_exp_resizing_ratio": {
+"num": "c",
+"kind": "item",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"torque_on_rusty_bolt": {
+"num": "7.54",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"torque_on_rusty_bolt_appropriate": {
+"num": "a",
+"kind": "item",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"torque_on_rusty_bolt_pvalues": {
+"num": "c",
+"kind": "item",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"exclusive_relationships": {
+"num": "7.55",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"age_at_first_marriage_intro": {
+"num": "7.56",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"online_communication": {
+"num": "7.57",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"age_at_first_marriage_hyp_errors": {
+"num": "7.58",
+"kind": "Exercise",
+"sub": null,
+"file": "7-6-chapter-exercises.html"
+},
+"inferenceForNumericalData": {
+"num": "7",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+},
+"ch_inference_for_means": {
+"num": "7",
+"kind": "Chapter",
+"sub": null,
+"file": "index.html"
+}
+}

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.3 Difference of two means</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 7: Inference for numerical data</span></header>
+<nav class="pager"><a href="7-2-paired-data.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 7 contents</a><a href="../../index.html">Book contents</a></span><a href="7-4-power-calculations-for-a-difference-of-means.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">7.3</span> Difference of two means</h1>
+<p><span class="anchor" id="differenceOfTwoMeans"></span></p>
+<p>In this section we consider a difference in two population means, <span class="math inline">\(\mu_1 - \mu_2\)</span>, under the condition that the data are not paired. Just as with a single sample, we identify conditions to ensure we can use the <span class="math inline">\(t\)</span>-distribution with a point estimate of the difference, <span class="math inline">\(\bar{x}_1 - \bar{x}_2\)</span>, and a new standard error formula. Other than these two differences, the details are almost identical to the one-mean procedures.</p>
+<p>We apply these methods in three contexts: determining whether stem cells can improve heart function, exploring the relationship between pregnant womens’ smoking habits and birth weights of newborns, and exploring whether there is statistically significant evidence that one variation of an exam is harder than another variation. This section is motivated by questions like “Is there convincing evidence that newborns from mothers who smoke have a different average birth weight than newborns from mothers who don’t smoke?”</p>
+<h2 id="section-7.3.1"><span class="sec-num">7.3.1</span> Confidence interval for a difference of means</h2>
+<p>Does treatment using embryonic stem cells (ESCs) help improve heart function following a heart attack? Figure <a class="xref" href="#statsSheepEscStudy">7.11</a> contains summary statistics for an experiment to test ESCs in sheep that had a heart attack. Each of these sheep was randomly assigned to the ESC or control group, and the change in their hearts’ pumping capacity was measured in the study. Figure <a class="xref" href="#stemCellTherapyForHearts">7.12</a> provides histograms of the two data sets. A positive value corresponds to increased pumping capacity, which generally suggests a stronger recovery. Our goal will be to identify a 95% confidence interval for the effect of ESCs on the change in heart pumping capacity relative to the control group.</p>
+<figure id="statsSheepEscStudy">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\bar{x}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s\)</span></th>
+<th style="text-align: right;"></th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ESCs</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3.50</td>
+<td style="text-align: right;">5.17</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">control</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">-4.33</td>
+<td style="text-align: right;">2.76</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.11.</span> Summary statistics of the embryonic stem cell study.</figcaption>
+</figure>
+<p>The point estimate of the difference in the heart pumping variable is straightforward to find: it is the difference in the sample means. <span class="math display">\[\begin{aligned}
+\bar{x}_{esc} - \bar{x}_{control}\ 
+  =\ 3.50 - (-4.33)\ 
+  =\ 7.83
+\end{aligned}\]</span> For the question of whether we can model this difference using a <span class="math inline">\(t\)</span>-distribution, we’ll need to check new conditions. Like the 2-proportion cases, we will require a more robust version of independence so we are confident the two groups are also independent. Secondly, we also check for normality in each group separately, which in practice is a check for outliers.</p>
+<div class="box onebox" id="ConditionsForTwoSampleTDist">
+<p class="box-title">Using the <span class="math inline">\(\pmb{t}\)</span>-distribution for a difference in means</p>
+<p>The <span class="math inline">\(t\)</span>-distribution can be used for inference when working with the standardized difference of two means if</p>
+<ul>
+<li><p><em>Independence, extended.</em> The data are independent within and between the two groups, e.g. the data come from independent random samples or from a randomized experiment.</p></li>
+<li><p><em>Normality.</em> We check the outliers rules of thumb for each group separately.</p></li>
+</ul>
+<p>The standard error may be computed as <span class="math display">\[\begin{aligned}
+  SE= \sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}
+  
+  
+\end{aligned}\]</span> The official formula for the degrees of freedom is quite complex and is generally computed using software, so instead you may use the smaller of <span class="math inline">\(n_1 - 1\)</span> and <span class="math inline">\(n_2 - 1\)</span> for the degrees of freedom if software isn’t readily available.</p>
+</div>
+<div class="box example" data-number="7.21"><p class="box-title">Example 7.21</p><div class="prompt">
+
+<p>Can the <span class="math inline">\(t\)</span>-distribution be used to make inference using the point estimate, <span class="math inline">\(\bar{x}_{esc} - \bar{x}_{control} = 7.83\)</span>?</p>
+</div><div class="solution">
+<p>First, we check for independence. Because the sheep were randomized into the groups, independence within and between groups is satisfied.</p>
+<p>Figure <a class="xref" href="#stemCellTherapyForHearts">7.12</a> does not reveal any clear outliers in either group. (The ESC group does look a bit more variability, but this is not the same as having clear outliers.)</p>
+<p>With both conditions met, we can use the <span class="math inline">\(t\)</span>-distribution to model the difference of sample means.</p>
+</div>
+</div>
+<figure id="stemCellTherapyForHearts">
+<p><img alt='Two histograms are shown, one for "Embryonic stem cell transplant" and one for "Control (no treatment)". The data for the first histogram for the treatment group are roughly centered at about 3%, with values ranging from about -5% to positive 15%. The data for the second histogram, which represents the control group, is approximately centered at -3%, with values ranging from -10% to about positive 2%.' class="oi-figure" src="figures/stemCellTherapyForHearts.svg" style="width:63%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.12.</span> Histograms for both the embryonic stem cell and control group.</figcaption>
+</figure>
+<p>As with the one-sample case, we always compute the standard error using sample standard deviations rather than population standard deviations: <span class="math display">\[\begin{aligned}
+SE= \sqrt{\frac{s_{esc}^2}{n_{esc}} + \frac{s_{control}^2}{n_{control}}}
+    = \sqrt{\frac{5.17^2}{9} + \frac{2.76^2}{9}} = 1.95
+\end{aligned}\]</span> Generally, we use statistical software to find the appropriate degrees of freedom, or if software isn’t available, we can use the smaller of <span class="math inline">\(n_1 - 1\)</span> and <span class="math inline">\(n_2 - 1\)</span> for the degrees of freedom, e.g. if using a <span class="math inline">\(t\)</span>-table to find tail areas. For transparency in the Examples and Guided Practice, we’ll use the latter approach for finding <span class="math inline">\(df\)</span>; in the case of the ESC example, this means we’ll use <span class="math inline">\(df = 8\)</span>.</p>
+<div class="box example" data-number="7.22"><p class="box-title">Example 7.22</p><div class="prompt">
+
+<p>Calculate a 95% confidence interval for the effect of ESCs on the change in heart pumping capacity of sheep after they’ve suffered a heart attack.</p>
+</div><div class="solution">
+<p>We will use the sample difference and the standard error that we computed earlier calculations: <span class="math display">\[\begin{aligned}
+  \bar{x}_{esc} - \bar{x}_{control} = 7.83
+  &amp;&amp; SE = \sqrt{\frac{5.17^2}{9} + \frac{2.76^2}{9}} = 1.95
+  
+\end{aligned}\]</span> Using <span class="math inline">\(df = 8\)</span>, we can identify the critical value of <span class="math inline">\(t^{\star}_{8} = 2.31\)</span> for a 95% confidence interval. Finally, we can enter the values into the confidence interval formula: <span class="math display">\[\begin{aligned}
+  \text{point estimate} \ \pm\ t^{\star} \times SE
+    \quad\rightarrow\quad 7.83 \ \pm\ 2.31\times 1.95
+    \quad\rightarrow\quad (3.32, 12.34)
+  
+\end{aligned}\]</span> We are 95% confident that embryonic stem cells improve the heart’s pumping function in sheep that have suffered a heart attack by 3.32% to 12.34%.</p>
+</div>
+</div>
+<p>As with past statistical inference applications, there is a well-trodden procedure.</p>
+<dl>
+<dt>Prepare.</dt>
+<dd>
+<p>Retrieve critical contextual information, and if appropriate, set up hypotheses.</p>
+</dd>
+<dt>Check.</dt>
+<dd>
+<p>Ensure the required conditions are reasonably satisfied.</p>
+</dd>
+<dt>Calculate.</dt>
+<dd>
+<p>Find the standard error, and then construct a confidence interval, or if conducting a hypothesis test, find a test statistic and p-value.</p>
+</dd>
+<dt>Conclude.</dt>
+<dd>
+<p>Interpret the results in the context of the application.</p>
+</dd>
+</dl>
+<p>The details change a little from one setting to the next, but this general approach remain the same.</p>
+<h2 id="section-7.3.2"><span class="sec-num">7.3.2</span> Hypothesis tests for the difference of two means</h2>
+<p>A data set called <code>ncbirths</code> represents a random sample of 150 cases of mothers and their newborns in North Carolina over a year. Four cases from this data set are represented in Figure <a class="xref" href="#babySmokeDF">7.13</a>. We are particularly interested in two variables: <code>weight</code> and <code>smoke</code>. The <code>weight</code> variable represents the weights of the newborns and the <code>smoke</code> variable describes which mothers smoked during pregnancy. We would like to know, is there convincing evidence that newborns from mothers who smoke have a different average birth weight than newborns from mothers who don’t smoke? We will use the North Carolina sample to try to answer this question. The smoking group includes 50 cases and the nonsmoking group contains 100 cases.</p>
+<figure id="babySmokeDF">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">fage</th>
+<th style="text-align: right;">mage</th>
+<th style="text-align: right;">weeks</th>
+<th style="text-align: right;">weight</th>
+<th style="text-align: left;">sex</th>
+<th style="text-align: left;">smoke</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left;">nonsmoker</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">5.88</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left;">nonsmoker</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">8.13</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left;">smoker</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">9.25</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left;">nonsmoker</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.13.</span> Four cases from the <code>ncbirths</code> data set. The value “NA”, shown for the first two entries of the first variable, indicates that piece of data is missing.</figcaption>
+</figure>
+<div class="box example" data-number="7.23"><p class="box-title">Example 7.23</p><div class="prompt">
+
+<p>Set up appropriate hypotheses to evaluate whether there is a relationship between a mother smoking and average birth weight.</p>
+</div><div class="solution">
+<p><span class="anchor" id="babySmokeHTForWeight"></span>The null hypothesis represents the case of no difference between the groups.</p>
+<ul>
+<li><p>There is no difference in average birth weight for newborns from mothers who did and did not smoke. In statistical notation: <span class="math inline">\(\mu_{n} - \mu_{s} = 0\)</span>, where <span class="math inline">\(\mu_{n}\)</span> represents non-smoking mothers and <span class="math inline">\(\mu_s\)</span> represents mothers who smoked.</p></li>
+<li><p>There is some difference in average newborn weights from mothers who did and did not smoke (<span class="math inline">\(\mu_{n} - \mu_{s} \neq 0\)</span>).</p></li>
+</ul>
+</div>
+</div>
+<p>We check the two conditions necessary to model the difference in sample means using the <span class="math inline">\(t\)</span>-distribution.</p>
+<ul>
+<li><p>Because the data come from a simple random sample, the observations are independent, both within and between samples.</p></li>
+<li><p>With both data sets over 30 observations, we inspect the data in Figure <a class="xref" href="#babySmokePlotOfTwoGroupsToExamineSkew">7.14</a> for any particularly extreme outliers and find none.</p></li>
+</ul>
+<p>Since both conditions are satisfied, the difference in sample means may be modeled using a <span class="math inline">\(t\)</span>-distribution.</p>
+<figure id="babySmokePlotOfTwoGroupsToExamineSkew">
+<p><img alt='Two histograms are shown for "Newborn Weights, in pounds", one for "Mothers Who Smoked" and one for "Mothers Who Did Not Smoke". The histogram for "Mothers Who Smoked" is centered at about 7 and is left-skewed, with values ranging from about 1 pound to 10 pounds. The histogram for "Mothers Who Did Not Smoke" is centered at about 7.5 and is left-skewed, with values ranging from about 1 pound to 11 pounds.' class="oi-figure" src="figures/babySmokePlotOfTwoGroupsToExamineSkew.svg" style="max-width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.14.</span> The left panel represents birth weights for infants whose mothers smoked. The right panel represents the birth weights for infants whose mothers who did not smoke.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="7.24" id="babySmokeCalcForWeight"><p class="box-title">Guided Practice 7.24</p>
+
+<p> The summary statistics in Figure <a class="xref" href="#SumStatsBirthWeightNewbornsSmoke">7.15</a> may be useful for this Guided Practice.</p>
+<ol class="parts" type="a">
+<li><p>What is the point estimate of the population difference, <span class="math inline">\(\mu_{n} - \mu_{s}\)</span>?</p></li>
+<li><p>Compute the standard error of the point estimate from part (a).</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) The difference in sample means is an appropriate point estimate: <span class="math inline">\(\bar{x}_{n} - \bar{x}_{s} = 0.40\)</span>. (b) The standard error of the estimate can be calculated using the standard error formula: <span class="math display">\[\begin{aligned}
+  SE
+    = \sqrt{\frac{\sigma_n^2}{n_n} + \frac{\sigma_s^2}{n_s}}
+      \approx \sqrt{\frac{s_n^2}{n_n} + \frac{s_s^2}{n_s}}
+    = \sqrt{\frac{1.60^2}{100} + \frac{1.43^2}{50}}
+    = 0.26
+  
+\end{aligned}\]</span></p>
+</details>
+</div>
+<figure id="SumStatsBirthWeightNewbornsSmoke">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><code>smoker</code></th>
+<th style="text-align: right;"><code>nonsmoker</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">mean</td>
+<td style="text-align: right;">6.78</td>
+<td style="text-align: right;">7.18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">st. dev.</td>
+<td style="text-align: right;">1.43</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">samp. size</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.15.</span> Summary statistics for the <code>ncbirths</code> data set.</figcaption>
+</figure>
+<div class="box example" data-number="7.25"><p class="box-title">Example 7.25</p><div class="prompt">
+
+<p>Complete the hypothesis test started in Example <a class="xref" href="#babySmokeHTForWeight">7.23</a> and Guided Practice <a class="xref" href="#babySmokeCalcForWeight">7.24</a>. Use a significance level of <span class="math inline">\(\alpha=0.05\)</span>. For reference, <span class="math inline">\(\bar{x}_{n} - \bar{x}_{s} = 0.40\)</span>, <span class="math inline">\(SE = 0.26\)</span>, and the sample sizes were <span class="math inline">\(n_n = 100\)</span> and <span class="math inline">\(n_s = 50\)</span>.</p>
+</div><div class="solution">
+<p><span class="anchor" id="babySmokeHTForWeightComputePValueAndEvalHT"></span>We can find the test statistic for this test using the values from Guided Practice <a class="xref" href="#babySmokeCalcForWeight">7.24</a>: <span class="math display">\[\begin{aligned}
+  T = \frac{\ 0.40 - 0\ }{0.26} = 1.54
+  
+\end{aligned}\]</span> The p-value is represented by the two shaded tails in the following plot:</p>
+<div class="center">
+<p><img alt='A bell-shaped curve that resembles a normal distribution is shown centered at "mu-sub-n minus mu-sub-s equals 0". The upper tail is shaded above a value marked as "observed difference", and the corresponding lower tail is also shaded. These tails together appear to represent about 10% to 15% of the area under the distribution.' class="oi-figure" src="figures/distOfDiffOfSampleMeansForBWOfBabySmokeData.svg" style="width:50%"/></p>
+</div>
+<p>We find the single tail area using software (or the <span class="math inline">\(t\)</span>-table in Appendix C.2). We’ll use the smaller of <span class="math inline">\(n_n - 1 = 99\)</span> and <span class="math inline">\(n_s - 1 = 49\)</span> as the degrees of freedom: <span class="math inline">\(df = 49\)</span>. The one tail area is 0.065; doubling this value gives the two-tail area and p-value, 0.135.</p>
+<p>The p-value is larger than the significance value, 0.05, so we do not reject the null hypothesis. There is insufficient evidence to say there is a difference in average birth weight of newborns from North Carolina mothers who did smoke during pregnancy and newborns from North Carolina mothers who did not smoke during pregnancy.</p>
+</div>
+</div>
+<div class="box guided-practice" data-number="7.26"><p class="box-title">Guided Practice 7.26</p>
+
+<p>We’ve seen much research suggesting smoking is harmful during pregnancy, so how could we fail to reject the null hypothesis in Example <a class="xref" href="#babySmokeHTForWeightComputePValueAndEvalHT">7.25</a>?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>It is possible that there is a difference but we did not detect it. If there is a difference, we made a Type 2 Error.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="7.27" id="babySmokeHTIDingHowToDetectDifferences"><p class="box-title">Guided Practice 7.27</p>
+
+<p>If we made a Type 2 Error and there is a difference, what could we have done differently in data collection to be more likely to detect the difference?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>We could have collected more data. If the sample sizes are larger, we tend to have a better shot at finding a difference if one exists. In fact, this is exactly what we would find if we examined a larger data set!</p>
+</details>
+</div>
+<p>Public service announcement: while we have used this relatively small data set as an example, larger data sets show that women who smoke tend to have smaller newborns. In fact, some in the tobacco industry actually had the audacity to tout that as a <em>benefit</em> of smoking:</p>
+<blockquote>
+<p><em>It’s true. The babies born from women who smoke are smaller, but they’re just as healthy as the babies born from women who do not smoke. And some women would prefer having smaller babies.</em><br/>
+- Joseph Cullman, Philip Morris’ Chairman of the Board<br/>
+on CBS’ <em>Face the Nation</em>, Jan 3, 1971</p>
+</blockquote>
+<p>Fact check: the babies from women who smoke are not actually as healthy as the babies from women who do not smoke.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<h2 id="section-7.3.3"><span class="sec-num">7.3.3</span> Case study: two versions of a course exam</h2>
+<p>An instructor decided to run two slight variations of the same exam. Prior to passing out the exams, she shuffled the exams together to ensure each student received a random version. Summary statistics for how students performed on these two exams are shown in Figure <a class="xref" href="#summaryStatsForTwoVersionsOfExams">7.16</a>. Anticipating complaints from students who took Version B, she would like to evaluate whether the difference observed in the groups is so large that it provides convincing evidence that Version B was more difficult (on average) than Version A.</p>
+<figure id="summaryStatsForTwoVersionsOfExams">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Version</th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\bar{x}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(s\)</span></th>
+<th style="text-align: right;">min</th>
+<th style="text-align: right;">max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">79.4</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">74.1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.16.</span> Summary statistics of scores for each exam version.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="7.28" id="htSetupForEvaluatingTwoExamVersions"><p class="box-title">Guided Practice 7.28</p>
+
+<p>Construct hypotheses to evaluate whether the observed difference in sample means, <span class="math inline">\(\bar{x}_A - \bar{x}_B=5.3\)</span>, is due to chance. We will later evaluate these hypotheses using <span class="math inline">\(\alpha = 0.01\)</span>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(H_0\)</span>: the exams are equally difficult, on average. <span class="math inline">\(\mu_A - \mu_B = 0\)</span>. <span class="math inline">\(H_A\)</span>: one exam was more difficult than the other, on average. <span class="math inline">\(\mu_A - \mu_B \neq 0\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="7.29" id="conditionsForTDistForEvaluatingTwoExamVersions"><p class="box-title">Guided Practice 7.29</p>
+
+<p>To evaluate the hypotheses in Guided Practice <a class="xref" href="#htSetupForEvaluatingTwoExamVersions">7.28</a> using the <span class="math inline">\(t\)</span>-distribution, we must first verify conditions.</p>
+<ol class="parts" type="a">
+<li><p>Does it seem reasonable that the scores are independent?</p></li>
+<li><p>Any concerns about outliers?</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) Since the exams were shuffled, the “treatment” in this case was randomly assigned, so independence within and between groups is satisfied. (b) The summary statistics suggest the data are roughly symmetric about the mean, and the min/max values don’t suggest any outliers of concern.</p>
+</details>
+</div>
+<p>After verifying the conditions for each sample and confirming the samples are independent of each other, we are ready to conduct the test using the <span class="math inline">\(t\)</span>-distribution. In this case, we are estimating the true difference in average test scores using the sample data, so the point estimate is <span class="math inline">\(\bar{x}_A - \bar{x}_B = 5.3\)</span>. The standard error of the estimate can be calculated as <span class="math display">\[\begin{aligned}
+SE
+  = \sqrt{\frac{s_A^2}{n_A} + \frac{s_B^2}{n_B}}
+  = \sqrt{\frac{14^2}{30} + \frac{20^2}{27}}
+  = 4.62
+\end{aligned}\]</span> Finally, we construct the test statistic: <span class="math display">\[\begin{aligned}
+T
+  = \frac{\text{point estimate} - \text{null value}}{SE}
+  = \frac{(79.4-74.1) - 0}{4.62}
+  = 1.15
+\end{aligned}\]</span> If we have a computer handy, we can identify the degrees of freedom as 45.97. Otherwise we use the smaller of <span class="math inline">\(n_1-1\)</span> and <span class="math inline">\(n_2-1\)</span>: <span class="math inline">\(df=26\)</span>.</p>
+<figure id="pValueOfTwoTailAreaOfExamVersionsWhereDFIs26">
+<p><img alt="A t-distribution with 26 degrees of freedom is shown along with the p-value from the exam example represented as shaded area. The t-distribution shown is centered at zero, and the upper tail area above T equals 1.15 is shaded along with the area below about -1.15. These shaded tail areas appear to represent roughly 25% of the distribution." class="oi-figure" src="figures/pValueOfTwoTailAreaOfExamVersionsWhereDFIs26.svg" style="width:63%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.17.</span> The <span class="math inline">\(t\)</span>-distribution with 26 degrees of freedom and the p-value from exam example represented as the shaded areas.</figcaption>
+</figure>
+<div class="box example" data-number="7.30"><p class="box-title">Example 7.30</p><div class="prompt">
+
+<p>Identify the p-value depicted in Figure <a class="xref" href="#pValueOfTwoTailAreaOfExamVersionsWhereDFIs26">7.17</a> using <span class="math inline">\(df = 26\)</span>, and provide a conclusion in the context of the case study.</p>
+</div><div class="solution">
+<p>Using software, we can find the one-tail area (0.13) and then double this value to get the two-tail area, which is the p-value: 0.26. (Alternatively, we could use the <span class="math inline">\(t\)</span>-table in Appendix C.2.)</p>
+<p>In Guided Practice <a class="xref" href="#htSetupForEvaluatingTwoExamVersions">7.28</a>, we specified that we would use <span class="math inline">\(\alpha = 0.01\)</span>. Since the p-value is larger than <span class="math inline">\(\alpha\)</span>, we do not reject the null hypothesis. That is, the data do not convincingly show that one exam version is more difficult than the other, and the teacher should not be convinced that she should add points to the Version B exam scores.</p>
+</div>
+</div>
+<h2 id="section-7.3.4"><span class="anchor" id="pooledStandardDeviations"></span><span class="sec-num">7.3.4</span> Pooled standard deviation estimate (special topic)</h2>
+
+<p>Occasionally, two populations will have standard deviations that are so similar that they can be treated as identical. For example, historical data or a well-understood biological mechanism may justify this strong assumption. In such cases, we can make the <span class="math inline">\(t\)</span>-distribution approach slightly more precise by using a pooled standard deviation.</p>
+<p>The <strong>pooled standard deviation</strong> of two groups is a way to use data from both samples to better estimate the standard deviation and standard error. If <span class="math inline">\(s_1^{}\)</span> and <span class="math inline">\(s_2^{}\)</span> are the standard deviations of groups 1 and 2 and there are very good reasons to believe that the population standard deviations are equal, then we can obtain an improved estimate of the group variances by pooling their data: <span class="math display">\[\begin{aligned}
+s_{pooled}^2 = \frac{s_1^2\times (n_1-1) + s_2^2\times (n_2-1)}{n_1 + n_2 - 2}
+\end{aligned}\]</span> where <span class="math inline">\(n_1\)</span> and <span class="math inline">\(n_2\)</span> are the sample sizes, as before. To use this new statistic, we substitute <span class="math inline">\(s_{pooled}^2\)</span> in place of <span class="math inline">\(s_1^2\)</span> and <span class="math inline">\(s_2^2\)</span> in the standard error formula, and we use an updated formula for the degrees of freedom: <span class="math display">\[\begin{aligned}
+df = n_1 + n_2 - 2
+\end{aligned}\]</span></p>
+<p>The benefits of pooling the standard deviation are realized through obtaining a better estimate of the standard deviation for each group and using a larger degrees of freedom parameter for the <span class="math inline">\(t\)</span>-distribution. Both of these changes may permit a more accurate model of the sampling distribution of <span class="math inline">\(\bar{x}_1 - \bar{x}_2\)</span>, if the standard deviations of the two groups are indeed equal.</p>
+<div class="box onebox">
+<p class="box-title">Pool standard deviations only after careful consideration</p>
+<p>A pooled standard deviation is only appropriate when background research indicates the population standard deviations are nearly equal. When the sample size is large and the condition may be adequately checked with data, the benefits of pooling the standard deviations greatly diminishes.</p>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="friday_13th_traffic" data-number="7.23" id="friday_13th_traffic">
+
+<p><span class="eoce-num">7.23</span> <strong class="eoce-title">Friday the 13<span class="math inline">\(^{\text{th}}\)</span>, Part I.</strong> In the early 1990’s, researchers in the UK collected data on traffic flow, number of shoppers, and traffic accident related emergency room admissions on Friday the 13<span class="math inline">\(^{\text{th}}\)</span> and the previous Friday, Friday the 6<span class="math inline">\(^{\text{th}}\)</span>. The histograms below show the distribution of number of cars passing by a specific intersection on Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and Friday the 13<span class="math inline">\(^{\text{th}}\)</span> for many such date pairs. Also given are some sample statistics, where the difference is the number of cars on the 6th minus the number of cars on the 13th.</p>
+<div class="center">
+<p><img alt='Three histograms are shown. The first histogram is for "Friday the 6th", which has values ranging from 110,000 to 140,000. The second histogram is for "Friday the 13th", which also has values ranging from 110,000 to 140,000. The third histogram is for "Difference", with values ranging from 0 to 5,000. While the first two distributions are relatively uniform across the range, the last distribution has most of its distribution ranging between 0 and 3,000, with one observation in the 4,000 to 5,000 bin, which represents one value.' class="oi-figure" src="figures/friday_13th_traffic_hist.svg" style="max-width:100%"/><br/>
+<span class="math inline">\(\:\)</span><br/>
+</p>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">6<span class="math inline">\(^{\text{th}}\)</span></th>
+<th style="text-align: center;">13<span class="math inline">\(^{\text{th}}\)</span></th>
+<th style="text-align: center;">Diff.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\bar{x}\)</span></td>
+<td style="text-align: center;">128,385</td>
+<td style="text-align: center;">126,550</td>
+<td style="text-align: center;">1,835</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(s\)</span></td>
+<td style="text-align: center;">7,259</td>
+<td style="text-align: center;">7,664</td>
+<td style="text-align: center;">1,176</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Are there any underlying structures in these data that should be considered in an analysis? Explain.</p></li>
+<li><p>What are the hypotheses for evaluating whether the number of people out on Friday the 6<span class="math inline">\(^{\text{th}}\)</span> is different than the number out on Friday the 13<span class="math inline">\(^{\text{th}}\)</span>?</p></li>
+<li><p>Check conditions to carry out the hypothesis test from part (b).</p></li>
+<li><p>Calculate the test statistic and the p-value.</p></li>
+<li><p>What is the conclusion of the hypothesis test?</p></li>
+<li><p>Interpret the p-value in this context.</p></li>
+<li><p>What type of error might have been made in the conclusion of your test? Explain.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Scanlon, T. J., R. N. Luben, Scanlon, and N. F. L. Singleton. 1993.
+<em>BMJ</em> 307: 1584–86.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) These data are paired. For example, the Friday the 13th in say, September 1991, would probably be more similar to the Friday the 6th in September 1991 than to Friday the 6th in another month or year.<br/>
+(b) Let <span class="math inline">\(\mu_{\textit{diff}} = \mu_{sixth} - \mu_{thirteenth}\)</span>. <span class="math inline">\(H_0: \mu_{\textit{diff}} = 0\)</span>. <span class="math inline">\(H_A: \mu_{\textit{diff}} \ne 0\)</span>.<br/>
+(c) Independence: The months selected are not random. However, if we think these dates are roughly equivalent to a simple random sample of all such Friday 6th/13th date pairs, then independence is reasonable. To proceed, we must make this strong assumption, though we should note this assumption in any reported results. Normality: With fewer than 10 observations, we would need to see clear outliers to be concerned. There is a borderline outlier on the right of the histogram of the differences, so we would want to report this in formal analysis results.<br/>
+(d) <span class="math inline">\(T = 4.93\)</span> for <span class="math inline">\(df = 10 - 1 = 9\)</span> <span class="math inline">\(\to\)</span> p-value = 0.001.<br/>
+(e) Since p-value <span class="math inline">\(&lt;\)</span> 0.05, reject <span class="math inline">\(H_0\)</span>. The data provide strong evidence that the average number of cars at the intersection is higher on Friday the 6<span class="math inline">\(^{\text{th}}\)</span> than on Friday the 13<span class="math inline">\(^{\text{th}}\)</span>. (We should exercise caution about generalizing the interpretation to all intersections or roads.)<br/>
+(f) If the average number of cars passing the intersection actually was the same on Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and <span class="math inline">\(13^{th}\)</span>, then the probability that we would observe a test statistic so far from zero is less than 0.01.<br/>
+(g) We might have made a Type 1 Error, i.e. incorrectly rejected the null hypothesis.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="diamonds_1" data-number="7.24" id="diamonds_1">
+
+<p><span class="eoce-num">7.24</span> <strong class="eoce-title">Diamonds, Part I.</strong> Prices of diamonds are determined by what is known as the 4 Cs: cut, clarity, color, and carat weight. The prices of diamonds go up as the carat weight increases, but the increase is not smooth. For example, the difference between the size of a 0.99 carat diamond and a 1 carat diamond is undetectable to the naked human eye, but the price of a 1 carat diamond tends to be much higher than the price of a 0.99 diamond. In this question we use two random samples of diamonds, 0.99 carats and 1 carat, each sample of size 23, and compare the average prices of the diamonds. In order to be able to compare equivalent units, we first divide the price for each diamond by 100 times its weight in carats. That is, for a 0.99 carat diamond, we divide the price by 99. For a 1 carat diamond, we divide the price by 100. The distributions and some sample statistics are shown below.<br/>
+Conduct a hypothesis test to evaluate if there is a difference between the average standardized prices of 0.99 and 1 carat diamonds. Make sure to state your hypotheses clearly, check relevant conditions, and interpret your results in context of the data.<br/>
+</p>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">0.99 carats</th>
+<th style="text-align: center;">1 carat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">$44.51</td>
+<td style="text-align: center;">$56.81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: center;">$13.32</td>
+<td style="text-align: center;">$16.13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">23</td>
+</tr>
+</tbody>
+</table></div>
+<div class="center">
+<p><img alt='Side-by-side box plot for "Point price, in dollars". The two categories shown are for "0.99 carats" and "1 carat" diamonds. The 0.99 carat diamonds have their box running from about $36 to $57, a median of about $49, and the whiskers spanning about $19 to $62. The 1 carat diamonds have their box running from about $48 to $72, a median of about $55, and the whiskers spanning about $34 to $72.' class="oi-figure" src="figures/diamonds_box.svg" style="width:87.5%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> Wickham, H. 2009. Springer New York.</p></div>
+<div class="eoce" data-has-solution="true" data-label="friday_13th_accident" data-number="7.25" id="friday_13th_accident">
+
+<p><span class="eoce-num">7.25</span> <strong class="eoce-title">Friday the 13<span class="math inline">\(^{\text{th}}\)</span>, Part II.</strong> The Friday the <span class="math inline">\(13^{th}\)</span> study reported in Exercise <a class="xref" href="#friday_13th_traffic">7.23</a> also provides data on traffic accident related emergency room admissions. The distributions of these counts from Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and Friday the 13<span class="math inline">\(^{\text{th}}\)</span> are shown below for six such paired dates along with summary statistics. You may assume that conditions for inference are met.</p>
+<div class="center">
+<p><img alt='Three histograms are shown. The first histogram is for "Friday the 6th", which has values ranging across 3 to 12. The second histogram is for "Friday the 13th", which has values ranging from 4 to 14. The third histogram is for "Difference", with values ranging from -8 to positive 2.' class="oi-figure" src="figures/friday_13th_accident_hist.svg" style="width:90%"/><br/>
+<span class="math inline">\(\:\)</span><br/>
+</p>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">6<span class="math inline">\(^{\text{th}}\)</span></th>
+<th style="text-align: center;">13<span class="math inline">\(^{\text{th}}\)</span></th>
+<th style="text-align: center;">diff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">7.5</td>
+<td style="text-align: center;">10.83</td>
+<td style="text-align: center;">-3.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: center;">3.33</td>
+<td style="text-align: center;">3.6</td>
+<td style="text-align: center;">3.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Conduct a hypothesis test to evaluate if there is a difference between the average numbers of traffic accident related emergency room admissions between Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and Friday the 13<span class="math inline">\(^{\text{th}}\)</span>.</p></li>
+<li><p>Calculate a 95% confidence interval for the difference between the average numbers of traffic accident related emergency room admissions between Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and Friday the 13<span class="math inline">\(^{\text{th}}\)</span>.</p></li>
+<li><p>The conclusion of the original study states, “Friday 13th is unlucky for some. The risk of hospital admission as a result of a transport accident may be increased by as much as 52%. Staying at home is recommended.” Do you agree with this statement? Explain your reasoning.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0: \mu_{diff} = 0\)</span>. <span class="math inline">\(H_A: \mu_{diff} \ne 0\)</span>. <span class="math inline">\(T=-2.71\)</span>. <span class="math inline">\(df=5\)</span>. p-value <span class="math inline">\(= 0.042\)</span>. Since p-value <span class="math inline">\(&lt;\)</span> 0.05, reject <span class="math inline">\(H_0\)</span>. The data provide strong evidence that the average number of traffic accident related emergency room admissions are different between Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and Friday the 13<span class="math inline">\(^{\text{th}}\)</span>. Furthermore, the data indicate that the direction of that difference is that accidents are lower on Friday the <span class="math inline">\(6^{th}\)</span> relative to Friday the 13<span class="math inline">\(^{\text{th}}\)</span>.<br/>
+(b) (-6.49, -0.17).<br/>
+(c) This is an observational study, not an experiment, so we cannot so easily infer a causal intervention implied by this statement. It is true that there is a difference. However, for example, this does not mean that a responsible adult going out on Friday the <span class="math inline">\(13^{th}\)</span> has a higher chance of harm than on any other night.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="diamonds_2" data-number="7.26" id="diamonds_2">
+
+<p><span class="eoce-num">7.26</span> <strong class="eoce-title">Diamonds, Part II.</strong> In Exercise <a class="xref" href="#diamonds_1">7.24</a>, we discussed diamond prices (standardized by weight) for diamonds with weights 0. 99 carats and 1 carat. See the table for summary statistics, and then construct a 95% confidence interval for the average difference between the standardized prices of 0.99 and 1 carat diamonds. You may assume the conditions for inference are met.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">0.99 carats</th>
+<th style="text-align: center;">1 carat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">$44.51</td>
+<td style="text-align: center;">$56.81</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: center;">$13.32</td>
+<td style="text-align: center;">$16.13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">23</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="chick_wts_linseed_horsebean" data-number="7.27" id="chick_wts_linseed_horsebean">
+
+<p><span class="eoce-num">7.27</span> <strong class="eoce-title">Chicken diet and weight, Part I.</strong> Chicken farming is a multi-billion dollar industry, and any methods that increase the growth rate of young chicks can reduce consumer costs while increasing company profits, possibly by millions of dollars. An experiment was conducted to measure and compare the effectiveness of various feed supplements on the growth rate of chickens. Newly hatched chicks were randomly allocated into six groups, and each group was given a different feed supplement. Below are some summary statistics from this data set along with box plots showing the distribution of weights by feed type.</p>
+<div class="center">
+<p><img alt='A side-by-side box plot is shown for "Weight, in grams" for several feed types. The width of the data range for each feed type spans about 150 grams. However, they are centered at different locations: about 325 for "casein", about 150 for "horsebean", about 225 for "linseed", about 275 for "meatmeal", about 250 for "soybean", and about 325 for "sunflower".' class="oi-figure" src="figures/chick_wts_box.svg" style="max-width:100%"/></p>
+</div>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Mean</th>
+<th style="text-align: center;">SD</th>
+<th style="text-align: center;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">casein</td>
+<td style="text-align: center;">323.58</td>
+<td style="text-align: center;">64.43</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">horsebean</td>
+<td style="text-align: center;">160.20</td>
+<td style="text-align: center;">38.63</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">linseed</td>
+<td style="text-align: center;">218.75</td>
+<td style="text-align: center;">52.24</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">meatmeal</td>
+<td style="text-align: center;">276.91</td>
+<td style="text-align: center;">64.90</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">soybean</td>
+<td style="text-align: center;">246.43</td>
+<td style="text-align: center;">54.13</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sunflower</td>
+<td style="text-align: center;">328.92</td>
+<td style="text-align: center;">48.84</td>
+<td style="text-align: center;">12</td>
+</tr>
+</tbody>
+</table></div>
+<ol class="parts" type="a">
+<li><p>Describe the distributions of weights of chickens that were fed linseed and horsebean.</p></li>
+<li><p>Do these data provide strong evidence that the average weights of chickens that were fed linseed and horsebean are different? Use a 5% significance level.</p></li>
+<li><p>What type of error might we have committed? Explain.</p></li>
+<li><p>Would your conclusion change if we used <span class="math inline">\(\alpha = 0.01\)</span>?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> <a href="https://www.openintro.org/redirect.php?go=textbook-feed_and_chicken_weights">Chicken Weights by Feed Type</a>, from the <code>datasets</code> package in R.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) Chicken fed linseed weighed an average of 218.75 grams while those fed horsebean weighed an average of 160.20 grams. Both distributions are relatively symmetric with no apparent outliers. There is more variability in the weights of chicken fed linseed.<br/>
+(b) <span class="math inline">\(H_0: \mu_{ls} = \mu_{hb}\)</span>. <span class="math inline">\(H_A: \mu_{ls} \ne \mu_{hb}\)</span>.<br/>
+We leave the conditions to you to consider.<br/>
+<span class="math inline">\(T=3.02\)</span>, <span class="math inline">\(df = min(11, 9) = 9\)</span> <span class="math inline">\(\to\)</span> p-value <span class="math inline">\(= 0.014\)</span>. Since p-value <span class="math inline">\(&lt;\)</span> 0.05, reject <span class="math inline">\(H_0\)</span>. The data provide strong evidence that there is a significant difference between the average weights of chickens that were fed linseed and horsebean.<br/>
+(c) Type 1 Error, since we rejected <span class="math inline">\(H_0\)</span>.<br/>
+(d) Yes, since p-value <span class="math inline">\(&gt;\)</span> 0.01, we would not have rejected <span class="math inline">\(H_0\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="fuel_eff_city" data-number="7.28" id="fuel_eff_city">
+
+<p><span class="eoce-num">7.28</span> <strong class="eoce-title">Fuel efficiency of manual and automatic cars, Part I.</strong> Each year the US Environmental Protection Agency (EPA) releases fuel economy data on cars manufactured in that year. Below are summary statistics on fuel efficiency (in miles/gallon) from random samples of cars with manual and automatic transmissions. Do these data provide strong evidence of a difference between the average fuel efficiency of cars with manual and automatic transmissions in terms of their average city mileage? Assume that conditions for inference are satisfied.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th colspan="2" style="text-align: center;">City MPG</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Automatic</td>
+<td style="text-align: center;">Manual</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">16.12</td>
+<td style="text-align: center;">19.85</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SD</td>
+<td style="text-align: center;">3.58</td>
+<td style="text-align: center;">4.51</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">n</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">26</td>
+</tr>
+
+
+</tbody>
+</table></div>
+</div>
+<div class="center">
+<p><img alt='A side-by-side box plot is shown for "City MPG" for "automatic" and "manual" cars. The "automatic" box plot has its box spanning approximately 14 to 19, has a median of about 16, and its whiskers extending down to about 7 and up to about 24. The "manual" box plot has its box spanning approximately 18 to 24, has a median of about 21, and its whiskers extending down to about 8 and up to about 31.' class="oi-figure" src="figures/fuel_eff_city_box.svg" style="width:70%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> U.S. Department of Energy, <a href="https://www.openintro.org/redirect.php?go=textbook-fuel_economy_data_2012">Fuel Economy Data, 2012 Datafile</a>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="chick_wts_casein_soybean" data-number="7.29" id="chick_wts_casein_soybean">
+
+<p><span class="eoce-num">7.29</span> <strong class="eoce-title">Chicken diet and weight, Part II.</strong> Casein is a common weight gain supplement for humans. Does it have an effect on chickens? Using data provided in Exercise <a class="xref" href="#chick_wts_linseed_horsebean">7.27</a>, test the hypothesis that the average weight of chickens that were fed casein is different than the average weight of chickens that were fed soybean. If your hypothesis test yields a statistically significant result, discuss whether or not the higher average weight of chickens can be attributed to the casein diet. Assume that conditions for inference are satisfied.</p>
+<details class="solution"><summary>Show solution</summary>
+<p><span class="math inline">\(H_0: \mu_C = \mu_S\)</span>. <span class="math inline">\(H_A: \mu_C \ne \mu_S\)</span>. <span class="math inline">\(T = 3.27\)</span>, <span class="math inline">\(df=11\)</span> <span class="math inline">\(\to\)</span> p-value <span class="math inline">\(= 0.007\)</span>. Since p-value <span class="math inline">\(&lt; 0.05\)</span>, reject <span class="math inline">\(H_0\)</span>. The data provide strong evidence that the average weight of chickens that were fed casein is different than the average weight of chickens that were fed soybean (with weights from casein being higher). Since this is a randomized experiment, the observed difference can be attributed to the diet.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="fuel_eff_hway" data-number="7.30" id="fuel_eff_hway">
+
+<p><span class="eoce-num">7.30</span> <strong class="eoce-title">Fuel efficiency of manual and automatic cars, Part II.</strong> The table provides summary statistics on highway fuel economy of the same 52 cars from Exercise <a class="xref" href="#fuel_eff_city">7.28</a>. Use these statistics to calculate a 98% confidence interval for the difference between average highway mileage of manual and automatic cars, and interpret this interval in the context of the data.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th colspan="2" style="text-align: center;">Hwy MPG</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Automatic</td>
+<td style="text-align: center;">Manual</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">22.92</td>
+<td style="text-align: center;">27.88</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SD</td>
+<td style="text-align: center;">5.29</td>
+<td style="text-align: center;">5.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">n</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">26</td>
+</tr>
+
+
+</tbody>
+</table></div>
+</div>
+<div class="center">
+<p><img alt='A side-by-side box plot is shown for "Highway MPG" for "automatic" and "manual" cars. The "automatic" box plot has its box spanning approximately 20 to 26, has a median of about 23, and its whiskers extending down to about 14 and up to about 34. The "manual" box plot has its box spanning approximately 26 to 32, has a median of about 29, and its whiskers extending down to about 17 and up to about 38.' class="oi-figure" src="figures/fuel_eff_hway_box.svg" style="width:70%"/></p>
+</div>
+<p class="source"><span class="source-label">Source:</span> U.S. Department of Energy, <a href="https://www.openintro.org/redirect.php?go=textbook-fuel_economy_data_2012">Fuel Economy Data, 2012 Datafile</a>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="prison_isolation_T" data-number="7.31" id="prison_isolation_T">
+
+<p><span class="eoce-num">7.31</span> <strong class="eoce-title">Prison isolation experiment, Part I.</strong> Subjects from Central Prison in Raleigh, NC, volunteered for an experiment involving an “isolation” experience. The goal of the experiment was to find a treatment that reduces subjects’ psychopathic deviant T scores. This score measures a person’s need for control or their rebellion against control, and it is part of a commonly used mental health test called the Minnesota Multiphasic Personality Inventory (MMPI) test. The experiment had three treatment groups:</p>
+<ol type="1">
+<li><p>Four hours of sensory restriction plus a 15 minute “therapeutic" tape advising that professional help is available.</p></li>
+<li><p>Four hours of sensory restriction plus a 15 minute “emotionally neutral” tape on training hunting dogs.</p></li>
+<li><p>Four hours of sensory restriction but no taped message.</p></li>
+</ol>
+<p>Forty-two subjects were randomly assigned to these treatment groups, and an MMPI test was administered before and after the treatment. Distributions of the differences between pre and post treatment scores (pre - post) are shown below, along with some sample statistics. Use this information to independently test the effectiveness of each treatment. Make sure to clearly state your hypotheses, check conditions, and interpret results in the context of the data.</p>
+<div class="center">
+<p><img alt='Three box plots are shown for Treatments 1, 2, and 3. The box plot for "Treatment 1" is slightly right skewed with values ranging from about -10 to about positive 40, and this distribution has one borderline outlier between 30 and 40. The box plot for "Treatment 2" is about symmetric with values ranging from about -20 to about positive 20. The box plot for "Treatment 3" is left skewed with values ranging from about -30 to about positive 10.' class="oi-figure" src="figures/prison_isolation_hist.svg" style="max-width:100%"/><br/>
+<span class="math inline">\(\:\)</span><br/>
+</p>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Tr 1</th>
+<th style="text-align: right;">Tr 2</th>
+<th style="text-align: right;">Tr 3</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">6.21</td>
+<td style="text-align: right;">2.86</td>
+<td style="text-align: right;">-3.21</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">7.94</td>
+<td style="text-align: right;">8.57</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p class="source"><span class="source-label">Source:</span> <a href="https://www.openintro.org/redirect.php?go=textbook-prison_isolation_exp">Prison isolation experiment, stat.duke.edu/resources/datasets/prison-isolation</a>.</p><details class="solution"><summary>Show solution</summary>
+<p>Let <span class="math inline">\(\mu_{diff} = \mu_{pre} - \mu_{post}\)</span>. <span class="math inline">\(H_0: \mu_{diff} = 0\)</span>: Treatment has no effect. <span class="math inline">\(H_A: \mu_{diff} \neq 0\)</span>: Treatment has an effect on P.D.T. scores, either positive or negative. Conditions: The subjects are randomly assigned to treatments, so independence within and between groups is satisfied. All three sample sizes are smaller than 30, so we look for clear outliers. There is a borderline outlier in the first treatment group. Since it is borderline, we will proceed, but we should report this caveat with any results. For all three groups: <span class="math inline">\(df=13\)</span>. <span class="math inline">\(T_1 = 1.89 \to\)</span> p-value = 0.081, <span class="math inline">\(T_2 = 1.35 \to\)</span> p-value = 0.200), <span class="math inline">\(T_3 = -1.40 \to\)</span> (p-value = 0.185). We do not reject the null hypothesis for any of these groups. As earlier noted, there is some uncertainty about if the method applied is reasonable for the first group.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="tf_compare_means" data-number="7.32" id="tf_compare_means">
+
+<p><span class="eoce-num">7.32</span> <strong class="eoce-title">True / False: comparing means.</strong> Determine if the following statements are true or false, and explain your reasoning for statements you identify as false.</p>
+<ol class="parts" type="a">
+<li><p>When comparing means of two samples where <span class="math inline">\(n_1 = 20\)</span> and <span class="math inline">\(n_2 = 40\)</span>, we can use the normal model for the difference in means since <span class="math inline">\(n_2 \ge 30\)</span>.</p></li>
+<li><p>As the degrees of freedom increases, the <span class="math inline">\(t\)</span>-distribution approaches normality.</p></li>
+<li><p>We use a pooled standard error for calculating the standard error of the difference between means when sample sizes of groups are equal to each other.</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>You can watch an episode of John Oliver on <em>Last Week Tonight</em> to explore the present day offenses of the tobacco industry. Please be aware that there is some adult language: <a href="https://www.openintro.org/redirect.php?go=textbook-johnoliver_tobacco">youtu.be/6UsHHOCH4q8</a>.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="7-2-paired-data.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 7 contents</a><a href="../../index.html">Book contents</a></span><a href="7-4-power-calculations-for-a-difference-of-means.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.4 Experiments</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 1: Introduction to data</span></header>
+<nav class="pager"><a href="1-3-sampling-principles-and-strategies.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 1 contents</a><a href="../../index.html">Book contents</a></span><a href="1-5-chapter-exercises.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">1.4</span> Experiments</h1>
+<p><span class="anchor" id="experimentsSection"></span></p>
+<p>Studies where the researchers assign treatments to cases are called <strong>experiments</strong>. When this assignment includes randomization, e.g. using a coin flip to decide which treatment a patient receives, it is called a <strong>randomized experiment</strong>. Randomized experiments are fundamentally important when trying to show a causal connection between two variables.</p>
+<h2 id="section-1.4.1"><span class="anchor" id="experimentalDesignPrinciples"></span><span class="sec-num">1.4.1</span> Principles of experimental design</h2>
+
+<p>Randomized experiments are generally built on four principles.</p>
+<dl>
+<dt>Controlling.</dt>
+<dd>
+<p>Researchers assign treatments to cases, and they do their best to <strong>control</strong> any other differences in the groups.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a> For example, when patients take a drug in pill form, some patients take the pill with only a sip of water while others may have it with an entire glass of water. To control for the effect of water consumption, a doctor may ask all patients to drink a 12 ounce glass of water with the pill.</p>
+</dd>
+<dt>Randomization.</dt>
+<dd>
+<p>Researchers randomize patients into treatment groups to account for variables that cannot be controlled. For example, some patients may be more susceptible to a disease than others due to their dietary habits. Randomizing patients into the treatment or control group helps even out such differences, and it also prevents accidental bias from entering the study.</p>
+</dd>
+<dt>Replication.</dt>
+<dd>
+<p>The more cases researchers observe, the more accurately they can estimate the effect of the explanatory variable on the response. In a single study, we <strong>replicate</strong> by collecting a sufficiently large sample. Additionally, a group of scientists may replicate an entire study to verify an earlier finding.</p>
+<figure id="figureShowingBlocking">
+<p><img alt='There are three main stages shown in this figure, from top to bottom. The upper stage shows the numbering of patients as a rectangle containing 54 dots in a grid that are labeled with numbers 1 through 54. The dots are one of two colors: blue (high risk) and red (low risk). The second stage shows the two colored dots broken into two blocks. On the left are the low-risk patients (red) and on the right are the high-risk patients (blue). Going into the bottom third stage, are two boxes labeled "control" and "treatment", where half of the low-risk (red) and half of the blue (high risk) points have been randomly placed into each of these two experiment groups.' class="oi-figure" src="figures/figureShowingBlocking.svg" style="width:82%"/></p>
+
+<figcaption><span class="fig-num">Figure 1.16.</span> Blocking using a variable depicting patient risk. Patients are first divided into low-risk and high-risk blocks, then each block is evenly separated into the treatment groups using randomization. This strategy ensures an equal representation of patients in each treatment group from both the low-risk and high-risk categories.</figcaption>
+</figure>
+</dd>
+<dt>Blocking.</dt>
+<dd>
+<p>Researchers sometimes know or suspect that variables, other than the treatment, influence the response. Under these circumstances, they may first group individuals based on this variable into <strong>blocks</strong> and then randomize cases within each block to the treatment groups. This strategy is often referred to as <strong>blocking</strong>. For instance, if we are looking at the effect of a drug on heart attacks, we might first split patients in the study into low-risk and high-risk blocks, then randomly assign half the patients from each block to the control group and the other half to the treatment group, as shown in Figure <a class="xref" href="#figureShowingBlocking">1.16</a>. This strategy ensures each treatment group has an equal number of low-risk and high-risk patients.</p>
+</dd>
+</dl>
+<p>It is important to incorporate the first three experimental design principles into any study, and this book describes applicable methods for analyzing data from such experiments. Blocking is a slightly more advanced technique, and statistical methods in this book may be extended to analyze data collected using blocking.</p>
+<h2 id="section-1.4.2"><span class="anchor" id="biasInHumanExperiments"></span><span class="sec-num">1.4.2</span> Reducing bias in human experiments</h2>
+
+<p>Randomized experiments are the gold standard for data collection, but they do not ensure an unbiased perspective into the cause and effect relationship in all cases. Human studies are perfect examples where bias can unintentionally arise. Here we reconsider a study where a new drug was used to treat heart attack patients. In particular, researchers wanted to know if the drug reduced deaths in patients.</p>
+<p>These researchers designed a randomized experiment because they wanted to draw causal conclusions about the drug’s effect. Study volunteers<a class="footnote-ref" href="#fn2" id="fnref2" role="doc-noteref"><sup>2</sup></a> were randomly placed into two study groups. One group, the <strong>treatment group</strong>, received the drug. The other group, called the <strong>control group</strong>, did not receive any drug treatment.</p>
+<p>Put yourself in the place of a person in the study. If you are in the treatment group, you are given a fancy new drug that you anticipate will help you. On the other hand, a person in the other group doesn’t receive the drug and sits idly, hoping her participation doesn’t increase her risk of death. These perspectives suggest there are actually two effects: the one of interest is the effectiveness of the drug, and the second is an emotional effect that is difficult to quantify.</p>
+<p>Researchers aren’t usually interested in the emotional effect, which might bias the study. To circumvent this problem, researchers do not want patients to know which group they are in. When researchers keep the patients uninformed about their treatment, the study is said to be <strong>blind</strong>. But there is one problem: if a patient doesn’t receive a treatment, she will know she is in the control group. The solution to this problem is to give fake treatments to patients in the control group. A fake treatment is called a <strong>placebo</strong>, and an effective placebo is the key to making a study truly blind. A classic example of a placebo is a sugar pill that is made to look like the actual treatment pill. Often times, a placebo results in a slight but real improvement in patients. This effect has been dubbed the <strong>placebo effect</strong>.</p>
+<p>The patients are not the only ones who should be blinded: doctors and researchers can accidentally bias a study. When a doctor knows a patient has been given the real treatment, she might inadvertently give that patient more attention or care than a patient that she knows is on the placebo. To guard against this bias, which again has been found to have a measurable effect in some instances, most modern studies employ a <strong>double-blind</strong> setup where doctors or researchers who interact with patients are, just like the patients, unaware of who is or is not receiving the treatment.<a class="footnote-ref" href="#fn3" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<div class="box guided-practice" data-number="1.16"><p class="box-title">Guided Practice 1.16</p>
+
+<p>Look back to the study in Section <a class="xref" href="1-1-case-study-using-stents-to-prevent-strokes.html#basicExampleOfStentsAndStrokes">1.1</a> where researchers were testing whether stents were effective at reducing strokes in at-risk patients. Is this an experiment? Was the study blinded? Was it double-blinded?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The researchers assigned the patients into their treatment groups, so this study was an experiment. However, the patients could distinguish what treatment they received, so this study was not blind. The study could not be double-blind since it was not blind.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="1.17" id="gp_sham_surgery"><p class="box-title">Guided Practice 1.17</p>
+
+<p>For the study in Section <a class="xref" href="1-1-case-study-using-stents-to-prevent-strokes.html#basicExampleOfStentsAndStrokes">1.1</a>, could the researchers have employed a placebo? If so, what would that placebo have looked like?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Ultimately, can we make patients think they got treated from a surgery? In fact, we can, and some experiments use what’s called a <strong>sham surgery</strong>. In a sham surgery, the patient does undergo surgery, but the patient does not receive the full treatment, though they will still get a placebo effect.</p>
+</details>
+</div>
+<p>You may have many questions about the ethics of sham surgeries to create a placebo after reading Guided Practice <a class="xref" href="#gp_sham_surgery">1.17</a>. These questions may have even arisen in your mind when in the general experiment context, where a possibly helpful treatment was withheld from individuals in the control group; the main difference is that a sham surgery tends to create additional risk, while withholding a treatment only maintains a person’s risk.</p>
+<p>There are always multiple viewpoints of experiments and placebos, and rarely is it obvious which is ethically “correct”. For instance, is it ethical to use a sham surgery when it creates a risk to the patient? However, if we don’t use sham surgeries, we may promote the use of a costly treatment that has no real effect; if this happens, money and other resources will be diverted away from other treatments that are known to be helpful. Ultimately, this is a difficult situation where we cannot perfectly protect both the patients who have volunteered for the study and the patients who may benefit (or not) from the treatment in the future.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="light_exam_performance" data-number="1.29" id="light_exam_performance">
+
+<p><span class="eoce-num">1.29</span> <strong class="eoce-title">Light and exam performance.</strong> A study is designed to test the effect of light level on exam performance of students. The researcher believes that light levels might have different effects on males and females, so wants to make sure both are equally represented in each treatment. The treatments are fluorescent overhead lighting, yellow overhead lighting, no overhead lighting (only desk lamps).</p>
+<ol class="parts" type="a">
+<li><p>What is the response variable?</p></li>
+<li><p>What is the explanatory variable? What are its levels?</p></li>
+<li><p>What is the blocking variable? What are its levels?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Exam performance. (b) Light level: fluorescent overhead lighting, yellow overhead lighting, no overhead lighting (only desk lamps). (c) Sex: man, woman.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="vitamin_supplement" data-number="1.30" id="vitamin_supplement">
+
+<p><span class="eoce-num">1.30</span> <strong class="eoce-title">Vitamin supplements.</strong> To assess the effectiveness of taking large doses of vitamin C in reducing the duration of the common cold, researchers recruited 400 healthy volunteers from staff and students at a university. A quarter of the patients were assigned a placebo, and the rest were evenly divided between 1g Vitamin C, 3g Vitamin C, or 3g Vitamin C plus additives to be taken at onset of a cold for the following two days. All tablets had identical appearance and packaging. The nurses who handed the prescribed pills to the patients knew which patient received which treatment, but the researchers assessing the patients when they were sick did not. No significant differences were observed in any measure of cold duration or severity between the four groups, and the placebo group had the shortest duration of symptoms.</p>
+<ol class="parts" type="a">
+<li><p>Was this an experiment or an observational study? Why?</p></li>
+<li><p>What are the explanatory and response variables in this study?</p></li>
+<li><p>Were the patients blinded to their treatment?</p></li>
+<li><p>Was this study double-blind?</p></li>
+<li><p>Participants are ultimately able to choose whether or not to use the pills prescribed to them. We might expect that not all of them will adhere and take their pills. Does this introduce a confounding variable to the study? Explain your reasoning.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Audera, C., R. V. Patulny, B. H. Sander, R. M. Douglas, et al. 2001.
+<em>Medical Journal of Australia</em> 175 (7): 359–62.</p></div>
+<div class="eoce" data-has-solution="true" data-label="light_noise_exam_performance" data-number="1.31" id="light_noise_exam_performance">
+
+<p><span class="eoce-num">1.31</span> <strong class="eoce-title">Light, noise, and exam performance.</strong> A study is designed to test the effect of light level and noise level on exam performance of students. The researcher believes that light and noise levels might have different effects on males and females, so wants to make sure both are equally represented in each treatment. The light treatments considered are fluorescent overhead lighting, yellow overhead lighting, no overhead lighting (only desk lamps). The noise treatments considered are no noise, construction noise, and human chatter noise.</p>
+<ol class="parts" type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>How many factors are considered in this study? Identify them, and describe their levels.</p></li>
+<li><p>What is the role of the sex variable in this study?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) Experiment. (b) Light level (overhead lighting, yellow overhead lighting, no overhead lighting) and noise level (no noise, construction noise, and human chatter noise). (c) Since the researchers want to ensure equal gender representation, sex will be a blocking variable.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="music_learning" data-number="1.32" id="music_learning">
+
+<p><span class="eoce-num">1.32</span> <strong class="eoce-title">Music and learning.</strong> You would like to conduct an experiment in class to see if students learn better if they study without any music, with music that has no lyrics (instrumental), or with music that has lyrics. Briefly outline a design for this study.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="soda_preference" data-number="1.33" id="soda_preference">
+
+<p><span class="eoce-num">1.33</span> <strong class="eoce-title">Soda preference.</strong> You would like to conduct an experiment in class to see if your classmates prefer the taste of regular Coke or Diet Coke. Briefly outline a design for this study.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>Need randomization and blinding. One possible outline: (1) Prepare two cups for each participant, one containing regular Coke and the other containing Diet Coke. Make sure the cups are identical and contain equal amounts of soda. Label the cups A (regular) and B (diet). (Be sure to randomize A and B for each trial!) (2) Give each participant the two cups, one cup at a time, in random order, and ask the participant to record a value that indicates how much she liked the beverage. Be sure that neither the participant nor the person handing out the cups knows the identity of the beverage to make this a double- blind experiment. (Answers may vary.)</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="exercise_mental_health" data-number="1.34" id="exercise_mental_health">
+
+<p><span class="eoce-num">1.34</span> <strong class="eoce-title">Exercise and mental health.</strong> A researcher is interested in the effects of exercise on mental health and he proposes the following study: Use stratified random sampling to ensure representative proportions of 18-30, 31-40 and 41- 55 year olds from the population. Next, randomly assign half the subjects from each age group to exercise twice a week, and instruct the rest not to exercise. Conduct a mental health exam at the beginning and at the end of the study, and compare the results.</p>
+<ol class="parts" type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>What are the treatment and control groups in this study?</p></li>
+<li><p>Does this study make use of blocking? If so, what is the blocking variable?</p></li>
+<li><p>Does this study make use of blinding?</p></li>
+<li><p>Comment on whether or not the results of the study can be used to establish a causal relationship between exercise and mental health, and indicate whether or not the conclusions can be generalized to the population at large.</p></li>
+<li><p>Suppose you are given the task of determining if this proposed study should get funding. Would you have any reservations about the study proposal?</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>This is a different concept than a <em>control group</em>, which we discuss in the second principle and in Section <a class="xref" href="#biasInHumanExperiments">1.4.2</a>.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Human subjects are often called <strong>patients</strong>, <strong>volunteers</strong>, or <strong>study participants</strong>.<a class="footnote-back" href="#fnref2" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>There are always some researchers involved in the study who do know which patients are receiving which treatment. However, they do not interact with the study’s patients and do not tell the blinded health care professionals who is receiving which treatment.<a class="footnote-back" href="#fnref3" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="1-3-sampling-principles-and-strategies.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 1 contents</a><a href="../../index.html">Book contents</a></span><a href="1-5-chapter-exercises.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

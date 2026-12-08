@@ -1,0 +1,20 @@
+{
+ "pages": [
+  "index.html",
+  "3-1-defining-probability.html",
+  "3-2-conditional-probability.html",
+  "3-3-sampling-from-a-small-population.html",
+  "3-4-random-variables.html",
+  "3-5-continuous-distributions.html",
+  "3-6-chapter-exercises.html"
+ ],
+ "counts": {
+  "sections": 5,
+  "figures": 27,
+  "gp_examples": 75,
+  "eoce": 47
+ },
+ "solutions": 24,
+ "figures": 28,
+ "warnings": []
+}

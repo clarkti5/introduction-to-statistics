@@ -1,0 +1,19 @@
+{
+ "pages": [
+  "index.html",
+  "6-1-inference-for-a-single-proportion.html",
+  "6-2-difference-of-two-proportions.html",
+  "6-3-testing-for-goodness-of-fit-using-chi-square.html",
+  "6-4-testing-for-independence-in-two-way-tables.html",
+  "6-5-chapter-exercises.html"
+ ],
+ "counts": {
+  "sections": 4,
+  "figures": 17,
+  "gp_examples": 44,
+  "eoce": 50
+ },
+ "solutions": 25,
+ "figures": 16,
+ "warnings": []
+}

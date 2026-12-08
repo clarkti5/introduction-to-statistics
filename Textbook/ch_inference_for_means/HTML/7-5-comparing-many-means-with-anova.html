@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.5 Comparing many means with ANOVA</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 7: Inference for numerical data</span></header>
+<nav class="pager"><a href="7-4-power-calculations-for-a-difference-of-means.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 7 contents</a><a href="../../index.html">Book contents</a></span><a href="7-6-chapter-exercises.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">7.5</span> Comparing many means with ANOVA</h1>
+<p><span class="anchor" id="anovaAndRegrWithCategoricalVariables"></span></p>
+<p>Sometimes we want to compare means across many groups. We might initially think to do pairwise comparisons. For example, if there were three groups, we might be tempted to compare the first mean with the second, then with the third, and then finally compare the second and third means for a total of three comparisons. However, this strategy can be treacherous. If we have many groups and do many comparisons, it is likely that we will eventually find a difference just by chance, even if there is no difference in the populations. Instead, we should apply a holistic test to check whether there is evidence that at least one pair groups are in fact different, and this is where <em>ANOVA</em> saves the day.</p>
+<h2 id="section-7.5.1"><span class="sec-num">7.5.1</span> Core ideas of ANOVA</h2>
+<p>In this section, we will learn a new method called <strong>analysis of variance (ANOVA)</strong> and a new test statistic called <span class="math inline">\(F\)</span>. ANOVA uses a single hypothesis test to check whether the means across many groups are equal:</p>
+<ul>
+<li><p>The mean outcome is the same across all groups. In statistical notation, <span class="math inline">\(\mu_1 = \mu_2 = \cdots = \mu_k\)</span> where <span class="math inline">\(\mu_i\)</span> represents the mean of the outcome for observations in category <span class="math inline">\(i\)</span>.</p></li>
+<li><p>At least one mean is different.</p></li>
+</ul>
+<p>Generally we must check three conditions on the data before performing ANOVA:</p>
+<ul>
+<li><p>the observations are independent within and across groups,</p></li>
+<li><p>the data within each group are nearly normal, and</p></li>
+<li><p>the variability across the groups is about equal.</p></li>
+</ul>
+<p>When these three conditions are met, we may perform an ANOVA to determine whether the data provide strong evidence against the null hypothesis that all the <span class="math inline">\(\mu_i\)</span> are equal.</p>
+<div class="box example" data-number="7.40"><p class="box-title">Example 7.40</p><div class="prompt">
+
+<p>College departments commonly run multiple lectures of the same introductory course each semester because of high demand. Consider a statistics department that runs three lectures of an introductory statistics course. We might like to determine whether there are statistically significant differences in first exam scores in these three classes (<span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(C\)</span>). Describe appropriate hypotheses to determine whether there are any differences between the three classes.</p>
+</div><div class="solution">
+<p><span class="anchor" id="firstExampleForThreeStatisticsClassesAndANOVA"></span>The hypotheses may be written in the following form:</p>
+<ul>
+<li><p>The average score is identical in all lectures. Any observed difference is due to chance. Notationally, we write <span class="math inline">\(\mu_A=\mu_B=\mu_C\)</span>.</p></li>
+<li><p>The average score varies by class. We would reject the null hypothesis in favor of the alternative hypothesis if there were larger differences among the class averages than what we might expect from chance alone.</p></li>
+</ul>
+</div>
+</div>
+<p>Strong evidence favoring the alternative hypothesis in ANOVA is described by unusually large differences among the group means. We will soon learn that assessing the variability of the group means relative to the variability among individual observations within each group is key to ANOVA’s success.</p>
+<div class="box example" data-number="7.41"><p class="box-title">Example 7.41</p><div class="prompt">
+
+<p>Examine Figure <a class="xref" href="#toyANOVA">7.19</a>. Compare groups I, II, and III. Can you visually determine if the differences in the group centers is due to chance or not? Now compare groups IV, V, and VI. Do these differences appear to be due to chance?</p>
+</div><div class="solution">
+<p>Any real difference in the means of groups I, II, and III is difficult to discern, because the data within each group are very volatile relative to any differences in the average outcome. On the other hand, it appears there are differences in the centers of groups IV, V, and VI. For instance, group V appears to have a higher mean than that of the other two groups. Investigating groups IV, V, and VI, we see the differences in the groups’ centers are noticeable because those differences are large <em>relative to the variability in the individual observations within each group</em>.</p>
+</div>
+</div>
+<figure id="toyANOVA">
+<p><img alt="Side-by-side dot plots are shown for groups I, II, III, IV, V, and VI. The means for I and IV are the same, the means of II and V and are the same, and the means of III and VI are also the same. However, the variability of the data shown in groups I, II, and III are larger than the variability of the groups IV, V, and VI." class="oi-figure" src="figures/toyANOVA.svg" style="width:68%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.19.</span> Side-by-side dot plot for the outcomes for six groups.</figcaption>
+</figure>
+<h2 id="section-7.5.2"><span class="sec-num">7.5.2</span> Is batting performance related to player position in MLB?</h2>
+<p>We would like to discern whether there are real differences between the batting performance of baseball players according to their position: outfielder (<code>OF</code>), infielder (<code>IF</code>), and catcher (<code>C</code>). We will use a data set called <code>bat18</code>, which includes batting records of 429 Major League Baseball (MLB) players from the 2018 season who had at least 100 at bats. Six of the 429 cases represented in <code>bat18</code> are shown in Figure <a class="xref" href="#mlbBat18DataMatrix">7.20</a>, and descriptions for each variable are provided in Figure <a class="xref" href="#mlbBat18Variables">7.21</a>. The measure we will use for the player batting performance (the outcome variable) is on-base percentage (<code>OBP</code>). The on-base percentage roughly represents the fraction of the time a player successfully gets on base or hits a home run.</p>
+<figure id="mlbBat18DataMatrix">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: left;">name</th>
+<th style="text-align: left;">team</th>
+<th style="text-align: left;">position</th>
+<th style="text-align: center;">AB</th>
+<th style="text-align: center;">H</th>
+<th style="text-align: center;">HR</th>
+<th style="text-align: center;">RBI</th>
+<th style="text-align: center;">AVG</th>
+<th style="text-align: center;">OBP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Abreu, J</td>
+<td style="text-align: left;">CWS</td>
+<td style="text-align: left;">IF</td>
+<td style="text-align: center;">499</td>
+<td style="text-align: center;">132</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">78</td>
+<td style="text-align: center;">0.265</td>
+<td style="text-align: center;">0.325</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Acuna Jr., R</td>
+<td style="text-align: left;">ATL</td>
+<td style="text-align: left;">OF</td>
+<td style="text-align: center;">433</td>
+<td style="text-align: center;">127</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;">0.293</td>
+<td style="text-align: center;">0.366</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Adames, W</td>
+<td style="text-align: left;">TB</td>
+<td style="text-align: left;">IF</td>
+<td style="text-align: center;">288</td>
+<td style="text-align: center;">80</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">34</td>
+<td style="text-align: center;">0.278</td>
+<td style="text-align: center;">0.348</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">427</td>
+<td style="text-align: left;">Zimmerman, R</td>
+<td style="text-align: left;">WSH</td>
+<td style="text-align: left;">IF</td>
+<td style="text-align: center;">288</td>
+<td style="text-align: center;">76</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">51</td>
+<td style="text-align: center;">0.264</td>
+<td style="text-align: center;">0.337</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">428</td>
+<td style="text-align: left;">Zobrist, B</td>
+<td style="text-align: left;">CHC</td>
+<td style="text-align: left;">IF</td>
+<td style="text-align: center;">455</td>
+<td style="text-align: center;">139</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">58</td>
+<td style="text-align: center;">0.305</td>
+<td style="text-align: center;">0.378</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">429</td>
+<td style="text-align: left;">Zunino, M</td>
+<td style="text-align: left;">SEA</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: center;">373</td>
+<td style="text-align: center;">75</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">44</td>
+<td style="text-align: center;">0.201</td>
+<td style="text-align: center;">0.259</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.20.</span> Six cases from the <code>bat18</code> data matrix.</figcaption>
+</figure>
+<figure id="mlbBat18Variables">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span><strong>variable</strong></span></th>
+<th style="text-align: left;"><span><strong>description</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;">Player name</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>team</code></td>
+<td style="text-align: left;">The abbreviated name of the player’s team</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>position</code></td>
+<td style="text-align: left;">The player’s primary field position (<code>OF</code>, <code>IF</code>, <code>C</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AB</code></td>
+<td style="text-align: left;">Number of opportunities at bat</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>H</code></td>
+<td style="text-align: left;">Number of hits</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>HR</code></td>
+<td style="text-align: left;">Number of home runs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>RBI</code></td>
+<td style="text-align: left;">Number of runs batted in</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>AVG</code></td>
+<td style="text-align: left;">Batting average, which is equal to <span class="math inline">\(\texttt{H}/\texttt{AB}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>OBP</code></td>
+<td style="text-align: left;">On-base percentage, which is roughly equal to the fraction of times a player gets on base or hits a home run</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.21.</span> Variables and their descriptions for the <code>bat18</code> data set.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="7.42" id="nullHypForOBPAgainstPosition"><p class="box-title">Guided Practice 7.42</p>
+
+<p>The null hypothesis under consideration is the following: <span class="math inline">\(\mu_{\texttt{OF}} = \mu_{\texttt{IF}} = \mu_{\texttt{C}}\)</span>. Write the null and corresponding alternative hypotheses in plain language.</p>
+<details class="answer"><summary>Show answer</summary>
+<p><span class="math inline">\(H_0\)</span>: The average on-base percentage is equal across the three positions. <span class="math inline">\(H_A\)</span>: The average on-base percentage varies across some (or all) groups.</p>
+</details>
+</div>
+<div class="box example" data-number="7.43"><p class="box-title">Example 7.43</p><div class="prompt">
+
+<p>The player positions have been divided into three groups: outfield (<code>OF</code>), infield (<code>IF</code>), and catcher (<code>C</code>). What would be an appropriate point estimate of the on-base percentage by outfielders, <span class="math inline">\(\mu_{\texttt{OF}}\)</span>?</p>
+</div><div class="solution">
+<p>A good estimate of the on-base percentage by outfielders would be the sample average of <code>OBP</code> for just those players whose position is outfield: <span class="math inline">\(\bar{x}_{OF} = 0.320\)</span>.</p>
+</div>
+</div>
+<p>Figure <a class="xref" href="#mlbHRPerABSummaryTable">7.22</a> provides summary statistics for each group. A side-by-side box plot for the on-base percentage is shown in Figure <a class="xref" href="#mlbANOVABoxPlot">7.23</a>. Notice that the variability appears to be approximately constant across groups; nearly constant variance across groups is an important assumption that must be satisfied before we consider the ANOVA approach.</p>
+<figure id="mlbHRPerABSummaryTable">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><code>OF</code></th>
+<th style="text-align: right;"><code>IF</code></th>
+<th style="text-align: right;"><code>C</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Sample size (<span class="math inline">\(n_i\)</span>)</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">205</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sample mean (<span class="math inline">\(\bar{x}_i\)</span>)</td>
+<td style="text-align: right;">0.320</td>
+<td style="text-align: right;">0.318</td>
+<td style="text-align: right;">0.302</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sample SD (<span class="math inline">\(s_i\)</span>)</td>
+<td style="text-align: right;">0.043</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.038</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.22.</span> Summary statistics of on-base percentage, split by player position.</figcaption>
+</figure>
+<figure id="mlbANOVABoxPlot">
+<p><img alt="Side-by-side box plot of the on-base percentage for 429 players across three groups. The boxes for outfield (OF) and infield (IF) groups are about 0.30 to 0.34 with a median of about 0.32, while the catcher (C) box is 0.28 to 0.33 with a median of 0.30. The whiskers for outfield and infield extend down to about 0.25 and up to 0.42, while the catcher box plot whiskers extend down to 0.23 and up to 0.38. With over a hundred players in both the infield and outfield groups, a few individual points are shown but are not concerning." class="oi-figure" src="figures/mlbANOVABoxPlot.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.23.</span> Side-by-side box plot of the on-base percentage for 429 players across three groups. With over a hundred players in both the infield and outfield groups, the apparent outliers are not a concern.</figcaption>
+</figure>
+<div class="box example" data-number="7.44"><p class="box-title">Example 7.44</p><div class="prompt">
+
+<p>The largest difference between the sample means is between the catcher and the outfielder positions. Consider again the original hypotheses:</p>
+<ul>
+<li><p><span class="math inline">\(\mu_{\texttt{OF}} = \mu_{\texttt{IF}} = \mu_{\texttt{C}}\)</span></p></li>
+<li><p>The average on-base percentage (<span class="math inline">\(\mu_i\)</span>) varies across some (or all) groups.</p></li>
+</ul>
+<p>Why might it be inappropriate to run the test by simply estimating whether the difference of <span class="math inline">\(\mu_{\texttt{C}}\)</span> and <span class="math inline">\(\mu_{\texttt{OF}}\)</span> is statistically significant at a 0.05 significance level?</p>
+</div><div class="solution">
+<p><span class="anchor" id="multCompExIncDiscOfClassrooms"></span>The primary issue here is that we are inspecting the data before picking the groups that will be compared. It is inappropriate to examine all data by eye (informal testing) and only afterwards decide which parts to formally test. This is called <strong>data snooping</strong> or <strong>data fishing</strong>. Naturally, we would pick the groups with the large differences for the formal test, and this would leading to an inflation in the Type 1 Error rate. To understand this better, let’s consider a slightly different problem.</p>
+<p>Suppose we are to measure the aptitude for students in 20 classes in a large elementary school at the beginning of the year. In this school, all students are randomly assigned to classrooms, so any differences we observe between the classes at the start of the year are completely due to chance. However, with so many groups, we will probably observe a few groups that look rather different from each other. If we select only these classes that look so different and then perform a formal test, we will probably make the wrong conclusion that the assignment wasn’t random. While we might only formally test differences for a few pairs of classes, we informally evaluated the other classes by eye before choosing the most extreme cases for a comparison.</p>
+</div>
+</div>
+<p>For additional information on the ideas expressed in Example <a class="xref" href="#multCompExIncDiscOfClassrooms">7.44</a>, we recommend reading about the <strong>prosecutor’s fallacy</strong>.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>In the next section we will learn how to use the <span class="math inline">\(F\)</span> statistic and ANOVA to test whether observed differences in sample means could have happened just by chance even if there was no difference in the respective population means.</p>
+<h2 id="section-7.5.3"><span class="sec-num">7.5.3</span> Analysis of variance (ANOVA) and the <span class="math inline">\(\pmb{F}\)</span>-test</h2>
+<p>The method of analysis of variance in this context focuses on answering one question: is the variability in the sample means so large that it seems unlikely to be from chance alone? This question is different from earlier testing procedures since we will <em>simultaneously</em> consider many groups, and evaluate whether their sample means differ more than we would expect from natural variation. We call this variability the <strong>mean square between groups (<span class="math inline">\(MSG\)</span>)</strong>, and it has an associated degrees of freedom, <span class="math inline">\(df_{G} = k - 1\)</span> when there are <span class="math inline">\(k\)</span> groups. The <span class="math inline">\(MSG\)</span> can be thought of as a scaled variance formula for means. If the null hypothesis is true, any variation in the sample means is due to chance and shouldn’t be too large. Details of <span class="math inline">\(MSG\)</span> calculations are provided in the footnote.<a class="footnote-ref" href="#fn2" id="fnref2" role="doc-noteref"><sup>2</sup></a> However, we typically use software for these computations.</p>
+<p>The mean square between the groups is, on its own, quite useless in a hypothesis test. We need a benchmark value for how much variability should be expected among the sample means if the null hypothesis is true. To this end, we compute a pooled variance estimate, often abbreviated as the <strong>mean square error (<span class="math inline">\(MSE\)</span>)</strong>, which has an associated degrees of freedom value <span class="math inline">\(df_E = n - k\)</span>. It is helpful to think of <span class="math inline">\(MSE\)</span> as a measure of the variability within the groups. Details of the computations of the <span class="math inline">\(MSE\)</span> and a link to an extra online section for ANOVA calculations are provided in the footnote<a class="footnote-ref" href="#fn3" id="fnref3" role="doc-noteref"><sup>3</sup></a> for interested readers.</p>
+<p>When the null hypothesis is true, any differences among the sample means are only due to chance, and the <span class="math inline">\(MSG\)</span> and <span class="math inline">\(MSE\)</span> should be about equal. As a test statistic for ANOVA, we examine the fraction of <span class="math inline">\(MSG\)</span> and <span class="math inline">\(MSE\)</span>: <span class="math display">\[\begin{aligned}
+F = \frac{MSG}{MSE}
+\end{aligned}\]</span> The <span class="math inline">\(MSG\)</span> represents a measure of the between-group variability, and <span class="math inline">\(MSE\)</span> measures the variability within each of the groups.</p>
+<div class="box guided-practice" data-number="7.45"><p class="box-title">Guided Practice 7.45</p>
+
+<p>For the baseball data, <span class="math inline">\(MSG = 0.00803\)</span> and <span class="math inline">\(MSE=0.00158\)</span>. Identify the degrees of freedom associated with MSG and MSE and verify the <span class="math inline">\(F\)</span> statistic is approximately 5.077.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>There are <span class="math inline">\(k = 3{}\)</span> groups, so <span class="math inline">\(df_{G} = k - 1 = 2{}\)</span>. There are <span class="math inline">\(n = n_1 + n_2 + n_3 = 429{}\)</span> total observations, so <span class="math inline">\(df_{E} = n - k = 426{}\)</span>. Then the <span class="math inline">\(F\)</span> statistic is computed as the ratio of <span class="math inline">\(MSG\)</span> and <span class="math inline">\(MSE\)</span>: <span class="math inline">\(F
+    = \frac{MSG}{MSE}
+    = \frac{0.00803}{0.00158}
+    = 5.082
+    \approx 5.077{}\)</span>. (<span class="math inline">\(F = 5.077{}\)</span> was computed by using values for <span class="math inline">\(MSG\)</span> and <span class="math inline">\(MSE\)</span> that were not rounded.)</p>
+</details>
+</div>
+<p>We can use the <span class="math inline">\(F\)</span> statistic to evaluate the hypotheses in what is called an <strong><span class="math inline">\(\pmb{F}\)</span>-test</strong>. A p-value can be computed from the <span class="math inline">\(F\)</span> statistic using an <span class="math inline">\(F\)</span> distribution, which has two associated parameters: <span class="math inline">\(df_{1}\)</span> and <span class="math inline">\(df_{2}\)</span>. For the <span class="math inline">\(F\)</span> statistic in ANOVA, <span class="math inline">\(df_{1} = df_{G}\)</span> and <span class="math inline">\(df_{2} = df_{E}\)</span>. An <span class="math inline">\(F\)</span> distribution with 2 and 426 degrees of freedom, corresponding to the <span class="math inline">\(F\)</span> statistic for the baseball hypothesis test, is shown in Figure <a class="xref" href="#fDist2And423Shaded">7.24</a>.</p>
+<figure id="fDist2And423Shaded">
+<p><img alt="An F distribution with df-sub-1 equals 2 and df-sub-2 equals 426 is shown. This distribution starts at zero and runs up (and past) a value of 8. The distribution is strongly right skewed. The distribution peaks right at 0 and tapers off quickly, with about 5% to 10% of the distribution lying above a value of 2. The distribution is indistinguishable from the horizontal axis by about 5. The figure also annotates a small tail area at and above values of 5." class="oi-figure" src="figures/fDist2And423Shaded.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.24.</span> An <span class="math inline">\(F\)</span> distribution with <span class="math inline">\(df_1=2\)</span> and <span class="math inline">\(df_2=426\)</span>.</figcaption>
+</figure>
+<p>The larger the observed variability in the sample means (<span class="math inline">\(MSG\)</span>) relative to the within-group observations (<span class="math inline">\(MSE\)</span>), the larger <span class="math inline">\(F\)</span> will be and the stronger the evidence against the null hypothesis. Because larger values of <span class="math inline">\(F\)</span> represent stronger evidence against the null hypothesis, we use the upper tail of the distribution to compute a p-value.</p>
+<div class="box onebox">
+<p class="box-title">The <span class="math inline">\(\pmb{F}\)</span> statistic and the <span class="math inline">\(\pmb{F}\)</span>-test</p>
+<p>Analysis of variance (ANOVA) is used to test whether the mean outcome differs across 2 or more groups. ANOVA uses a test statistic <span class="math inline">\(F\)</span>, which represents a standardized ratio of variability in the sample means relative to the variability within the groups. If <span class="math inline">\(H_0\)</span> is true and the model conditions are satisfied, the statistic <span class="math inline">\(F\)</span> follows an <span class="math inline">\(F\)</span> distribution with parameters <span class="math inline">\(df_{1} = k - 1\)</span> and <span class="math inline">\(df_{2} = n - k\)</span>. The upper tail of the <span class="math inline">\(F\)</span> distribution is used to represent the p-value.</p>
+</div>
+<div class="box example" data-number="7.46"><p class="box-title">Example 7.46</p><div class="prompt">
+
+<p>The p-value corresponding to the shaded area in Figure <a class="xref" href="#fDist2And423Shaded">7.24</a> is equal to about 0.0066. Does this provide strong evidence against the null hypothesis?</p>
+</div><div class="solution">
+<p>The p-value is smaller than 0.05, indicating the evidence is strong enough to reject the null hypothesis at a significance level of 0.05. That is, the data provide strong evidence that the average on-base percentage varies by player’s primary field position.</p>
+</div>
+</div>
+<h2 id="section-7.5.4"><span class="sec-num">7.5.4</span> Reading an ANOVA table from software</h2>
+<p>The calculations required to perform an ANOVA by hand are tedious and prone to human error. For these reasons, it is common to use statistical software to calculate the <span class="math inline">\(F\)</span> statistic and p-value.</p>
+<p>An ANOVA can be summarized in a table very similar to that of a regression summary, which we will see in Chapters <a class="xref" href="../../ch_regr_simple_linear/HTML/index.html">8</a> and <a class="xref" href="../../ch_regr_mult_and_log/HTML/index.html">9</a>. Figure <a class="xref" href="#anovaSummaryTableForOBPAgainstPosition">7.25</a> shows an ANOVA summary to test whether the mean of on-base percentage varies by player positions in the MLB. Many of these values should look familiar; in particular, the <span class="math inline">\(F\)</span>-test statistic and p-value can be retrieved from the last two columns.</p>
+<figure id="anovaSummaryTableForOBPAgainstPosition">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">position</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0161</td>
+<td style="text-align: right;">0.0080</td>
+<td style="text-align: right;">5.0766</td>
+<td style="text-align: right;">0.0066</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">426</td>
+<td style="text-align: right;">0.6740</td>
+<td style="text-align: right;">0.0016</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td colspan="6" style="text-align: right;"><span class="math inline">\(s_{pooled} = 0.040\)</span> on <span class="math inline">\(df = 423\)</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.25.</span> ANOVA summary for testing whether the average on-base percentage differs across player positions.</figcaption>
+</figure>
+<h2 id="section-7.5.5"><span class="sec-num">7.5.5</span> Graphical diagnostics for an ANOVA analysis</h2>
+<p>There are three conditions we must check for an ANOVA analysis: all observations must be independent, the data in each group must be nearly normal, and the variance within each group must be approximately equal.</p>
+<dl>
+<dt>Independence.</dt>
+<dd>
+<p>If the data are a simple random sample, this condition is satisfied. For processes and experiments, carefully consider whether the data may be independent (e.g. no pairing). For example, in the MLB data, the data were not sampled. However, there are not obvious reasons why independence would not hold for most or all observations.</p>
+</dd>
+<dt>Approximately normal.</dt>
+<dd>
+<p>As with one- and two-sample testing for means, the normality assumption is especially important when the sample size is quite small when it is ironically difficult to check for non-normality. A histogram of the observations from each group is shown in Figure <a class="xref" href="#mlbANOVADiagNormalityGroups">7.26</a>. Since each of the groups we’re considering have relatively large sample sizes, what we’re looking for are major outliers. None are apparent, so this conditions is reasonably met.</p>
+<figure id="mlbANOVADiagNormalityGroups">
+<p><img alt="Three histograms are shown, one for Outfielders, one for Infielders, and one for Catchers. The Outfielders and Infielders are centered slightly above 0.3, while the Catchers distribution is centered at about 0.3. The variability in each group is about 0.03. Each of the distributions somewhat resemble normal distributions and do not have any major outliers." class="oi-figure" src="figures/mlbANOVADiagNormalityGroups.svg" style="max-width:100%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.26.</span> Histograms of OBP for each field position.</figcaption>
+</figure>
+</dd>
+<dt>Constant variance.</dt>
+<dd>
+<p>The last assumption is that the variance in the groups is about equal from one group to the next. This assumption can be checked by examining a side-by-side box plot of the outcomes across the groups, as in Figure <a class="xref" href="#mlbANOVABoxPlot">7.23</a>. In this case, the variability is similar in the three groups but not identical. We see in Table <a class="xref" href="#mlbHRPerABSummaryTable">7.22</a> that the standard deviation doesn’t vary much from one group to the next.</p>
+</dd>
+</dl>
+<div class="box onebox">
+<p class="box-title">Diagnostics for an ANOVA analysis</p>
+<p>Independence is always important to an ANOVA analysis. The normality condition is very important when the sample sizes for each group are relatively small. The constant variance condition is especially important when the sample sizes differ between groups.</p>
+</div>
+<h2 id="section-7.5.6"><span class="anchor" id="multipleComparisonsAndControllingTheType1ErrorRate"></span><span class="sec-num">7.5.6</span> Multiple comparisons and controlling Type 1 Error rate</h2>
+
+<p>When we reject the null hypothesis in an ANOVA analysis, we might wonder, which of these groups have different means? To answer this question, we compare the means of each possible pair of groups. For instance, if there are three groups and there is strong evidence that there are some differences in the group means, there are three comparisons to make: group 1 to group 2, group 1 to group 3, and group 2 to group 3. These comparisons can be accomplished using a two-sample <span class="math inline">\(t\)</span>-test, but we use a modified significance level and a pooled estimate of the standard deviation across groups. Usually this pooled standard deviation can be found in the ANOVA table, e.g. along the bottom of Figure <a class="xref" href="#anovaSummaryTableForOBPAgainstPosition">7.25</a>.</p>
+<div class="box example" data-number="7.47"><p class="box-title">Example 7.47</p><div class="prompt">
+
+<p>Example <a class="xref" href="#firstExampleForThreeStatisticsClassesAndANOVA">7.40</a> discussed three statistics lectures, all taught during the same semester. Figure <a class="xref" href="#summaryStatisticsForClassTestData">7.27</a> shows summary statistics for these three courses, and a side-by-side box plot of the data is shown in Figure <a class="xref" href="#classDataSBSBoxPlot">7.28</a>. We would like to conduct an ANOVA for these data. Do you see any deviations from the three conditions for ANOVA?</p>
+</div><div class="solution">
+<p>In this case (like many others) it is difficult to check independence in a rigorous way. Instead, the best we can do is use common sense to consider reasons the assumption of independence may not hold. For instance, the independence assumption may not be reasonable if there is a star teaching assistant that only half of the students may access; such a scenario would divide a class into two subgroups. No such situations were evident for these particular data, and we believe that independence is acceptable.</p>
+<p>The distributions in the side-by-side box plot appear to be roughly symmetric and show no noticeable outliers.</p>
+<p>The box plots show approximately equal variability, which can be verified in Figure <a class="xref" href="#summaryStatisticsForClassTestData">7.27</a>, supporting the constant variance assumption.</p>
+</div>
+</div>
+<figure id="summaryStatisticsForClassTestData">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Class <span class="math inline">\(i\)</span></th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n_i\)</span></td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\bar{x}_i\)</span></td>
+<td style="text-align: right;">75.1</td>
+<td style="text-align: right;">72.0</td>
+<td style="text-align: right;">78.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(s_i\)</span></td>
+<td style="text-align: right;">13.9</td>
+<td style="text-align: right;">13.8</td>
+<td style="text-align: right;">13.1</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.27.</span> Summary statistics for the first midterm scores in three different lectures of the same course.</figcaption>
+</figure>
+<figure id="classDataSBSBoxPlot">
+<p><img alt="Side-by-side box plot for the first midterm scores in three different lectures of the same course. Lecture A has a box from about 65 to 85, a median of 73, and whiskers that extend down to 45 and up to 100. Lecture B has a box from about 62 to 82, a median of 72, and whiskers that extend down to 40 and up to 100. Lecture A has a box from about 73 to 88, a median of 82, and whiskers that extend down to 45 and up to 100." class="oi-figure" src="figures/classDataSBSBoxPlot.svg" style="width:72%"/></p>
+
+<figcaption><span class="fig-num">Figure 7.28.</span> Side-by-side box plot for the first midterm scores in three different lectures of the same course.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="7.48" id="exerExaminingAnovaSummaryTableForMidtermData"><p class="box-title">Guided Practice 7.48</p>
+
+<p>ANOVA was conducted for the midterm data, and summary results are shown in Figure <a class="xref" href="#anovaSummaryTableForMidtermData">7.29</a>. What should we conclude?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The p-value of the test is 0.0330, less than the default significance level of 0.05. Therefore, we reject the null hypothesis and conclude that the difference in the average midterm scores are not due to chance.</p>
+</details>
+</div>
+<figure id="anovaSummaryTableForMidtermData">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">lecture</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1290.11</td>
+<td style="text-align: right;">645.06</td>
+<td style="text-align: right;">3.48</td>
+<td style="text-align: right;">0.0330</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">29810.13</td>
+<td style="text-align: right;">185.16</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td colspan="6" style="text-align: right;"><span class="math inline">\(s_{pooled}=13.61\)</span> on <span class="math inline">\(df=161\)</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 7.29.</span> ANOVA summary table for the midterm data.</figcaption>
+</figure>
+<p>There is strong evidence that the different means in each of the three classes is not simply due to chance. We might wonder, which of the classes are actually different? As discussed in earlier chapters, a two-sample <span class="math inline">\(t\)</span>-test could be used to test for differences in each possible pair of groups. However, one pitfall was discussed in Example <a class="xref" href="#multCompExIncDiscOfClassrooms">7.44</a>: when we run so many tests, the Type 1 Error rate increases. This issue is resolved by using a modified significance level.</p>
+<div class="box onebox">
+<p class="box-title">Multiple comparisons and the Bonferroni correction for <span class="math inline">\(\pmb{\alpha}\)</span></p>
+<p>The scenario of testing many pairs of groups is called <strong>multiple comparisons</strong>. The <strong>Bonferroni correction</strong> suggests that a more stringent significance level is more appropriate for these tests: <span class="math display">\[\begin{aligned}
+  \alpha^{\star} = \alpha / K
+  
+\end{aligned}\]</span> where <span class="math inline">\(K\)</span> is the number of comparisons being considered (formally or informally). If there are <span class="math inline">\(k\)</span> groups, then usually all possible pairs are compared and <span class="math inline">\(K=\frac{k(k-1)}{2}\)</span>.</p>
+</div>
+<div class="box example" data-number="7.49"><p class="box-title">Example 7.49</p><div class="prompt">
+
+<p>In Guided Practice <a class="xref" href="#exerExaminingAnovaSummaryTableForMidtermData">7.48</a>, you found strong evidence of differences in the average midterm grades between the three lectures. Complete the three possible pairwise comparisons using the Bonferroni correction and report any differences.</p>
+</div><div class="solution">
+<p><span class="anchor" id="multipleComparisonsOfThreeStatClasses"></span>We use a modified significance level of <span class="math inline">\(\alpha^{\star} = 0.05 / 3 = 0.0167\)</span>. Additionally, we use the pooled estimate of the standard deviation: <span class="math inline">\(s_{pooled}=13.61\)</span> on <span class="math inline">\(df=161\)</span>, which is provided in the ANOVA summary table.</p>
+<p>Lecture A versus Lecture B: The estimated difference and standard error are, respectively, <span class="math display">\[\begin{aligned}
+  \bar{x}_A - \bar{x}_{B} &amp;= 75.1 - 72 = 3.1
+  &amp;&amp;SE = \sqrt{\frac{13.61^2}{58} + \frac{13.61^2}{55}} = 2.56
+  
+\end{aligned}\]</span> (See Section <a class="xref" href="7-3-difference-of-two-means.html#pooledStandardDeviations">7.3.4</a> for additional details.) This results in a T-score of 1.21 on <span class="math inline">\(df = 161\)</span> (we use the <span class="math inline">\(df\)</span> associated with <span class="math inline">\(s_{pooled}\)</span>). Statistical software was used to precisely identify the two-sided p-value since the modified significance level of 0.0167 is not found in the <span class="math inline">\(t\)</span>-table. The p-value (0.228) is larger than <span class="math inline">\(\alpha^*=0.0167\)</span>, so there is not strong evidence of a difference in the means of lectures A and B.</p>
+<p>Lecture A versus Lecture C: The estimated difference and standard error are 3.8 and 2.61, respectively. This results in a <span class="math inline">\(T\)</span> score of 1.46 on <span class="math inline">\(df = 161\)</span> and a two-sided p-value of 0.1462. This p-value is larger than <span class="math inline">\(\alpha^*\)</span>, so there is not strong evidence of a difference in the means of lectures A and C.</p>
+<p>Lecture B versus Lecture C: The estimated difference and standard error are 6.9 and 2.65, respectively. This results in a <span class="math inline">\(T\)</span> score of 2.60 on <span class="math inline">\(df = 161\)</span> and a two-sided p-value of 0.0102. This p-value is smaller than <span class="math inline">\(\alpha^*\)</span>. Here we find strong evidence of a difference in the means of lectures B and C.</p>
+</div>
+</div>
+<p>We might summarize the findings of the analysis from Example <a class="xref" href="#multipleComparisonsOfThreeStatClasses">7.49</a> using the following notation: <span class="math display">\[\begin{aligned}
+\mu_A &amp;\stackrel{?}{=} \mu_B
+    &amp;\mu_A &amp;\stackrel{?}{=} \mu_C
+    &amp;\mu_B &amp;\neq \mu_C
+\end{aligned}\]</span> The midterm mean in lecture A is not statistically distinguishable from those of lectures B or C. However, there is strong evidence that lectures B and C are different. In the first two pairwise comparisons, we did not have sufficient evidence to reject the null hypothesis. Recall that failing to reject <span class="math inline">\(H_0\)</span> does not imply <span class="math inline">\(H_0\)</span> is true.</p>
+<div class="box onebox">
+<p class="box-title">Reject <span class="math inline">\(\pmb{H_0}\)</span> with ANOVA but find no differences in group means</p>
+<p>It is possible to reject the null hypothesis using ANOVA and then to not subsequently identify differences in the pairwise comparisons. However, <em>this does not invalidate the ANOVA conclusion</em>. It only means we have not been able to successfully identify which specific groups differ in their means.</p>
+</div>
+<p>The ANOVA procedure examines the big picture: it considers all groups simultaneously to decipher whether there is evidence that some difference exists. Even if the test indicates that there is strong evidence of differences in group means, identifying with high confidence a specific difference as statistically significant is more difficult.</p>
+<p>Consider the following analogy: we observe a Wall Street firm that makes large quantities of money based on predicting mergers. Mergers are generally difficult to predict, and if the prediction success rate is extremely high, that may be considered sufficiently strong evidence to warrant investigation by the Securities and Exchange Commission (SEC). While the SEC may be quite certain that there is insider trading taking place at the firm, the evidence against any single trader may not be very strong. It is only when the SEC considers all the data that they identify the pattern. This is effectively the strategy of ANOVA: stand back and consider all the groups simultaneously.</p>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="fitb_anova" data-number="7.35" id="fitb_anova">
+
+<p><span class="eoce-num">7.35</span> <strong class="eoce-title">Fill in the blank.</strong> When doing an ANOVA, you observe large differences in means between groups. Within the ANOVA framework, this would most likely be interpreted as evidence strongly favoring the ________ hypothesis.</p>
+<details class="solution"><summary>Show solution</summary>
+<p>Alternative.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="which_test_anova" data-number="7.36" id="which_test_anova">
+
+<p><span class="eoce-num">7.36</span> <strong class="eoce-title">Which test?</strong> We would like to test if students who are in the social sciences, natural sciences, arts and humanities, and other fields spend the same amount of time studying for this course. What type of test should we use? Explain your reasoning.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="chick_wts_anova" data-number="7.37" id="chick_wts_anova">
+
+<p><span class="eoce-num">7.37</span> <strong class="eoce-title">Chicken diet and weight, Part III.</strong> In Exercises <a class="xref" href="7-3-difference-of-two-means.html#chick_wts_linseed_horsebean">7.27</a> and <a class="xref" href="7-3-difference-of-two-means.html#chick_wts_casein_soybean">7.29</a> we compared the effects of two types of feed at a time. A better analysis would first consider all feed types at once: casein, horsebean, linseed, meat meal, soybean, and sunflower. The ANOVA output below can be used to test for differences between the average weights of chicks on different diets.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">feed</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">231,129.16</td>
+<td style="text-align: right;">46,225.83</td>
+<td style="text-align: right;">15.36</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">195,556.02</td>
+<td style="text-align: right;">3,008.55</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Conduct a hypothesis test to determine if these data provide convincing evidence that the average weight of chicks varies across some (or all) groups. Make sure to check relevant conditions. Figures and summary statistics are shown below.</p>
+<div class="center">
+<p><img alt='A side-by-side box plot is shown for "Weight, in grams" for several feed types. The width of the data range for each feed type spans about 150 grams. However, they are centered at different locations: about 325 for "casein", about 150 for "horsebean", about 225 for "linseed", about 275 for "meatmeal", about 250 for "soybean", and about 325 for "sunflower".' class="oi-figure" src="figures/chick_wts_box.svg" style="max-width:100%"/></p>
+</div>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Mean</th>
+<th style="text-align: center;">SD</th>
+<th style="text-align: center;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">casein</td>
+<td style="text-align: center;">323.58</td>
+<td style="text-align: center;">64.43</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">horsebean</td>
+<td style="text-align: center;">160.20</td>
+<td style="text-align: center;">38.63</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">linseed</td>
+<td style="text-align: center;">218.75</td>
+<td style="text-align: center;">52.24</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">meatmeal</td>
+<td style="text-align: center;">276.91</td>
+<td style="text-align: center;">64.90</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">soybean</td>
+<td style="text-align: center;">246.43</td>
+<td style="text-align: center;">54.13</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sunflower</td>
+<td style="text-align: center;">328.92</td>
+<td style="text-align: center;">48.84</td>
+<td style="text-align: center;">12</td>
+</tr>
+</tbody>
+</table></div>
+<details class="solution"><summary>Show solution</summary>
+<p><span class="math inline">\(H_0\)</span>: <span class="math inline">\(\mu_1 = \mu_2 = \cdots = \mu_6\)</span>. <span class="math inline">\(H_A\)</span>: The average weight varies across some (or all) groups. Independence: Chicks are randomly assigned to feed types (presumably kept separate from one another), therefore independence of observations is reasonable. Approx. normal: the distributions of weights within each feed type appear to be fairly symmetric. Constant variance: Based on the side-by-side box plots, the constant variance assumption appears to be reasonable. There are differences in the actual computed standard deviations, but these might be due to chance as these are quite small samples. <span class="math inline">\(F_{5,65} = 15.36\)</span> and the p-value is approximately 0. With such a small p-value, we reject <span class="math inline">\(H_0\)</span>. The data provide convincing evidence that the average weight of chicks varies across some (or all) feed supplement groups.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="teach_descriptive_stats" data-number="7.38" id="teach_descriptive_stats">
+
+<p><span class="eoce-num">7.38</span> <strong class="eoce-title">Teaching descriptive statistics.</strong> A study compared five different methods for teaching descriptive statistics. The five methods were traditional lecture and discussion, programmed textbook instruction, programmed text with lectures, computer instruction, and computer instruction with lectures. 45 students were randomly assigned, 9 to each method. After completing the course, students took a 1-hour exam.</p>
+<ol class="parts" type="a">
+<li><p>What are the hypotheses for evaluating if the average test scores are different for the different teaching methods?</p></li>
+<li><p>What are the degrees of freedom associated with the <span class="math inline">\(F\)</span>-test for evaluating these hypotheses?</p></li>
+<li><p>Suppose the p-value for this test is 0.0168. What is the conclusion?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="coffee_depression_phys_act" data-number="7.39" id="coffee_depression_phys_act">
+
+<p><span class="eoce-num">7.39</span> <strong class="eoce-title">Coffee, depression, and physical activity.</strong> Caffeine is the world’s most widely used stimulant, with approximately 80% consumed in the form of coffee. Participants in a study investigating the relationship between coffee consumption and exercise were asked to report the number of hours they spent per week on moderate (e.g., brisk walking) and vigorous (e.g., strenuous sports and jogging) exercise. Based on these data the researchers estimated the total hours of metabolic equivalent tasks (MET) per week, a value always greater than 0. The table below gives summary statistics of MET for women in this study based on the amount of coffee consumed.</p>
+<blockquote>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td colspan="5" style="text-align: center;"><em>Caffeinated coffee consumption</em></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: right;"><span class="math inline">\(\le\)</span> 1 cup/week</td>
+<td style="text-align: right;">2-6 cups/week</td>
+<td style="text-align: right;">1 cup/day</td>
+<td style="text-align: right;">2-3 cups/day</td>
+<td style="text-align: right;"><span class="math inline">\(\ge\)</span> 4 cups/day</td>
+<td style="text-align: right;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">18.7</td>
+<td style="text-align: right;">19.6</td>
+<td style="text-align: right;">19.3</td>
+<td style="text-align: right;">18.9</td>
+<td style="text-align: right;">17.5</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: right;">21.1</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">22.5</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: right;">12,215</td>
+<td style="text-align: right;">6,617</td>
+<td style="text-align: right;">17,234</td>
+<td style="text-align: right;">12,290</td>
+<td style="text-align: right;">2,383</td>
+<td style="text-align: right;">50,739</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</blockquote>
+<ol class="parts" type="a">
+<li><p>Write the hypotheses for evaluating if the average physical activity level varies among the different levels of coffee consumption.</p></li>
+<li><p>Check conditions and describe any assumptions you must make to proceed with the test.</p></li>
+<li><p>Below is part of the output associated with this test. Fill in the empty cells.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">coffee</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;">0.0003</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;">25,564,819</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;">25,575,327</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+<li><p>What is the conclusion of the test?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Lucas, M., F. Mirzaei, A. Pan, O. I. Okereke, W. C. Willett, E. J.
+O’Reilly, K. Koenen, and A. Ascherio. 2011. <em>Archives of Internal
+Medicine</em> 171 (17): 1571.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0\)</span>: The population mean of MET for each group is equal to the others. <span class="math inline">\(H_A\)</span>: At least one pair of means is different. (b) Independence: We don’t have any information on how the data were collected, so we cannot assess independence. To proceed, we must assume the subjects in each group are independent. In practice, we would inquire for more details. Normality: The data are bound below by zero and the standard deviations are larger than the means, indicating very strong skew. However, since the sample sizes are extremely large, even extreme skew is acceptable. Constant variance: This condition is sufficiently met, as the standard deviations are reasonably consistent across groups. (c) See below, with the last column omitted:<br/>
+</p>
+<div class="adjustwidth">
+<p><span>-4em</span><span>-4em</span></p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">coffee</td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 4</span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 10508</span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 2627</span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 5.2</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 50734</span></span></td>
+<td style="text-align: right;">25564819</td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 504</span></span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 50738</span></span></td>
+<td style="text-align: right;">25575327</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<p>(d) Since p-value is very small, reject <span class="math inline">\(H_0\)</span>. The data provide convincing evidence that the average MET differs between at least one pair of groups.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="student_performance_sections" data-number="7.40" id="student_performance_sections">
+
+<p><span class="eoce-num">7.40</span> <strong class="eoce-title">Student performance across discussion sections.</strong> A professor who teaches a large introductory statistics class (197 students) with eight discussion sections would like to test if student performance differs by discussion section, where each discussion section has a different teaching assistant. The summary table below shows the average final exam score for each discussion section as well as the standard deviation of scores and the number of students in each section.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Sec 1</th>
+<th style="text-align: right;">Sec 2</th>
+<th style="text-align: right;">Sec 3</th>
+<th style="text-align: right;">Sec 4</th>
+<th style="text-align: right;">Sec 5</th>
+<th style="text-align: right;">Sec 6</th>
+<th style="text-align: right;">Sec 7</th>
+<th style="text-align: right;">Sec 8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(n_i\)</span></td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(\bar{x}_i\)</span></td>
+<td style="text-align: right;">92.94</td>
+<td style="text-align: right;">91.11</td>
+<td style="text-align: right;">91.80</td>
+<td style="text-align: right;">92.45</td>
+<td style="text-align: right;">89.30</td>
+<td style="text-align: right;">88.30</td>
+<td style="text-align: right;">90.12</td>
+<td style="text-align: right;">93.35</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(s_i\)</span></td>
+<td style="text-align: right;">4.21</td>
+<td style="text-align: right;">5.58</td>
+<td style="text-align: right;">3.43</td>
+<td style="text-align: right;">5.92</td>
+<td style="text-align: right;">9.32</td>
+<td style="text-align: right;">7.27</td>
+<td style="text-align: right;">6.93</td>
+<td style="text-align: right;">4.57</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The ANOVA output below can be used to test for differences between the average scores from the different discussion sections.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">section</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">525.01</td>
+<td style="text-align: right;">75.00</td>
+<td style="text-align: right;">1.87</td>
+<td style="text-align: right;">0.0767</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">189</td>
+<td style="text-align: right;">7584.11</td>
+<td style="text-align: right;">40.13</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Conduct a hypothesis test to determine if these data provide convincing evidence that the average score varies across some (or all) groups. Check conditions and describe any assumptions you must make to proceed with the test.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="gpa_major" data-number="7.41" id="gpa_major">
+
+<p><span class="eoce-num">7.41</span> <strong class="eoce-title">GPA and major.</strong> Undergraduate students taking an introductory statistics course at Duke University conducted a survey about GPA and major. The side-by-side box plots show the distribution of GPA among three groups of majors. Also provided is the ANOVA output.</p>
+<div class="center">
+<p><img alt='Side-by-side box plot for GPA in three different groups of majors. "Arts and Humanities" has a box from about 3.3 to 3.8, a median of 3.6, and whiskers that extend down to 3.1 to 4.0. "Natural Sciences" has a box from about 3.4 to 3.8, a median of 3.7, and whiskers that extend down to 2.9 to 4.0. "Social Sciences" has a box from about 3.3 to 3.8, a median of 3.6, whiskers that extend down to 2.8 to 4.0, and a single point beyond the lower whisker at about 2.6.' class="oi-figure" src="figures/gpa_major.svg" style="width:55%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">major</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.185</td>
+<td style="text-align: right;">0.8313</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">15.77</td>
+<td style="text-align: right;">0.081</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Write the hypotheses for testing for a difference between average GPA across majors.</p></li>
+<li><p>What is the conclusion of the hypothesis test?</p></li>
+<li><p>How many students answered these questions on the survey, i.e. what is the sample size?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0\)</span>: Average GPA is the same for all majors. <span class="math inline">\(H_A\)</span>: At least one pair of means are different. (b) Since p-value <span class="math inline">\(&gt;\)</span> 0.05, fail to reject <span class="math inline">\(H_0\)</span>. The data do not provide convincing evidence of a difference between the average GPAs across three groups of majors. (c) The total degrees of freedom is <span class="math inline">\(195 + 2 = 197\)</span>, so the sample size is <span class="math inline">\(197+1=198\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="work_hours_education" data-number="7.42" id="work_hours_education">
+
+<p><span class="eoce-num">7.42</span> <strong class="eoce-title">Work hours and education.</strong> The General Social Survey collects data on demographics, education, and work, among many other characteristics of US residents. Using ANOVA, we can consider educational attainment levels for all 1,172 respondents at once. Below are the distributions of hours worked by educational attainment and relevant summary statistics that will be helpful in carrying out this analysis.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td colspan="5" style="text-align: center;"><em>Educational attainment</em></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: right;">Less than HS</td>
+<td style="text-align: right;">HS</td>
+<td style="text-align: right;">Jr Coll</td>
+<td style="text-align: right;">Bachelor’s</td>
+<td style="text-align: right;">Graduate</td>
+<td style="text-align: right;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">38.67</td>
+<td style="text-align: right;">39.6</td>
+<td style="text-align: right;">41.39</td>
+<td style="text-align: right;">42.55</td>
+<td style="text-align: right;">40.85</td>
+<td style="text-align: right;">40.45</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: right;">15.81</td>
+<td style="text-align: right;">14.97</td>
+<td style="text-align: right;">18.1</td>
+<td style="text-align: right;">13.62</td>
+<td style="text-align: right;">15.51</td>
+<td style="text-align: right;">15.17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">546</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">253</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">1,172</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Side-by-side box plot for &quot;Hours worked per week&quot; for five different levels of education. &quot;Less than High School&quot; has a box from about 31 to 46, a median of 40, and whiskers that extend down to 9 and up to 69. &quot;High School&quot; has a box from about 32 to 48, a median of 41, and whiskers that extend down to 33 and up to 49. &quot;Junior College&quot; has a box from about 31 to 50, a median of 42, and whiskers that extend down to 0 and up to 49. &quot;Bachelor's&quot; has a box from about 42 to 50, a median of 42, and whiskers that extend down to 31 and up to 62. &quot;Graduate&quot; has a box from about 38 to 48, a median of 42, and whiskers that extend down to 20 and up to 72. All boxes have a few points extending beyond the whiskers, with the exception of Bachelor's, which has a large number of points below the lower whisker extending close to 0." class="oi-figure" src="figures/work_hours_education.svg" style="width:78%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>Write hypotheses for evaluating whether the average number of hours worked varies across the five groups.</p></li>
+<li><p>Check conditions and describe any assumptions you must make to proceed with the test.</p></li>
+<li><p>Below is part of the output associated with this test. Fill in the empty cells.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F-value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">degree</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;">501.54</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;">0.0682</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;">267,382</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+<li><p>What is the conclusion of the test?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> National Opinion Research Center, <a href="https://www.openintro.org/redirect.php?go=textbook-gss-data">General Social Survey, 2018</a>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="tf_anova_1" data-number="7.43" id="tf_anova_1">
+
+<p><span class="eoce-num">7.43</span> <strong class="eoce-title">True / False: ANOVA, Part I.</strong> Determine if the following statements are true or false in ANOVA, and explain your reasoning for statements you identify as false.</p>
+<ol class="parts" type="a">
+<li><p>As the number of groups increases, the modified significance level for pairwise tests increases as well.</p></li>
+<li><p>As the total sample size increases, the degrees of freedom for the residuals increases as well.</p></li>
+<li><p>The constant variance condition can be somewhat relaxed when the sample sizes are relatively consistent across groups.</p></li>
+<li><p>The independence assumption can be relaxed when the total sample size is large.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) False. As the number of groups increases, so does the number of comparisons and hence the modified significance level decreases. (b) True. (c) True. (d) False. We need observations to be independent regardless of sample size.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="child_care_hours" data-number="7.44" id="child_care_hours">
+
+<p><span class="eoce-num">7.44</span> <strong class="eoce-title">Child care hours.</strong> The China Health and Nutrition Survey aims to examine the effects of the health, nutrition, and family planning policies and programs implemented by national and local governments. It, for example, collects information on number of hours Chinese parents spend taking care of their children under age 6. The side-by-side box plots below show the distribution of this variable by educational attainment of the parent. Also provided below is the ANOVA output for comparing average hours across educational attainment categories.</p>
+<div class="center">
+<p><img alt='Side-by-side box plot for "Child care hours" for five different levels of education. The "Primary school", "Lower middle school", "Upper middle school", and "College" have very similar box plots: a box from about 5 to 30, a median of 15, whiskers that extend down to 0 and up to about 60, and several points above the upper whisker. "Technical or vocational" has a box from about 5 to 50, a median of 20, whiskers that extend down to 0 and up to 90, with a handful of points above the upper whisker.' class="oi-figure" src="figures/child_care_hours.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">education</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4142.09</td>
+<td style="text-align: right;">1035.52</td>
+<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">0.2846</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">794</td>
+<td style="text-align: right;">653047.83</td>
+<td style="text-align: right;">822.48</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Write the hypotheses for testing for a difference between the average number of hours spent on child care across educational attainment levels.</p></li>
+<li><p>What is the conclusion of the hypothesis test?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> UNC Carolina Population Center, <a href="https://www.openintro.org/redirect.php?go=textbook-china_health_nut_survey_2006">China Health and Nutrition Survey, 2006</a>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="prison_isolation_anova" data-number="7.45" id="prison_isolation_anova">
+
+<p><span class="eoce-num">7.45</span> <strong class="eoce-title">Prison isolation experiment, Part II.</strong> Exercise <a class="xref" href="7-3-difference-of-two-means.html#prison_isolation_T">7.31</a> introduced an experiment that was conducted with the goal of identifying a treatment that reduces subjects’ psychopathic deviant T scores, where this score measures a person’s need for control or his rebellion against control. In Exercise <a class="xref" href="7-3-difference-of-two-means.html#prison_isolation_T">7.31</a> you evaluated the success of each treatment individually. An alternative analysis involves comparing the success of treatments. The relevant ANOVA output is given below, and we have checked for you that there are no meaningful differences in variability across the groups.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">treatment</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">639.48</td>
+<td style="text-align: right;">319.74</td>
+<td style="text-align: right;">3.33</td>
+<td style="text-align: right;">0.0461</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">3740.43</td>
+<td style="text-align: right;">95.91</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td colspan="6" style="text-align: right;"><span class="math inline">\(s_{pooled} = 9.793\)</span> on <span class="math inline">\(df=39\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What are the hypotheses?</p></li>
+<li><p><span class="anchor" id="prison_isolation_anova_test_conclusion"></span> What is the conclusion of the test? Use a 5% significance level.</p></li>
+<li><p>If in part (<a class="xref" href="#prison_isolation_anova_test_conclusion">b</a>) you determined that the test is significant, conduct pairwise tests to determine which groups are different from each other. If you did not reject the null hypothesis in part (<a class="xref" href="#prison_isolation_anova_test_conclusion">b</a>), recheck your answer. Summary statistics for each group are provided below.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Tr 1</th>
+<th style="text-align: right;">Tr 2</th>
+<th style="text-align: right;">Tr 3</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">6.21</td>
+<td style="text-align: right;">2.86</td>
+<td style="text-align: right;">-3.21</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">7.94</td>
+<td style="text-align: right;">8.57</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(H_0\)</span>: Average score difference is the same for all treatments. <span class="math inline">\(H_A\)</span>: At least one pair of means are different. (b) We should check conditions. If we look back to the earlier exercise, we will see that the patients were randomized, so independence is satisfied. There are some minor concerns about skew, especially with the third group, though this may be acceptable. The standard deviations across the groups are reasonably similar. Since the p-value is less than 0.05, reject <span class="math inline">\(H_0\)</span>. The data provide convincing evidence of a difference between the average reduction in score among treatments. (c) We determined that at least two means are different in part (b), so we now conduct <span class="math inline">\(K = 3\times2/2 = 3\)</span> pairwise <span class="math inline">\(t\)</span>-tests that each use <span class="math inline">\(\alpha = 0.05/3 
+ =  0.0167\)</span> for a significance level. Use the following hypotheses for each pairwise test. <span class="math inline">\(H_0\)</span>: The two means are equal. <span class="math inline">\(H_A\)</span>: The two means are different. The sample sizes are equal and we use the pooled SD, so we can compute <span class="math inline">\(SE = 3.7\)</span> with the pooled <span class="math inline">\(df = 39\)</span>. Looking at the largest difference, Trmt 1 vs Trmt 3: <span class="math inline">\(Z = \frac{6.21 - (-3.21)}{3.7} = 2.52\)</span> on <span class="math inline">\(df = 39\)</span> yields a p-value of 0.015. Because this is smaller than <span class="math inline">\(0.05 / 3 = 1.67\)</span>, we have strong evidence to that this particular pair of groups are different. When doing similar calculations for Trmt 1 vs 2 or 2 vs 3, we do not find any statistically significant difference. (Note that we get a different result if not using the pooled result.)</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="tf_anova_2" data-number="7.46" id="tf_anova_2">
+
+<p><span class="eoce-num">7.46</span> <strong class="eoce-title">True / False: ANOVA, Part II.</strong> Determine if the following statements are true or false, and explain your reasoning for statements you identify as false.</p>
+<p>If the null hypothesis that the means of four groups are all the same is rejected using ANOVA at a 5% significance level, then ...</p>
+<ol class="parts" type="a">
+<li><p>we can then conclude that all the means are different from one another.</p></li>
+<li><p>the standardized variability between groups is higher than the standardized variability within groups.</p></li>
+<li><p>the pairwise analysis will identify at least one pair of means that are significantly different.</p></li>
+<li><p>the appropriate <span class="math inline">\(\alpha\)</span> to be used in pairwise comparisons is 0.05 / 4 = 0.0125 since there are four groups.</p></li>
+</ol>
+</div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>See, for example, <a href="https://www.openintro.org/redirect.php?go=textbook-prosecutors_fallacy">statmodeling.stat.columbia.edu/2007/05/18/the_prosecutors</a>.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Let <span class="math inline">\(\bar{x}\)</span> represent the mean of outcomes across all groups. Then the mean square between groups is computed as <span class="math display">\[\begin{aligned}
+  MSG
+    = \frac{1}{df_{G}}SSG
+    = \frac{1}{k-1}\sum_{i=1}^{k} n_{i}
+        \left(\bar{x}_{i} - \bar{x}\right)^2
+  
+\end{aligned}\]</span> where <span class="math inline">\(SSG\)</span> is called the <strong>sum of squares between groups</strong> and <span class="math inline">\(n_{i}\)</span> is the sample size of group <span class="math inline">\(i\)</span>.<a class="footnote-back" href="#fnref2" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Let <span class="math inline">\(\bar{x}\)</span> represent the mean of outcomes across all groups. Then the <strong>sum of squares total (<span class="math inline">\(SST\)</span>)</strong> is computed as <span class="math display">\[\begin{aligned}
+  SST = \sum_{i=1}^{n} \left(x_{i} - \bar{x}\right)^2
+  
+\end{aligned}\]</span> where the sum is over all observations in the data set. Then we compute the <strong>sum of squared errors (<span class="math inline">\(SSE\)</span>)</strong> in one of two equivalent ways: <span class="math display">\[\begin{aligned}
+  SSE &amp;= SST - SSG \\
+    &amp;= (n_1-1)s_1^2 + (n_2-1)s_2^2 + \cdots + (n_k-1)s_k^2
+  
+\end{aligned}\]</span> where <span class="math inline">\(s_i^2\)</span> is the sample variance (square of the standard deviation) of the residuals in group <span class="math inline">\(i\)</span>. Then the <span class="math inline">\(MSE\)</span> is the standardized form of <span class="math inline">\(SSE\)</span>: <span class="math inline">\(MSE = \frac{1}{df_{E}}SSE\)</span>.</p>
+<p>For additional details on ANOVA calculations, see <a href="https://www.openintro.org/redirect.php?go=stat_extra_anova_calculations">www.openintro.org/d?file=stat_extra_anova_calculations</a><a class="footnote-back" href="#fnref3" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="7-4-power-calculations-for-a-difference-of-means.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 7 contents</a><a href="../../index.html">Book contents</a></span><a href="7-6-chapter-exercises.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

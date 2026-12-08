@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 Defining probability</title>
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site"><span class="chapter-label">Chapter 3: Probability</span></header>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 3 contents</a><a href="../../index.html">Book contents</a></span><a href="3-2-conditional-probability.html">Next &rarr;</a></nav>
+<main>
+<h1><span class="sec-num">3.1</span> Defining probability</h1>
+<p><span class="anchor" id="basicsOfProbability"></span></p>
+<p>Statistics is based on probability, and while probability is not required for the applied techniques in this book, it may help you gain a deeper understanding of the methods and set a better foundation for future courses.</p>
+<h2 id="section-3.1.1"><span class="sec-num">3.1.1</span> Introductory examples</h2>
+<p>Before we get into technical ideas, let’s walk through some basic examples that may feel more familiar.</p>
+<div class="box example" data-number="3.1"><p class="box-title">Example 3.1</p><div class="prompt">
+
+<p>A “die”, the singular of dice, is a cube with six faces numbered <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, and <code>6</code>. What is the chance of getting <code>1</code> when rolling a die?</p>
+</div><div class="solution">
+<p><span class="anchor" id="probOf1"></span> If the die is fair, then the chance of a <code>1</code> is as good as the chance of any other number. Since there are six outcomes, the chance must be 1-in-6 or, equivalently, <span class="math inline">\(1/6\)</span>.</p>
+</div>
+</div>
+<div class="box example" data-number="3.2"><p class="box-title">Example 3.2</p><div class="prompt">
+
+<p>What is the chance of getting a <code>1</code> or <code>2</code> in the next roll?</p>
+</div><div class="solution">
+<p><span class="anchor" id="probOf1Or2"></span> <code>1</code> and <code>2</code> constitute two of the six equally likely possible outcomes, so the chance of getting one of these two outcomes must be <span class="math inline">\(2/6 = 1/3\)</span>.</p>
+</div>
+</div>
+<div class="box example" data-number="3.3"><p class="box-title">Example 3.3</p><div class="prompt">
+
+<p>What is the chance of getting either <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, or <code>6</code> on the next roll?</p>
+</div><div class="solution">
+<p><span class="anchor" id="probOf123456"></span> 100%. The outcome must be one of these numbers.</p>
+</div>
+</div>
+<div class="box example" data-number="3.4"><p class="box-title">Example 3.4</p><div class="prompt">
+
+<p>What is the chance of not rolling a <code>2</code>?</p>
+</div><div class="solution">
+<p><span class="anchor" id="probNot2"></span> Since the chance of rolling a <code>2</code> is <span class="math inline">\(1/6\)</span> or <span class="math inline">\(16.\bar{6}\%\)</span>, the chance of not rolling a <code>2</code> must be <span class="math inline">\(100\% - 16.\bar{6}\%=83.\bar{3}\%\)</span> or <span class="math inline">\(5/6\)</span>.</p>
+<p>Alternatively, we could have noticed that not rolling a <code>2</code> is the same as getting a <code>1</code>, <code>3</code>, <code>4</code>, <code>5</code>, or <code>6</code>, which makes up five of the six equally likely outcomes and has probability <span class="math inline">\(5/6\)</span>.</p>
+</div>
+</div>
+<div class="box example" data-number="3.5"><p class="box-title">Example 3.5</p><div class="prompt">
+
+<p>Consider rolling two dice. If <span class="math inline">\(1/6\)</span> of the time the first die is a <code>1</code> and <span class="math inline">\(1/6\)</span> of those times the second die is a <code>1</code>, what is the chance of getting two <code>1</code>s?</p>
+</div><div class="solution">
+<p><span class="anchor" id="probOf2Ones"></span> If <span class="math inline">\(16.\bar{6}\)</span>% of the time the first die is a <code>1</code> and <span class="math inline">\(1/6\)</span> of <em>those</em> times the second die is also a <code>1</code>, then the chance that both dice are <code>1</code> is <span class="math inline">\((1/6)\times (1/6)\)</span> or <span class="math inline">\(1/36\)</span>.</p>
+</div>
+</div>
+<h2 id="section-3.1.2"><span class="sec-num">3.1.2</span> Probability</h2>
+<p>We use probability to build tools to describe and understand apparent randomness. We often frame probability in terms of a <strong>random process</strong> giving rise to an <strong>outcome</strong>.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Roll a die</td>
+<td style="text-align: left;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: left;"><code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, or <code>6</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flip a coin</td>
+<td style="text-align: left;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: left;"><code>H</code> or <code>T</code></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Rolling a die or flipping a coin is a seemingly random process and each gives rise to an outcome.</p>
+<div class="box onebox">
+<p class="box-title">Probability</p>
+<p>The <strong>probability</strong> of an outcome is the proportion of times the outcome would occur if we observed the random process an infinite number of times.</p>
+</div>
+<p>Probability is defined as a proportion, and it always takes values between 0 and 1 (inclusively). It may also be displayed as a percentage between 0% and 100%.</p>
+<p>Probability can be illustrated by rolling a die many times. Let <span class="math inline">\(\hat{p}_n\)</span> be the proportion of outcomes that are <code>1</code> after the first <span class="math inline">\(n\)</span> rolls. As the number of rolls increases, <span class="math inline">\(\hat{p}_n\)</span> will converge to the probability of rolling a <code>1</code>, <span class="math inline">\(p = 1/6\)</span>. Figure <a class="xref" href="#dieProp">3.1</a> shows this convergence for 100,000 die rolls. The tendency of <span class="math inline">\(\hat{p}_n\)</span> to stabilize around <span class="math inline">\(p\)</span> is described by the <strong>Law of Large Numbers</strong>.</p>
+<figure id="dieProp">
+<p><img alt='A line plot is shown. The horizontal axis is "n (number of rolls)", which increases exponentially in values from 1 to 10 to 100 to 1,000 to 10,000 and then to 100,000. The vertical axis is for "p-hat sub n" and has a range from 0.0 to about 0.35. A horizontal dashed line is also shown at one-sixth. The line representing the fraction of rolls that take a value of 1 starts at 0 with the first roll and stays there until it reaches about 4, then it jumps up to 0.25 and bounces around and then up around 0.35 at 10 rolls before decreasing close to one-sixth. Here it bounces between 0.13 and 0.22 up to 100 rolls, and it continues becoming more stable around one-sixth with more rolls, not deviating further than about 0.03 from one-sixth through 1,000 rolls. It continues to get even more stable, not deviating more than about 0.015 from the value of one-sixth through about 5,000 rolls, after which it is nearly indistinguishable from one-sixth for more than 5,000 rolls.' class="oi-figure" src="figures/dieProp.svg" style="width:85%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.1.</span> The fraction of die rolls that are 1 at each stage in a simulation. The proportion tends to get closer to the probability <span class="math inline">\(1/6 \approx 0.167\)</span> as the number of rolls increases.</figcaption>
+</figure>
+<div class="box onebox">
+<p class="box-title">Law of Large Numbers</p>
+<p>As more observations are collected, the proportion <span class="math inline">\(\hat{p}_n\)</span> of occurrences with a particular outcome converges to the probability <span class="math inline">\(p\)</span> of that outcome.</p>
+</div>
+<p>Occasionally the proportion will veer off from the probability and appear to defy the Law of Large Numbers, as <span class="math inline">\(\hat{p}_n\)</span> does many times in Figure <a class="xref" href="#dieProp">3.1</a>. However, these deviations become smaller as the number of rolls increases.</p>
+<p>Above we write <span class="math inline">\(p\)</span> as the probability of rolling a <code>1</code>. We can also write this probability as <span class="math display">\[\begin{aligned}
+P(\text{rolling a \texttt{1}})
+\end{aligned}\]</span> As we become more comfortable with this notation, we will abbreviate it further. For instance, if it is clear that the process is “rolling a die”, we could abbreviate <span class="math inline">\(P(\)</span>rolling a <code>1</code><span class="math inline">\()\)</span> as <span class="math inline">\(P(\)</span><code>1</code><span class="math inline">\()\)</span>.</p>
+<div class="box guided-practice" data-number="3.6" id="randomProcessExercise"><p class="box-title">Guided Practice 3.6</p>
+
+<p> Random processes include rolling a die and flipping a coin. (a) Think of another random process. (b) Describe all the possible outcomes of that process. For instance, rolling a die is a random process with possible outcomes <code>1</code>, <code>2</code>, ..., <code>6</code>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Here are four examples. (i) Whether someone gets sick in the next month or not is an apparently random process with outcomes <code>sick</code> and <code>not</code>. (ii) We can <em>generate</em> a random process by randomly picking a person and measuring that person’s height. The outcome of this process will be a positive number. (iii) Whether the stock market goes up or down next week is a seemingly random process with possible outcomes <code>up</code>, <code>down</code>, and <code>no_change</code>. Alternatively, we could have used the percent change in the stock market as a numerical outcome. (iv) Whether your roommate cleans her dishes tonight probably seems like a random process with possible outcomes <code>cleans_dishes</code> and <code>leaves_dishes</code>.</p>
+</details>
+</div>
+<p>What we think of as random processes are not necessarily random, but they may just be too difficult to understand exactly. The fourth example in the footnote solution to Guided Practice <a class="xref" href="#randomProcessExercise">3.6</a> suggests a roommate’s behavior is a random process. However, even if a roommate’s behavior is not truly random, modeling her behavior as a random process can still be useful.</p>
+<h2 id="section-3.1.3"><span class="sec-num">3.1.3</span> Disjoint or mutually exclusive outcomes</h2>
+<p>Two outcomes are called <strong>disjoint</strong> or <strong>mutually exclusive</strong> if they cannot both happen. For instance, if we roll a die, the outcomes <code>1</code> and <code>2</code> are disjoint since they cannot both occur. On the other hand, the outcomes <code>1</code> and “rolling an odd number” are not disjoint since both occur if the outcome of the roll is a <code>1</code>. The terms <em>disjoint</em> and <em>mutually exclusive</em> are equivalent and interchangeable.</p>
+<p>Calculating the probability of disjoint outcomes is easy. When rolling a die, the outcomes <code>1</code> and <code>2</code> are disjoint, and we compute the probability that one of these outcomes will occur by adding their separate probabilities: <span class="math display">\[\begin{aligned}
+P(\text{\texttt{1} or \texttt{2}})
+  = P(\text{\texttt{1}})+P(\text{\texttt{2}})
+  = 1/6 + 1/6
+  = 1/3
+\end{aligned}\]</span> What about the probability of rolling a <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, or <code>6</code>? Here again, all of the outcomes are disjoint so we add the probabilities: <span class="math display">\[\begin{aligned}
+&amp;P(\text{\texttt{1} or \texttt{2} or \texttt{3} or \texttt{4}
+    or \texttt{5} or \texttt{6}}) \\
+  &amp;\quad = P(\text{\texttt{1}})+P(\text{\texttt{2}})
+      + P(\text{\texttt{3}})+P(\text{\texttt{4}})
+      + P(\text{\texttt{5}})+P(\text{\texttt{6}}) \\
+  &amp;\quad = 1/6 + 1/6 + 1/6 + 1/6 + 1/6 + 1/6
+  = 1
+\end{aligned}\]</span> The <strong>Addition Rule</strong> guarantees the accuracy of this approach when the outcomes are disjoint.</p>
+<div class="box onebox">
+<p class="box-title">Addition Rule of disjoint outcomes</p>
+<p>If <span class="math inline">\(A_1\)</span> and <span class="math inline">\(A_2\)</span> represent two disjoint outcomes, then the probability that one of them occurs is given by <span class="math display">\[\begin{aligned}
+  P(A_1\text{ or } A_2) = P(A_1) + P(A_2)
+  
+\end{aligned}\]</span> If there are many disjoint outcomes <span class="math inline">\(A_1\)</span>, ..., <span class="math inline">\(A_k\)</span>, then the probability that one of these outcomes will occur is <span class="math display">\[\begin{aligned}
+  P(A_1) + P(A_2) + \cdots + P(A_k)
+  
+\end{aligned}\]</span></p>
+</div>
+<div class="box guided-practice" data-number="3.7"><p class="box-title">Guided Practice 3.7</p>
+
+<p>We are interested in the probability of rolling a <code>1</code>, <code>4</code>, or <code>5</code>. (a) Explain why the outcomes <code>1</code>, <code>4</code>, and <code>5</code> are disjoint. (b) Apply the Addition Rule for disjoint outcomes to determine <span class="math inline">\(P(\)</span><code>1</code> or <code>4</code> or <code>5</code><span class="math inline">\()\)</span>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) The random process is a die roll, and at most one of these outcomes can come up. This means they are disjoint outcomes. (b) <span class="math inline">\(P(\)</span><code>1</code> or <code>4</code> or <code>5</code><span class="math inline">\() = P(\)</span><code>1</code><span class="math inline">\()+P(\)</span><code>4</code><span class="math inline">\()+P(\)</span><code>5</code><span class="math inline">\() = \frac{1}{6} + \frac{1}{6} + \frac{1}{6} = \frac{3}{6} = \frac{1}{2}\)</span></p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.8"><p class="box-title">Guided Practice 3.8</p>
+
+<p>In the <code>loans</code> data set in Chapter <a class="xref" href="../../ch_summarizing_data/HTML/index.html#ch_summarizing_data">2</a>, the <code>homeownership</code> variable described whether the borrower rents, has a mortgage, or owns her property. Of the 10,000 borrowers, 3858 rented, 4789 had a mortgage, and 1353 owned their home.</p>
+<ol class="parts" type="a">
+<li><p>Are the outcomes <code>rent</code>, <code>mortgage</code>, and <code>own</code> disjoint?</p></li>
+<li><p>Determine the proportion of loans with value <code>mortgage</code> and <code>own</code> separately.</p></li>
+<li><p>Use the Addition Rule for disjoint outcomes to compute the probability a randomly selected loan from the data set is for someone who has a mortgage or owns her home.</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) Yes. Each loan is categorized in only one level of <code>homeownership</code>. (b) Mortgage: <span class="math inline">\(\frac{4789}{10000} = 0.479\)</span>. Own: <span class="math inline">\(\frac{1353}{10000} = 0.135\)</span>. (c) <span class="math inline">\(P(\)</span><code>mortgage</code> or <code>own</code><span class="math inline">\() = P(\)</span><code>mortgage</code><span class="math inline">\() + P(\)</span><code>own</code><span class="math inline">\() = 0.479 + 0.135 = 0.614\)</span>.</p>
+</details>
+</div>
+<p>Data scientists rarely work with individual outcomes and instead consider <em>sets</em> or <em>collections</em> of outcomes. Let <span class="math inline">\(A\)</span> represent the event where a die roll results in <code>1</code> or <code>2</code> and <span class="math inline">\(B\)</span> represent the event that the die roll is a <code>4</code> or a <code>6</code>. We write <span class="math inline">\(A\)</span> as the set of outcomes <span class="math inline">\(\{\)</span><code>1</code>, <code>2</code><span class="math inline">\(\}\)</span> and <span class="math inline">\(B=\{\)</span><code>4</code>, <code>6</code><span class="math inline">\(\}\)</span>. These sets are commonly called <strong>events</strong>. Because <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> have no elements in common, they are disjoint events. <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are represented in Figure <a class="xref" href="#disjointSets">3.2</a>.</p>
+<figure id="disjointSets">
+<p><img alt='Six numbers are shown in order: 1, 2, 3, 4, 5, and 6. The numbers 1 and 2 are circled and labeled with the letter "A", the numbers 2 and 3 are circled and labeled with the letter "B", and the numbers 4 and 6 are circled with a label of the letter "C". (This last circle is not an actual circle but is a drawn enclosure that omits the number 5.)' class="oi-figure" src="figures/disjointSets.svg" style="width:45%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.2.</span> Three events, <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(D\)</span>, consist of outcomes from rolling a die. <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are disjoint since they do not have any outcomes in common.</figcaption>
+</figure>
+<p>The Addition Rule applies to both disjoint outcomes and disjoint events. The probability that one of the disjoint events <span class="math inline">\(A\)</span> or <span class="math inline">\(B\)</span> occurs is the sum of the separate probabilities: <span class="math display">\[\begin{aligned}
+P(A\text{ or }B) = P(A) + P(B) = 1/3 + 1/3 = 2/3
+\end{aligned}\]</span></p>
+<div class="box guided-practice" data-number="3.9"><p class="box-title">Guided Practice 3.9</p>
+
+<p>(a) Verify the probability of event <span class="math inline">\(A\)</span>, <span class="math inline">\(P(A)\)</span>, is <span class="math inline">\(1/3\)</span> using the Addition Rule. (b) Do the same for event <span class="math inline">\(B\)</span>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) <span class="math inline">\(P(A) = P(\)</span><code>1</code> or <code>2</code><span class="math inline">\()
+    = P(\)</span><code>1</code><span class="math inline">\() + P(\)</span><code>2</code><span class="math inline">\()
+    = \frac{1}{6} + \frac{1}{6}
+    = \frac{2}{6}
+    = \frac{1}{3}\)</span>. (b) Similarly, <span class="math inline">\(P(B) = 1/3\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.10" id="exerExaminingDisjointSetsABD"><p class="box-title">Guided Practice 3.10</p>
+
+<p> (a) Using Figure <a class="xref" href="#disjointSets">3.2</a> as a reference, what outcomes are represented by event <span class="math inline">\(D\)</span>? (b) Are events <span class="math inline">\(B\)</span> and <span class="math inline">\(D\)</span> disjoint? (c) Are events <span class="math inline">\(A\)</span> and <span class="math inline">\(D\)</span> disjoint?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) Outcomes <code>2</code> and <code>3</code>. (b) Yes, events <span class="math inline">\(B\)</span> and <span class="math inline">\(D\)</span> are disjoint because they share no outcomes. (c) The events <span class="math inline">\(A\)</span> and <span class="math inline">\(D\)</span> share an outcome in common, <code>2</code>, and so are not disjoint.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.11"><p class="box-title">Guided Practice 3.11</p>
+
+<p>In Guided Practice <a class="xref" href="#exerExaminingDisjointSetsABD">3.10</a>, you confirmed <span class="math inline">\(B\)</span> and <span class="math inline">\(D\)</span> from Figure <a class="xref" href="#disjointSets">3.2</a> are disjoint. Compute the probability that event <span class="math inline">\(B\)</span> or event <span class="math inline">\(D\)</span> occurs.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Since <span class="math inline">\(B\)</span> and <span class="math inline">\(D\)</span> are disjoint events, use the Addition Rule: <span class="math inline">\(P(B\)</span> or <span class="math inline">\(D) = P(B) + P(D) = \frac{1}{3} + \frac{1}{3} = \frac{2}{3}\)</span>.</p>
+</details>
+</div>
+<h2 id="section-3.1.4"><span class="sec-num">3.1.4</span> Probabilities when events are not disjoint</h2>
+<p>Let’s consider calculations for two events that are not disjoint in the context of a regular deck of 52 cards, represented in Figure <a class="xref" href="#deckOfCards">3.3</a>. If you are unfamiliar with the cards in a regular deck, please see the footnote.<a class="footnote-ref" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<figure id="deckOfCards">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>2</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>3</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>4</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>5</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>6</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>7</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>8</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>9</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>10</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>J</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>Q</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>K</code><span class="math inline">\(\clubsuit\)</span></td>
+<td style="text-align: left;"><code>A</code><span class="math inline">\(\clubsuit\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span style="color: #f05133"> <code>2</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>3</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>4</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>5</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>6</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>7</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>8</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>9</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>10</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>J</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>Q</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>K</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>A</code><span class="math inline">\(\diamondsuit\)</span> </span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span style="color: #f05133"><code>2</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>3</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>4</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>5</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>6</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>7</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>8</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>9</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>10</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>J</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>Q</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>K</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+<td style="text-align: left;"><span style="color: #f05133"><code>A</code><span class="math inline">\(\heartsuit\)</span> </span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>2</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>3</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>4</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>5</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>6</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>7</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>8</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>9</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>10</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>J</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>Q</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>K</code><span class="math inline">\(\spadesuit\)</span></td>
+<td style="text-align: left;"><code>A</code><span class="math inline">\(\spadesuit\)</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 3.3.</span> Representations of the 52 unique cards in a deck.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="3.12"><p class="box-title">Guided Practice 3.12</p>
+
+<p>(a) What is the probability that a randomly selected card is a diamond? (b) What is the probability that a randomly selected card is a face card?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) There are 52 cards and 13 diamonds. If the cards are thoroughly shuffled, each card has an equal chance of being drawn, so the probability that a randomly selected card is a diamond is <span class="math inline">\(P({\textcolor{#f05133}{\diamondsuit}}) = \frac{13}{52} = 0.250\)</span>. (b) Likewise, there are 12 face cards, so <span class="math inline">\(P(\)</span>face card<span class="math inline">\() = \frac{12}{52} = \frac{3}{13} = 0.231\)</span>.</p>
+</details>
+</div>
+<p><strong>Venn diagrams</strong> are useful when outcomes can be categorized as “in” or “out” for two or three variables, attributes, or random processes. The Venn diagram in Figure <a class="xref" href="#cardsDiamondFaceVenn">3.4</a> uses a circle to represent diamonds and another to represent face cards. If a card is both a diamond and a face card, it falls into the intersection of the circles. If it is a diamond but not a face card, it will be in part of the left circle that is not in the right circle (and so on). The total number of cards that are diamonds is given by the total number of cards in the diamonds circle: <span class="math inline">\(10+3=13\)</span>. The probabilities are also shown (e.g. <span class="math inline">\(10/52 = 0.1923\)</span>).</p>
+<figure id="cardsDiamondFaceVenn">
+<p><img alt='A Venn diagram is shown. One circle is labeled "Diamonds" with a total proportion of 0.25 and a second circle is labeled "Face cards" with a total proportion 0.2308. The two circles overlap and share 3 cards, which have a proportion of 0.0577 of a deck of cards. The portion of the diamond cards circle that is not overlapping with the other circle is labeled with a "10" for 10 cards and a proportion of 0.1923. The portion of the face cards circle that is not overlapping the other circle is labeled with a "9" for 9 cards and a proportion of 0.2308. It is also noted in the figure that "There are also 30 cards that are neither diamonds nor face cards".' class="oi-figure" src="figures/cardsDiamondFaceVenn.svg" style="width:65%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.4.</span> A Venn diagram for diamonds and face cards.</figcaption>
+</figure>
+<p>Let <span class="math inline">\(A\)</span> represent the event that a randomly selected card is a diamond and <span class="math inline">\(B\)</span> represent the event that it is a face card. How do we compute <span class="math inline">\(P(A\)</span> or <span class="math inline">\(B)\)</span>? Events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are not disjoint – the cards <span><span style="color: #f05133"><span class="math inline">\(J\diamondsuit\)</span></span></span>, <span><span style="color: #f05133"><span class="math inline">\(Q\diamondsuit\)</span></span></span>, and <span><span style="color: #f05133"><span class="math inline">\(K\diamondsuit\)</span></span></span> fall into both categories – so we cannot use the Addition Rule for disjoint events. Instead we use the Venn diagram. We start by adding the probabilities of the two events: <span class="math display">\[\begin{aligned}
+P(A) + P(B)
+  = P({\textcolor{#f05133}{\diamondsuit}}) + P(\text{face card})
+  = 13/52 + 12/52
+\end{aligned}\]</span></p>
+<p>However, the three cards that are in both events were counted twice, once in each probability. We must correct this double counting: <span class="math display">\[\begin{aligned}
+P(A\text{ or } B)
+  &amp;= P({\textcolor{#f05133}{\diamondsuit}}\text{ or face card}) \\
+  &amp;= P({\textcolor{#f05133}{\diamondsuit}}) + P(\text{face card})
+      - P({\textcolor{#f05133}{\diamondsuit}}\text{ and face card}) \\
+  &amp;= 13/52 + 12/52 - 3/52 \\
+  &amp;= 22/52 = 11/26
+\end{aligned}\]</span> This equation is an example of the <strong>General Addition Rule</strong>.</p>
+<div class="box onebox">
+<p class="box-title">General Addition Rule</p>
+<p>If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are any two events, disjoint or not, then the probability that at least one of them will occur is <span class="math display">\[\begin{aligned}
+  P(A\text{ or }B) = P(A) + P(B) - P(A\text{ and }B)
+  
+\end{aligned}\]</span> where <span class="math inline">\(P(A\)</span> and <span class="math inline">\(B)\)</span> is the probability that both events occur.</p>
+</div>
+<div class="box onebox">
+<p class="box-title">“or” is inclusive</p>
+<p>When we write “or” in statistics, we mean “and/or” unless we explicitly state otherwise. Thus, <span class="math inline">\(A\)</span> or <span class="math inline">\(B\)</span> occurs means <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, or both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> occur.</p>
+</div>
+<div class="box guided-practice" data-number="3.13"><p class="box-title">Guided Practice 3.13</p>
+
+<p>(a) If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are disjoint, describe why this implies <span class="math inline">\(P(A\)</span> and <span class="math inline">\(B) = 0\)</span>. (b) Using part (a), verify that the General Addition Rule simplifies to the simpler Addition Rule for disjoint events if <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are disjoint.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are disjoint, <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> can never occur simultaneously. (b) If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are disjoint, then the last <span class="math inline">\(P(A\text{ and }B)\)</span> term of in the General Addition Rule formula is 0 (see part (a)) and we are left with the Addition Rule for disjoint events.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.14" id="emailSpamNumberVennExer"><p class="box-title">Guided Practice 3.14</p>
+
+<p> In the <code>loans</code> data set describing 10,000 loans, 1495 loans were from joint applications (e.g. a couple applied together), 4789 applicants had a mortgage, and 950 had both of these characteristics. Create a Venn diagram for this setup.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Both the counts and corresponding <span><span style="color: #569bbd">probabilities</span></span> (e.g. <span class="math inline">\(3839/10000 = 0.384\)</span>) are shown. Notice that the number of loans represented in the left circle corresponds to <span class="math inline">\(3839 + 950 = 4789\)</span>, and the number represented in the right circle is <span class="math inline">\(950 + 545 = 1495\)</span>.</p>
+
+<p><img alt='A Venn diagram is shown with two circles. The first is labeled with "applicant had a mortgage" and the second is labeled with "joint application", where the two circles partially overlap. For the "applicant had a mortgage" circle, the portion that is not overlapping the other circle shows a count of 3839 and a proportion of 0.384. The portion of the "joint application" circle that is not overlapping with the first circle is labeled 545 with a proportion 0.055. The overlapping portion of the circles is labeled with a count of 950 and a proportion of 0.095. The figure also notes, outside of either circle, that "Other loans" are represented by 10,000 minus 3,839 minus 950 minus 545, which calculates to 4666 and a proportion 0.467.' class="oi-figure" src="figures/loans_app_type_home_venn.svg" style="max-width:100%"/></p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.15"><p class="box-title">Guided Practice 3.15</p>
+
+<p>(a) Use your Venn diagram from Guided Practice <a class="xref" href="#emailSpamNumberVennExer">3.14</a> to determine the probability a randomly drawn loan from the <code>loans</code> data set is from a joint application where the couple had a mortgage. (b) What is the probability that the loan had either of these attributes?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) The solution is represented by the intersection of the two circles: 0.095. (b) This is the sum of the three disjoint probabilities shown in the circles: <span class="math inline">\(0.384 + 0.095 + 0.055 = 0.534\)</span> (off by 0.001 due to a rounding error).</p>
+</details>
+</div>
+<h2 id="section-3.1.5"><span class="sec-num">3.1.5</span> Probability distributions</h2>
+<p>A <strong>probability distribution</strong> is a table of all disjoint outcomes and their associated probabilities. Figure <a class="xref" href="#diceProb">3.5</a> shows the probability distribution for the sum of two dice.</p>
+<figure id="diceProb">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+
+<tr class="even">
+<td style="text-align: left;">Dice sum</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Probability</td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{36}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{2}{36}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{3}{36}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{4}{36}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{5}{36}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{6}{36}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{5}{36}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{4}{36}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{3}{36}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{2}{36}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{36}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 3.5.</span> Probability distribution for the sum of two dice.</figcaption>
+</figure>
+<div class="box onebox">
+<p class="box-title">Rules for probability distributions</p>
+<p>A probability distribution is a list of the possible outcomes with corresponding probabilities that satisfies three rules:</p>
+<ol>
+<li><p>The outcomes listed must be disjoint.</p></li>
+<li><p>Each probability must be between 0 and 1.</p></li>
+<li><p>The probabilities must total 1.</p></li>
+</ol>
+</div>
+<div class="box guided-practice" data-number="3.16" id="usHouseholdIncomeDistsExercise"><p class="box-title">Guided Practice 3.16</p>
+
+<p> Figure <a class="xref" href="#usHouseholdIncomeDists">3.6</a> suggests three distributions for household income in the United States. Only one is correct. Which one must it be? What is wrong with the other two?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>The probabilities of (a) do not sum to 1. The second probability in (b) is negative. This leaves (c), which sure enough satisfies the requirements of a distribution. One of the three was said to be the actual distribution of US household incomes, so it must be (c).</p>
+</details>
+</div>
+<figure id="usHouseholdIncomeDists">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Income Range</th>
+<th style="text-align: center;">$0-25k</th>
+<th style="text-align: center;">$25k-50k</th>
+<th style="text-align: center;">$50k-100k</th>
+<th style="text-align: center;">$100k+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(a)</td>
+<td style="text-align: center;">0.18</td>
+<td style="text-align: center;">0.39</td>
+<td style="text-align: center;">0.33</td>
+<td style="text-align: center;">0.16</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">(b)</td>
+<td style="text-align: center;">0.38</td>
+<td style="text-align: center;">-0.27</td>
+<td style="text-align: center;">0.52</td>
+<td style="text-align: center;">0.37</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">(c)</td>
+<td style="text-align: center;">0.28</td>
+<td style="text-align: center;">0.27</td>
+<td style="text-align: center;">0.29</td>
+<td style="text-align: center;">0.16</td>
+</tr>
+</tbody>
+</table></div>
+
+<figcaption><span class="fig-num">Figure 3.6.</span> Proposed distributions of US household incomes (Guided Practice <a class="xref" href="#usHouseholdIncomeDistsExercise">3.16</a>).</figcaption>
+</figure>
+<p>Chapter <a class="xref" href="../../ch_intro_to_data/HTML/index.html#introductionToData">1</a> emphasized the importance of plotting data to provide quick summaries. Probability distributions can also be summarized in a bar plot. For instance, the distribution of US household incomes is shown in Figure <a class="xref" href="#usHouseholdIncomeDistBar">3.7</a> as a bar plot. The probability distribution for the sum of two dice is shown in Figure <a class="xref" href="#diceProb">3.5</a> and plotted in Figure <a class="xref" href="#diceSumDist">3.8</a>.</p>
+<figure id="usHouseholdIncomeDistBar">
+<p><img alt='A bar plot is shown for "US Household Incomes" with four income buckets. The vertical axis is labeled as "Probability". The first income bucket is $0 to $25,000 and the bar has a height corresponding to a proportion of about 0.28. The second income bucket is $25,000 to $50,000 and has a bar height corresponding to a proportion of about 0.27. The second income bucket is $50,000 to $100,000 and has a bar height corresponding to a proportion of about 0.28. The second income bucket is over $100,000 and has a bar height corresponding to a proportion of about 0.15.' class="oi-figure" src="figures/usHouseholdIncomeDistBar.svg" style="width:65%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.7.</span> The probability distribution of US household income.</figcaption>
+</figure>
+<figure id="diceSumDist">
+<p><img alt='A bar plot is shown for the sum of two dice, which can take values of 2, 3, 4, 5, and so on up to 12. The vertical axis is labeled as "Probability". The bar for 2 has a height of about 0.025, 3 a height of 0.055, 4 a height of 0.09, 5 a height of 0.115, 6 a height of 0.14, 7 a height of 0.165, 8 a height of 0.14, 9 a height of 0.115, 10 a height of 0.09, 11 a height of 0.055, and 12 a height of 0.025.' class="oi-figure" src="figures/diceSumDist.svg" style="width:67%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.8.</span> The probability distribution of the sum of two dice.</figcaption>
+</figure>
+<p>In these bar plots, the bar heights represent the probabilities of outcomes. If the outcomes are numerical and discrete, it is usually (visually) convenient to make a bar plot that resembles a histogram, as in the case of the sum of two dice. Another example of plotting the bars at their respective locations is shown in Figure <a class="xref" href="3-4-random-variables.html#bookCostDist">3.18</a>.</p>
+<h2 id="section-3.1.6"><span class="sec-num">3.1.6</span> Complement of an event</h2>
+<p>Rolling a die produces a value in the set <span class="math inline">\(\{\)</span><code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, <code>6</code><span class="math inline">\(\}\)</span>. This set of all possible outcomes is called the <strong>sample space</strong> (<span class="math inline">\(S\)</span>) for rolling a die. We often use the sample space to examine the scenario where an event does not occur.</p>
+<p>Let <span class="math inline">\(D=\{\)</span><code>2</code>, <code>3</code><span class="math inline">\(\}\)</span> represent the event that the outcome of a die roll is <code>2</code> or <code>3</code>. Then the <strong>complement</strong> of <span class="math inline">\(D\)</span> represents all outcomes in our sample space that are not in <span class="math inline">\(D\)</span>, which is denoted by <span class="math inline">\(D^c = \{\)</span><code>1</code>, <code>4</code>, <code>5</code>, <code>6</code><span class="math inline">\(\}\)</span>. That is, <span class="math inline">\(D^c\)</span> is the set of all possible outcomes not already included in <span class="math inline">\(D\)</span>. Figure <a class="xref" href="#complementOfD">3.9</a> shows the relationship between <span class="math inline">\(D\)</span>, <span class="math inline">\(D^c\)</span>, and the sample space <span class="math inline">\(S\)</span>.</p>
+<figure id="complementOfD">
+<p><img alt='The numbers of 1, 2, 3, 4, 5, and 6 are shown in order. The numbers 2 and 3 are encircled and labeled "D". The numbers 1, 4, 5, and 6 are encircled and labeled "D-to-the-C" for the complement of D. Then there is a larger encircling of all of the numbers that his labeled "S" for the sample space.' class="oi-figure" src="figures/complementOfD.svg" style="width:55%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.9.</span> Event <span class="math inline">\(D=\{\)</span><code>2</code>, <code>3</code><span class="math inline">\(\}\)</span> and its complement, <span class="math inline">\(D^c = \{\)</span><code>1</code>, <code>4</code>, <code>5</code>, <code>6</code><span class="math inline">\(\}\)</span>. <span class="math inline">\(S\)</span> represents the sample space, which is the set of all possible outcomes.</figcaption>
+</figure>
+<div class="box guided-practice" data-number="3.17"><p class="box-title">Guided Practice 3.17</p>
+
+<p>(a) Compute <span class="math inline">\(P(D^c) = P(\)</span>rolling a <code>1</code>, <code>4</code>, <code>5</code>, or <code>6</code><span class="math inline">\()\)</span>. (b) What is <span class="math inline">\(P(D) + P(D^c)\)</span>?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) The outcomes are disjoint and each has probability <span class="math inline">\(1/6\)</span>, so the total probability is <span class="math inline">\(4/6=2/3\)</span>. (b) We can also see that <span class="math inline">\(P(D)=\frac{1}{6} + \frac{1}{6} = 1/3\)</span>. Since <span class="math inline">\(D\)</span> and <span class="math inline">\(D^c\)</span> are disjoint, <span class="math inline">\(P(D) + P(D^c) = 1\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.18"><p class="box-title">Guided Practice 3.18</p>
+
+<p>Events <span class="math inline">\(A=\{\)</span><code>1</code>, <code>2</code><span class="math inline">\(\}\)</span> and <span class="math inline">\(B=\{\)</span><code>4</code>, <code>6</code><span class="math inline">\(\}\)</span> are shown in Figure <a class="xref" href="#disjointSets">3.2</a>. (a) Write out what <span class="math inline">\(A^c\)</span> and <span class="math inline">\(B^c\)</span> represent. (b) Compute <span class="math inline">\(P(A^c)\)</span> and <span class="math inline">\(P(B^c)\)</span>. (c) Compute <span class="math inline">\(P(A)+P(A^c)\)</span> and <span class="math inline">\(P(B)+P(B^c)\)</span>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>Brief solutions: (a) <span class="math inline">\(A^c=\{\)</span><code>3</code>, <code>4</code>, <code>5</code>, <code>6</code><span class="math inline">\(\}\)</span> and <span class="math inline">\(B^c=\{\)</span><code>1</code>, <code>2</code>, <code>3</code>, <code>5</code><span class="math inline">\(\}\)</span>. (b) Noting that each outcome is disjoint, add the individual outcome probabilities to get <span class="math inline">\(P(A^c)=2/3\)</span> and <span class="math inline">\(P(B^c)=2/3\)</span>. (c) <span class="math inline">\(A\)</span> and <span class="math inline">\(A^c\)</span> are disjoint, and the same is true of <span class="math inline">\(B\)</span> and <span class="math inline">\(B^c\)</span>. Therefore, <span class="math inline">\(P(A) + P(A^c) = 1\)</span> and <span class="math inline">\(P(B) + P(B^c) = 1\)</span>.</p>
+</details>
+</div>
+<p>A complement of an event <span class="math inline">\(A\)</span> is constructed to have two very important properties: (i) every possible outcome not in <span class="math inline">\(A\)</span> is in <span class="math inline">\(A^c\)</span>, and (ii) <span class="math inline">\(A\)</span> and <span class="math inline">\(A^c\)</span> are disjoint. Property (i) implies <span class="math display">\[\begin{aligned}
+P(A\text{ or }A^c) = 1
+\end{aligned}\]</span> That is, if the outcome is not in <span class="math inline">\(A\)</span>, it must be represented in <span class="math inline">\(A^c\)</span>. We use the Addition Rule for disjoint events to apply Property (ii): <span class="math display">\[\begin{aligned}
+P(A\text{ or }A^c) = P(A) + P(A^c)
+\end{aligned}\]</span> Combining the last two equations yields a very useful relationship between the probability of an event and its complement.</p>
+<div class="box onebox">
+<p class="box-title">Complement</p>
+<p>The complement of event <span class="math inline">\(A\)</span> is denoted <span class="math inline">\(A^c\)</span>, and <span class="math inline">\(A^c\)</span> represents all outcomes not in <span class="math inline">\(A\)</span>. <span class="math inline">\(A\)</span> and <span class="math inline">\(A^c\)</span> are mathematically related: <span class="math display">\[\begin{aligned}
+  P(A) + P(A^c) = 1, \quad\text{i.e.}\quad P(A) = 1-P(A^c)
+  
+\end{aligned}\]</span></p>
+</div>
+<p>In simple examples, computing <span class="math inline">\(A\)</span> or <span class="math inline">\(A^c\)</span> is feasible in a few steps. However, using the complement can save a lot of time as problems grow in complexity.</p>
+<div class="box guided-practice" data-number="3.19"><p class="box-title">Guided Practice 3.19</p>
+
+<p>Let <span class="math inline">\(A\)</span> represent the event where we roll two dice and their total is less than <code>12</code>. (a) What does the event <span class="math inline">\(A^c\)</span> represent? (b) Determine <span class="math inline">\(P(A^c)\)</span> from Figure <a class="xref" href="#diceProb">3.5</a>. (c) Determine <span class="math inline">\(P(A)\)</span>.</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) The complement of <span class="math inline">\(A\)</span>: when the total is equal to <code>12</code>. (b) <span class="math inline">\(P(A^c) = 1/36\)</span>. (c) Use the probability of the complement from part (b), <span class="math inline">\(P(A^c) = 1/36\)</span>, and the equation for the complement: <span class="math inline">\(P(\)</span>less than <code>12</code><span class="math inline">\() = 1 - P(\)</span><code>12</code><span class="math inline">\() = 1 - 1/36 = 35/36\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.20"><p class="box-title">Guided Practice 3.20</p>
+
+<p>Find the following probabilities for rolling two dice:</p>
+<ol class="parts" type="a">
+<li><p>The sum of the dice is <em>not</em> <code>6</code>.</p></li>
+<li><p>The sum is at least <code>4</code>. That is, determine the probability of the event <span class="math inline">\(B = \{\)</span><code>4</code>, <code>5</code>, ..., <code>12</code><span class="math inline">\(\}\)</span>.</p></li>
+<li><p>The sum is no more than <code>10</code>. That is, determine the probability of the event <span class="math inline">\(D=\{\)</span><code>2</code>, <code>3</code>, ..., <code>10</code><span class="math inline">\(\}\)</span>.</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) First find <span class="math inline">\(P(\)</span><code>6</code><span class="math inline">\()=5/36\)</span>, then use the complement: <span class="math inline">\(P(\)</span>not <code>6</code><span class="math inline">\() = 1 - P(\)</span><code>6</code><span class="math inline">\() = 31/36\)</span>.</p>
+<p>(b) First find the complement, which requires much less effort: <span class="math inline">\(P(\)</span><code>2</code> or <code>3</code><span class="math inline">\()=1/36+2/36=1/12\)</span>. Then calculate <span class="math inline">\(P(B) = 1-P(B^c) = 1-1/12 = 11/12\)</span>.</p>
+<p>(c) As before, finding the complement is the clever way to determine <span class="math inline">\(P(D)\)</span>. First find <span class="math inline">\(P(D^c) = P(\)</span><code>11</code> or <code>12</code><span class="math inline">\()=2/36 + 1/36=1/12\)</span>. Then calculate <span class="math inline">\(P(D) = 1 - P(D^c) = 11/12\)</span>.</p>
+</details>
+</div>
+<h2 id="section-3.1.7"><span class="anchor" id="probabilityIndependence"></span><span class="sec-num">3.1.7</span> Independence</h2>
+
+<p>Just as variables and observations can be independent, random processes can be independent, too. Two processes are <strong>independent</strong> if knowing the outcome of one provides no useful information about the outcome of the other. For instance, flipping a coin and rolling a die are two independent processes – knowing the coin was heads does not help determine the outcome of a die roll. On the other hand, stock prices usually move up or down together, so they are not independent.</p>
+<p>Example <a class="xref" href="#probOf2Ones">3.5</a> provides a basic example of two independent processes: rolling two dice. We want to determine the probability that both will be <code>1</code>. Suppose one of the dice is red and the other white. If the outcome of the red die is a <code>1</code>, it provides no information about the outcome of the white die. We first encountered this same question in Example <a class="xref" href="#probOf2Ones">3.5</a> (<a class="xref" href="#probOf2Ones">Example 3.5</a>), where we calculated the probability using the following reasoning: <span class="math inline">\(1/6\)</span> of the time the red die is a <code>1</code>, and <span class="math inline">\(1/6\)</span> of <em>those</em> times the white die will also be <code>1</code>. This is illustrated in Figure <a class="xref" href="#indepForRollingTwo1s">3.10</a>. Because the rolls are independent, the probabilities of the corresponding outcomes can be multiplied to get the final answer: <span class="math inline">\((1/6)\times(1/6)=1/36\)</span>. This can be generalized to many independent processes.</p>
+<figure id="indepForRollingTwo1s">
+<p><img alt='A black rectangle outlines the graphic and has a label of "All rolls". Inside that rectangle, a vertical strip of the rectangle about one-sixths wide is shaded and labeled with "one-sixth of the first rolls are a 1". A horizontal section representing about one-sixth of that vertical slice is shaded differently and labeled "one-sixth of those times where the first roll is a 1 the second roll is also a 1".' class="oi-figure" src="figures/indepForRollingTwo1s.svg" style="width:60%"/></p>
+
+<figcaption><span class="fig-num">Figure 3.10.</span> <span class="math inline">\(1/6\)</span> of the time, the first roll is a <code>1</code>. Then <span class="math inline">\(1/6\)</span> of <em>those</em> times, the second roll will also be a <code>1</code>.</figcaption>
+</figure>
+<div class="box example" data-number="3.21"><p class="box-title">Example 3.21</p><div class="prompt">
+
+<p>What if there was also a blue die independent of the other two? What is the probability of rolling the three dice and getting all <code>1</code>s?</p>
+</div><div class="solution">
+<p><span class="anchor" id="threeDice"></span> The same logic applies from Example <a class="xref" href="#probOf2Ones">3.5</a>. If <span class="math inline">\(1/36\)</span> of the time the white and red dice are both <code>1</code>, then <span class="math inline">\(1/6\)</span> of <em>those</em> times the blue die will also be <code>1</code>, so multiply: <span><span class="math display">\[\begin{aligned}
+P(white=\text{\texttt{1} and } red=\text{\texttt{1} and } blue=\text{\texttt{1}})
+    &amp;= P(white=\text{\texttt{1}})\times P(red=\text{\texttt{1}})\times P(blue=\text{\texttt{1}}) \\
+    &amp;= (1/6)\times (1/6)\times (1/6)
+    = 1/216
+\end{aligned}\]</span></span></p>
+</div>
+</div>
+<p>Example <a class="xref" href="#threeDice">3.21</a> illustrates what is called the Multiplication Rule for independent processes.</p>
+<div class="box onebox">
+<p class="box-title">Multiplication Rule for independent processes</p>
+<p>If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> represent events from two different and independent processes, then the probability that both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> occur can be calculated as the product of their separate probabilities: <span class="math display">\[\begin{aligned}
+  P(A \text{ and }B) = P(A) \times  P(B)
+  
+\end{aligned}\]</span> Similarly, if there are <span class="math inline">\(k\)</span> events <span class="math inline">\(A_1\)</span>, ..., <span class="math inline">\(A_k\)</span> from <span class="math inline">\(k\)</span> independent processes, then the probability they all occur is <span class="math display">\[\begin{aligned}
+  P(A_1) \times  P(A_2)\times  \cdots \times  P(A_k)
+  
+\end{aligned}\]</span></p>
+</div>
+<div class="box guided-practice" data-number="3.22" id="ex2Handedness"><p class="box-title">Guided Practice 3.22</p>
+
+<p> About 9% of people are left-handed. Suppose 2 people are selected at random from the U.S. population. Because the sample size of 2 is very small relative to the population, it is reasonable to assume these two people are independent. (a) What is the probability that both are left-handed? (b) What is the probability that both are right-handed?</p>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) The probability the first person is left-handed is <span class="math inline">\(0.09\)</span>, which is the same for the second person. We apply the Multiplication Rule for independent processes to determine the probability that both will be left-handed: <span class="math inline">\(0.09\times 0.09 = 0.0081\)</span>.</p>
+<p>(b) It is reasonable to assume the proportion of people who are ambidextrous (both right- and left-handed) is nearly 0, which results in <span class="math inline">\(P(\)</span>right-handed<span class="math inline">\()=1-0.09=0.91\)</span>. Using the same reasoning as in part (a), the probability that both will be right-handed is <span class="math inline">\(0.91\times 0.91 = 0.8281\)</span>.</p>
+</details>
+</div>
+<div class="box guided-practice" data-number="3.23" id="ex5Handedness"><p class="box-title">Guided Practice 3.23</p>
+
+<p>Suppose 5 people are selected at random.</p>
+<ol>
+<li><p>What is the probability that all are right-handed?</p></li>
+<li><p>What is the probability that all are left-handed?</p></li>
+<li><p>What is the probability that not all of the people are right-handed?</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>(a) The abbreviations <code>RH</code> and <code>LH</code> are used for right-handed and left-handed, respectively. Since each are independent, we apply the Multiplication Rule for independent processes: <span class="math display">\[\begin{aligned}
+P(\text{all five are \texttt{RH}})
+&amp;= P(\text{first = \texttt{RH}, second = \texttt{RH}, ..., fifth = \texttt{RH}}) \\
+&amp;= P(\text{first = \texttt{RH}})\times P(\text{second = \texttt{RH}})\times  \dots \times P(\text{fifth = \texttt{RH}}) \\
+&amp;= 0.91\times 0.91\times 0.91\times 0.91\times 0.91 = 0.624
+\end{aligned}\]</span></p>
+<p>(b) Using the same reasoning as in (a), <span class="math inline">\(0.09\times 0.09\times 0.09\times 0.09\times 0.09 = 0.0000059\)</span></p>
+<p>(c) Use the complement, <span class="math inline">\(P(\)</span>all five are <code>RH</code><span class="math inline">\()\)</span>, to answer this question: <span class="math display">\[\begin{aligned}
+P(\text{not all \texttt{RH}})
+    = 1 - P(\text{all \texttt{RH}})
+    = 1 - 0.624 = 0.376
+\end{aligned}\]</span></p>
+</details>
+</div>
+<p>Suppose the variables <code>handedness</code> and <code>sex</code> are independent, i.e. knowing someone’s <code>sex</code> provides no useful information about their <code>handedness</code> and vice-versa. Then we can compute whether a randomly selected person is right-handed and female<a class="footnote-ref" href="#fn2" id="fnref2" role="doc-noteref"><sup>2</sup></a> using the Multiplication Rule: <span class="math display">\[\begin{aligned}
+P(\text{right-handed and female})
+    &amp;= P(\text{right-handed}) \times  P(\text{female}) \\
+    &amp;= 0.91 \times  0.50 = 0.455
+\end{aligned}\]</span></p>
+<div class="box guided-practice" data-number="3.24"><p class="box-title">Guided Practice 3.24</p>
+
+<p>Three people are selected at random.</p>
+<ol>
+<li><p>What is the probability that the first person is male and right-handed?</p></li>
+<li><p>What is the probability that the first two people are male and right-handed?.</p></li>
+<li><p>What is the probability that the third person is female and left-handed?</p></li>
+<li><p>What is the probability that the first two people are male and right-handed and the third person is female and left-handed?</p></li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<p>Brief answers are provided. (a) This can be written in probability notation as <span class="math inline">\(P(\)</span>a randomly selected person is male and right-handed<span class="math inline">\()=0.455\)</span>. (b) 0.207. (c) 0.045. (d) 0.0093.</p>
+</details>
+</div>
+<p>Sometimes we wonder if one outcome provides useful information about another outcome. The question we are asking is, are the occurrences of the two events independent? We say that two events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent if they satisfy <span class="math inline">\(P(A \text{ and }B) = P(A) \times  P(B)\)</span>.</p>
+<div class="box example" data-number="3.25"><p class="box-title">Example 3.25</p><div class="prompt">
+
+<p>If we shuffle up a deck of cards and draw one, is the event that the card is a heart independent of the event that the card is an ace?</p>
+</div><div class="solution">
+<p>The probability the card is a heart is <span class="math inline">\(1/4\)</span> and the probability that it is an ace is <span class="math inline">\(1/13\)</span>. The probability the card is the ace of hearts is <span class="math inline">\(1/52\)</span>. We check whether <span class="math inline">\(P(A \text{ and }B) = P(A) \times  P(B)\)</span> is satisfied: <span class="math display">\[\begin{aligned}
+P({\textcolor{#f05133}{\heartsuit}})\times P(\text{ace}) = \frac{1}{4}\times \frac{1}{13} = \frac{1}{52} 
+                    = P({\textcolor{#f05133}{\heartsuit}}\text{ and ace})
+\end{aligned}\]</span> Because the equation holds, the event that the card is a heart and the event that the card is an ace are independent events.</p>
+</div>
+</div>
+<h2 id="exercises">Exercises</h2>
+<div class="eoce" data-has-solution="true" data-label="tf_prob_definitions" data-number="3.1" id="tf_prob_definitions">
+
+<p><span class="eoce-num">3.1</span> <strong class="eoce-title">True or false.</strong> Determine if the statements below are true or false, and explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p>If a fair coin is tossed many times and the last eight tosses are all heads, then the chance that the next toss will be heads is somewhat less than 50%.</p></li>
+<li><p>Drawing a face card (jack, queen, or king) and drawing a red card from a full deck of playing cards are mutually exclusive events.</p></li>
+<li><p>Drawing a face card and drawing an ace from a full deck of playing cards are mutually exclusive events.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) False. These are independent trials. (b) False. There are red face cards. (c) True. A card cannot be both a face card and an ace.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="roulette_wheel" data-number="3.2" id="roulette_wheel">
+
+<p><span class="eoce-num">3.2</span> <strong class="eoce-title">Roulette wheel.</strong> The game of roulette involves spinning a wheel with 38 slots: 18 red, 18 black, and 2 green. A ball is spun onto the wheel and will eventually land in a slot, where each slot has an equal chance of capturing the ball.</p>
+<ol class="parts" type="a">
+<li><p>You watch a roulette wheel spin 3 consecutive times and the ball lands on a red slot each time. What is the probability that the ball will land on a red slot on the next spin?</p></li>
+<li><p>You watch a roulette wheel spin 300 consecutive times and the ball lands on a red slot each time. What is the probability that the ball will land on a red slot on the next spin?</p></li>
+<li><p>Are you equally confident of your answers to parts (a) and (b)? Why or why not?</p></li>
+</ol>
+
+<div class="center">
+<p><img alt="A photo of a roulette wheel." class="oi-figure" src="figures/roulette_wheel.jpg" style="width:28%"/><br/>
+<span> Photo by Håkan Dahlström<br/>
+(<a href="https://www.openintro.org/redirect.php?go=textbook-flickr_hakan_dahlstrom_roulette_wheel">http://flic.kr/p/93fEzp</a>)<br/>
+<a href="https://www.openintro.org/redirect.php?go=textbook-CC_BY_2">CC BY 2.0 license</a></span></p>
+</div>
+</div>
+<div class="eoce" data-has-solution="true" data-label="four_games_one_winner" data-number="3.3" id="four_games_one_winner">
+
+<p><span class="eoce-num">3.3</span> <strong class="eoce-title">Four games, one winner.</strong> Below are four versions of the same game. Your archnemesis gets to pick the version of the game, and then you get to choose how many times to flip a coin: 10 times or 100 times. Identify how many coin flips you should choose for each version of the game. It costs $1 to play each game. Explain your reasoning.</p>
+<ol class="parts" type="a">
+<li><p>If the proportion of heads is larger than 0.60, you win $1.</p></li>
+<li><p>If the proportion of heads is larger than 0.40, you win $1.</p></li>
+<li><p>If the proportion of heads is between 0.40 and 0.60, you win $1.</p></li>
+<li><p>If the proportion of heads is smaller than 0.30, you win $1.</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) 10 tosses. Fewer tosses mean more variability in the sample fraction of heads, meaning there’s a better chance of getting at least 60% heads. (b) 100 tosses. More flips means the observed proportion of heads would often be closer to the average, 0.50, and therefore also above 0.40. (c) 100 tosses. With more flips, the observed proportion of heads would often be closer to the average, 0.50. (d) 10 tosses. Fewer flips would increase variability in the fraction of tosses that are heads.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="backgammon" data-number="3.4" id="backgammon">
+
+<p><span class="eoce-num">3.4</span> <strong class="eoce-title">Backgammon.</strong> Backgammon is a board game for two players in which the playing pieces are moved according to the roll of two dice. Players win by removing all of their pieces from the board, so it is usually good to roll high numbers. You are playing backgammon with a friend and you roll two 6s in your first roll and two 6s in your second roll. Your friend rolls two 3s in his first roll and again in his second row. Your friend claims that you are cheating, because rolling double 6s twice in a row is very unlikely. Using probability, show that your rolls were just as likely as his.</p>
+</div>
+<div class="eoce" data-has-solution="true" data-label="coin_flips" data-number="3.5" id="coin_flips">
+
+<p><span class="eoce-num">3.5</span> <strong class="eoce-title">Coin flips.</strong> If you flip a fair coin 10 times, what is the probability of</p>
+<ol class="parts" type="a">
+<li><p>getting all tails?</p></li>
+<li><p>getting all heads?</p></li>
+<li><p>getting at least one tails?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(0.5^{10}\)</span> = 0.00098. (b) <span class="math inline">\(0.5^{10}\)</span> = 0.00098. (c) <span class="math inline">\(P\)</span>(at least one tails) = <span class="math inline">\(1 - P\)</span>(no tails) = <span class="math inline">\(1 - (0.5^{10}) \approx 1 - 0.001 = 0.999\)</span>.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="dice_rolls" data-number="3.6" id="dice_rolls">
+
+<p><span class="eoce-num">3.6</span> <strong class="eoce-title">Dice rolls.</strong> If you roll a pair of fair dice, what is the probability of</p>
+<ol class="parts" type="a">
+<li><p>getting a sum of 1?</p></li>
+<li><p>getting a sum of 5?</p></li>
+<li><p>getting a sum of 12?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="swing_voters" data-number="3.7" id="swing_voters">
+
+<p><span class="eoce-num">3.7</span> <strong class="eoce-title">Swing voters.</strong> A Pew Research survey asked 2,373 randomly sampled registered voters their political affiliation (Republican, Democrat, or Independent) and whether or not they identify as swing voters. 35% of respondents identified as Independent, 23% identified as swing voters, and 11% identified as both.</p>
+<ol class="parts" type="a">
+<li><p>Are being Independent and being a swing voter disjoint, i.e. mutually exclusive?</p></li>
+<li><p>Draw a Venn diagram summarizing the variables and their associated probabilities.</p></li>
+<li><p>What percent of voters are Independent but not swing voters?</p></li>
+<li><p>What percent of voters are Independent or swing voters?</p></li>
+<li><p>What percent of voters are neither Independent nor swing voters?</p></li>
+<li><p>Is the event that someone is a swing voter independent of the event that someone is a political Independent?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Pew Research Center, <a href="https://www.openintro.org/redirect.php?go=textbook-obama_economy_pew_2012">With Voters Focused on Economy, Obama Lead Narrows</a>, data collected between April 4-15, 2012.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) No, there are voters who are both independent and swing voters.<br/>
+(b)<br/>
+<img alt='A Venn diagram is shown for variables "Independent" and "Swing", where the two circles representing the variable are partially overlapping. The region of the "Independent" circle not overlapping the other circle is labeled with "24". The region of the "Swing" circle not overlapping the other circle is labeled with "12". The region where the two circles overlap is labeled with "11".' class="oi-figure" src="figures/swing_voters.svg" style="width:25%"/><br/>
+(c) Each Independent voter is either a swing voter or not. Since 35% of voters are Independents and 11% are both Independent and swing voters, the other 24% must not be swing voters. (d) 0.47. (e) 0.53. (f) P(Independent) <span class="math inline">\(\times\)</span> P(swing) = <span class="math inline">\(0.35\times0.23 = 0.08\)</span>, which does not equal P(Independent and swing) = 0.11, so the events are dependent.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="poverty_language" data-number="3.8" id="poverty_language">
+
+<p><span class="eoce-num">3.8</span> <strong class="eoce-title">Poverty and language.</strong> The American Community Survey is an ongoing survey that provides data every year to give communities the current information they need to plan investments and services. The 2010 American Community Survey estimates that 14.6% of Americans live below the poverty line, 20.7% speak a language other than English (foreign language) at home, and 4.2% fall into both categories.</p>
+<ol class="parts" type="a">
+<li><p>Are living below the poverty line and speaking a foreign language at home disjoint?</p></li>
+<li><p>Draw a Venn diagram summarizing the variables and their associated probabilities.</p></li>
+<li><p>What percent of Americans live below the poverty line and only speak English at home?</p></li>
+<li><p>What percent of Americans live below the poverty line or speak a foreign language at home?</p></li>
+<li><p>What percent of Americans live above the poverty line and only speak English at home?</p></li>
+<li><p>Is the event that someone lives below the poverty line independent of the event that the person speaks a foreign language at home?</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> U.S. Census Bureau, 2010 American Community Survey 1-Year Estimates, <a href="https://www.openintro.org/redirect.php?go=textbook-acs_language_2010">Characteristics of People by Language Spoken at Home</a>.</p></div>
+<div class="eoce" data-has-solution="true" data-label="disjoint_indep" data-number="3.9" id="disjoint_indep">
+
+<p><span class="eoce-num">3.9</span> <strong class="eoce-title">Disjoint vs. independent.</strong> In parts (a) and (b), identify whether the events are disjoint, independent, or neither (events cannot be both disjoint and independent).</p>
+<ol class="parts" type="a">
+<li><p>You and a randomly selected student from your class both earn A’s in this course.</p></li>
+<li><p>You and your class study partner both earn A’s in this course.</p></li>
+<li><p>If two events can occur at the same time, must they be dependent?</p></li>
+</ol>
+<details class="solution"><summary>Show solution</summary>
+<p>(a) If the class is not graded on a curve, they are independent. If graded on a curve, then neither independent nor disjoint – unless the instructor will only give one A, which is a situation we will ignore in parts (b) and (c). (b) They are probably not independent: if you study together, your study habits would be related, which suggests your course performances are also related. (c) No. See the answer to part (a) when the course is not graded on a curve. More generally: if two things are unrelated (independent), then one occurring does not preclude the other from occurring.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="guessing_on_exam" data-number="3.10" id="guessing_on_exam">
+
+<p><span class="eoce-num">3.10</span> <strong class="eoce-title">Guessing on an exam.</strong> In a multiple choice exam, there are 5 questions and 4 choices for each question (a, b, c, d). Nancy has not studied for the exam at all and decides to randomly guess the answers. What is the probability that:</p>
+<ol class="parts" type="a">
+<li><p>the first question she gets right is the <span class="math inline">\(5^{th}\)</span> question?</p></li>
+<li><p>she gets all of the questions right?</p></li>
+<li><p>she gets at least one question right?</p></li>
+</ol>
+</div>
+<div class="eoce" data-has-solution="true" data-label="edu_attain_couples" data-number="3.11" id="edu_attain_couples">
+
+<p><span class="eoce-num">3.11</span> <strong class="eoce-title">Educational attainment of couples.</strong> The table below shows the distribution of education level attained by US residents by gender based on data collected in the 2010 American Community Survey.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Gender</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Male</td>
+<td style="text-align: center;">Female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Less than 9th grade</td>
+<td style="text-align: center;">0.07</td>
+<td style="text-align: center;">0.13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">9th to 12th grade, no diploma</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.09</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Highest</em></td>
+<td style="text-align: left;">HS graduate (or equivalent)</td>
+<td style="text-align: center;">0.30</td>
+<td style="text-align: center;">0.20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>education</em></td>
+<td style="text-align: left;">Some college, no degree</td>
+<td style="text-align: center;">0.22</td>
+<td style="text-align: center;">0.24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>attained</em></td>
+<td style="text-align: left;">Associate’s degree</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0.08</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Bachelor’s degree</td>
+<td style="text-align: center;">0.16</td>
+<td style="text-align: center;">0.17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Graduate or professional degree</td>
+<td style="text-align: center;">0.09</td>
+<td style="text-align: center;">0.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What is the probability that a randomly chosen man has at least a Bachelor’s degree?</p></li>
+<li><p>What is the probability that a randomly chosen woman has at least a Bachelor’s degree?</p></li>
+<li><p>What is the probability that a man and a woman getting married both have at least a Bachelor’s degree? Note any assumptions you must make to answer this question.</p></li>
+<li><p>If you made an assumption in part (c), do you think it was reasonable? If you didn’t make an assumption, double check your earlier answer and then return to this part.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> U.S. Census Bureau, 2010 American Community Survey 1-Year Estimates, <a href="https://www.openintro.org/redirect.php?go=textbook-acs_educational_2010">Educational Attainment</a>.</p><details class="solution"><summary>Show solution</summary>
+<p>(a) <span class="math inline">\(0.16 + 0.09 = 0.25\)</span>. (b) <span class="math inline">\(0.17 + 0.09 = 0.26\)</span>. (c) Assuming that the education level of the husband and wife are independent: <span class="math inline">\(0.25 \times 0.26 = 0.065\)</span>. You might also notice we actually made a second assumption: that the decision to get married is unrelated to education level. (d) The husband/wife independence assumption is probably not reasonable, because people often marry another person with a comparable level of education. We will leave it to you to think about whether the second assumption noted in part (c) is reasonable.</p>
+</details>
+</div>
+<div class="eoce" data-has-solution="false" data-label="school_absences" data-number="3.12" id="school_absences">
+
+<p><span class="eoce-num">3.12</span> <strong class="eoce-title">School absences.</strong> Data collected at elementary schools in DeKalb County, GA suggest that each year roughly 25% of students miss exactly one day of school, 15% miss 2 days, and 28% miss 3 or more days due to sickness.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability that a student chosen at random doesn’t miss any days of school due to sickness this year?</p></li>
+<li><p>What is the probability that a student chosen at random misses no more than one day?</p></li>
+<li><p>What is the probability that a student chosen at random misses at least one day?</p></li>
+<li><p>If a parent has two kids at a DeKalb County elementary school, what is the probability that neither kid will miss any school? Note any assumption you must make to answer this question.</p></li>
+<li><p>If a parent has two kids at a DeKalb County elementary school, what is the probability that both kids will miss some school, i.e. at least one day? Note any assumption you make.</p></li>
+<li><p>If you made an assumption in part (d) or (e), do you think it was reasonable? If you didn’t make any assumptions, double check your earlier answers.</p></li>
+</ol>
+<p class="source"><span class="source-label">Source:</span> Mizan, S. S., D. G. Shendell, and G. G. Rhoads. 2011. <em>Journal of
+Asthma</em> 48 (3): 228–34.</p></div>
+<aside class="footnotes footnotes-end-of-document" id="footnotes" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>The 52 cards are split into four <strong>suits</strong>: <span class="math inline">\(\clubsuit\)</span> (club), <span><span style="color: #f05133"><span class="math inline">\(\diamondsuit\)</span></span></span> (diamond), <span><span style="color: #f05133"><span class="math inline">\(\heartsuit\)</span></span></span> (heart), <span class="math inline">\(\spadesuit\)</span> (spade). Each suit has its 13 cards labeled: <code>2</code>, <code>3</code>, ..., <code>10</code>, <code>J</code> (jack), <code>Q</code> (queen), <code>K</code> (king), and <code>A</code> (ace). Thus, each card is a unique combination of a suit and a label, e.g. <span><span style="color: #f05133"><code>4</code><span class="math inline">\(\heartsuit\)</span></span></span> and <code>J</code><span class="math inline">\(\clubsuit\)</span>. The 12 cards represented by the jacks, queens, and kings are called <strong><code>face cards</code></strong>. The cards that are <span><span style="color: #f05133"><span class="math inline">\(\diamondsuit\)</span></span></span> or <span><span style="color: #f05133"><span class="math inline">\(\heartsuit\)</span></span></span> are typically colored <span><span style="color: #f05133">red</span></span> while the other two suits are typically colored black.<a class="footnote-back" href="#fnref1" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The actual proportion of the U.S. population that is <code>female</code> is about 50%, and so we use 0.5 for the probability of sampling a woman. However, this probability does differ in other countries.<a class="footnote-back" href="#fnref2" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</main>
+<nav class="pager"><a href="index.html">&larr; Previous</a><span class="pager-mid"><a href="index.html">Chapter 3 contents</a><a href="../../index.html">Book contents</a></span><a href="3-2-conditional-probability.html">Next &rarr;</a></nav>
+<footer><p>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). This derivative is not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
+</body>
+</html>

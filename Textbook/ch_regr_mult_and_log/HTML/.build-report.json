@@ -1,0 +1,20 @@
+{
+ "pages": [
+  "index.html",
+  "9-1-introduction-to-multiple-regression.html",
+  "9-2-model-selection.html",
+  "9-3-checking-model-conditions-using-graphs.html",
+  "9-4-multiple-regression-case-study-mario-kart.html",
+  "9-5-introduction-to-logistic-regression.html",
+  "9-6-chapter-exercises.html"
+ ],
+ "counts": {
+  "sections": 5,
+  "figures": 26,
+  "gp_examples": 33,
+  "eoce": 23
+ },
+ "solutions": 12,
+ "figures": 30,
+ "warnings": []
+}
