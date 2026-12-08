@@ -1,0 +1,317 @@
+MyOpenMath question: Exercise 7.20, High School and Beyond, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload these 2 images (they are in this folder),
+   each with the variable name and description shown:
+   - hs_beyond_read_write_box.png
+     variable name:   box
+     description:
+     Side-by-side box plots of reading and writing scores, from about 27 to 77. The boxes are nearly identical, about 45 to 60; the median reading score is about 49 and the median writing score about 53.
+   - hs_beyond_diff_hist.png
+     variable name:   hist
+     description:
+     Histogram of the differences in scores (read minus write), centered near 0 and roughly bell-shaped, from about -25 to 25.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Sixteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: H0 and HA (symbol drop-down: mu_diff, x-bar_diff, and the
+      two-sample symbols as distractors; relation; value) and the point
+      estimate (symbol, then value);
+    Check: independence and normality (multiple choice with the
+      reasoning built in);
+    Calculate: df, SE, T and the two-sided p-value;
+    Conclude: the decision and the conclusion (not shuffled).
+- The paired symbols are written "μ_diff" and "x̄_diff" (Unicode has no
+  subscript d).
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- As in the book's solutions, the test is two-sided; when H0 is rejected,
+  the sign of the point estimate gives the one-sided conclusion. The
+  conclusion choices follow the student's numbers: the decision can be
+  "reject" or "do not reject" depending on the random draw, and the
+  direction follows the sample proportion.
+- Nothing is randomized: the exercise has figures of the data.
+- With the book's numbers the key gives T = -0.87 and p = 0.3868 (the
+  manual gives only p > 0.20).
+  The wrong answers were written for this question, not taken from
+  the book.- Extra parts: (a) and (b) (multiple choice) are shown before the test;
+  (f) the type of error and (g) whether an interval would include 0 are
+  after it, both following the student's decision. Twenty parts in all.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.20 (OpenIntro Statistics 4e): High School and Beyond, Part I
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,choices,choices,number,number,number,number,choices,choices,choices,choices,choices,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$n = 200
+$xd = -0.545
+$sd = 8.887
+$alpha = 0.05
+$df = $n - 1
+$se = $sd/sqrt($n)
+$t = $xd/$se
+$tat = abs($t)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv = 2*$tup
+$dxd = prettyreal($xd,4,"")
+$dse = prettyreal($se,4,"")
+$dt = prettyreal($t,2,"")
+$dpv = prettyreal($pv,4,"")
+$dpv8 = prettyreal($pv,8,"")
+
+// Prepare
+$syp = array("μ_diff","x̄_diff","μ₁ − μ₂","x̄₁ − x̄₂")
+$rels = array("=","≠")
+// H0 symbol: mu_diff
+$questions[0] = $syp
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = 0
+// HA symbol
+$questions[3] = $syp
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = 0
+// point estimate symbol: x-bar_diff
+$questions[6] = $syp
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+// point estimate
+$answer[7] = $xd
+$abstolerance[7] = 0.001
+$showanswer[7] = "$dxd"
+
+// Check
+// independence
+$questions[8] = array("The students are a simple random sample, and 200 is less than 10% of all students who took the survey, so the differences for different students are independent.","Each student&rsquo;s reading and writing scores are independent of each other, so the condition is met.","The sample sizes are at least 10, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[8] = 0
+// normality
+$questions[9] = array("Yes. The histogram of the differences is fairly symmetric with no extreme outliers (and n = 200 is at least 30).","Yes, because the box plots of the reading and writing scores look alike.","No. The reading scores are more spread out than the writing scores.","We cannot check it without the raw scores.")
+$answer[9] = 0
+
+// Calculate
+// df
+$answer[10] = $df
+$showanswer[10] = "$n - 1 = $df"
+// SE
+$answer[11] = $se
+$abstolerance[11] = 0.001
+$showanswer[11] = "`$sd/sqrt($n) ~~ $dse`"
+// T
+$answer[12] = $t
+$abstolerance[12] = 0.01
+$showanswer[12] = "`$dxd/$dse ~~ $dt`"
+// p-value
+$answer[13] = $pv
+$abstolerance[13] = 0.002
+$showanswer[13] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < $alpha) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = $alpha`, we reject `H_0`."
+  if ($t < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = $alpha`, we do not reject `H_0`."
+}
+$questions[15] = array("The data do not provide convincing evidence of a difference between the average reading and writing scores.","The data provide convincing evidence of a difference; since the mean difference (read &minus; write) is positive, students score higher on reading, on average.","The data provide convincing evidence of a difference; since the mean difference (read &minus; write) is negative, students score higher on writing, on average.","The data prove that the average reading and writing scores are equal.")
+$answer[15] = $concl
+$noshuffle[15] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide convincing evidence of a difference between the average reading and writing scores."
+}
+if ($concl == 1) {
+  $dir = "The data provide convincing evidence of a difference; since the mean difference (read &minus; write) is positive, students score higher on reading, on average."
+}
+if ($concl == 2) {
+  $dir = "The data provide convincing evidence of a difference; since the mean difference (read &minus; write) is negative, students score higher on writing, on average."
+}
+// decision
+$questions[14] = $decide
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = $reject
+
+$t1df = $df
+$t1v = abs($t)
+$t1m = $t1v
+if ($t1m > 4.3) {
+  $t1m = 4.3
+}
+$t1pts = ""
+for ($i=0..90) {
+  $t1x = -4.5 + 9*$i/90
+  $t1y = 0.4*(1 + $t1x*$t1x/$t1df)^(-($t1df + 1)/2)
+  if ($i > 0) {
+    $t1pts .= ","
+  }
+  $t1pts .= "[" . round($t1x,4) . "," . round($t1y,5) . "]"
+}
+$t1sl = "[" . -4.5 . ",0]"
+for ($i=0..40) {
+  $t1x = -4.5 + ((-$t1m) - (-4.5))*$i/40
+  $t1y = 0.4*(1 + $t1x*$t1x/$t1df)^(-($t1df + 1)/2)
+  $t1sl .= ",[" . round($t1x,4) . "," . round($t1y,5) . "]"
+}
+$t1sl .= ",[" . (-$t1m) . ",0]"
+$t1sr = "[" . $t1m . ",0]"
+for ($i=0..40) {
+  $t1x = $t1m + (4.5 - ($t1m))*$i/40
+  $t1y = 0.4*(1 + $t1x*$t1x/$t1df)^(-($t1df + 1)/2)
+  $t1sr .= ",[" . round($t1x,4) . "," . round($t1y,5) . "]"
+}
+$t1sr .= ",[" . 4.5 . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t1sl . ']);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t1sr . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t1pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t1m) . ',0],[' . (-$t1m) . ',0.46]);text([' . (-$t1m) . ',0.46],"-' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve .= 'line([' . $t1m . ',0],[' . $t1m . ',0.46]);text([' . $t1m . ',0.46],"' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t1df degrees of freedom, both tails beyond the test statistic shaded (the p-value)")
+// (a)
+$questions[16] = array("No, not clearly: the median writing score is slightly higher, but the two box plots overlap almost completely, so it is difficult to tell from the plots.","Yes: the writing scores are clearly higher.","Yes: the reading scores are clearly higher.","No: the two distributions are exactly the same.")
+$answer[16] = 0
+// (b)
+$questions[17] = array("No. The two scores come from the same student, so they are paired and not independent.","Yes. The reading and writing tests are different tests.","Yes. The students were randomly sampled.","Yes, because there are 200 students.")
+$answer[17] = 0
+if ($reject == 0) {
+  $et = 0
+  $etx = "Type 1 Error, since we rejected `H_0`: we may have rejected a true null hypothesis."
+} else {
+  $et = 1
+  $etx = "Type 2 Error, since we did not reject `H_0`: we may have failed to reject a false null hypothesis."
+}
+$questions[18] = array("A Type 1 Error: we rejected H<sub>0</sub>, but it might be true.","A Type 2 Error: we did not reject H<sub>0</sub>, but it might be false.","No error is possible, since the test was done correctly.","A Type 1 Error: we did not reject H<sub>0</sub>, but it might be false.")
+$answer[18] = $et
+$noshuffle[18] = "all"
+if ($reject == 1) {
+  $ci0 = 0
+} else {
+  $ci0 = 1
+}
+$questions[19] = array("Yes. We did not reject H<sub>0</sub>: μ_diff = 0, so a confidence interval (at the matching level) would include 0.","No. We rejected H<sub>0</sub>: μ_diff = 0, so a confidence interval (at the matching level) would not include 0.","Yes. A confidence interval for a difference always includes 0.","No. A confidence interval never includes the null value.")
+$answer[19] = $ci0
+$noshuffle[19] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The National Center of Education Statistics conducted a survey of high school seniors, collecting test data on reading, writing, and several other subjects. Here we examine a simple random sample of 200 students from this survey. Side-by-side box plots of reading and writing scores as well as a histogram of the differences in scores are shown below.</p>
+
+<p style="text-align:center;">$box</p>
+<p style="text-align:center;">$hist</p>
+
+<p>The average observed difference in scores is `bar(x)_(read - write) = -0.545`, and the standard deviation of the differences is 8.887 points. Do these data provide convincing evidence of a difference between the average scores on the two exams? Let diff = read &minus; write. Use a significance level of `alpha = 0.05`. Round to four decimal places, except the test statistic (two decimal places).</p>
+
+<p>(a) Is there a clear difference in the average reading and writing scores?<br/>[AB16]</p>
+
+<p>(b) Are the reading and writing scores of each student independent of each other?<br/>[AB17]</p>
+
+<p>(c)&ndash;(e) Conduct the test.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB8]</p>
+
+<p>Is the normality condition met?<br/>[AB9]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: `df` = [AB10]</p>
+
+<p>Standard error: `SE` = [AB11]</p>
+
+<p>Test statistic: `T` = [AB12] (round to two decimal places)</p>
+
+<p>p-value: [AB13]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB14]</p>
+
+<p>Which conclusion is correct?<br/>[AB15]</p>
+
+<p>(f) What type of error might we have made?<br/>[AB18]</p>
+
+<p>(g) Based on the results of this hypothesis test, would you expect a confidence interval for the average difference between the reading and writing scores to include 0?<br/>[AB19]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The median writing score is slightly higher, but it&rsquo;s difficult to tell if the average scores on the two tests are different or not.</p>
+
+<p>(b) No, the score of one student on the reading test is not independent of their score on the writing test.</p>
+
+<p><strong>Prepare.</strong> Let diff = read &minus; write. `H_0: mu_(diff) = 0`, `H_A: mu_(diff) != 0`. The point estimate is `bar(x)_(diff) = $dxd`.</p>
+
+<p><strong>Check.</strong> Independence: the students are randomly sampled and 200 is less than 10% of all students who take this survey, so the differences are independent of one another. Normality: the distribution of the differences appears fairly symmetric with no extreme outliers, so the t procedure is reasonable.</p>
+
+<p><strong>Calculate.</strong> `SE = s_(diff)/sqrt(n) = $sd/sqrt($n) ~~ $dse`. `T = (bar(x)_(diff) - 0)/(SE) = $dxd/$dse ~~ $dt` with `df = $n - 1 = $df`, so the p-value is $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec $dir</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>
+
+<p>(f) $etx In this context, a Type 2 Error means deciding that the data do not provide convincing evidence of a difference between the average reading and writing scores when in reality there is one.</p>
+
+<p>(g) Since we failed to reject `H_0`, which claimed the average difference is 0, we would expect a confidence interval to include this value.</p>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 2.31: Oscar winners</title>
+<meta name="exercise-number" content="2.31">
+<meta name="exercise-title" content="Oscar winners">
+<meta name="exercise-label" content="oscar_winners">
+<meta name="chapter" content="2">
+<meta name="section" content="Chapter 2 exercises">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="oscar_winners" data-number="2.31">
+<p><span class="eoce-num">2.31</span> <strong class="eoce-title">Oscar winners.</strong> The first Oscar awards for best actor and best actress were given out in 1929. The histograms below show the age distribution for all of the best actor and best actress winners from 1929 to 2018. Summary statistics for these distributions are also provided. Compare the distributions of ages of best actor and actress winners.<br/>
+</p>
+<div class="center">
+<p><img alt='Two histograms are shown, one for "Best Actress" and a second for "Best Actor", where values for the histogram range from 15 to 85. The heights of the bins or the Best Actress histogram are as follows: the bin of 15 to 25 has a height of 9, the 25 to 35 bin has a height of 50, 35 to 45 a height of 19, 45 to 55 a height of 6, 55 to 65 a height of 8, 65 to 75 a height of 1, and 75 to 85 a height of 1. The heights of the bins or the Best Actress histogram are as follows: the bin of 15 to 25 has a height of 0, the 25 to 35 bin has a height of 14, 35 to 45 a height of 45, 45 to 55 a height of 23, 55 to 65 a height of 11, 65 to 75 a height of 0, and 75 to 85 a height of 1.' class="oi-figure" src="figures/oscars_winners_hist.svg" style="width:68.4%"/></p>
+</div>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Best Actress</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">36.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: center;">11.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: center;">92</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Best Actor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">43.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SD</td>
+<td style="text-align: center;">8.83</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">n</td>
+<td style="text-align: center;">92</td>
+</tr>
+</tbody>
+</table></div>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> Oscar winners from 1929 – 2012, data up to 2009 from the <a href="https://www.openintro.org/redirect.php?go=textbook-oscar_winners_up_to_2012">Journal of Statistics Education data archive</a> and more current data from <a href="https://www.openintro.org/redirect.php?go=textbook-wikipedia_org">wikipedia.org</a>.</p>
+<h2>Solution</h2>
+<div class="solution"><p>The distribution of ages of best actress winners are right skewed with a median around 30 years. The distribution of ages of best actor winners is also right skewed, though less so, with a median around 40 years. The difference between the peaks of these distributions suggest that best actress winners are typically younger than best actor winners. The ages of best actress winners are more variable than the ages of best actor winners. There are potential outliers on the higher end of both of the distributions.</p></div>
+<p class="meta">Exercise 2.31, from <a href="../../ch_summarizing_data/HTML/2-4-chapter-exercises.html#oscar_winners">Chapter 2 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

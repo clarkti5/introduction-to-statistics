@@ -1,0 +1,59 @@
+MyOpenMath question: Reading 6.1, Example 6.1, Payday loans: can we use a normal model?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: independence (multiple choice), the
+  success-failure counts using p̂ (nearest whole number, within 0.5), and
+  whether both are at least 10.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.1: Example 6.1, Payday loans: can we use a normal model? (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,choices"
+
+loadlibrary("stats")
+$questions[0] = array("The data are a random sample, so the observations are independent.","The sample size is at least 30.","The sample proportion is close to 0.5.","The sample is large, so independence holds automatically.")
+$answer[0] = 0
+$answer[1] = 578.2
+$abstolerance[1] = 0.5
+$showanswer[1] = "826 × 0.70 ≈ 578"
+$answer[2] = 247.8
+$abstolerance[2] = 0.5
+$showanswer[2] = "826 × 0.30 ≈ 248"
+$questions[3] = array("Yes, both are at least 10","No, at least one is less than 10")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A simple random sample of 826 payday loan borrowers was surveyed to better understand their interests around regulation and costs. 70% of the responses supported new regulations on payday lenders.</p><p>Is it reasonable to model `hat(p) = 0.70` using a normal distribution?</p>
+
+<p>Independence:<br/>[AB0]</p>
+<p>Success-failure condition (use `hat(p)`; nearest whole number): support [AB1], not [AB2]</p>
+<p>Are both at least 10? [AB3]</p>
+
+<p><small>Example 6.1, OpenIntro Statistics Section 6.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The data are a random sample, so the observations are independent and representative of the population of interest. We also must check the success-failure condition, which we do using `hat(p)` in place of `p` when computing a confidence interval: support `n p ~~ 826 xx 0.70 ~~ 578` and not `n(1-p) ~~ 826 xx (1 - 0.70) ~~ 248`. Since both values are at least 10, we can use the normal distribution to model `hat(p)`.</p>

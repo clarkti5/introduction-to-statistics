@@ -1,0 +1,36 @@
+MyOpenMath Reading Assignment: Section 6.1, Inference for a single proportion
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 6.1           Payday: normal model?
+  2. Guided Practice 6.2   Payday: SE
+  3. Example 6.3           Payday: 95% CI
+  4. Guided Practice 6.4   Payday: hypotheses
+  5. Guided Practice 6.5   Payday: test conditions
+  6. Example 6.6           Payday: evaluating the hypotheses
+  7. Example 6.7           Stadium survey sample size
+  8. Guided Practice 6.8   Tire sample sizes
+  9. Example 6.9           Which tire sample size?
+ 10. Guided Practice 6.10  Monthly payday poll size
+
+All 10 items fit one reading assignment. Guided Practices 6.4 and 6.5 and
+Example 6.6 together make one Prepare-Check-Calculate-Conclude test, split
+the way the book splits it.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 6.1 HTML page is hosted; locally it
+is ch_inference_for_props/HTML/6-1-inference-for-a-single-proportion.html)
+---------------------------------------------------------------------
+<p><strong>Reading 6.1: Inference for a single proportion.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 6.1</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

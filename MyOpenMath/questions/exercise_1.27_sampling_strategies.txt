@@ -1,0 +1,79 @@
+MyOpenMath question: Exercise 1.27, Sampling strategies
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Eight drop-downs, equally weighted: for each strategy (a)-(d), the
+  sampling method and the bias to expect. All method drop-downs share
+  one list ($meth) and all bias drop-downs share another ($bias).
+- The book asks students to name the bias. Here they choose among three
+  descriptions, written for this question from the solutions manual.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.27 (OpenIntro Statistics 4e): Sampling strategies
+$anstypes = "choices,choices,choices,choices,choices,choices,choices,choices"
+
+$meth = array("Simple random sample","Stratified sample","Cluster sample","Multistage sample","Convenience sample")
+$bias = array("Non-response bias: students who do not return the survey may differ from those who do","Undercoverage bias: the sample includes only his friends, so it may not represent the population","Little bias expected, other than possible non-response, if the classes are similar to each other")
+
+// method and bias drop-downs for each strategy
+for ($i=0..7) {
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$questions[0] = $meth
+$questions[1] = $bias
+$questions[2] = $meth
+$questions[3] = $bias
+$questions[4] = $meth
+$questions[5] = $bias
+$questions[6] = $meth
+$questions[7] = $bias
+$answer[0] = 0   // (a) simple random sample
+$answer[1] = 0   // (a) non-response
+$answer[2] = 4   // (b) convenience
+$answer[3] = 1   // (b) undercoverage
+$answer[4] = 4   // (c) convenience
+$answer[5] = 1   // (c) undercoverage
+$answer[6] = 3   // (d) multistage
+$answer[7] = 2   // (d) little bias
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A statistics student who is curious about the relationship between the amount of time students spend on social networking sites and their performance at school decides to conduct a survey. Various research strategies for collecting data are described below. In each, name the sampling method proposed and the bias you might expect.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Strategy</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Sampling method</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Bias you might expect</th></tr>
+<tr><td style="padding:2px 10px;">(a) He randomly samples 40 students from the study&rsquo;s population, gives them the survey, asks them to fill it out and bring it back the next day.</td><td style="padding:2px 10px;">[AB0]</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">(b) He gives out the survey only to his friends, making sure each one of them fills out the survey.</td><td style="padding:2px 10px;">[AB2]</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">(c) He posts a link to an online survey on Facebook and asks his friends to fill out the survey.</td><td style="padding:2px 10px;">[AB4]</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">(d) He randomly samples 5 classes and asks a random sample of students from those classes to fill out the survey.</td><td style="padding:2px 10px;">[AB6]</td><td style="padding:2px 10px;">[AB7]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Simple random sample. Non-response bias, if only those people who have strong opinions about the survey responds his sample may not be representative of the population.</p>
+
+<p>(b) Convenience sample. Under coverage bias, his sample may not be representative of the population since it consists only of his friends. It is also possible that the study will have non-response bias if some choose to not bring back the survey.</p>
+
+<p>(c) Convenience sample. This will have a similar issues to handing out surveys to friends.</p>
+
+<p>(d) Multi-stage sampling. If the classes are similar to each other with respect to student composition this approach should not introduce bias, other than potential non-response bias.</p>

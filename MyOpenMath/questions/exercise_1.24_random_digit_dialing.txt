@@ -1,0 +1,42 @@
+MyOpenMath question: Exercise 1.24, Random digit dialing
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice part. The book asks students to give a reason;
+  here they choose it. The three wrong answers were written for this
+  question, not taken from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.24 (OpenIntro Statistics 4e): Random digit dialing
+$anstypes = "choices"
+
+$questions[0] = array("The phone book misses unlisted numbers. If people who choose not to list their numbers share certain characteristics, a sample from the phone book would not be representative of the population.","Random digit dialing guarantees that every person who is called will answer the survey.","The phone book lists too many numbers for a random sample to be drawn from it.","Random digit dialing produces a larger sample than the phone book could.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Gallup Poll uses a procedure called random digit dialing, which creates phone numbers based on a list of all area codes in America in conjunction with the associated number of residential households in each area code. Which of the following is a possible reason the Gallup Poll chooses to use random digit dialing instead of picking phone numbers from the phone book?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>Sampling from the phone book would introduce bias since it would miss unlisted phone numbers. If the unlisted phone numbers are missing at random this may not be a problem, but if people who choose to not list their numbers share a certain characteristic, our sample would not be able to capture such people and therefore would not be representative of the population.</p>

@@ -1,0 +1,57 @@
+MyOpenMath question: Exercise 8.1, Visualize the residuals
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload visualize_residuals.png (it is in this folder),
+   set its variable name to:   vr
+   and its description to:
+   Two scatterplots, (a) and (b), each with a regression line. In (a) the points follow an upward line closely with about the same scatter all the way across. In (b) the points also trend upward, but they are widely scattered around the line on the left and the scatter shrinks steadily toward the right.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 2 multiple-choice parts: what the residual plot would look like for each
+  scatterplot.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.1 (OpenIntro Statistics 4e): Visualize the residuals
+$anstypes = "choices,choices"
+
+// a
+$questions[0] = array("The residuals would be randomly scattered around 0, with roughly constant variability from left to right.","The residuals would form a fan shape, spreading out more for larger values of `x`.","The residuals would show a clear U-shaped curve.","All of the residuals would be positive, since the points follow the line closely.")
+$answer[0] = 0
+// b
+$questions[1] = array("The residuals would form a fan shape, with more variability for smaller values of `x` and less for larger values, so the linear model has trouble here.","The residuals would be randomly scattered around 0, with constant variability.","The residuals would form a fan shape, with more variability for larger values of `x`.","The residuals would show a clear U-shaped curve.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The scatterplots shown below each have a superimposed regression line. If we were to construct a residual plot (residuals versus `x`) for each, describe what those plots would look like.</p>
+
+<p style="text-align:center;">$vr</p>
+
+<p>(a) Plot (a):<br/>[AB0]</p>
+
+<p>(b) Plot (b):<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The residual plot will show randomly distributed residuals around 0. The variance is also approximately constant.</p>
+
+<p>(b) The residuals will show a fan shape, with higher variability for smaller `x`. There will also be many points on the right above the line. There is trouble with the model being fit here.</p>

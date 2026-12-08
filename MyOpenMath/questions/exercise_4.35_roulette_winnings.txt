@@ -1,0 +1,96 @@
+MyOpenMath question: Exercise 4.35, Roulette winnings
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Eight parts, equally weighted: a probability-model table with a box
+  for each total Y (whole dollars, exact) and each probability (four
+  decimal places).
+- The bet is randomized ($1-$5 each time). Set $usebook = 1 for the
+  book's $1.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.35 (OpenIntro Statistics 4e): Roulette winnings
+$anstypes = "number,number,number,number,number,number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $b = 1
+} else {
+  $b = rand(1,5)
+}
+$p = 18/38
+$q = 20/38
+$p0 = $q^3
+$p1 = 3*$p*$q^2
+$p2 = 3*$p^2*$q
+$p3 = $p^3
+$y0 = -3*$b
+$y1 = -$b
+$y2 = $b
+$y3 = 3*$b
+$dp0 = prettyreal($p0,4,"")
+$dp1 = prettyreal($p1,4,"")
+$dp2 = prettyreal($p2,4,"")
+$dp3 = prettyreal($p3,4,"")
+// 0 wins: Y
+$answer[0] = $y0
+$answer[1] = $p0
+$reqdecimals[1] = 4
+$showanswer[1] = "`(20/38)^3 ~~ $dp0`"
+// 1 win: Y
+$answer[2] = $y1
+$answer[3] = $p1
+$reqdecimals[3] = 4
+$showanswer[3] = "`3 (18/38)(20/38)^2 ~~ $dp1`"
+// 2 wins: Y
+$answer[4] = $y2
+$answer[5] = $p2
+$reqdecimals[5] = 4
+$showanswer[5] = "`3 (18/38)^2 (20/38) ~~ $dp2`"
+// 3 wins: Y
+$answer[6] = $y3
+$answer[7] = $p3
+$reqdecimals[7] = 4
+$showanswer[7] = "`(18/38)^3 ~~ $dp3`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In the game of roulette, a wheel is spun and you place bets on where it will stop. One popular bet is that it will stop on a red slot; such a bet has an 18/38 chance of winning. If it stops on red, you double the money you bet. If not, you lose the money you bet. Suppose you play 3 times, each time with a &#36;$b bet. Let Y represent the total amount won or lost. Write a probability model for Y. Give each total Y in dollars (a loss is negative) and each probability rounded to four decimal places.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Outcome</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Y (dollars)</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">P(Y)</th></tr>
+<tr><td style="padding:2px 10px;">0 wins</td><td style="padding:2px 10px;">[AB0]</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">1 win</td><td style="padding:2px 10px;">[AB2]</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">2 wins</td><td style="padding:2px 10px;">[AB4]</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">3 wins</td><td style="padding:2px 10px;">[AB6]</td><td style="padding:2px 10px;">[AB7]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Let X = number of wins, which is binomial with n = 3 and p = 18/38. Each win adds &#36;$b and each loss subtracts &#36;$b.</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Outcome</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Y</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">P(Y)</th></tr>
+<tr><td style="padding:2px 10px;">0 wins</td><td style="padding:2px 10px;">&#36;$y0</td><td style="padding:2px 10px;">`(20/38)^3 ~~ $dp0`</td></tr>
+<tr><td style="padding:2px 10px;">1 win</td><td style="padding:2px 10px;">&#36;$y1</td><td style="padding:2px 10px;">`((3),(1))(18/38)(20/38)^2 ~~ $dp1`</td></tr>
+<tr><td style="padding:2px 10px;">2 wins</td><td style="padding:2px 10px;">&#36;$y2</td><td style="padding:2px 10px;">`((3),(2))(18/38)^2(20/38) ~~ $dp2`</td></tr>
+<tr><td style="padding:2px 10px;">3 wins</td><td style="padding:2px 10px;">&#36;$y3</td><td style="padding:2px 10px;">`(18/38)^3 ~~ $dp3`</td></tr>
+</table>

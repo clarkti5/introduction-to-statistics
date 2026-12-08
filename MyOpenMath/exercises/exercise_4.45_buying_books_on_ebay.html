@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 4.45: Buying books on Ebay</title>
+<meta name="exercise-number" content="4.45">
+<meta name="exercise-title" content="Buying books on Ebay">
+<meta name="exercise-label" content="buy_boooks_ebay">
+<meta name="chapter" content="4">
+<meta name="section" content="Chapter 4 exercises">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="buy_boooks_ebay" data-number="4.45">
+<p><span class="eoce-num">4.45</span> <strong class="eoce-title">Buying books on Ebay.</strong> Suppose you’re considering buying your expensive chemistry textbook on Ebay. Looking at past auctions suggests that the prices of this textbook follow an approximately normal distribution with mean $89 and standard deviation $15.</p>
+<ol class="parts" type="a">
+<li><p>What is the probability that a randomly selected auction for this book closes at more than $100?</p></li>
+<li><p>Ebay allows you to set your maximum bid price so that if someone outbids you on an auction you can automatically outbid them, up to the maximum bid price you set. If you are only bidding on one auction, what are the advantages and disadvantages of setting a bid price too high or too low? What if you are bidding on multiple auctions?</p></li>
+<li><p>If you watched 10 auctions, roughly what percentile might you use for a maximum bid cutoff to be somewhat sure that you will win one of these ten auctions? Is it possible to find a cutoff point that will ensure that you win an auction?</p></li>
+<li><p>If you are willing to track up to ten auctions closely, about what price might you use as your maximum bid price if you want to be somewhat sure that you will buy one of these ten books?</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) <span class="math inline">\(Z = 0.73\)</span>, <span class="math inline">\(P(Z &gt; 0.73) = 0.2327\)</span>. (b) If you are bidding on only one auction and set a low maximum bid price, someone will probably outbid you. If you set a high maximum bid price, you may win the auction but pay more than is necessary. If bidding on more than one auction, and you set your maximum bid price very low, you probably won’t win any of the auctions. However, if the maximum bid price is even modestly high, you are likely to win multiple auctions. (c) An answer roughly equal to the 10th percentile would be reasonable. Regrettably, no percentile cutoff point guarantees beyond any possible event that you win at least one auction. However, you may pick a higher percentile if you want to be more sure of winning an auction. (d) Answers will vary a little but should correspond to the answer in part (c). We use the 10<span class="math inline">\(^{th}\)</span> percentile: <span class="math inline">\(Z = -1.28 \to \$69.80\)</span>.</p></div>
+<p class="meta">Exercise 4.45, from <a href="../../ch_distributions/HTML/4-6-chapter-exercises.html#buy_boooks_ebay">Chapter 4 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

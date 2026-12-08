@@ -1,0 +1,72 @@
+MyOpenMath question: Exercise 1.31, Light, noise, and exam performance
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: (a) type of study, (b) how many factors
+  and which ones (select all that apply), (c) the role of sex.
+- The book also asks students to describe each factor's levels; the
+  Detailed Solution lists them.
+- NOTE: the solutions manual's answer to (a) reads "Exam performance,"
+  which answers a different question. The book's own answer key gives
+  "Experiment," which is used here.
+- Select-all parts give partial credit by default. Add
+  $scoremethod[2] = "allornothing" to the Common Control to remove it.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.31 (OpenIntro Statistics 4e): Light, noise, and exam performance
+$anstypes = "choices,number,multans,choices"
+
+// (a)
+$questions[0] = array("Observational study","Experiment")
+$answer[0] = 1
+$noshuffle[0] = "all"
+
+// (b) number of factors, and which ones
+$answer[1] = 2
+
+$questions[2] = array("Light level","Noise level","Sex","Exam performance")
+$answers[2] = "0,1"
+$noshuffle[2] = "all"
+
+// (c)
+$questions[3] = array("It is a blocking variable","It is the response variable","It is one of the treatment factors","It is a confounding variable")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A study is designed to test the effect of light level and noise level on exam performance of students. The researcher believes that light and noise levels might have different effects on males and females, so wants to make sure both are equally represented in each treatment. The light treatments considered are fluorescent overhead lighting, yellow overhead lighting, no overhead lighting (only desk lamps). The noise treatments considered are no noise, construction noise, and human chatter noise.</p>
+
+<p>(a) What type of study is this?<br/>[AB0]</p>
+
+<p>(b) How many factors are considered in this study?<br/>[AB1]</p>
+
+<p>Which variables are the factors? Select all that apply.<br/>[AB2]</p>
+
+<p>(c) What is the role of the sex variable in this study?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Experiment.</p>
+
+<p>(b) Two factors: light level (fluorescent overhead lighting, yellow overhead lighting, no overhead lighting) and noise level (no noise, construction noise, and human chatter noise).</p>
+
+<p>(c) Since the researchers want to ensure equal gender representation, sex will be a blocking variable.</p>

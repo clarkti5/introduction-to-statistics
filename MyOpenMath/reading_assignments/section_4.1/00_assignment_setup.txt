@@ -1,0 +1,57 @@
+MyOpenMath Reading Assignment: Section 4.1, Normal distribution
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Guided Practice 4.1   Normal shorthand
+  2. Example 4.2           Ann's SAT vs. Tom's ACT
+  3. Guided Practice 4.3   Tom's Z-score
+  4. Guided Practice 4.4   A Z-score from N(3, 2)
+  5. Guided Practice 4.5   Possum Z-scores
+  6. Guided Practice 4.6   Which possum is more unusual?
+  7. Example 4.7           Shannon: at least 1190
+  8. Guided Practice 4.8   Shannon: less than 1190
+  9. Example 4.9           Edward's percentile
+ 10. Guided Practice 4.10  Who did better than Edward?
+ 11. Guided Practice 4.11  Stuart: 1500
+ 12. Guided Practice 4.12  Mike's and Jose's percentiles
+ 13. Example 4.13          Erik at the 40th percentile
+ 14. Example 4.14          Height at the 82nd percentile
+ 15. Guided Practice 4.15  SAT 95th and 97.5th percentiles
+ 16. Guided Practice 4.16  Taller than 6'2"; shorter than 5'9"
+ 17. Example 4.17          Between 5'9" and 6'2"
+ 18. Guided Practice 4.18  SAT between 1100 and 1400
+ 19. Guided Practice 4.19  Between 5'5" and 5'7"
+ 20. Guided Practice 4.20  Confirming 68-95-99.7
+ 21. Guided Practice 4.21  SAT and the 68-95-99.7 rule
+
+This is a heavy section (21 items), so here is a suggested CORE assignment
+of 13 items; the other 8 work as extra reading/practice.
+
+  CORE:  Example 4.2, GP 4.5, Example 4.7, Example 4.9, GP 4.11, GP 4.12,
+         Example 4.13, GP 4.15, GP 4.16, Example 4.17, GP 4.19, GP 4.20,
+         GP 4.21
+  EXTRA: GP 4.1, GP 4.3, GP 4.4, GP 4.6, GP 4.8, GP 4.10, Example 4.14,
+         GP 4.18
+
+All probabilities use software (the book's own approach), never the
+normal table. Where the book rounds Z before using software, the answer
+accepts the range from that value to the unrounded-Z value. No image
+files: the shaded normal curves are drawn in the Detailed Solutions.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 4.1 HTML page is hosted; locally it
+is ch_distributions/HTML/4-1-normal-distribution.html)
+---------------------------------------------------------------------
+<p><strong>Reading 4.1: Normal distribution.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 4.1</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

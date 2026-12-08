@@ -1,0 +1,50 @@
+MyOpenMath question: Reading 7.5, Example 7.44, Why not just test catchers vs. outfielders?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.5: Example 7.44, Why not just test catchers vs. outfielders? (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("Picking the groups to compare after inspecting the data (data snooping) inflates the Type 1 Error rate.","The catcher sample is too small for any test.","The difference between catchers and outfielders is too small to test.","A two-sample test can never be used with three groups in the data.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The <code>bat18</code> data set has 429 Major League Baseball players from 2018, each with at least 100 at bats. On-base percentage (OBP) is roughly the fraction of times a player gets on base or hits a home run. Players are grouped by position: outfield (OF), infield (IF), and catcher (C).</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">OF</th><th style="padding:0.2em 0.7em;">IF</th><th style="padding:0.2em 0.7em;">C</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Sample size (`n_i`)</td><td style="padding:0.2em 0.7em; text-align:center;">160</td><td style="padding:0.2em 0.7em; text-align:center;">205</td><td style="padding:0.2em 0.7em; text-align:center;">64</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Sample mean (`bar(x)_i`)</td><td style="padding:0.2em 0.7em; text-align:center;">0.320</td><td style="padding:0.2em 0.7em; text-align:center;">0.318</td><td style="padding:0.2em 0.7em; text-align:center;">0.302</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Sample SD (`s_i`)</td><td style="padding:0.2em 0.7em; text-align:center;">0.043</td><td style="padding:0.2em 0.7em; text-align:center;">0.038</td><td style="padding:0.2em 0.7em; text-align:center;">0.038</td></tr>
+</table><p>The largest difference between the sample means is between the catcher and the outfielder positions. Why might it be inappropriate to run the test by simply estimating whether the difference of `mu_(C)` and `mu_(OF)` is statistically significant at a 0.05 significance level?<br/>[AB0]</p>
+
+<p><small>Example 7.44, OpenIntro Statistics Section 7.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The primary issue here is that we are inspecting the data before picking the groups that will be compared. It is inappropriate to examine all data by eye (informal testing) and only afterwards decide which parts to formally test. This is called data snooping or data fishing. Naturally, we would pick the groups with the large differences for the formal test, and this would lead to an inflation in the Type 1 Error rate.</p>
+<p>For example, suppose all students in a large elementary school are randomly assigned to 20 classrooms. Any differences between the classes at the start of the year are completely due to chance, but with so many groups we will probably observe a few that look rather different. If we select only these classes and perform a formal test, we will probably wrongly conclude that the assignment wasn&rsquo;t random.</p>

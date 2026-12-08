@@ -1,0 +1,43 @@
+MyOpenMath question: Reading 4.4, Example 4.42, Many attempts if p is small?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.4: Example 4.42, Many attempts if p is small? (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("Yes: if p is small, Brian will probably need many attempts, so a small number of attempts is unlikely.","No: he always needs exactly four attempts.","No: a small p makes him finish faster.","It depends only on the number of successes, not on p.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Each day a high school football coach tells his star kicker, Brian, that he can go home after he successfully kicks four 35 yard field goals. Suppose each kick is successful with probability `p`, independently of the others.</p><p>If `p` is small &ndash; e.g. close to 0.1 &ndash; would we expect Brian to need many attempts before he successfully kicks his fourth field goal?<br/>[AB0]</p>
+
+<p><small>Example 4.42, OpenIntro Statistics Section 4.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We are waiting for the fourth success (`k = 4`). If the probability of a success (`p`) is small, then the number of attempts (`n`) will probably be large. This means that Brian is more likely to need many attempts before he gets `k = 4` successes. To put this another way, the probability of `n` being small is low.</p>

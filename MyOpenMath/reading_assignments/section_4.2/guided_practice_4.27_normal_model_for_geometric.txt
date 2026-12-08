@@ -1,0 +1,52 @@
+MyOpenMath question: Reading 4.2, Guided Practice 4.27, A normal model for a geometric distribution?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: yes/no (drop-down) and the reason
+  (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.2: Guided Practice 4.27, A normal model for a geometric distribution? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("No","Yes")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("The geometric distribution is always right skewed, so it is never well approximated by the normal model.","The mean is too small.","The standard deviation is too small.","The geometric distribution is always symmetric.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>In Example 4.26, the number of driver files to check had a geometric distribution with `mu = 1.14` and `sigma = 0.39`.</p>
+
+<p>Would it be appropriate to use the normal model to find what proportion of experiments would end in 3 or fewer trials? [AB0]</p>
+
+<p>Why?<br/>[AB1]</p>
+
+<p><small>Guided Practice 4.27, OpenIntro Statistics Section 4.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>No. The geometric distribution is always right skewed and can never be well-approximated by the normal model.</p>

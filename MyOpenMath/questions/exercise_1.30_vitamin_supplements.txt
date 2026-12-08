@@ -1,0 +1,86 @@
+MyOpenMath question: Exercise 1.30, Vitamin supplements
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Six multiple-choice parts, equally weighted: (a) type of study,
+  (b) explanatory and response variables, (c) patients blinded,
+  (d) double-blind, (e) confounding. Part (b) has two questions that
+  share one list of options ($v).
+- Where the book asks students to explain, the reason is built into the
+  options. The wrong answers were written for this question, not taken
+  from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.30 (OpenIntro Statistics 4e): Vitamin supplements
+$anstypes = "choices,choices,choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("Experiment, since the researchers randomly assigned different treatments to the participants","Observational study, since the participants were volunteers","Experiment, since the participants were staff and students at a university","Observational study, since no significant differences were observed between the groups")
+$answer[0] = 0
+
+$v = array("Treatment (placebo, 1g vitamin C, 3g vitamin C, or 3g vitamin C plus additives)","Duration of the cold","Whether the participant is a staff member or a student","Whether the nurse knew which treatment the patient received")
+// (b) explanatory, response
+$questions[1] = $v
+$answer[1] = 0
+$questions[2] = $v
+$answer[2] = 1
+
+// (c)
+$questions[3] = array("Yes, they did not know which treatment they received","No, they could tell their tablets apart from the others","No, the nurses told them which treatment they received")
+$answer[3] = 0
+
+// (d)
+$questions[4] = array("Partially: the researchers assessing the patients were blinded, but the nurses who handed out the pills were not","Yes, completely: no one involved in the study knew which treatment any patient received","No: the patients were not blinded","No: the researchers assessing the patients knew which treatment each patient received")
+$answer[4] = 0
+
+// (e)
+$questions[5] = array("No. Since patients were randomly assigned and blinded, we would expect about the same proportion in each group not to adhere. This reduces the number of participants but does not introduce a confounding variable.","Yes. Patients who do not take their pills will have longer colds, so non-adherence is a confounding variable.","Yes. The placebo group had the shortest duration of symptoms, so non-adherence must have been highest in the other groups.","No. All tablets looked identical, so every participant will take all of their pills.")
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>To assess the effectiveness of taking large doses of vitamin C in reducing the duration of the common cold, researchers recruited 400 healthy volunteers from staff and students at a university. A quarter of the patients were assigned a placebo, and the rest were evenly divided between 1g Vitamin C, 3g Vitamin C, or 3g Vitamin C plus additives to be taken at onset of a cold for the following two days. All tablets had identical appearance and packaging. The nurses who handed the prescribed pills to the patients knew which patient received which treatment, but the researchers assessing the patients when they were sick did not. No significant differences were observed in any measure of cold duration or severity between the four groups, and the placebo group had the shortest duration of symptoms.</p>
+
+<p>(a) Was this an experiment or an observational study? Why?<br/>[AB0]</p>
+
+<p>(b) What is the explanatory variable in this study?<br/>[AB1]</p>
+
+<p>What is the response variable in this study?<br/>[AB2]</p>
+
+<p>(c) Were the patients blinded to their treatment?<br/>[AB3]</p>
+
+<p>(d) Was this study double-blind?<br/>[AB4]</p>
+
+<p>(e) Participants are ultimately able to choose whether or not to use the pills prescribed to them. We might expect that not all of them will adhere and take their pills. Does this introduce a confounding variable to the study?<br/>[AB5]</p>
+
+<p><small>Source: Audera, C., R. V. Patulny, B. H. Sander, R. M. Douglas, et al. 2001. <em>Medical Journal of Australia</em> 175 (7): 359&ndash;62. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Experiment, since the researchers randomly assigned different treatments to the participants.</p>
+
+<p>(b) Response variable: Duration of the cold. Explanatory variable: Treatment, with 4 levels; placebo, 1g, 3g, 3g with additives.</p>
+
+<p>(c) The patients were blinded as they did not know which treatment they received.</p>
+
+<p>(d) The study was double-blind with respect to the researchers evaluating the patients, but the nurses who briefly interacted with patients during the distribution of the medication were not blinded. (It was partially double-blind.)</p>
+
+<p>(e) Since the patients were randomly assigned to the treatment groups and they are blinded we would expect about an equal number of patients in each group to not adhere to the treatment. While this means that final results of the study will be based on fewer number of participants, non-adherence does not introduce a confounding variable to the study.</p>

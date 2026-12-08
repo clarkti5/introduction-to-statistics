@@ -1,0 +1,61 @@
+MyOpenMath question: Reading 4.2, Example 4.22, Waiting for the first success
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: three probabilities (calculated) and the
+  general formula (multiple choice).
+- Probability boxes are "calculated": an exact expression (e.g. 0.3*0.7) or a
+  decimal rounded to four places, within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.2: Example 4.22, Waiting for the first success (OpenIntro Statistics 4e)
+$anstypes = "calculated,calculated,calculated,choices"
+
+loadlibrary("stats")
+$answer[0] = "0.7"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "0.7"
+$answer[1] = "0.3*0.7"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "(0.3)(0.7) = 0.21"
+$answer[2] = "0.3^2*0.7"
+$abstolerance[2] = 0.00005
+$showanswer[2] = "(0.3)(0.3)(0.7) = 0.063"
+$questions[3] = array("(0.3)^(n−1)(0.7)","(0.7)^(n−1)(0.3)","(0.3)^n(0.7)","n(0.3)(0.7)")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>An insurance company is drawing people at random to find a case where the person did not exceed her (or his) deductible; call this a <em>success</em>. The probability a person will not exceed her deductible is 0.7.</p><p>Give probabilities to four decimal places (or as an exact expression such as 0.3*0.7).</p>
+
+<p>Probability the first person is the first success: [AB0]</p>
+<p>Probability the second person is the first success: [AB1]</p>
+<p>Probability the third person is the first success: [AB2]</p>
+
+<p>Probability the first success is the `n`th person:<br/>[AB3]</p>
+
+<p><small>Example 4.22, OpenIntro Statistics Section 4.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The probability of stopping after the first person is just the chance the first person will not hit her deductible: 0.7. The probability the second person is the first to not hit her deductible is `P(text(the first will, the second won't)) = (0.3)(0.7) = 0.21`. Likewise, the probability it will be the third case is `(0.3)(0.3)(0.7) = 0.063`. If the first success is on the `n`th person, then there are `n - 1` failures and finally 1 success, which corresponds to the probability `(0.3)^(n-1)(0.7)`. This is the same as `(1 - 0.7)^(n-1)(0.7)`.</p>

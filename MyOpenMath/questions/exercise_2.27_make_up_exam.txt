@@ -1,0 +1,126 @@
+MyOpenMath question: Exercise 2.27, Make-up exam
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: (a) and (c) increase/decrease, (b) the
+  new average, a Number answer rounded to two decimal places
+  ($reqdecimals). (The book's answer, 73.6, is exact, so 73.60 or 73.6
+  are both accepted with the book's numbers.)
+- The class size, mean, standard deviation and make-up score are
+  randomized. The make-up score can fall above or below the mean. In
+  about two-thirds of versions it is far from the mean (1.3 to 2.5
+  standard deviations, as in the book), so the standard deviation
+  increases; in the rest it is within half a standard deviation, so it
+  decreases. The answer to (c) is computed exactly: the standard
+  deviation increases exactly when |x - mean| > s*sqrt((k+1)/k).
+  Set $usebook = 1 to use the book's numbers.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.27 (OpenIntro Statistics 4e): Make-up exam
+
+// $usebook = 1 uses the numbers printed in the textbook; 0 randomizes them.
+$usebook = 0
+
+// $k students took the exam in class, with mean $m and standard deviation $s;
+// one more student took a make-up and scored $x.
+if ($usebook == 1) {
+  $k = 24
+  $m = 74
+  $s = 8.9
+  $x = 64
+} else {
+  $k = rand(18,30)
+  $m = rand(68,82)
+  $s = rand(60,110)/10
+  $far = rand(0,2)
+  $sg = 2*rand(0,1) - 1
+  if ($far >= 1) {
+    $d = rand(ceil(1.3*$s), ceil(2.5*$s))
+  } else {
+    $d = rand(1, floor(0.5*$s))
+  }
+  $x = $m + $sg*$d
+  if ($x > 100) {
+    $x = $m - $d
+  }
+}
+$n = $k + 1
+$ad = abs($x - $m)
+$tot = $k*$m
+$newtot = $tot + $x
+$newmean = $newtot/$n
+$nm = round($newmean,2)
+
+// The standard deviation goes up exactly when |x - m| > s*sqrt((k+1)/k).
+$sdup = 0
+if ($ad*$ad > $s*$s*($k+1)/$k) {
+  $sdup = 1
+}
+
+$anstypes = "choices,number,choices"
+
+// (a) mean
+$questions[0] = array("Increase","Decrease")
+$noshuffle[0] = "all"
+if ($x > $m) {
+  $answer[0] = 0
+  $mword = "increase"
+  $mside = "larger"
+} else {
+  $answer[0] = 1
+  $mword = "decrease"
+  $mside = "smaller"
+}
+
+// (b) new mean
+$answer[1] = $newmean
+$reqdecimals[1] = 2
+$showanswer[1] = "`($k xx $m + $x)/$n ~~ $nm`"
+
+// (c) standard deviation
+$questions[2] = array("Increase","Decrease")
+$noshuffle[2] = "all"
+if ($sdup == 1) {
+  $answer[2] = 0
+  $sdtext = "The new score is $ad points from the previous mean, which is more than 1 standard deviation ($s points) away, so it will increase the standard deviation of the scores."
+} else {
+  $answer[2] = 1
+  $sdtext = "The new score is only $ad points from the previous mean, well within 1 standard deviation ($s points), so it will decrease the standard deviation of the scores: the new score is closer to the mean than a typical score."
+}
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In a class of $n students, $k of them took an exam in class and 1 student took a make-up exam the following day. The professor graded the first batch of $k exams and found an average score of $m points with a standard deviation of $s points. The student who took the make-up the following day scored $x points on the exam.</p>
+
+<p>(a) Does the new student&rsquo;s score increase or decrease the average score?<br/>[AB0]</p>
+
+<p>(b) What is the new average? Round to two decimal places.<br/>[AB1]</p>
+
+<p>(c) Does the new student&rsquo;s score increase or decrease the standard deviation of the scores?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The new score is $mside than the mean of the $k previous scores, so the new mean should $mword.</p>
+
+<p>(b) Calculate a weighted mean. Use a weight of $k for the old mean and 1 for the new score: `($k xx $m + 1 xx $x)/($k + 1) = $newtot/$n ~~ $nm`.</p>
+
+<p>(c) $sdtext</p>

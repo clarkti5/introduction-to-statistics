@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 9.18</title>
+<meta name="example-number" content="9.18">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="9">
+<meta name="section" content="9.2 Model selection">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 9.18</h1>
+<div class="prompt"><p>Construct a model for the <code>loans</code> data set using the forward selection strategy.</p></div>
+<h2>Solution</h2>
+<div class="solution"><p><span class="anchor" id="loansForwardElimEx"></span>We start with the model that includes no variables. Then we fit each of the possible models with just one variable. That is, we fit the model including just <code>income_ver</code>, then the model including just <code>debt_to_income</code>, then a model with just <code>credit_util</code>, and so on. Then we examine the adjusted <span class="math inline">\(R^2\)</span> for each of these models:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Add ...</td>
+<td style="text-align: left;"><code>income_ver</code></td>
+<td style="text-align: left;"><code>debt_to_income</code></td>
+<td style="text-align: left;"><code>credit_util</code></td>
+<td style="text-align: left;"><code>bankruptcy</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.05926\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.01946\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.06452\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.00222\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>term</code></td>
+<td style="text-align: left;"><code>issued</code></td>
+<td style="text-align: left;"><code>credit_checks</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.12855\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.00018\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.01711\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>In this first step, we compare the adjusted <span class="math inline">\(R^2\)</span> against a baseline model that has no predictors. The no-predictors model always has <span class="math inline">\(R_{adj}^2 = 0\)</span>. The model with one predictor that has the largest adjusted <span class="math inline">\(R^2\)</span> is the model with the <code>term</code> predictor, and because this adjusted <span class="math inline">\(R^2\)</span> is larger than the adjusted <span class="math inline">\(R^2\)</span> from the model with no predictors (<span class="math inline">\(R_{adj}^2 = 0\)</span>), we will add this variable to our model.</p>
+<p>We repeat the process again, this time considering 2-predictor models where one of the predictors is <code>term</code> and with a new baseline of <span class="math inline">\(R^2_{adj} = 0.12855\)</span>:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Add <code>term</code> and ...</td>
+<td style="text-align: left;"><code>income_ver</code></td>
+<td style="text-align: left;"><code>debt_to_income</code></td>
+<td style="text-align: left;"><code>credit_util</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.16851\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.14368\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.20046\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>bankruptcy</code></td>
+<td style="text-align: left;"><code>issued</code></td>
+<td style="text-align: left;"><code>credit_checks</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.13070\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.12840\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.14294\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The best second predictor, <code>credit_util</code>, has a higher adjusted <span class="math inline">\(R^2\)</span> (0.20046) than the baseline (0.12855), so we also add <code>credit_util</code> to the model.</p>
+<p>Since we have again added a variable to the model, we continue and see whether it would be beneficial to add a third variable:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Add <code>term</code>, <code>credit_util</code>, and ...</td>
+<td style="text-align: left;"><code>income_ver</code></td>
+<td style="text-align: left;"><code>debt_to_income</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.24183\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.20810\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>bankruptcy</code></td>
+<td style="text-align: left;"><code>issued</code></td>
+<td style="text-align: left;"><code>credit_checks</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.20169\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.20031\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.21629\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The model adding <code>income_ver</code> improved adjusted <span class="math inline">\(R^2\)</span> (0.24183 to 0.20046), so we add <code>income_ver</code> to the model.</p>
+<p>We continue on in this way, next adding <code>debt_to_income</code>, then <code>credit_checks</code>, and <code>bankruptcy</code>. At this point, we come again to the <code>issued</code> variable: adding this variable leads to <span class="math inline">\(R_{adj}^2 = 0.25843\)</span>, while keeping all the other variables but excluding <code>issued</code> leads to a higher <span class="math inline">\(R_{adj}^2 = 0.25854\)</span>. This means we do not add <code>issued</code>. In this example, we have arrived at the same model that we identified from backward elimination.</p></div>
+<p class="meta">Example 9.18, from <a href="../../ch_regr_mult_and_log/HTML/9-2-model-selection.html">9.2 Model selection</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

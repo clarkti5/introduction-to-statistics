@@ -1,0 +1,54 @@
+MyOpenMath question: Reading 3.5, Guided Practice 3.73, Three adults between 180 and 185 cm
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted. Note the book gives 0.1157 here (the
+  probability for the population), not Example 3.72's sample proportion,
+  0.1172; the question uses the book's 0.1157. Keys 0.0015 (within
+  0.0001) and 0.6915 (within 0.0005, so the book's 0.692 counts).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.5: Guided Practice 3.73, Three adults between 180 and 185 cm (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = 0.1157^3
+$abstolerance[0] = 0.0001
+$showanswer[0] = "0.1157^3 &asymp; 0.0015"
+$answer[1] = (1-0.1157)^3
+$abstolerance[1] = 0.0005
+$showanswer[1] = "(1 - 0.1157)^3 &asymp; 0.6915"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Three US adults are randomly selected. The probability a single adult is between 180 and 185 cm is 0.1157. Round to four decimal places.</p>
+
+<p>Probability that all three are between 180 and 185 cm tall: [AB0]</p>
+
+<p>Probability that none are between 180 and 185 cm: [AB1]</p>
+
+<p><small>Guided Practice 3.73, OpenIntro Statistics Section 3.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `0.1157 xx 0.1157 xx 0.1157 ~~ 0.0015`. (b) `(1 - 0.1157)^3 ~~ 0.6915`.</p>

@@ -1,0 +1,50 @@
+MyOpenMath question: Reading 3.1, Example 3.21, Three dice: all 1s
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (calculated).
+- Probability boxes use the "calculated" answer type: students may enter
+  an exact fraction (e.g. 1/6) or a decimal rounded to four places
+  (0.1667); accepted within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Example 3.21, Three dice: all 1s (OpenIntro Statistics 4e)
+$anstypes = "calculated"
+
+loadlibrary("stats")
+$answer[0] = "1/216"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "(1/6)(1/6)(1/6) = 1/216 &asymp; 0.0046"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A white die and a red die are rolled; the two rolls are independent, and the chance both are 1 is `1/36`. Now suppose there is also a blue die, independent of the other two.</p>
+
+<p>What is the probability of rolling the three dice and getting all 1s? Enter each probability as a fraction (such as 1/6) or as a decimal rounded to four decimal places. [AB0]</p>
+
+<p><small>Example 3.21, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The same logic applies from Example 3.5. If `1/36` of the time the white and red dice are both 1, then `1/6` of those times the blue die will also be 1, so multiply:</p>
+<p>`P(text(white = 1 and red = 1 and blue = 1)) = P(text(white = 1)) xx P(text(red = 1)) xx P(text(blue = 1)) = (1/6) xx (1/6) xx (1/6) = 1/216`</p>

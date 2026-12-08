@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 8.11: The Coast Starlight, Part I</title>
+<meta name="exercise-number" content="8.11">
+<meta name="exercise-title" content="The Coast Starlight, Part I">
+<meta name="exercise-label" content="coast_starlight_corr_units">
+<meta name="chapter" content="8">
+<meta name="section" content="8.1 Fitting a line, residuals, and correlation">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="coast_starlight_corr_units" data-number="8.11">
+<p><span class="eoce-num">8.11</span> <strong class="eoce-title">The Coast Starlight, Part I.</strong> The Coast Starlight Amtrak train runs from Seattle to Los Angeles. The scatterplot below displays the distance between each stop (in miles) and the amount of time it takes to travel from one stop to another (in minutes).</p>
+<ol class="parts" type="a">
+<li><p>Describe the relationship between distance and travel time.</p></li>
+<li><p>How would the relationship change if travel time was instead measured in hours, and distance was instead measured in kilometers?</p></li>
+<li><p>The correlation between travel time (in miles) and distance (in minutes) is <span class="math inline">\(r = 0.636\)</span>. Suppose we had instead measured travel time in hours and measured distance in kilometers (km). What would be the correlation in these different units?</p></li>
+</ol>
+<p><span class="math inline">\(\:\)</span><br/>
+<img alt='A scatterplot is shown with about 15 points. The horizontal axis represents "Distance (miles)" with values ranging from just over 0 to about 350. The vertical axis represents "Travel Time (in minutes)" and has values ranging from about 20 to 380. The point with the smallest distance -- about 10 miles -- shows a travel time of about 40 minutes. Next, there is a cluster of 6 points with distances between 40 and 60 miles and travel times ranging from about 20 to 60 minutes. The remainder of the points are scattered pretty broadly but may show a slightly upward trend. A few points that highlight the widely varying nature of the data are located at the following approximate locations: (190 miles, 60 minutes), (240 miles, 250 minutes), (250 miles, 380 minutes), and (350 miles, 200 minutes).' class="oi-figure" src="figures/coast_starlight.svg" style="max-width:100%"/></p>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) There is a somewhat weak, positive, possibly linear relationship between the distance traveled and travel time. There is clustering near the lower left corner that we should take special note of. (b) Changing the units will not change the form, direction or strength of the relationship between the two variables. If longer distances measured in miles are associated with longer travel time measured in minutes, longer distances measured in kilometers will be associated with longer travel time measured in hours. (c) Changing units doesn’t affect correlation: <span class="math inline">\(r = 0.636\)</span>.</p></div>
+<p class="meta">Exercise 8.11, from <a href="../../ch_regr_simple_linear/HTML/8-1-fitting-a-line-residuals-and-correlation.html#coast_starlight_corr_units">8.1 Fitting a line, residuals, and correlation</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

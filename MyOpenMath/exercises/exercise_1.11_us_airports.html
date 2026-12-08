@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 1.11: US Airports</title>
+<meta name="exercise-number" content="1.11">
+<meta name="exercise-title" content="US Airports">
+<meta name="exercise-label" content="US Airports">
+<meta name="chapter" content="1">
+<meta name="section" content="1.2 Data basics">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="US Airports" data-number="1.11">
+<p><span class="eoce-num">1.11</span> <strong class="eoce-title">US Airports.</strong> The visualization below shows the geographical distribution of airports in the contiguous United States and Washington, DC. This visualization was constructed based on a dataset where each observation is an airport.</p>
+<div class="center">
+<p><img alt='Four copies of a map of the United States are shown in a 2-by-2 grid. For each map, the axis labels are longitude (130 degrees west to 60 degrees west) and latitude (20 degrees north to 50 degrees north). The first column of plots is labeled "private use" and the second column "public use". The first row of plots is labeled "privately owned" and the second is labeled "publicly owned". Points are shown on each of the four plots, where each point represents an airport. There appear to be many thousands of points shown in the upper-left map (private use, privately owned) and the lower-right map (public use, publicly owned), while there are relatively fewer points -- even if still numbering in the hundreds or low thousands -- in the other two plots. In all plots, there is a greater density of points shown in the Middle and Eastern portions of the United States, with a more sparse number of points over the mountain and desert areas, and then a higher concentration of points again around the states bordered by the Pacific Ocean, especially near large cities.' class="oi-figure" src="figures/airports.png" style="width:90%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>List the variables used in creating this visualization.</p></li>
+<li><p>Indicate whether each variable in the study is numerical or categorical. If numerical, identify as continuous or discrete. If categorical, indicate if the variable is ordinal.</p></li>
+</ol>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> Federal Aviation Administration, <a href="https://www.openintro.org/redirect.php?go=textbook-FAA_airports">www.faa.gov/airports/airport_safety/airportdata_5010</a>.</p>
+<h2>Solution</h2>
+<div class="solution"><p>(a) Airport ownership status (public/private), airport usage status (public/private), latitude, and longitude. (b) Airport ownership status: categorical, not ordinal. Airport usage status: categorical, not ordinal. Latitude: numerical, continuous. Longitude: numerical, continuous.</p></div>
+<p class="meta">Exercise 1.11, from <a href="../../ch_intro_to_data/HTML/1-2-data-basics.html#US-Airports">1.2 Data basics</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

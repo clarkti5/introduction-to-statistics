@@ -1,0 +1,59 @@
+MyOpenMath question: Exercise 1.8, Sinusitis and antibiotics, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%: (a) the explanatory
+  variable, (b) the response variable. Both parts use the same four
+  options, shuffled separately for each part. The two wrong options
+  (the number of patients, the patient's age) were written for this
+  question.
+- This is Part II of Exercise 1.2; it does not depend on the numbers
+  from Part I, so the two can be assigned separately.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.8 (OpenIntro Statistics 4e): Sinusitis and antibiotics, Part II
+$anstypes = "choices,choices"
+
+$opts = array("Whether the patient received an antibiotic (treatment) or a placebo (control)","Whether the patient experienced improvement in symptoms at the end of the 10-day period","The number of patients in the study","The patient's age")
+
+// (a) explanatory variable
+$questions[0] = $opts
+$answer[0] = 0
+
+// (b) response variable
+$questions[1] = $opts
+$answer[1] = 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 1.2 introduced a study exploring the effect of antibiotic treatment for acute sinusitis. Study participants either received a 10-day course of an antibiotic (treatment) or a placebo similar in appearance and taste (control). At the end of the 10-day period, patients were asked if they experienced improvement in symptoms.</p>
+
+<p>(a) What is the explanatory variable in this study?<br/>[AB0]</p>
+
+<p>(b) What is the response variable in this study?<br/>[AB1]</p>
+
+<p><small>Source: Garbutt, J. M., et al. 2012. &ldquo;Amoxicillin for Acute Rhinosinusitis: A Randomized Controlled Trial.&rdquo; <em>JAMA</em> 307 (7): 685&ndash;692. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Explanatory: antibiotics or placebo.</p>
+
+<p>(b) Response: symptoms of acute sinusitis, that is, whether the patient experienced improvement in symptoms at the end of the 10-day period.</p>

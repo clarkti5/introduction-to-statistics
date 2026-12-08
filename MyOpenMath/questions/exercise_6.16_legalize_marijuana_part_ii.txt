@@ -1,0 +1,76 @@
+MyOpenMath question: Exercise 6.16, Legalize Marijuana, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: z* (accepted within 0.01) and the sample
+  size, rounded up to a whole number (anything from the value with the
+  software z* to the value with the table z*, 1.96, is accepted).
+- The margin of error is randomized (1.5%, 2%, 2.5%, 3%); the proportion
+  stays as in the book, since the exercise refers back to an earlier one.
+  Set $usebook = 1 for the book's 2%.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.16 (OpenIntro Statistics 4e): Legalize Marijuana, Part II
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $mep = 2
+} else {
+  $mep = randfrom(array(1.5,2,2.5,3))
+}
+$mes = $mep/100
+$ph = 0.61
+$zs = invnormalcdf(1 - (1 - 95/100)/2,8)
+$dzs = prettyreal($zs,4,"")
+// z*
+$answer[0] = $zs
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dzs"
+$ss_zs = invnormalcdf(1 - (1 - 95/100)/2,8)
+$ss_lo = ceil($ss_zs^2*$ph*(1-$ph)/($mes)^2)
+$ss_hi = ceil(1.96^2*$ph*(1-$ph)/($mes)^2)
+if ($ss_hi < $ss_lo) {
+  $ss_t = $ss_lo
+  $ss_lo = $ss_hi
+  $ss_hi = $ss_t
+}
+$answer[1] = ($ss_lo + $ss_hi)/2
+$abstolerance[1] = ($ss_hi - $ss_lo)/2 + 0.5
+$dss_zs = prettyreal($ss_zs,4,"")
+$showanswer[1] = "$ss_lo (using z* = $dss_zs; $ss_hi with z* = 1.96)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>As discussed in Exercise 6.10, the General Social Survey reported a sample where about 61% of US residents thought marijuana should be made legal. If we wanted to limit the margin of error of a 95% confidence interval to $mep%, about how many Americans would we need to survey? Round the critical value to four decimal places.</p>
+
+<p>Critical value: `z^**` = [AB0]</p>
+
+<p>Sample size: [AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>We are asked to solve for the sample size required to achieve a $mep% margin of error for a 95% confidence interval, using the point estimate `hat(p) = 0.61`:</p>
+<p>`ME = z^** sqrt((hat(p)(1 - hat(p)))/n) <= $mes -> n >= $dzs^2 (0.61 xx 0.39)/($mes)^2`</p>
+<p>The sample size n should be at least $ss_lo.</p>

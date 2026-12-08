@@ -1,0 +1,143 @@
+MyOpenMath question: Exercise 3.31, Hearts win
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Eleven parts, equally weighted.
+- The probability model is a table with a box for each value of X
+  (whole dollars, exact) and each probability (four decimal places).
+  Expected values and standard deviations are rounded to the nearest
+  cent. Part (c) is multiple choice with the reasoning built in.
+- The prizes (3 hearts: $40-$60 in steps of $5; 3 black cards: $20, $25 or
+  $30) and the cost ($5-$7) are randomized; the expected winnings are
+  always below the cost, so (c) is always "no." Set $usebook = 1 for the
+  book's numbers ($50, $25, $5).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.31 (OpenIntro Statistics 4e): Hearts win
+$anstypes = "number,number,number,number,number,number,number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $hp = 50
+  $bp = 25
+  $cost = 5
+} else {
+  $hp = 5*rand(8,12)
+  $bp = 5*rand(4,6)
+  $cost = rand(5,7)
+}
+$ph = (13*12*11)/(52*51*50)
+$pk = (26*25*24)/(52*51*50)
+$po = 1 - $ph - $pk
+$ex = $hp*$ph + $bp*$pk
+$ex2 = $hp*$hp*$ph + $bp*$bp*$pk
+$v = $ex2 - $ex*$ex
+$sd = sqrt($v)
+$net = $ex - $cost
+$dph = prettyreal($ph,4,"")
+$dpk = prettyreal($pk,4,"")
+$dpo = prettyreal($po,4,"")
+$de = prettyreal($ex,2,"")
+$de4 = prettyreal($ex,4,"")
+$dv = prettyreal($v,4,"")
+$dsd = prettyreal($sd,2,"")
+$dnet = prettyreal($net,2,"")
+$dloss = prettyreal(-$net,2,"")
+// (a) 3 hearts: X
+$answer[0] = $hp
+$answer[1] = $ph
+$reqdecimals[1] = 4
+$showanswer[1] = "`13/52 * 12/51 * 11/50 ~~ $dph`"
+// 3 black cards: X
+$answer[2] = $bp
+$answer[3] = $pk
+$reqdecimals[3] = 4
+$showanswer[3] = "`26/52 * 25/51 * 24/50 ~~ $dpk`"
+// anything else: X
+$answer[4] = 0
+$answer[5] = $po
+$reqdecimals[5] = 4
+$showanswer[5] = "`1 - $dph - $dpk ~~ $dpo`"
+// E(X)
+$answer[6] = $ex
+$reqdecimals[6] = 2
+$showanswer[6] = "$de"
+// SD(X)
+$answer[7] = $sd
+$reqdecimals[7] = 2
+$showanswer[7] = "$dsd"
+// (b) E(X - cost)
+$answer[8] = $net
+$reqdecimals[8] = 2
+$showanswer[8] = "$dnet"
+// (b) SD(X - cost)
+$answer[9] = $sd
+$reqdecimals[9] = 2
+$showanswer[9] = "$dsd"
+// (c)
+$questions[10] = array("No. The expected net profit is &minus;&#36;$dloss, so on average you expect to lose money.","Yes. You could win &#36;$hp, which is much more than the &#36;$cost cost.","Yes. The standard deviation of &#36;$dsd is larger than the &#36;$cost cost.","No. The chance of winning anything is 0, since you need three cards of the same color.")
+$answer[10] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In a new card game, you start with a well-shuffled full deck and draw 3 cards without replacement. If you draw 3 hearts, you win &#36;$hp. If you draw 3 black cards, you win &#36;$bp. For any other draws, you win nothing.</p>
+
+<p>(a) Create a probability model for the amount you win at this game, and find the expected winnings. Also compute the standard deviation of this distribution. Give each amount X in dollars, each probability rounded to four decimal places, and the expected value and standard deviation rounded to the nearest cent.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Cards drawn</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X (dollars)</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">P(X)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">3 hearts</td><td style="padding:2px 10px; text-align:right;">[AB0]</td><td style="padding:2px 10px; text-align:right;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">3 black cards</td><td style="padding:2px 10px; text-align:right;">[AB2]</td><td style="padding:2px 10px; text-align:right;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Anything else</td><td style="padding:2px 10px; text-align:right;">[AB4]</td><td style="padding:2px 10px; text-align:right;">[AB5]</td></tr>
+</table>
+
+<p>Expected winnings, E(X) = &#36;[AB6]</p>
+
+<p>Standard deviation, SD(X) = &#36;[AB7]</p>
+
+<p>(b) If the game costs &#36;$cost to play, what would be the expected value and standard deviation of the net profit (or loss)? (Hint: profit = winnings &minus; cost; X &minus; $cost.) Round to the nearest cent.</p>
+
+<p>Expected net profit = &#36;[AB8]</p>
+
+<p>Standard deviation of the net profit = &#36;[AB9]</p>
+
+<p>(c) If the game costs &#36;$cost to play, should you play this game?<br/>[AB10]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Drawing without replacement: P(3 hearts) = `13/52 xx 12/51 xx 11/50 ~~` $dph and P(3 black) = `26/52 xx 25/51 xx 24/50 ~~` $dpk, so P(anything else) = $dpo.</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Event</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">P(X)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">3 hearts</td><td style="padding:2px 10px; text-align:right;">$hp</td><td style="padding:2px 10px; text-align:right;">$dph</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">3 black</td><td style="padding:2px 10px; text-align:right;">$bp</td><td style="padding:2px 10px; text-align:right;">$dpk</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Else</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">$dpo</td></tr>
+</table>
+
+<p>E(X) = $hp &times; $dph + $bp &times; $dpk + 0 &times; $dpo &asymp; &#36;$de.</p>
+
+<p>V(X) = E(X<sup>2</sup>) &minus; E(X)<sup>2</sup> = $hp<sup>2</sup> &times; $dph + $bp<sup>2</sup> &times; $dpk &minus; $de4<sup>2</sup> &asymp; $dv, so SD(X) = `sqrt($dv) ~~` &#36;$dsd. (These use unrounded probabilities.)</p>
+
+<p>(b) E(X &minus; $cost) = E(X) &minus; $cost = &#36;$dnet. Subtracting a constant does not change the spread: SD(X &minus; $cost) = SD(X) = &#36;$dsd.</p>
+
+<p>(c) No, the expected net profit is negative, so on average you expect to lose money.</p>

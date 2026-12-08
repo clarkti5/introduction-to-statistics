@@ -1,0 +1,122 @@
+MyOpenMath question: Exercise 7.1, Identify the critical t
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Eight parts: for each of (a)-(d), the degrees of freedom (exact) and t*
+  (four decimal places, accepted within 0.01, so a t-table value is
+  accepted).
+- The sample sizes (5-30) and confidence levels (90%, 95%, 98%, 99%) are
+  randomized. Set $usebook = 1 for the book's.
+- With the book's numbers the key gives 2.0150, 2.5280, 2.0484 and 3.1058
+  (the manual's table values 2.02, 2.53, 2.05 and 3.11 are accepted).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.1 (OpenIntro Statistics 4e): Identify the critical t
+$anstypes = "number,number,number,number,number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $n0 = 6
+  $n1 = 21
+  $n2 = 29
+  $n3 = 12
+  $c0 = 90
+  $c1 = 98
+  $c2 = 95
+  $c3 = 99
+} else {
+  $n0 = rand(5,30)
+  $n1 = rand(5,30)
+  $n2 = rand(5,30)
+  $n3 = rand(5,30)
+  $c0 = randfrom(array(90,95,98,99))
+  $c1 = randfrom(array(90,95,98,99))
+  $c2 = randfrom(array(90,95,98,99))
+  $c3 = randfrom(array(90,95,98,99))
+}
+$df0 = $n0 - 1
+$ts0 = abs(invtcdf(1 - (1 - $c0/100)/2,$df0,8))
+$dts0 = prettyreal($ts0,4,"")
+// (a) df
+$answer[0] = $df0
+$showanswer[0] = "$n0 - 1 = $df0"
+// (a) t*
+$answer[1] = $ts0
+$abstolerance[1] = 0.01
+$showanswer[1] = "$dts0"
+$df1 = $n1 - 1
+$ts1 = abs(invtcdf(1 - (1 - $c1/100)/2,$df1,8))
+$dts1 = prettyreal($ts1,4,"")
+// (b) df
+$answer[2] = $df1
+$showanswer[2] = "$n1 - 1 = $df1"
+// (b) t*
+$answer[3] = $ts1
+$abstolerance[3] = 0.01
+$showanswer[3] = "$dts1"
+$df2 = $n2 - 1
+$ts2 = abs(invtcdf(1 - (1 - $c2/100)/2,$df2,8))
+$dts2 = prettyreal($ts2,4,"")
+// (c) df
+$answer[4] = $df2
+$showanswer[4] = "$n2 - 1 = $df2"
+// (c) t*
+$answer[5] = $ts2
+$abstolerance[5] = 0.01
+$showanswer[5] = "$dts2"
+$df3 = $n3 - 1
+$ts3 = abs(invtcdf(1 - (1 - $c3/100)/2,$df3,8))
+$dts3 = prettyreal($ts3,4,"")
+// (d) df
+$answer[6] = $df3
+$showanswer[6] = "$n3 - 1 = $df3"
+// (d) t*
+$answer[7] = $ts3
+$abstolerance[7] = 0.01
+$showanswer[7] = "$dts3"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>An independent random sample is selected from an approximately normal population with unknown standard deviation. Find the degrees of freedom and the critical t-value (t*) for the given sample size and confidence level. Round t* to four decimal places.</p>
+
+<p>(a) `n = $n0`, CL = $c0%: &nbsp; `df` = [AB0] &nbsp; `t^**` = [AB1]</p>
+
+<p>(b) `n = $n1`, CL = $c1%: &nbsp; `df` = [AB2] &nbsp; `t^**` = [AB3]</p>
+
+<p>(c) `n = $n2`, CL = $c2%: &nbsp; `df` = [AB4] &nbsp; `t^**` = [AB5]</p>
+
+<p>(d) `n = $n3`, CL = $c3%: &nbsp; `df` = [AB6] &nbsp; `t^**` = [AB7]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `df = $n0 - 1 = $df0`, and `t^**_($df0) = $dts0` (the value that leaves `(1 - $c0%)/2` in each tail).</p>
+
+<p>(b) `df = $n1 - 1 = $df1`, and `t^**_($df1) = $dts1` (the value that leaves `(1 - $c1%)/2` in each tail).</p>
+
+<p>(c) `df = $n2 - 1 = $df2`, and `t^**_($df2) = $dts2` (the value that leaves `(1 - $c2%)/2` in each tail).</p>
+
+<p>(d) `df = $n3 - 1 = $df3`, and `t^**_($df3) = $dts3` (the value that leaves `(1 - $c3%)/2` in each tail).</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>

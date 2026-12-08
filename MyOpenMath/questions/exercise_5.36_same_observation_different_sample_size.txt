@@ -1,0 +1,43 @@
+MyOpenMath question: Exercise 5.36, Same observation, different sample size
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice parts, equally weighted, with the reasoning built
+  into the choices.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.36 (OpenIntro Statistics 4e): Same observation, different sample size
+$anstypes = "choices"
+
+$questions[0] = array("Decrease: with the larger sample size, the standard error decreases, so the test statistic is larger in size and the p-value decreases.","Increase: a larger sample has more variability.","Stay the same: the observation did not change.","Increase: the test statistic gets smaller as n grows.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose you conduct a hypothesis test based on a sample where the sample size is `n = 50`, and arrive at a p-value of 0.08. You then refer back to your notes and discover that you made a careless mistake, the sample size should have been `n = 500`. Will your p-value increase, decrease, or stay the same?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>As the sample size increases the standard error will decrease, the test statistic will increase (in size), and the p-value will decrease.</p>

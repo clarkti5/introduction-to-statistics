@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided Practice 2.29</title>
+<meta name="guided-practice-number" content="2.29">
+<meta name="guided-practice-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="2">
+<meta name="section" content="2.2 Considering categorical data">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Guided Practice 2.29</h1>
+<div class="prompt"><p>What components of each plot in Figure <a class="xref" href="#countyIncomeSplitByPopGain">2.28</a> do you find most useful?</p></div>
+<h2>Answer</h2>
+<div class="solution"><p>Answers will vary. The side-by-side box plots are especially useful for comparing centers and spreads, while the hollow histograms are more useful for seeing distribution shape, skew, and potential anomalies.</p></div>
+<h2>Referenced figures</h2>
+<figure id="countyIncomeSplitByPopGain">
+<p><img alt="There are two figures shown: a side-by-side box plot on the left, and a two overlaid hollow histograms on the right. These two plots describe the same data for the &quot;county&quot; data set: a numerical variable for median household income and a categorical variable with levels of &quot;gain&quot; and &quot;no gain&quot; for the population change in the county. First, the side-by-side box plots shown as the left plot are described. This plot shows two box plots side-by-side, enclosed in the same general plot so they are close and so easier to compare. The left box plot represents &quot;gain&quot;, and the right plot represents &quot;no gain&quot;. The vertical axis runs from about $20,000 to about $130,000. Starting at the lower levels, the &quot;no gain&quot; lower whisker is at about $20,000, while the &quot;gain&quot; lower whisker starts at about $25,000. Each whisker runs upwards to the box, where the &quot;no gain&quot; box is reached first at about $40,000 and the &quot;gain&quot; box at about $47,000. The median line in each box is shown, where the &quot;no gain&quot; median is shown to at about $45,000, even lower than the start of the &quot;gain&quot; box&quot;. The &quot;gain&quot; box's median is at about $53,000 and is above the top of the &quot;no gain box&quot; at about $52,000. The left &quot;gain&quot; box finally ends at about $62,000. Above each box is the upper whisker. The upper whisker in the &quot;gain&quot; box plot extends far above that of the &quot;no gain&quot; box, reaching about $87,000 vs $70,000. Each box plot has many individual observations shown above the upper whisker. The largest outlier for &quot;gain&quot; is about $130,000, and the largest outlier for &quot;no gain&quot; is about $112,000. Next, moving onto the right plot of the two hollow histograms for the &quot;gain&quot; (in blue) and &quot;no gain&quot; (in red) categories. The hollow histograms are overlaid, making it easier to compare their shapes more directly. The histograms share a horizontal axis that runs from about $20,000 up to about $130,000. In each case, the histograms do not show the bins explicitly and instead only show the top portion of each histogram (hence the term &quot;hollow histogram&quot;), meaning each hollow histogram is described by a line outlining the top of each bin in each histogram. It is these lines that will be described. Starting at the left of the histograms, the &quot;no gain&quot; histogram line rises up slightly at $20,000 before the &quot;gain&quot; histogram line starts rising starting at about $25,000. The &quot;no gain&quot; line then ascends rapidly starting at about $30,000, followed by the &quot;gain&quot; line ascending rapidly at about $40,000, which is also about where the &quot;no gain&quot; category reaches a peak and holds steady until about $50,000, which is also where the &quot;gain&quot; line has now peaked. It is at this $50,000 point that the &quot;no gain&quot; line falls rapidly from what had been a relatively steady peak between about $35,000 to $50,000, with the &quot;gain&quot; group also much more slowly starting to descend at about $50,000. At close to $70,000, the &quot;no gain&quot; group is nearly touching the horizontal axis, while the &quot;gain&quot; group has only descended about 70% of the way. The &quot;no gain&quot; group hovers close to horizontal axis until appearing indistinguishable from the horizontal axis a bit above $90,000. On the other hand, the &quot;gain&quot; group shows a slow but steady decline from about 30% of its peak at $70,000 down to close to the horizontal axis at $100,000. The &quot;gain&quot; category bumps up just a tiny amount between $100,000 and $130,000 before becoming indistinguishable from the horizontal axis." class="oi-figure" src="figures/countyIncomeSplitByPopGain.svg" style="width:100%"/></p>
+<figcaption><span class="fig-num">Figure 2.28.</span> Side-by-side box plot (left panel) and hollow histograms (right panel) for <code>med_hh_income</code>, where the counties are split by whether there was a population gain or there was no gain.</figcaption>
+</figure>
+<p class="meta">Guided Practice 2.29, from <a href="../../ch_summarizing_data/HTML/2-2-considering-categorical-data.html">2.2 Considering categorical data</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

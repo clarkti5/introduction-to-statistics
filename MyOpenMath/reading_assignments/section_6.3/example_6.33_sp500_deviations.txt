@@ -1,0 +1,48 @@
+MyOpenMath question: Reading 6.3, Example 6.33, S&P500 waiting times: can we tell by looking?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.3: Example 6.33, S&P500 waiting times: can we tell by looking? (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("It is not obvious: we can't tell by looking whether the deviations are due to chance, so we need a test (a chi-square test).","Yes: the counts for 1 and 2 days clearly show the model is wrong.","Yes: every observed count differs from its expected count, so the model is wrong.","No: the counts match exactly.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Daily changes in the S&amp;P500 over 10 years were labeled Up or Down, and the number of days until each positive (Up) trading day was recorded. If trading days are independent, these waiting times should follow a geometric distribution. The table shows the observed counts and the expected counts under the geometric model.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">Days</th><th style="padding:0.2em 0.7em;">1</th><th style="padding:0.2em 0.7em;">2</th><th style="padding:0.2em 0.7em;">3</th><th style="padding:0.2em 0.7em;">4</th><th style="padding:0.2em 0.7em;">5</th><th style="padding:0.2em 0.7em;">6</th><th style="padding:0.2em 0.7em;">7+</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Observed</td><td style="padding:0.2em 0.7em; text-align:center;">717</td><td style="padding:0.2em 0.7em; text-align:center;">369</td><td style="padding:0.2em 0.7em; text-align:center;">155</td><td style="padding:0.2em 0.7em; text-align:center;">69</td><td style="padding:0.2em 0.7em; text-align:center;">28</td><td style="padding:0.2em 0.7em; text-align:center;">14</td><td style="padding:0.2em 0.7em; text-align:center;">10</td><td style="padding:0.2em 0.7em; text-align:center;">1362</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Geometric model</td><td style="padding:0.2em 0.7em; text-align:center;">743</td><td style="padding:0.2em 0.7em; text-align:center;">338</td><td style="padding:0.2em 0.7em; text-align:center;">154</td><td style="padding:0.2em 0.7em; text-align:center;">70</td><td style="padding:0.2em 0.7em; text-align:center;">32</td><td style="padding:0.2em 0.7em; text-align:center;">14</td><td style="padding:0.2em 0.7em; text-align:center;">12</td><td style="padding:0.2em 0.7em; text-align:center;">1362</td></tr>
+</table><p>Do you notice any unusually large deviations between the observed and expected counts? Can you tell if these deviations are due to chance just by looking?<br/>[AB0]</p>
+
+<p><small>Example 6.33, OpenIntro Statistics Section 6.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>It is not obvious whether differences in the observed counts and the expected counts from the geometric distribution are significantly different. That is, it is not clear whether these deviations might be due to chance or whether they are so strong that the data provide convincing evidence against the null hypothesis. However, we can perform a chi-square test using these counts.</p>

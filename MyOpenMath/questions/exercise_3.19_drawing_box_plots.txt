@@ -1,0 +1,187 @@
+MyOpenMath question: Exercise 3.19, Drawing box plots
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Thirteen parts, equally weighted.
+- Part (a), "construct a tree diagram," is graded on a fill-in tree in
+  the Question Text, built as an HTML table with the branch lines drawn
+  as cell borders (so it works at any screen size):
+    - two drop-downs choose the variable for each level of branches
+      ("Can construct box plots?" first, then "Passed?"; the same two
+      options, not shuffled, in each);
+    - six boxes on the branches for the branch probabilities (Yes on
+      the top branch, No on the bottom, as in the book's tree);
+    - four boxes at the ends of the paths for the joint probabilities.
+  Part (b) is the conditional probability. All numbers are rounded to
+  four decimal places.
+- The Detailed Solution shows a tree diagram drawn from the student's
+  own numbers with showasciisvg ($tree in the Common Control), followed
+  by the same tree as a table. If the drawing does not render, the table
+  still shows every branch.
+- The percents are randomized (can construct box plots 70-90%, pass rate
+  80-92% for those who can and 50-70% for those who cannot). Set
+  $usebook = 1 for the book's numbers (80%, 86%, 65%).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.19 (OpenIntro Statistics 4e): Drawing box plots
+$anstypes = "choices,choices,number,number,number,number,number,number,number,number,number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $cb = 80
+  $pyes = 86
+  $pno = 65
+} else {
+  $cb = rand(70,90)
+  $pyes = rand(80,92)
+  $pno = rand(50,70)
+}
+$pa = $cb/100
+$pna = 1 - $pa
+$pbga = $pyes/100
+$pnbga = 1 - $pbga
+$pbgna = $pno/100
+$pnbgna = 1 - $pbgna
+$j1 = $pa*$pbga
+$j2 = $pa*$pnbga
+$j3 = $pna*$pbgna
+$j4 = $pna*$pnbgna
+$da = prettyreal($pa,2,"")
+$dna = prettyreal($pna,2,"")
+$dbga = prettyreal($pbga,2,"")
+$dnbga = prettyreal($pnbga,2,"")
+$dbgna = prettyreal($pbgna,2,"")
+$dnbgna = prettyreal($pnbgna,2,"")
+$dj1 = prettyreal($j1,4,"")
+$dj2 = prettyreal($j2,4,"")
+$dj3 = prettyreal($j3,4,"")
+$dj4 = prettyreal($j4,4,"")
+$pb = $j1 + $j3
+$dpb = prettyreal($pb,4,"")
+$post = $j1/$pb
+$dpost = prettyreal($post,4,"")
+
+// (a) variable for each level of branches
+$vars = array("Can construct box plots?","Passed?")
+for ($i=0..1) {
+  $questions[$i] = $vars
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 0
+$answer[1] = 1
+
+// (a) Yes (can construct)
+$answer[2] = $pa
+$reqdecimals[2] = 4
+$showanswer[2] = "$da"
+// (a) No (cannot)
+$answer[3] = $pna
+$reqdecimals[3] = 4
+$showanswer[3] = "$dna"
+// (a) passed | can
+$answer[4] = $pbga
+$reqdecimals[4] = 4
+$showanswer[4] = "$dbga"
+// (a) did not pass | can
+$answer[5] = $pnbga
+$reqdecimals[5] = 4
+$showanswer[5] = "$dnbga"
+// (a) passed | cannot
+$answer[6] = $pbgna
+$reqdecimals[6] = 4
+$showanswer[6] = "$dbgna"
+// (a) did not pass | cannot
+$answer[7] = $pnbgna
+$reqdecimals[7] = 4
+$showanswer[7] = "$dnbgna"
+// (a) joint: can and passed
+$answer[8] = $j1
+$reqdecimals[8] = 4
+$showanswer[8] = "$dj1"
+// (a) joint: can and did not pass
+$answer[9] = $j2
+$reqdecimals[9] = 4
+$showanswer[9] = "$dj2"
+// (a) joint: cannot and passed
+$answer[10] = $j3
+$reqdecimals[10] = 4
+$showanswer[10] = "$dj3"
+// (a) joint: cannot and did not pass
+$answer[11] = $j4
+$reqdecimals[11] = 4
+$showanswer[11] = "$dj4"
+// (b)
+$answer[12] = $post
+$reqdecimals[12] = 4
+$showanswer[12] = "`$dj1 / ($dj1 + $dj3) ~~ $dpost`"
+
+// tree diagram for the Detailed Solution, drawn from this student's numbers
+$tree = 'initPicture(0,100,0,66);'
+$tree .= 'line([3,32],[30,48]);line([3,32],[30,16]);'
+$tree .= 'line([31,48],[58,57]);line([31,48],[58,39]);line([31,16],[58,25]);line([31,16],[58,7]);'
+$tree .= 'text([15,63],"Can construct box plots?");text([45,63],"Passed?");'
+$tree .= 'text([15,41],"' . "Yes, $da" . '","above");'
+$tree .= 'text([15,23],"' . "No, $dna" . '","below");'
+$tree .= 'text([39,54],"' . "Passed, $dbga" . '","above");'
+$tree .= 'text([39,42],"' . "Did not pass, $dnbga" . '","below");'
+$tree .= 'text([39,22],"' . "Passed, $dbgna" . '","above");'
+$tree .= 'text([39,10],"' . "Did not pass, $dnbgna" . '","below");'
+$tree .= 'text([59,57],"' . "$da * $dbga = $dj1" . '","right");'
+$tree .= 'text([59,39],"' . "$da * $dnbga = $dj2" . '","right");'
+$tree .= 'text([59,25],"' . "$dna * $dbgna = $dj3" . '","right");'
+$tree .= 'text([59,7],"' . "$dna * $dnbgna = $dj4" . '","right");'
+$treealt = "Tree diagram. First branch, Can construct box plots?: Yes with probability $da, No with probability $dna. Second branch, Passed?: after Yes, Passed $dbga (joint $dj1) and Did not pass $dnbga (joint $dj2); after No, Passed $dbgna (joint $dj3) and Did not pass $dnbgna (joint $dj4)."
+$tree = showasciisvg($tree,540,330,$treealt)
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>After an introductory statistics course, $cb% of students can successfully construct box plots. Of those who can construct box plots, $pyes% passed, while only $pno% of those students who could not construct box plots passed.</p>
+
+<p>(a) Construct a tree diagram of this scenario. Choose the variable for each level of branches, then enter the probability on each branch and the joint probability at the end of each path. Round to four decimal places.</p>
+<table style="border-collapse:collapse; margin:0.75em 0;">
+<tr><td></td><td></td><th style="padding:0 6px 6px 6px; text-align:left; font-weight:normal;">[AB0]</th><th style="padding:0 6px 6px 6px; text-align:left; font-weight:normal;">[AB1]</th><th style="padding:0 6px 6px 6px; text-align:left;">Joint probability</th></tr>
+<tr><td rowspan="8" style="padding:0 4px; vertical-align:middle;">&#9679;</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Yes, [AB4]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB8]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Yes, [AB2]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">No, [AB5]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB9]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Yes, [AB6]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB10]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">No, [AB3]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">No, [AB7]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB11]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+</table>
+
+<p>(b) Calculate the probability that a student is able to construct a box plot if it is known that he passed. Round to four decimal places.<br/>[AB12]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) A tree diagram of this scenario:</p>
+<p style="text-align:center;">$tree</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Can construct box plots?</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Passed?</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Joint probability</th></tr>
+<tr><td style="padding:2px 10px;">Yes ($da)</td><td style="padding:2px 10px;">Passed ($dbga)</td><td style="padding:2px 10px;">$da &times; $dbga = $dj1</td></tr>
+<tr><td style="padding:2px 10px;">Yes ($da)</td><td style="padding:2px 10px;">Did not pass ($dnbga)</td><td style="padding:2px 10px;">$da &times; $dnbga = $dj2</td></tr>
+<tr><td style="padding:2px 10px;">No ($dna)</td><td style="padding:2px 10px;">Passed ($dbgna)</td><td style="padding:2px 10px;">$dna &times; $dbgna = $dj3</td></tr>
+<tr><td style="padding:2px 10px;">No ($dna)</td><td style="padding:2px 10px;">Did not pass ($dnbgna)</td><td style="padding:2px 10px;">$dna &times; $dnbgna = $dj4</td></tr>
+</table>
+
+<p>(b) P(can construct | pass) = P(can construct and pass) / P(pass) = `($da xx $dbga)/($da xx $dbga + $dna xx $dbgna) = $dj1 / ($dj1 + $dj3) ~~` $dpost.</p>

@@ -1,0 +1,54 @@
+MyOpenMath question: Reading 4.2, Guided Practice 4.25, A more clever way
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted (calculated): the complement and the
+  answer.
+- Probability boxes are "calculated": an exact expression (e.g. 0.3*0.7) or a
+  decimal rounded to four places, within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.2: Guided Practice 4.25, A more clever way (OpenIntro Statistics 4e)
+$anstypes = "calculated,calculated"
+
+loadlibrary("stats")
+$answer[0] = "0.3^3"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "0.3^3 = 0.0270"
+$answer[1] = "1-0.3^3"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "1 - 0.027 = 0.9730"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>An insurance company is drawing people at random to find a case where the person did not exceed her (or his) deductible; call this a <em>success</em>. The probability a person will not exceed her deductible is 0.7.</p><p>In Example 4.24 we found the probability of a success within the first 3 cases by adding three probabilities. Use the complement instead. Give probabilities to four decimal places (or as an exact expression such as 0.3*0.7).</p>
+
+<p>Probability of no success in the first 3 trials: [AB0]</p>
+
+<p>Probability of a success within the first 3 trials: [AB1]</p>
+
+<p><small>Guided Practice 4.25, OpenIntro Statistics Section 4.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>First find the probability of the complement: `P(text(no success in first 3 trials)) = 0.3^3 = 0.027`. Next, compute one minus this probability: `1 - 0.027 = 0.973`.</p>

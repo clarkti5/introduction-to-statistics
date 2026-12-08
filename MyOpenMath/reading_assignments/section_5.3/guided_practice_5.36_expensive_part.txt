@@ -1,0 +1,51 @@
+MyOpenMath question: Reading 5.3, Guided Practice 5.36, An expensive machine part
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the hypotheses (multiple choice) and the level (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Guided Practice 5.36, An expensive machine part (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("H₀: the part is not broken. Hₐ: the part is broken.","H₀: the part is broken. Hₐ: the part is not broken.","H₀: the machine works. Hₐ: the machine does not work.","H₀: the part is expensive. Hₐ: the part is cheap.")
+$answer[0] = 0
+$questions[1] = array("0.01","0.05","0.10")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A part inside of a machine is very expensive to replace. However, the machine usually functions properly even if this part is broken, so the part is replaced only if we are extremely certain it is broken based on a series of measurements.</p>
+
+<p>Appropriate hypotheses:<br/>[AB0]</p>
+
+<p>An appropriate significance level: [AB1]</p>
+
+<p><small>Guided Practice 5.36, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Here the null hypothesis is that the part is not broken, and the alternative is that it is broken. If we don&rsquo;t have sufficient evidence to reject `H_0`, we would not replace the part. Failing to fix the part if it is broken is not very problematic, and replacing the part is expensive. Thus, we should require very strong evidence against `H_0` before we replace the part. Choose a small significance level, such as `alpha = 0.01`.</p>

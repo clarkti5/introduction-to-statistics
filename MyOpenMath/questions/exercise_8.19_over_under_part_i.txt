@@ -1,0 +1,55 @@
+MyOpenMath question: Exercise 8.19, Over-under, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 1 multiple-choice part with the reasoning built in.
+- Randomized: the predicted shelf life (4.0-5.5 days) and the negative
+  residual (-0.2 to -0.9 days). Set $usebook = 1 for the book's 4.6 and
+  -0.6. The answer (over-estimate) does not change.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.19 (OpenIntro Statistics 4e): Over-under, Part I
+$anstypes = "choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $pr = 4.6
+  $rs = -0.6
+} else {
+  $pr = rand(40,55)/10
+  $rs = -rand(2,9)/10
+}
+$obs = round($pr + $rs,1)
+$questions[0] = array("Over-estimate: the residual is observed &minus; predicted, so a negative residual means the predicted value is higher than the observed value.","Under-estimate: the residual is observed &minus; predicted, so a negative residual means the predicted value is lower than the observed value.","Over-estimate: a negative residual means the observed value is higher than the predicted value.","We cannot tell without knowing the weight of the apple.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose we fit a regression line to predict the shelf life of an apple based on its weight. For a particular apple, we predict the shelf life to be $pr days. The apple&rsquo;s residual is $rs days.</p>
+
+<p>Did we over or under estimate the shelf life of the apple?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Over-estimate. Since the residual is calculated as observed &minus; predicted, a negative residual means that the predicted value is higher than the observed value. (Here the observed shelf life is $pr + ($rs) = $obs days.)</p>

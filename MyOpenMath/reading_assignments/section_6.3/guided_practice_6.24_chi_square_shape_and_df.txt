@@ -1,0 +1,61 @@
+MyOpenMath question: Reading 6.3, Guided Practice 6.24, How the chi-square distribution changes with df
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload chiSquareDistributionWithInceasingDF.png (it is in this folder),
+   set its variable name to:   chidist
+   and its description to:
+   Three chi-square density curves with 2, 4, and 9 degrees of freedom. The df = 2 curve is highest at 0 and strongly right skewed; the df = 4 curve peaks near 2; the df = 9 curve peaks near 7 and is wider and more symmetric.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted (drop-downs).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.3: Guided Practice 6.24, How the chi-square distribution changes with df (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("The center becomes larger.","The center becomes smaller.","The center stays the same.")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("The variability increases.","The variability decreases.","The variability stays the same.")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("It becomes more symmetric (less skewed).","It becomes more strongly skewed.","It stays the same shape.")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The figure shows three chi-square distributions, with 2, 4, and 9 degrees of freedom.</p>
+<p style="text-align:center;">$chidist</p>
+
+<p>As the degrees of freedom increase, how does the center change? [AB0]</p>
+<p>What about the variability (spread)? [AB1]</p>
+<p>How does the shape change? [AB2]</p>
+
+<p><small>Guided Practice 6.24, OpenIntro Statistics Section 6.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The center becomes larger. If we took a careful look, we could see that the mean of each distribution is equal to the distribution&rsquo;s degrees of freedom. (b) The variability increases as the degrees of freedom increases. (c) The distribution is very strongly skewed for `df = 2`, and then the distributions become more symmetric for the larger degrees of freedom `df = 4` and `df = 9`. We would see this trend continue if we examined distributions with even larger degrees of freedom.</p>

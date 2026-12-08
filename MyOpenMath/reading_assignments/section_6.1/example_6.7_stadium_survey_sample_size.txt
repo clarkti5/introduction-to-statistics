@@ -1,0 +1,52 @@
+MyOpenMath question: Reading 6.1, Example 6.7, Stadium survey: how big a sample?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the value of p to use (worst case, 0.5) and
+  the sample size (exact; 601 with z* = 1.96 or the software value).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.1: Example 6.7, Stadium survey: how big a sample? (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = 0.5
+$abstolerance[0] = 0.0001
+$showanswer[0] = "0.5"
+$answer[1] = 601
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The margin of error for a sample proportion is `z^** sqrt((p(1-p))/n)`. To find the sample size needed for a margin of error smaller than some value, solve for `n` and <strong>always round up</strong>.</p><p>A university newspaper is conducting a survey to determine what fraction of students support a $200 per year increase in fees to pay for a new football stadium. How big of a sample is required to ensure the margin of error is smaller than 0.04 using a 95% confidence level? There is no prior estimate of the proportion.</p>
+
+<p>Value of `p` to use when no estimate is available: [AB0]</p>
+
+<p>Required sample size: [AB1]</p>
+
+<p><small>Example 6.7, OpenIntro Statistics Section 6.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Our goal is to find the smallest sample size `n` so that `1.96 xx sqrt((p(1-p))/n) &lt; 0.04`. There are two unknowns: `p` and `n`. It turns out that the margin of error is largest when `p` is 0.5, so we typically use this worst case value if no estimate of the proportion is available:</p>
+<p>`1.96^2 xx (0.5(1-0.5))/0.04^2 &lt; n -> 600.25 &lt; n`</p>
+<p>We would need over 600.25 participants, which means we need 601 participants or more, to ensure the sample proportion is within 0.04 of the true proportion with 95% confidence.</p>

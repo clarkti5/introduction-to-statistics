@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 7.39: Coffee, depression, and physical activity</title>
+<meta name="exercise-number" content="7.39">
+<meta name="exercise-title" content="Coffee, depression, and physical activity">
+<meta name="exercise-label" content="coffee_depression_phys_act">
+<meta name="chapter" content="7">
+<meta name="section" content="7.5 Comparing many means with ANOVA">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="coffee_depression_phys_act" data-number="7.39">
+<p><span class="eoce-num">7.39</span> <strong class="eoce-title">Coffee, depression, and physical activity.</strong> Caffeine is the world’s most widely used stimulant, with approximately 80% consumed in the form of coffee. Participants in a study investigating the relationship between coffee consumption and exercise were asked to report the number of hours they spent per week on moderate (e.g., brisk walking) and vigorous (e.g., strenuous sports and jogging) exercise. Based on these data the researchers estimated the total hours of metabolic equivalent tasks (MET) per week, a value always greater than 0. The table below gives summary statistics of MET for women in this study based on the amount of coffee consumed.</p>
+<blockquote>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td colspan="5" style="text-align: center;"><em>Caffeinated coffee consumption</em></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: right;"><span class="math inline">\(\le\)</span> 1 cup/week</td>
+<td style="text-align: right;">2-6 cups/week</td>
+<td style="text-align: right;">1 cup/day</td>
+<td style="text-align: right;">2-3 cups/day</td>
+<td style="text-align: right;"><span class="math inline">\(\ge\)</span> 4 cups/day</td>
+<td style="text-align: right;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">18.7</td>
+<td style="text-align: right;">19.6</td>
+<td style="text-align: right;">19.3</td>
+<td style="text-align: right;">18.9</td>
+<td style="text-align: right;">17.5</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: right;">21.1</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">22.5</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: right;">12,215</td>
+<td style="text-align: right;">6,617</td>
+<td style="text-align: right;">17,234</td>
+<td style="text-align: right;">12,290</td>
+<td style="text-align: right;">2,383</td>
+<td style="text-align: right;">50,739</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</blockquote>
+<ol class="parts" type="a">
+<li><p>Write the hypotheses for evaluating if the average physical activity level varies among the different levels of coffee consumption.</p></li>
+<li><p>Check conditions and describe any assumptions you must make to proceed with the test.</p></li>
+<li><p>Below is part of the output associated with this test. Fill in the empty cells.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">coffee</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;">0.0003</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;">25,564,819</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;"><strong><span style="color: white"> XXXXX</span></strong></td>
+<td style="text-align: right;">25,575,327</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+<li><p>What is the conclusion of the test?</p></li>
+</ol>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> Lucas, M., F. Mirzaei, A. Pan, O. I. Okereke, W. C. Willett, E. J.
+O’Reilly, K. Koenen, and A. Ascherio. 2011. <em>Archives of Internal
+Medicine</em> 171 (17): 1571.</p>
+<h2>Solution</h2>
+<div class="solution"><p>(a) <span class="math inline">\(H_0\)</span>: The population mean of MET for each group is equal to the others. <span class="math inline">\(H_A\)</span>: At least one pair of means is different. (b) Independence: We don’t have any information on how the data were collected, so we cannot assess independence. To proceed, we must assume the subjects in each group are independent. In practice, we would inquire for more details. Normality: The data are bound below by zero and the standard deviations are larger than the means, indicating very strong skew. However, since the sample sizes are extremely large, even extreme skew is acceptable. Constant variance: This condition is sufficiently met, as the standard deviations are reasonably consistent across groups. (c) See below, with the last column omitted:<br/>
+</p>
+<div class="adjustwidth">
+<p><span>-4em</span><span>-4em</span></p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">coffee</td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 4</span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 10508</span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 2627</span></span></td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 5.2</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 50734</span></span></td>
+<td style="text-align: right;">25564819</td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 504</span></span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;"><span><span style="color: #569bbd"> 50738</span></span></td>
+<td style="text-align: right;">25575327</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<p>(d) Since p-value is very small, reject <span class="math inline">\(H_0\)</span>. The data provide convincing evidence that the average MET differs between at least one pair of groups.</p></div>
+<p class="meta">Exercise 7.39, from <a href="../../ch_inference_for_means/HTML/7-5-comparing-many-means-with-anova.html#coffee_depression_phys_act">7.5 Comparing many means with ANOVA</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

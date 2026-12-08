@@ -1,0 +1,58 @@
+MyOpenMath question: Reading 4.1, Guided Practice 4.15, SAT 95th and 97.5th percentiles
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: each Z-score (within 0.01) and SAT score
+  (nearest whole number, within 1).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.1: Guided Practice 4.15, SAT 95th and 97.5th percentiles (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 1.6449
+$abstolerance[0] = 0.01
+$showanswer[0] = "1.6449"
+$answer[1] = 1429
+$abstolerance[1] = 1
+$showanswer[1] = "1100 + 1.6449 &times; 200 &asymp; 1429"
+$answer[2] = 1.96
+$abstolerance[2] = 0.01
+$showanswer[2] = "1.96"
+$answer[3] = 1492
+$abstolerance[3] = 1
+$showanswer[3] = "1100 + 1.96 &times; 200 &asymp; 1492"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>SAT scores closely follow a normal distribution, `N(mu = 1100, sigma = 200)`.</p><p>The <em>Z-score</em> of an observation `x` is the number of standard deviations it falls above or below the mean: `Z = (x - mu)/sigma`. Use software (such as GeoGebra&rsquo;s probability calculator) to find areas under the normal curve.</p><p>Use software to find each Z-score (four decimal places), then the SAT score (nearest whole number).</p>
+
+<p>95th percentile: Z = [AB0], SAT score = [AB1]</p>
+
+<p>97.5th percentile: Z = [AB2], SAT score = [AB3]</p>
+
+<p><small>Guided Practice 4.15, OpenIntro Statistics Section 4.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Short answers: (a) `Z_(95) = 1.6449 -> 1100 + 1.6449 xx 200 ~~ 1429` SAT score. (b) `Z_(97.5) = 1.96 -> 1100 + 1.96 xx 200 ~~ 1492` SAT score.</p>

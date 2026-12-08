@@ -1,0 +1,54 @@
+MyOpenMath question: Reading 1.2, Guided Practice 1.3, Organizing a gradebook as a data matrix
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: a sensible data-matrix layout (multiple
+  choice; the book notes several strategies work, so the wrong answers
+  are layouts that are not data matrices) and what each row represents
+  in that layout (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 1.2: Guided Practice 1.3, Organizing a gradebook as a data matrix (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Each student is a row, with a column for each assignment, quiz, or exam, plus columns for student information such as the student's name.","One row for the whole course, with every student's scores listed together in a single cell.","A separate table for each assignment, each with one row and no columns.","One column holding a list of all scores, with no indication of which student or assignment each score belongs to.")
+$answer[0] = 0
+$questions[1] = array("a case (observational unit): one student","a variable: one assignment","a summary statistic")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>In a <em>data matrix</em>, each row corresponds to a unique case (observational unit), and each column corresponds to a variable. The grades for assignments, quizzes, and exams in a course are often recorded in a gradebook that takes the form of a data matrix.</p>
+
+<p>How might you organize grade data using a data matrix?<br/>[AB0]</p>
+
+<p>In that layout, each row represents [AB1].</p>
+
+<p><small>Guided Practice 1.3, OpenIntro Statistics Section 1.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>There are multiple strategies that can be followed. One common strategy is to have each student represented by a row, and then add a column for each assignment, quiz, or exam. Under this setup, it is easy to review a single line to understand a student&rsquo;s grade history. There should also be columns to include student information, such as one column to list student names.</p>

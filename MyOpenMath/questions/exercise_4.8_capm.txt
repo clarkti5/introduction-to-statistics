@@ -1,0 +1,164 @@
+MyOpenMath question: Exercise 4.8, CAPM
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted. Each of the book's two questions is
+  split into the Z-score (rounded to two decimal places, accepted
+  within 0.01) and the answer: (a) a percent of years rounded to two
+  decimal places, accepted within 0.2 percentage points; (b) the cutoff
+  return, a percent rounded to two decimal places, accepted within 0.25.
+- The Detailed Solution has normal curves drawn from the student's own
+  numbers with showasciisvg (the region shaded, the cutoff marked, and
+  the axis labeled in the variable's own units), as in the solutions
+  manual.
+- Probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator. Each answer is accepted within a small
+  tolerance (stated below), so a student who uses a normal table or
+  rounds Z first is not marked wrong.
+- The numbers are randomized (mean return 10.0-18.0%, SD 25-40%, the
+  highest 10-20%). Set $usebook = 1 for the book's numbers (14.7%, 33%,
+  15%).
+- With the book's numbers the key gives 32.80% and 48.90%; the
+  solutions manual's 32.64% and 49.02% come from table Z-scores (-0.45
+  and 1.04).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.8 (OpenIntro Statistics 4e): CAPM
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $m = 14.7
+  $s = 33
+  $h = 15
+} else {
+  $m = rand(100,180)/10
+  $s = rand(25,40)
+  $h = rand(10,20)
+}
+$hp = 100 - $h
+$za = (0 - $m)/$s
+$pa = normalcdf($za,8)
+$zb = invnormalcdf($hp/100,6)
+$xb = $m + $zb*$s
+$dza = prettyreal($za,2,"")
+$qpa = prettyreal($pa,4,"")
+$dpa = prettyreal(100*$pa,2,"")
+$dzb = prettyreal($zb,2,"")
+$dzb4 = prettyreal($zb,4,"")
+$dxb = prettyreal($xb,2,"")
+$rt0 = round($m + (-2)*$s,1)
+$rt1 = round($m + (-1)*$s,1)
+$rt2 = round($m + (0)*$s,1)
+$rt3 = round($m + (1)*$s,1)
+$rt4 = round($m + (2)*$s,1)
+
+// (a) Z
+$answer[0] = $za
+$abstolerance[0] = 0.01
+$showanswer[0] = "`(0 - $m)/$s ~~ $dza`"
+// (a) percent of years
+$answer[1] = 100*$pa
+$abstolerance[1] = 0.2
+$showanswer[1] = "$dpa"
+// (b) Z
+$answer[2] = $zb
+$abstolerance[2] = 0.01
+$showanswer[2] = "$dzb"
+// (b) cutoff return (%)
+$answer[3] = $xb
+$abstolerance[3] = 0.25
+$showanswer[3] = "$dxb"
+
+$sa = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa25 = -9
+if ($sa25 < -3.5) {
+  $sa25 = -3.5
+}
+$sb25 = $za
+if ($sb25 > 3.5) {
+  $sb25 = 3.5
+}
+$sh25 = "[" . $sa25 . ",0]"
+for ($i=0..40) {
+  $sx25 = $sa25 + ($sb25 - $sa25)*$i/40
+  $sh25 .= ",[" . round($sx25,4) . "," . round(0.398942*exp(-$sx25*$sx25/2),4) . "]"
+}
+$sh25 .= ",[" . $sb25 . ",0]"
+$sa .= 'stroke="none";fill="lightblue";path([' . $sh25 . ']);'
+$sa .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sa .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sa .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $rt0 . '","below");'
+$sa .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $rt1 . '","below");'
+$sa .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $rt2 . '","below");'
+$sa .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $rt3 . '","below");'
+$sa .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $rt4 . '","below");'
+$sa .= 'line([' . ($za) . ',0],[' . ($za) . ',0.45]);text([' . ($za) . ',0.45],"' . "0%" . '","above");'
+$sa = showasciisvg($sa,420,170,"Returns N($m, $s), shaded below 0")
+$sb = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa26 = $zb
+if ($sa26 < -3.5) {
+  $sa26 = -3.5
+}
+$sb26 = 9
+if ($sb26 > 3.5) {
+  $sb26 = 3.5
+}
+$sh26 = "[" . $sa26 . ",0]"
+for ($i=0..40) {
+  $sx26 = $sa26 + ($sb26 - $sa26)*$i/40
+  $sh26 .= ",[" . round($sx26,4) . "," . round(0.398942*exp(-$sx26*$sx26/2),4) . "]"
+}
+$sh26 .= ",[" . $sb26 . ",0]"
+$sb .= 'stroke="none";fill="lightblue";path([' . $sh26 . ']);'
+$sb .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sb .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sb .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $rt0 . '","below");'
+$sb .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $rt1 . '","below");'
+$sb .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $rt2 . '","below");'
+$sb .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $rt3 . '","below");'
+$sb .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $rt4 . '","below");'
+$sb .= 'line([' . ($zb) . ',0],[' . ($zb) . ',0.45]);text([' . ($zb) . ',0.45],"' . $dxb . "%" . '","above");'
+$sb = showasciisvg($sb,420,170,"Returns N($m, $s), shaded above $dxb (top $h%)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Capital Asset Pricing Model (CAPM) is a financial model that assumes returns on a portfolio are normally distributed. Suppose a portfolio has an average annual return of $m% (i.e. an average gain of $m%) with a standard deviation of $s%. A return of 0% means the value of the portfolio doesn&rsquo;t change, a negative return means that the portfolio loses money, and a positive return means that the portfolio gains money. Round Z-scores to two decimal places.</p>
+
+<p>(a) What percent of years does this portfolio lose money, i.e. have a return less than 0%? Round to two decimal places.</p>
+<p>Z = [AB0] &nbsp;&nbsp; Percent of years = [AB1]%</p>
+
+<p>(b) What is the cutoff for the highest $h% of annual returns with this portfolio? Give the return as a percent. Round to two decimal places.</p>
+<p>Z = [AB2] &nbsp;&nbsp; Cutoff = [AB3]%</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Let X denote returns on this portfolio, then `X ~ N(mu = $m, sigma = $s)`. P(X &lt; 0) = P(Z &lt; `(0 - $m)/$s`) = P(Z &lt; $dza) = $qpa, so $dpa%.</p>
+<p style="text-align:center;">$sa</p>
+
+<p>(b) The Z-score corresponding to the top $h% (or `$hp^(th)` percentile) is $dzb4. Then x = $dzb4 &times; $s + $m &asymp; $dxb%.</p>
+<p style="text-align:center;">$sb</p>
+
+<p><small>Probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

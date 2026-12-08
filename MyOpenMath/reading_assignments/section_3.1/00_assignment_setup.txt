@@ -1,0 +1,60 @@
+MyOpenMath Reading Assignment: Section 3.1, Defining probability
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 3.1           P(rolling a 1)
+  2. Example 3.2           P(1 or 2)
+  3. Example 3.3           P(1, 2, ..., or 6)
+  4. Example 3.4           P(not 2)
+  5. Example 3.5           Two dice: two 1s
+  6. Guided Practice 3.6   Random processes and outcomes
+  7. Guided Practice 3.7   Disjoint outcomes: 1, 4, or 5
+  8. Guided Practice 3.8   Homeownership: Addition Rule
+  9. Guided Practice 3.9   Verify P(A), P(B)
+ 10. Guided Practice 3.10  Which events are disjoint?
+ 11. Guided Practice 3.11  P(B or D)
+ 12. Guided Practice 3.12  Diamond; face card
+ 13. Guided Practice 3.13  General Addition Rule, disjoint case
+ 14. Guided Practice 3.14  Loans Venn diagram (fill-in)
+ 15. Guided Practice 3.15  Probabilities from the Venn diagram
+ 16. Guided Practice 3.16  Which distribution is valid?
+ 17. Guided Practice 3.17  Complement of D
+ 18. Guided Practice 3.18  Complements of A and B
+ 19. Guided Practice 3.19  Two dice: sum less than 12
+ 20. Guided Practice 3.20  Two dice: complements
+ 21. Example 3.21          Three dice: all 1s
+ 22. Guided Practice 3.22  Handedness of two people
+ 23. Guided Practice 3.23  Handedness of five people
+ 24. Guided Practice 3.24  Sex and handedness
+ 25. Example 3.25          Heart and ace: independent?
+
+This is a heavy section (25 items), so here is a suggested CORE assignment
+of 14 items; the other 11 work as extra reading/practice.
+
+  CORE:  Example 3.2, Example 3.4, Example 3.5, GP 3.7, GP 3.10,
+         GP 3.12, GP 3.14, GP 3.15, GP 3.16, GP 3.18, GP 3.20,
+         GP 3.22, GP 3.23, Example 3.25
+  EXTRA: Example 3.1, Example 3.3, GP 3.6, GP 3.8, GP 3.9, GP 3.11,
+         GP 3.13, GP 3.17, GP 3.19, Example 3.21, GP 3.24
+
+Fractions: probability boxes use the "calculated" answer type, so
+students may enter an exact fraction (1/6) or a decimal rounded to four
+places (0.1667). Images: disjointSets.png (GP 3.9, 3.10, 3.11, 3.18) and
+complementOfD.png (GP 3.17).
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 3.1 HTML page is hosted; locally it
+is ch_probability/HTML/3-1-defining-probability.html)
+---------------------------------------------------------------------
+<p><strong>Reading 3.1: Defining probability.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 3.1</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

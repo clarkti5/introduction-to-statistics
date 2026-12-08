@@ -1,0 +1,76 @@
+MyOpenMath question: Exercise 8.13, Body measurements, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload body_measurements_height_shoulder_girth.png (it is in this folder),
+   set its variable name to:   sg
+   and its description to:
+   Scatterplot of height (about 145 to 200 cm) against shoulder girth (about 85 to 135 cm) for 507 people, with a moderate upward linear trend: shoulder girths under 100 cm mostly go with heights of 152 to 170 cm, and girths over 120 cm with heights of 170 to 190 cm.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 parts: (a) direction, form and strength drop-downs (key: positive,
+  linear, moderate, as in the manual); (b) multiple choice.
+- Describing a relationship: direction, form and strength drop-downs
+  (strength: weak / weak-to-moderate / moderate / moderate-to-strong /
+  strong), keyed to the solutions manual's description.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.13 (OpenIntro Statistics 4e): Body measurements, Part I
+$anstypes = "choices,choices,choices,choices"
+
+$dirs = array("positive","negative","no clear direction")
+$forms = array("linear","curved (nonlinear)")
+$strs = array("weak","weak-to-moderate","moderate","moderate-to-strong","strong")
+// direction
+$questions[0] = $dirs
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// form
+$questions[1] = $forms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// strength
+$questions[2] = $strs
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 2
+// b
+$questions[3] = array("It would not change: changing the units does not change the form, direction, or strength of the relationship.","The relationship would become weaker, since the new units are larger.","The direction would reverse, since the units changed.","The relationship would become curved, since the conversion is not linear.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Researchers studying anthropometry collected body girth measurements and skeletal diameter measurements, as well as age, weight, height and gender for 507 physically active individuals. The scatterplot below shows the relationship between height and shoulder girth (over deltoid muscles), both measured in centimeters.</p>
+
+<p style="text-align:center;">$sg</p>
+
+<p>(a) Describe the relationship between shoulder girth and height.</p>
+<p>Direction: [AB0] &nbsp; Form: [AB1] &nbsp; Strength: [AB2]</p>
+
+<p>(b) How would the relationship change if shoulder girth was measured in inches while the units of height remained in centimeters?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) There is a moderate, positive, and linear relationship between shoulder girth and height.</p>
+
+<p>(b) Changing the units, even if just for one of the variables, will not change the form, direction or strength of the relationship between the two variables.</p>

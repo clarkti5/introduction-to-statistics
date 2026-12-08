@@ -1,0 +1,45 @@
+MyOpenMath question: Reading 3.4, Example 3.61, Expected weekly commute
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (exact).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.4: Example 3.61, Expected weekly commute (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = 90
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>John travels to work five days a week. We use `X_1` to represent his travel time on Monday, `X_2` his travel time on Tuesday, and so on, through `X_5` on Friday.</p>
+<p>It takes John an average of 18 minutes each day to commute to work. What would you expect his total commute time to be for the week, in minutes? [AB0]</p>
+
+<p><small>Example 3.61, OpenIntro Statistics Section 3.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We were told that the average (i.e. expected value) of the commute time is 18 minutes per day: `E(X_i) = 18`. To get the expected time for the sum of the five days, we can add up the expected time for each individual day:</p>
+<p>`E(W) = E(X_1) + E(X_2) + E(X_3) + E(X_4) + E(X_5) = 18 + 18 + 18 + 18 + 18 = 90` minutes</p>
+<p>The expectation of the total time is equal to the sum of the expected individual times. More generally, the expectation of a sum of random variables is always the sum of the expectation for each random variable.</p>

@@ -1,0 +1,35 @@
+MyOpenMath Reading Assignment: Section 7.5, Comparing many means with ANOVA
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 7.40          Three lectures: hypotheses
+  2. Example 7.41          Differences by eye
+  3. Guided Practice 7.42  Baseball: hypotheses
+  4. Example 7.43          Outfielder point estimate
+  5. Example 7.44          Data snooping
+  6. Guided Practice 7.45  Baseball: df and F
+  7. Example 7.46          Baseball: ANOVA conclusion
+  8. Example 7.47          Lectures: ANOVA conditions
+  9. Guided Practice 7.48  Lectures: ANOVA conclusion
+ 10. Example 7.49          Lectures: Bonferroni comparisons
+
+All 10 items fit one reading assignment. Images: toyANOVA.png (Example
+7.41) and classDataSBSBoxPlot.png (Example 7.47), in this folder.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 7.5 HTML page is hosted; locally it
+is ch_inference_for_means/HTML/7-5-comparing-many-means-with-anova.html)
+---------------------------------------------------------------------
+<p><strong>Reading 7.5: Comparing many means with ANOVA.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 7.5</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

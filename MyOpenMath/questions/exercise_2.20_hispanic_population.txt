@@ -1,0 +1,88 @@
+MyOpenMath question: Exercise 2.20, Hispanic population
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload these 3 images (they are in this folder),
+   each with the variable name and description shown:
+   - hispanichist.png
+     variable name:   hisphist
+     description:
+     A histogram of percent Hispanic for US counties, from 0% to 100%. About 2,000 counties fall in the first bin (0% to 5%), about 500 in the next, and counts fall off steeply after that, with a long right tail reaching nearly 100%.
+   - hispaniclog.png
+     variable name:   hisplog
+     description:
+     A histogram of log(percent Hispanic) for US counties, from about -2.5 to 4.6. It is unimodal with a peak near 0.5 and is only mildly right skewed, with a few counties below -1.
+   - hispanicmap.png
+     variable name:   hispmap
+     description:
+     A map of the contiguous United States with counties shaded by percent Hispanic, from 0 (light) to more than 40 (dark). The darkest counties are along the Southwest border, in New Mexico, Southwest Texas, much of California, and Southern Florida; most of the rest of the country is light.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted: (a), two for (b) (map
+  only; histogram only), and (c). Three images are needed.
+- For (c), the manual says both visualizations are useful, but that the
+  map is the one to examine if we could only examine one; that is the
+  answer graded correct.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.20 (OpenIntro Statistics 4e): Hispanic population
+$anstypes = "choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("Extremely right skewed: most counties have less than 10% Hispanic residents, but a few have more than 90%. The log-transformed values are much less skewed, which may be preferable in some analyses.","Roughly symmetric around 50%. A log transformation would make the distribution right skewed, so it is not useful.","Left skewed: most counties have a high percentage of Hispanic residents. Taking logs would make the distribution symmetric.","Bimodal: one group of counties near 0% and another near 100%. Taking logs would combine the two modes.")
+$answer[0] = 0
+
+// (b) map only
+$questions[1] = array("Where the counties with high percentages are: clustered along the Southwest border, all of New Mexico, a large swath of Southwest Texas, the bottom two-thirds of California, and in Southern Florida.","That most counties have less than 10% Hispanic residents.","That some counties have more than 90% Hispanic residents.","That the distribution is right skewed.")
+$answer[1] = 0
+
+// (b) histogram only
+$questions[2] = array("How high the percentages go: some counties have over 90% Hispanic residents. (The map shades all counties with more than 40% the same.) The histogram is also useful for estimating measures of center and spread.","Which states have the highest percentages.","That counties with high percentages are clustered near the Southwest border.","Which individual counties have the lowest percentages.")
+$answer[2] = 0
+
+// (c)
+$questions[3] = array("Both are useful, but if we could only examine one, we should examine the map, since it explicitly ties the geographic data to each county&rsquo;s percentage.","The histogram, since a map can never show numerical data.","The log-transformed histogram, since it is the only one that is not skewed.","Neither, since the data are skewed.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The US census collects data on race and ethnicity of Americans, among many other variables. The histogram below shows the distribution of the percentage of the population that is Hispanic in 3,142 counties in the US in 2010. Also shown is a histogram of logs of these values, and a map of the same data.</p>
+
+<p style="text-align:center;">$hisphist</p>
+<p style="text-align:center;">$hisplog</p>
+<p style="text-align:center;">$hispmap</p>
+
+<p>(a) Which of the following describes the numerical distribution, and why we might want to use log-transformed values in analyzing or modeling these data?<br/>[AB0]</p>
+
+<p>(b) What feature of the distribution of the Hispanic population in US counties is apparent in the map but not in the histogram?<br/>[AB1]</p>
+
+<p>What feature is apparent in the histogram but not the map?<br/>[AB2]</p>
+
+<p>(c) Is one visualization more appropriate or helpful than the other?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The distribution of percentage of population that is Hispanic is extremely right skewed with majority of counties with less than 10% Hispanic residents. However there are a few counties that have more than 90% Hispanic population. It might be preferable to, in certain analyses, use the log-transformed values since this distribution is much less skewed.</p>
+
+<p>(b) The map reveals that counties with higher proportions of Hispanic residents are clustered along the Southwest border, all of New Mexico, a large swath of Southwest Texas, the bottom two-thirds of California, and in Southern Florida. In the map all counties with more than 40% of Hispanic residents are indicated by the darker shading, so it is impossible to discern how high Hispanic percentages go. The histogram reveals that there are counties with over 90% Hispanic residents. The histogram is also useful for estimating measures of center and spread.</p>
+
+<p>(c) Both visualizations are useful, but if we could only examine one, we should examine the map since it explicitly ties geographic data to each county&rsquo;s percentage.</p>

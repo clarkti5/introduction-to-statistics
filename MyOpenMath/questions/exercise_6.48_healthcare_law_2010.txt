@@ -1,0 +1,63 @@
+MyOpenMath question: Exercise 6.48, 2010 Healthcare Law
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 multiple-choice parts, equally weighted, each a true/false
+  statement with the reasoning built into the choices.
+- Nothing is randomized (the statements use the book's numbers).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.48 (OpenIntro Statistics 4e): 2010 Healthcare Law
+$anstypes = "choices,choices,choices,choices"
+
+$questions[0] = array("False. A confidence interval estimates the population proportion, not the sample proportion (which is exactly 46%).","True. The interval is 46% &plusmn; 3%.","True. The interval describes the 1,012 people sampled.","False. The interval should be 40% to 52%.")
+$answer[0] = 0
+$questions[1] = array("True. This is the correct interpretation of the confidence interval, 0.46 &plusmn; 0.03 = (0.43, 0.49).","False. The interval is about the sample.","False. We can only say this with 100% confidence.","True. Exactly 46% of Americans support the decision.")
+$answer[1] = 0
+$questions[2] = array("False. The confidence interval does not tell us what we might expect to see in another random sample; it is about the population proportion.","True. That is the meaning of 95% confidence.","True. 95% of sample proportions are always within 3% of 46%.","False. All of those sample proportions will be between 43% and 49%.")
+$answer[2] = 0
+$questions[3] = array("False. As the confidence level decreases, the critical value and the margin of error decrease as well.","True. A lower confidence level needs a larger margin of error.","True. The margin of error is always 3% or more.","False. The margin of error does not depend on the confidence level.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>On June 28, 2012 the U.S. Supreme Court upheld the much debated 2010 healthcare law, declaring it constitutional. A Gallup poll released the day after this decision indicates that 46% of 1,012 Americans agree with this decision. At a 95% confidence level, this sample has a 3% margin of error. Based on this information, determine if the following statements are true or false, and choose the explanation for your reasoning.</p>
+
+<p>(a) We are 95% confident that between 43% and 49% of Americans in this sample support the decision of the U.S. Supreme Court on the 2010 healthcare law.<br/>[AB0]</p>
+
+<p>(b) We are 95% confident that between 43% and 49% of Americans support the decision of the U.S. Supreme Court on the 2010 healthcare law.<br/>[AB1]</p>
+
+<p>(c) If we considered many random samples of 1,012 Americans, and we calculated the sample proportions of those who support the decision of the U.S. Supreme Court, 95% of those sample proportions will be between 43% and 49%.<br/>[AB2]</p>
+
+<p>(d) The margin of error at a 90% confidence level would be higher than 3%.<br/>[AB3]</p>
+
+<p><small>Source: Gallup, Americans Issue Split Decision on Healthcare Ruling, data collected June 28, 2012. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) False. A confidence interval is constructed to estimate the population proportion, not the sample proportion.</p>
+
+<p>(b) True. This is the correct interpretation of the confidence interval, which can be calculated as 0.46 &plusmn; 0.03 = (0.43, 0.49).</p>
+
+<p>(c) False. The confidence interval does not tell us what we might expect to see in another random sample.</p>
+
+<p>(d) False. As the confidence level decreases, the margin of error decreases as well.</p>

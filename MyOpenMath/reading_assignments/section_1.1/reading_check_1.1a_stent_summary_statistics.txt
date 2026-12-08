@@ -1,0 +1,79 @@
+MyOpenMath question: Reading 1.1, Reading Check 1.1a, Stents: reading the table and comparing groups
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: a count read from the table (exact),
+  the control group's one-year stroke proportion and the difference in
+  proportions (four decimal places, within 0.0001 and 0.0002), and
+  which group did better (drop-down).
+- The book rounds to 0.20, 0.12 and "an additional 8%".
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 1.1: Reading Check 1.1a, Stents: reading the table and comparing groups (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,choices"
+
+loadlibrary("stats")
+$pt = 45/224
+$pc = 28/227
+$d = $pt - $pc
+$dpt = prettyreal($pt,4,"")
+$dpc = prettyreal($pc,4,"")
+$dd = prettyreal($d,4,"")
+$answer[0] = 33
+$answer[1] = $pc
+$abstolerance[1] = 0.0001
+$showanswer[1] = "`28/227 ~~ $dpc`"
+$answer[2] = $d
+$abstolerance[2] = 0.0002
+$showanswer[2] = "`$dpt - $dpc ~~ $dd`"
+$questions[3] = array("The treatment (stent) group had a higher proportion of strokes","The control group had a higher proportion of strokes","The two groups had the same proportion of strokes")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef6ee; border-left:4px solid #3a7d44; padding:0.4em 0.8em;"><em>Reading check: questions on the section text. You get three tries; then the answer is shown.</em></p>
+
+<p>Researchers conducted an experiment with 451 patients at risk of stroke to answer the question: <em>Does the use of stents reduce the risk of stroke?</em> Each volunteer patient was randomly assigned to one of two groups. Patients in the <strong>treatment group</strong> received a stent and medical management (medications, management of risk factors, and help in lifestyle modification). Patients in the <strong>control group</strong> received the same medical management but did not receive stents. Researchers randomly assigned 224 patients to the treatment group and 227 to the control group, and recorded whether each patient had a stroke by 30 days and by 365 days after enrollment.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">0&ndash;30 days: stroke</th><th style="padding:0.2em 0.7em;">no event</th><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">0&ndash;365 days: stroke</th><th style="padding:0.2em 0.7em;">no event</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">treatment</td><td style="padding:0.2em 0.7em; text-align:center;">33</td><td style="padding:0.2em 0.7em; text-align:center;">191</td><td style="padding:0.2em 0.7em; text-align:center;"></td><td style="padding:0.2em 0.7em; text-align:center;">45</td><td style="padding:0.2em 0.7em; text-align:center;">179</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">control</td><td style="padding:0.2em 0.7em; text-align:center;">13</td><td style="padding:0.2em 0.7em; text-align:center;">214</td><td style="padding:0.2em 0.7em; text-align:center;"></td><td style="padding:0.2em 0.7em; text-align:center;">28</td><td style="padding:0.2em 0.7em; text-align:center;">199</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">46</td><td style="padding:0.2em 0.7em; text-align:center;">405</td><td style="padding:0.2em 0.7em; text-align:center;"></td><td style="padding:0.2em 0.7em; text-align:center;">73</td><td style="padding:0.2em 0.7em; text-align:center;">378</td></tr>
+</table>
+<p>A <em>summary statistic</em> is a single number summarizing a large amount of data. Use the table to answer the following. Round proportions to four decimal places.</p>
+
+<p>How many patients in the treatment group had a stroke within 30 days? [AB0]</p>
+
+<p>Proportion of the control group who had a stroke within 365 days: [AB1]</p>
+
+<p>Difference in one-year stroke proportions (treatment minus control), using the unrounded proportion 45/224 for the treatment group: [AB2]</p>
+
+<p>Compare the groups after one year: [AB3]</p>
+
+<p><small>Reading check written for OpenIntro Statistics Section 1.1, using the section&rsquo;s text and numbers. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>To find the number of patients in the treatment group who had a stroke within 30 days, look on the left side of the table at the intersection of treatment and stroke: 33.</p>
+<p>Proportion who had a stroke in the treatment (stent) group: `45/224 ~~ $dpt`, about 20%. Proportion who had a stroke in the control group: `28/227 ~~ $dpc`, about 12%.</p>
+<p>The difference is `$dpt - $dpc ~~ $dd`: an additional 8% of patients in the treatment group had a stroke. This is contrary to what doctors expected, which was that stents would reduce the rate of strokes.</p>

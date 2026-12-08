@@ -1,0 +1,103 @@
+MyOpenMath question: Reading 5.3, Example 5.24, Children in 2100: a confidence interval and a test
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Thirteen parts, equally weighted: the interval (point estimate, SE, z*,
+  bounds, fill-in interpretation), then the test using the interval:
+  whether 0.333 is in it (drop-down), the decision (drop-down), and the
+  conclusion (multiple choice, not shuffled; the direction follows the
+  interval, which lies below 0.333). Key (0.1029, 0.1953); the book's
+  (0.103, 0.195), from SE = 0.024, also counts.
+- Confidence-interval conventions as in the Chapter 5-6 exercises: z* from
+  software (within 0.01, so the book's rounded z* also counts), SE to four
+  decimal places (within 0.0001), bounds within 0.001, and the fill-in
+  interpretation "We are __% confident that [drop-down] is between __ and
+  __" (the drop-down is not shuffled).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Example 5.24, Children in 2100: a confidence interval and a test (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,number,number,number,number,choices,number,number,choices,choices,choices"
+
+loadlibrary("stats")
+$syms = array("p","p̂","μ","x̄")
+$questions[0] = $syms
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+$answer[1] = 0.1491
+$abstolerance[1] = 0.0002
+$showanswer[1] = "34/228 ≈ 0.1491"
+$answer[2] = sqrt((34/228)*(194/228)/228)
+$abstolerance[2] = 0.0001
+$showanswer[2] = "0.0236"
+$answer[3] = 1.96
+$abstolerance[3] = 0.01
+$showanswer[3] = "1.96"
+$answer[4] = 0.1029
+$abstolerance[4] = 0.001
+$answer[5] = 0.1953
+$abstolerance[5] = 0.001
+$answer[6] = 95
+$subj = array("the proportion of all college-educated adults who answer the children-in-2100 question correctly","the proportion of the 228 adults in the sample who answered correctly","the sample proportion in a new sample of 228 college-educated adults")
+$questions[7] = $subj
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = 0
+$answer[8] = 0.1029
+$abstolerance[8] = 0.001
+$answer[9] = 0.1953
+$abstolerance[9] = 0.001
+$questions[10] = array("No","Yes")
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = 0
+$questions[11] = array("Reject H₀","Do not reject H₀")
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = 0
+$questions[12] = array("The data provide strong evidence that college-educated adults do worse than random guessing on this question.","The data provide strong evidence that college-educated adults do better than random guessing on this question.","The data do not provide strong evidence of a difference from random guessing.","The data prove college-educated adults were guessing.")
+$answer[12] = 0
+$noshuffle[12] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A second question from <em>Factfulness</em>: &ldquo;There are 2 billion children in the world today aged 0-15 years old, how many children will there be in year 2100 according to the United Nations? (a) 4 billion, (b) 3 billion, (c) 2 billion.&rdquo; Random guessing would give the correct answer 1-in-3 of the time.</p><p>In a simple random sample of 228 college-educated adults, 34 (14.9%) selected the correct answer, 2 billion.</p><p>Confidence interval: point estimate `+-` `z^** xx SE`.</p><p>Compute a 95% confidence interval for the fraction of college-educated adults who answer the children-in-2100 question correctly, and use it to evaluate `H_0: p = 0.333` versus `H_A: p != 0.333`. The conditions for a normal model are met. Round to four decimal places.</p>
+
+<p>Point estimate: [AB0] = [AB1]</p>
+<p>`SE` = [AB2]</p>
+<p>`z^**` = [AB3]</p>
+<p>Confidence interval: ( [AB4] , [AB5] )</p>
+
+<p>Interpretation: We are [AB6]% confident that [AB7] is between [AB8] and [AB9].</p>
+
+<p>Is the null value, 0.333, in the confidence interval? [AB10]</p>
+<p>Decision: [AB11]</p>
+<p>Conclusion:<br/>[AB12]</p>
+
+<p><small>Example 5.24, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>To compute the standard error, we&rsquo;ll again use `hat(p)` in place of `p`: `SE_(hat(p)) = sqrt((hat(p)(1 - hat(p)))/n) = sqrt((0.149(1 - 0.149))/228) ~~ 0.0236`. The 95% confidence interval is `hat(p) +- z^** xx SE -> 0.149 +- 1.96 xx 0.0236 -> (0.1029, 0.1953)`.</p>
+<p>Because the null value, `p_0 = 0.333`, is not in the confidence interval, a population proportion of 0.333 is implausible and we reject the null hypothesis. That is, the data provide statistically significant evidence that the actual proportion of college adults who get the children-in-2100 question correct is different from random guessing. Because the entire 95% confidence interval is below 0.333, we can conclude college-educated adults do worse than random guessing on this question.</p>
+<p>One subtle consideration is that we used a 95% confidence interval. It&rsquo;s possible to come to a different conclusion if using a different confidence level, so when we make a conclusion based on a confidence interval, we should be clear what confidence level we used.</p>

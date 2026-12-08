@@ -1,0 +1,77 @@
+MyOpenMath question: Reading 2.2, Guided Practice 2.28, Comparing county incomes across two groups
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload countyIncomeSplitByPopGain.png (it is in this folder),
+   set its variable name to:   incsplit
+   and its description to:
+   Left: side-by-side box plots of county median household income for counties with a population gain (median about $53k) and no gain (median about $45k). Right: hollow histograms of the same two groups; both are unimodal and right skewed, with the gain group shifted to the right.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: which group has the higher center
+  (drop-down), estimates of each group's median from the box plots,
+  which group is more variable (drop-down), and the shape (drop-down).
+- NOTE: the book's answer says medians of about $45,000 (gain) and
+  $40,000 (no gain), but the figure shows about $53,000 and $45,000.
+  The key follows the figure: estimates are accepted within $3,000
+  (50-56 and 42-48, in $1000s). The Detailed Solution says so.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.2: Guided Practice 2.28, Comparing county incomes across two groups (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("counties with a population gain","counties with no gain","about the same")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$answer[1] = 53
+$abstolerance[1] = 3
+$showanswer[1] = "about 53"
+$answer[2] = 45
+$abstolerance[2] = 3
+$showanswer[2] = "about 45"
+$questions[3] = array("counties with a population gain","counties with no gain","about the same")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+$questions[4] = array("both unimodal and right skewed","both unimodal and symmetric","both bimodal","one symmetric and one skewed")
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The plots compare the median household income of US counties that had a population gain from 2010 to 2017 with counties that had no gain: side-by-side box plots on the left and hollow histograms on the right.</p>
+<p style="text-align:center;">$incsplit</p>
+
+<p>Which group tends to have the higher center? [AB0]</p>
+
+<p>Estimate each group&rsquo;s median from the box plots, in $1000s: gain [AB1] &nbsp; no gain [AB2]</p>
+
+<p>Which group is more variable? [AB3]</p>
+
+<p>Shape: [AB4]</p>
+
+<p><small>Guided Practice 2.28, OpenIntro Statistics Section 2.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Answers may vary a little. The counties with population gains tend to have higher income (median of about $53,000 in the figure) versus counties without a gain (median of about $45,000). (The book&rsquo;s printed answer gives about $45,000 and $40,000, which does not match the figure.) The variability is also slightly larger for the population gain group, which is evident in its larger IQR. Both distributions show slight to moderate right skew and are unimodal. The box plots indicate there are many observations far above the median in each group, though we should anticipate that many observations will fall beyond the whiskers when examining any data set that contain more than a couple hundred data points.</p>

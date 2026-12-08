@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided Practice 5.9</title>
+<meta name="guided-practice-number" content="5.9">
+<meta name="guided-practice-label" content="leadInForMakingA99PercentCIExercise">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="5">
+<meta name="section" content="5.2 Confidence intervals for a proportion">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Guided Practice 5.9</h1>
+<div class="prompt"><p> If <span class="math inline">\(X\)</span> is a normally distributed random variable, what is the probability of the value <span class="math inline">\(X\)</span> being within 2.58 standard deviations of the mean?</p></div>
+<h2>Answer</h2>
+<div class="solution"><p>This is equivalent to asking how often the Z-score will be larger than -2.58 but less than 2.58. For a picture, see Figure <a class="xref" href="#choosingZForCI">5.7</a>. To determine this probability, we can use statistical software, a calculator, or a table to look up -2.58 and 2.58 for a normal distribution: 0.0049 and 0.9951. Thus, there is a <span class="math inline">\(0.9951-0.0049 \approx 0.99\)</span> probability that an unobserved normal random variable <span class="math inline">\(X\)</span> will be within 2.58 standard deviations of <span class="math inline">\(\mu\)</span>.</p></div>
+<h2>Referenced figures</h2>
+<figure id="choosingZForCI">
+<p><img alt='A standard normal distribution is shown, where "standard" is the term used to indicate that the normal distribution is centered at 0 and has a standard deviation of 1. Portions of the normal distribution have been shaded. First, the central 95% portion of the distribution has been shaded in a dark blue, and this region has an annotation stating "95%, extends from -1.96 to 1.96". Recall that the value of 1.96 closely matches our 68-95-99.7 rule for the normal distribution, which had stated that about 95% of the area under the normal distribution lied within 2 standard deviations of the mean. Second, a slightly broader region of the normal distribution is shaded, in this case from about -2.5 to positive 2.5, and this has an annotation stating, "99%, extends -2.58 to 2.58". The values described here -- 1.96 and 2.58 -- are the z-star values that we would use for 95% and 99% confidence intervals, respectively.' class="oi-figure" src="figures/choosingZForCI.svg" style="max-width:100%"/></p>
+<figcaption><span class="fig-num">Figure 5.7.</span> The area between -<span class="math inline">\(z^{\star}\)</span> and <span class="math inline">\(z^{\star}\)</span> increases as <span class="math inline">\(z^{\star}\)</span> becomes larger. If the confidence level is 99%, we choose <span class="math inline">\(z^{\star}\)</span> such that 99% of a normal normal distribution is between -<span class="math inline">\(z^{\star}\)</span> and <span class="math inline">\(z^{\star}\)</span>, which corresponds to 0.5% in the lower tail and 0.5% in the upper tail: <span class="math inline">\(z^{\star}=2.58\)</span>.</figcaption>
+</figure>
+<p class="meta">Guided Practice 5.9, from <a href="../../ch_foundations_for_inf/HTML/5-2-confidence-intervals-for-a-proportion.html#leadInForMakingA99PercentCIExercise">5.2 Confidence intervals for a proportion</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

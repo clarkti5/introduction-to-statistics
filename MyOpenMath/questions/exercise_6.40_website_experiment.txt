@@ -1,0 +1,676 @@
+MyOpenMath question: Exercise 6.40, Website experiment
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 37 parts, equally weighted:
+    (a) the six counts (exact whole numbers);
+    (b) a goodness of fit test of whether the three groups are balanced
+      (null proportions 1/3, entered as decimals and accepted within
+      0.001), in the Prepare-Check-Calculate-Conclude steps with each
+      group's contribution, as in Section 6.3;
+    (c) a test of independence of position and download, in the same
+      steps without contributions, as in Section 6.4. Since visitors
+      were randomly assigned, the causal conclusion is correct when H0
+      is rejected.
+- Rounding: expected counts to two decimal places (accepted within
+  0.01); contributions and the chi-square statistic to two decimal
+  places; the p-value to four decimal places (accepted within 0.002).
+  The statistic is accepted within 0.05, so a student who adds rounded
+  contributions (or uses rounded expected counts) is not marked wrong.
+  Degrees of freedom are exact. p-values come from MyOpenMath's stats
+  library: 1 - chi2cdf(X2, df).
+- The Detailed Solution has a chi-square curve for the student's
+  degrees of freedom with the right tail beyond the statistic shaded,
+  drawn with showasciisvg; a statistic past the right edge is marked at
+  the edge, labeled "off the chart".
+- The counts are randomized: each moves by up to 10% from the book's
+  count, and the table shows each as a percent of the total to one
+  decimal place, which is always enough to recover the count (with at
+  most 771 visitors). Set $usebook = 1 for the book's numbers.
+- With the book's numbers the key gives (b) X2 = 0.79, p = 0.6736 and (c)
+  X2 = 5.04, p = 0.0804, as in the solutions manual. The manual's (c)
+  says "the p-value is less than 0.05" (a typo: 0.08 is greater), but
+  correctly does not reject H0.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.40 (OpenIntro Statistics 4e): Website experiment
+$anstypes = "number,number,number,number,number,number,choices,number,number,number,number,number,number,choices,choices,number,number,number,number,number,number,choices,choices,choices,number,number,number,number,number,number,choices,choices,number,number,number,choices,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $w11 = 97
+  $w12 = 128
+  $w21 = 102
+  $w22 = 130
+  $w31 = 85
+  $w32 = 159
+} else {
+  $w11 = 97 + rand(-9,9)
+  $w12 = 128 + rand(-12,12)
+  $w21 = 102 + rand(-10,10)
+  $w22 = 130 + rand(-13,13)
+  $w31 = 85 + rand(-8,8)
+  $w32 = 159 + rand(-15,15)
+}
+$wt = $w11 + $w12 + $w21 + $w22 + $w31 + $w32
+$swt = prettyint($wt)
+$pw11 = prettyreal(100*$w11/$wt,1,"")
+$pw12 = prettyreal(100*$w12/$wt,1,"")
+$pw21 = prettyreal(100*$w21/$wt,1,"")
+$pw22 = prettyreal(100*$w22/$wt,1,"")
+$pw31 = prettyreal(100*$w31/$wt,1,"")
+$pw32 = prettyreal(100*$w32/$wt,1,"")
+$g1 = $w11 + $w12
+$g2 = $w21 + $w22
+$g3 = $w31 + $w32
+// (a) w11
+$answer[0] = $w11
+// (a) w12
+$answer[1] = $w12
+// (a) w21
+$answer[2] = $w21
+// (a) w22
+$answer[3] = $w22
+// (a) w31
+$answer[4] = $w31
+// (a) w32
+$answer[5] = $w32
+loadlibrary("stats")
+$cnt5 = array("Yes, all expected counts are at least 5","No, at least one expected count is less than 5")
+$decide = array("Reject H₀","Do not reject H₀")
+$bn = $wt
+$bq0 = 1/3
+$be0 = $bn*$bq0
+$bc0 = ($g1 - $be0)^2/$be0
+$bde0 = prettyreal($be0,2,"")
+$bdc0 = prettyreal($bc0,2,"")
+$bq1 = 1/3
+$be1 = $bn*$bq1
+$bc1 = ($g2 - $be1)^2/$be1
+$bde1 = prettyreal($be1,2,"")
+$bdc1 = prettyreal($bc1,2,"")
+$bq2 = 1/3
+$be2 = $bn*$bq2
+$bc2 = ($g3 - $be2)^2/$be2
+$bde2 = prettyreal($be2,2,"")
+$bdc2 = prettyreal($bc2,2,"")
+$bx2 = $bc0 + $bc1 + $bc2
+$bdx2 = prettyreal($bx2,2,"")
+$bpv = 1 - chi2cdf($bx2,2)
+$bdpv = prettyreal($bpv,4,"")
+$bemin = $be0
+if ($be1 < $bemin) {
+  $bemin = $be1
+}
+if ($be2 < $bemin) {
+  $bemin = $be2
+}
+if ($bemin < 5) {
+  $bc5 = 1
+} else {
+  $bc5 = 0
+}
+if ($bpv < 0.05) {
+  $breject = 0
+  $bconcl = 1
+  $bdec = "Since the p-value is less than `alpha = 0.05`, we reject `H_0`."
+} else {
+  $breject = 1
+  $bconcl = 0
+  $bdec = "Since the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+if ($bconcl == 0) {
+  $bctext = "The data do not provide evidence that the groups were imbalanced (that the randomization was malfunctioning)."
+}
+if ($bconcl == 1) {
+  $bctext = "The data provide evidence that the groups were imbalanced: the chances of being in the three groups are not equal."
+}
+// hypotheses
+$questions[6] = array("H<sub>0</sub>: The chance a visitor is in any experiment group is equal among the three groups (each is 1/3). H<sub>A</sub>: The chance of being in one group or another varies by the group.","H<sub>0</sub>: The chance of being in a group varies by the group. H<sub>A</sub>: The chances are equal.","H<sub>0</sub>: The download rate is the same in the three groups. H<sub>A</sub>: It is not.","H<sub>0</sub>: The three group totals in the sample are equal. H<sub>A</sub>: They are not equal.")
+$answer[6] = 0
+// null proportion: Position 1
+$answer[7] = $bq0
+$abstolerance[7] = 0.001
+$showanswer[7] = "1/3 &asymp; 0.3333"
+// null proportion: Position 2
+$answer[8] = $bq1
+$abstolerance[8] = 0.001
+$showanswer[8] = "1/3 &asymp; 0.3333"
+// null proportion: Position 3
+$answer[9] = $bq2
+$abstolerance[9] = 0.001
+$showanswer[9] = "1/3 &asymp; 0.3333"
+// expected: Position 1
+$answer[10] = $be0
+$abstolerance[10] = 0.01
+$showanswer[10] = "$bn &times; 1/3 &asymp; $bde0"
+// expected: Position 2
+$answer[11] = $be1
+$abstolerance[11] = 0.01
+$showanswer[11] = "$bn &times; 1/3 &asymp; $bde1"
+// expected: Position 3
+$answer[12] = $be2
+$abstolerance[12] = 0.01
+$showanswer[12] = "$bn &times; 1/3 &asymp; $bde2"
+// expected counts at least 5
+$questions[13] = $cnt5
+$displayformat[13] = "select"
+$noshuffle[13] = "all"
+$answer[13] = $bc5
+// independence
+$questions[14] = array("Each visitor was randomly assigned to a group and is counted only once in the table, so the observations are independent.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[14] = 0
+// contribution: Position 1
+$answer[15] = $bc0
+$abstolerance[15] = 0.05
+$showanswer[15] = "`($g1 -$bde0)^2/$bde0 ~~ $bdc0`"
+// contribution: Position 2
+$answer[16] = $bc1
+$abstolerance[16] = 0.05
+$showanswer[16] = "`($g2 -$bde1)^2/$bde1 ~~ $bdc1`"
+// contribution: Position 3
+$answer[17] = $bc2
+$abstolerance[17] = 0.05
+$showanswer[17] = "`($g3 -$bde2)^2/$bde2 ~~ $bdc2`"
+// df
+$answer[18] = 2
+$showanswer[18] = "3 - 1 = 2"
+// chi-square
+$answer[19] = $bx2
+$abstolerance[19] = 0.05
+$showanswer[19] = "$bdx2"
+// p-value
+$answer[20] = $bpv
+$abstolerance[20] = 0.002
+$showanswer[20] = "$bdpv"
+// decision
+$questions[21] = $decide
+$displayformat[21] = "select"
+$noshuffle[21] = "all"
+$answer[21] = $breject
+// conclusion
+$questions[22] = array("The data do not provide evidence that the groups were imbalanced (that the randomization was malfunctioning).","The data provide evidence that the groups were imbalanced: the chances of being in the three groups are not equal.","The data prove that the randomization worked perfectly.","The data provide evidence that Position 3 led to the most downloads.")
+$answer[22] = $bconcl
+$noshuffle[22] = "all"
+// chi-square curve with df = 2, right tail beyond the statistic shaded
+$c3df = 2
+$c3R = round($c3df + 5*sqrt(2*$c3df),0)
+$c3g = 1
+$c3h = $c3df/2
+if ($c3df == 1) {
+  $c3g = 1.7724539
+}
+if ($c3df == 3) {
+  $c3g = 0.8862269
+}
+if ($c3df == 4) {
+  $c3g = 1
+}
+if ($c3df == 5) {
+  $c3g = 1.3293404
+}
+if ($c3df == 6) {
+  $c3g = 2
+}
+if ($c3df == 7) {
+  $c3g = 3.3233510
+}
+if ($c3df == 8) {
+  $c3g = 6
+}
+if ($c3df == 9) {
+  $c3g = 11.6317284
+}
+if ($c3df == 10) {
+  $c3g = 24
+}
+if ($c3df == 11) {
+  $c3g = 52.3427778
+}
+if ($c3df == 12) {
+  $c3g = 120
+}
+$c3c = 1/(2^$c3h*$c3g)
+$c3y0 = 0
+if ($c3df == 2) {
+  $c3y0 = 0.5
+}
+if ($c3df == 1) {
+  $c3y0 = 0.6
+}
+$c3ymax = $c3y0
+$c3pts = "[0," . $c3y0 . "]"
+for ($i=1..80) {
+  $c3x = $c3R*$i/80
+  $c3y = $c3c*$c3x^($c3h - 1)*exp(-$c3x/2)
+  if ($c3y > 0.6) {
+    $c3y = 0.6
+  }
+  if ($c3y > $c3ymax) {
+    $c3ymax = $c3y
+  }
+  $c3pts .= ",[" . round($c3x,4) . "," . round($c3y,5) . "]"
+}
+$c3s = $bx2
+$c3edge = 0
+if ($c3s > $c3R) {
+  $c3s = $c3R
+  $c3edge = 1
+}
+$c3sh = "[" . round($c3s,4) . ",0]"
+for ($i=0..40) {
+  $c3x = $c3s + ($c3R - $c3s)*$i/40
+  $c3y = $c3c*$c3x^($c3h - 1)*exp(-$c3x/2)
+  if ($c3y > 0.6) {
+    $c3y = 0.6
+  }
+  $c3sh .= ",[" . round($c3x,4) . "," . round($c3y,5) . "]"
+}
+$c3sh .= ",[" . $c3R . ",0]"
+$c3top = 1.3*$c3ymax
+$c3bot = -0.2*$c3ymax
+$c3mt = 1.12*$c3ymax
+$c3tk = -0.04*$c3ymax
+$c3lab = "χ² = " . $bdx2
+if ($c3edge == 1) {
+  $c3lab = $c3lab . " (off the chart)"
+}
+$c3an = "above"
+if ($c3s > 0.6*$c3R) {
+  $c3an = "left"
+}
+$bcurve = 'initPicture(' . (-0.03*$c3R) . ',' . (1.03*$c3R) . ',' . $c3bot . ',' . $c3top . ');'
+$bcurve .= 'stroke="none";fill="lightblue";path([' . $c3sh . ']);'
+$bcurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $c3pts . ']);strokewidth="1";line([0,0],[' . $c3R . ',0]);'
+$bcurve .= 'line([0,0],[0,' . $c3tk . ']);text([0,' . $c3tk . '],"0","below");'
+$bcurve .= 'line([' . $c3s . ',0],[' . $c3s . ',' . $c3mt . ']);text([' . $c3s . ',' . $c3mt . '],"' . $c3lab . '","' . $c3an . '");'
+$bcurve = showasciisvg($bcurve,420,170,"Chi-square curve with $c3df degrees of freedom; the right tail beyond the test statistic is shaded (the p-value)")
+loadlibrary("stats")
+$cnt5 = array("Yes, all expected counts are at least 5","No, at least one expected count is less than 5")
+$decide = array("Reject H₀","Do not reject H₀")
+$cr0 = $w11 + $w12
+$cr1 = $w21 + $w22
+$cr2 = $w31 + $w32
+$ck0 = $w11 + $w21 + $w31
+$ck1 = $w12 + $w22 + $w32
+$ct = $cr0 + $cr1 + $cr2
+$ce00 = $cr0*$ck0/$ct
+$cde00 = prettyreal($ce00,2,"")
+$ce01 = $cr0*$ck1/$ct
+$cde01 = prettyreal($ce01,2,"")
+$ce10 = $cr1*$ck0/$ct
+$cde10 = prettyreal($ce10,2,"")
+$ce11 = $cr1*$ck1/$ct
+$cde11 = prettyreal($ce11,2,"")
+$ce20 = $cr2*$ck0/$ct
+$cde20 = prettyreal($ce20,2,"")
+$ce21 = $cr2*$ck1/$ct
+$cde21 = prettyreal($ce21,2,"")
+$cx2 = ($w11 - $ce00)^2/$ce00 + ($w12 - $ce01)^2/$ce01 + ($w21 - $ce10)^2/$ce10 + ($w22 - $ce11)^2/$ce11 + ($w31 - $ce20)^2/$ce20 + ($w32 - $ce21)^2/$ce21
+$cdx2 = prettyreal($cx2,2,"")
+$cpv = 1 - chi2cdf($cx2,2)
+$cdpv = prettyreal($cpv,4,"")
+$cemin = $ce00
+if ($ce00 < $cemin) {
+  $cemin = $ce00
+}
+if ($ce01 < $cemin) {
+  $cemin = $ce01
+}
+if ($ce10 < $cemin) {
+  $cemin = $ce10
+}
+if ($ce11 < $cemin) {
+  $cemin = $ce11
+}
+if ($ce20 < $cemin) {
+  $cemin = $ce20
+}
+if ($ce21 < $cemin) {
+  $cemin = $ce21
+}
+if ($cemin < 5) {
+  $cc5 = 1
+} else {
+  $cc5 = 0
+}
+if ($cpv < 0.05) {
+  $creject = 0
+  $cconcl = 1
+  $cdec = "Since the p-value is less than `alpha = 0.05`, we reject `H_0`."
+} else {
+  $creject = 1
+  $cconcl = 0
+  $cdec = "Since the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+if ($cconcl == 0) {
+  $cctext = "The data do not provide convincing evidence of any difference in the download rate depending on the download link position."
+}
+if ($cconcl == 1) {
+  $cctext = "The data provide convincing evidence of a difference in download rates; since visitors were randomly assigned, the link position affects the download rate."
+}
+// hypotheses
+$questions[23] = array("H<sub>0</sub>: There is no difference in download rate across the experiment groups (download is independent of position). H<sub>A</sub>: There is some difference in download rate across the groups.","H<sub>0</sub>: There is some difference in download rate across the groups. H<sub>A</sub>: There is no difference.","H<sub>0</sub>: Each visitor is equally likely to be in each group. H<sub>A</sub>: They are not.","H<sub>0</sub>: The sample download rates of the three groups are equal. H<sub>A</sub>: They are not.")
+$answer[23] = 0
+// expected row 1, col 1
+$answer[24] = $ce00
+$abstolerance[24] = 0.01
+$showanswer[24] = "`($cr0 xx $ck0)/$ct ~~ $cde00`"
+// expected row 1, col 2
+$answer[25] = $ce01
+$abstolerance[25] = 0.01
+$showanswer[25] = "`($cr0 xx $ck1)/$ct ~~ $cde01`"
+// expected row 2, col 1
+$answer[26] = $ce10
+$abstolerance[26] = 0.01
+$showanswer[26] = "`($cr1 xx $ck0)/$ct ~~ $cde10`"
+// expected row 2, col 2
+$answer[27] = $ce11
+$abstolerance[27] = 0.01
+$showanswer[27] = "`($cr1 xx $ck1)/$ct ~~ $cde11`"
+// expected row 3, col 1
+$answer[28] = $ce20
+$abstolerance[28] = 0.01
+$showanswer[28] = "`($cr2 xx $ck0)/$ct ~~ $cde20`"
+// expected row 3, col 2
+$answer[29] = $ce21
+$abstolerance[29] = 0.01
+$showanswer[29] = "`($cr2 xx $ck1)/$ct ~~ $cde21`"
+// expected counts at least 5
+$questions[30] = $cnt5
+$displayformat[30] = "select"
+$noshuffle[30] = "all"
+$answer[30] = $cc5
+// independence
+$questions[31] = array("Each visitor was randomly assigned to a group and is counted only once in the table, so the observations are independent.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[31] = 0
+// df
+$answer[32] = 2
+$showanswer[32] = "(3 - 1)(2 - 1) = 2"
+// chi-square
+$answer[33] = $cx2
+$abstolerance[33] = 0.05
+$showanswer[33] = "$cdx2"
+// p-value
+$answer[34] = $cpv
+$abstolerance[34] = 0.002
+$showanswer[34] = "$cdpv"
+// decision
+$questions[35] = $decide
+$displayformat[35] = "select"
+$noshuffle[35] = "all"
+$answer[35] = $creject
+// conclusion
+$questions[36] = array("The data do not provide convincing evidence of any difference in the download rate depending on the download link position.","The data provide convincing evidence of a difference in download rates; since visitors were randomly assigned, the link position affects the download rate.","The data show an association, but since this is an observational study we cannot say that the link position affects the download rate.","The data prove that the three positions have exactly the same download rate.")
+$answer[36] = $cconcl
+$noshuffle[36] = "all"
+// chi-square curve with df = 2, right tail beyond the statistic shaded
+$c4df = 2
+$c4R = round($c4df + 5*sqrt(2*$c4df),0)
+$c4g = 1
+$c4h = $c4df/2
+if ($c4df == 1) {
+  $c4g = 1.7724539
+}
+if ($c4df == 3) {
+  $c4g = 0.8862269
+}
+if ($c4df == 4) {
+  $c4g = 1
+}
+if ($c4df == 5) {
+  $c4g = 1.3293404
+}
+if ($c4df == 6) {
+  $c4g = 2
+}
+if ($c4df == 7) {
+  $c4g = 3.3233510
+}
+if ($c4df == 8) {
+  $c4g = 6
+}
+if ($c4df == 9) {
+  $c4g = 11.6317284
+}
+if ($c4df == 10) {
+  $c4g = 24
+}
+if ($c4df == 11) {
+  $c4g = 52.3427778
+}
+if ($c4df == 12) {
+  $c4g = 120
+}
+$c4c = 1/(2^$c4h*$c4g)
+$c4y0 = 0
+if ($c4df == 2) {
+  $c4y0 = 0.5
+}
+if ($c4df == 1) {
+  $c4y0 = 0.6
+}
+$c4ymax = $c4y0
+$c4pts = "[0," . $c4y0 . "]"
+for ($i=1..80) {
+  $c4x = $c4R*$i/80
+  $c4y = $c4c*$c4x^($c4h - 1)*exp(-$c4x/2)
+  if ($c4y > 0.6) {
+    $c4y = 0.6
+  }
+  if ($c4y > $c4ymax) {
+    $c4ymax = $c4y
+  }
+  $c4pts .= ",[" . round($c4x,4) . "," . round($c4y,5) . "]"
+}
+$c4s = $cx2
+$c4edge = 0
+if ($c4s > $c4R) {
+  $c4s = $c4R
+  $c4edge = 1
+}
+$c4sh = "[" . round($c4s,4) . ",0]"
+for ($i=0..40) {
+  $c4x = $c4s + ($c4R - $c4s)*$i/40
+  $c4y = $c4c*$c4x^($c4h - 1)*exp(-$c4x/2)
+  if ($c4y > 0.6) {
+    $c4y = 0.6
+  }
+  $c4sh .= ",[" . round($c4x,4) . "," . round($c4y,5) . "]"
+}
+$c4sh .= ",[" . $c4R . ",0]"
+$c4top = 1.3*$c4ymax
+$c4bot = -0.2*$c4ymax
+$c4mt = 1.12*$c4ymax
+$c4tk = -0.04*$c4ymax
+$c4lab = "χ² = " . $cdx2
+if ($c4edge == 1) {
+  $c4lab = $c4lab . " (off the chart)"
+}
+$c4an = "above"
+if ($c4s > 0.6*$c4R) {
+  $c4an = "left"
+}
+$ccurve = 'initPicture(' . (-0.03*$c4R) . ',' . (1.03*$c4R) . ',' . $c4bot . ',' . $c4top . ');'
+$ccurve .= 'stroke="none";fill="lightblue";path([' . $c4sh . ']);'
+$ccurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $c4pts . ']);strokewidth="1";line([0,0],[' . $c4R . ',0]);'
+$ccurve .= 'line([0,0],[0,' . $c4tk . ']);text([0,' . $c4tk . '],"0","below");'
+$ccurve .= 'line([' . $c4s . ',0],[' . $c4s . ',' . $c4mt . ']);text([' . $c4s . ',' . $c4mt . '],"' . $c4lab . '","' . $c4an . '");'
+$ccurve = showasciisvg($ccurve,420,170,"Chi-square curve with $c4df degrees of freedom; the right tail beyond the test statistic is shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The OpenIntro website occasionally experiments with design and link placement. We conducted one experiment testing three different placements of a download link for this textbook on the book&rsquo;s main page to see which location, if any, led to the most downloads. The number of site visitors included in the experiment was $swt and is captured in one of the response combinations in the following table:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Download</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">No Download</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 1</td><td style="padding:2px 10px; text-align:right;">$pw11%</td><td style="padding:2px 10px; text-align:right;">$pw12%</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 2</td><td style="padding:2px 10px; text-align:right;">$pw21%</td><td style="padding:2px 10px; text-align:right;">$pw22%</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 3</td><td style="padding:2px 10px; text-align:right;">$pw31%</td><td style="padding:2px 10px; text-align:right;">$pw32%</td></tr>
+</table>
+
+<p>Use a significance level of `alpha = 0.05` throughout. Give expected counts, contributions and test statistics to two decimal places, and proportions and p-values to four decimal places.</p>
+
+<p>(a) Calculate the actual number of site visitors in each of the six response categories (round to whole numbers).</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Download</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">No Download</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 1</td><td style="padding:2px 10px; text-align:right;">[AB0]</td><td style="padding:2px 10px; text-align:right;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 2</td><td style="padding:2px 10px; text-align:right;">[AB2]</td><td style="padding:2px 10px; text-align:right;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 3</td><td style="padding:2px 10px; text-align:right;">[AB4]</td><td style="padding:2px 10px; text-align:right;">[AB5]</td></tr>
+</table>
+
+<p>(b) Each individual in the experiment had an equal chance of being in any of the three experiment groups. However, we see that there are slightly different totals for the groups. Is there any evidence that the groups were actually imbalanced?</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:<br/>[AB6]</p>
+
+<p>Null proportion for each category (as decimals):</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Group</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 1</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 2</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 3</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Proportion</td><td style="padding:2px 10px; text-align:right;">[AB7]</td><td style="padding:2px 10px; text-align:right;">[AB8]</td><td style="padding:2px 10px; text-align:right;">[AB9]</td></tr>
+</table>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Expected counts under `H_0`:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Group</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 1</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 2</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 3</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Expected</td><td style="padding:2px 10px; text-align:right;">[AB10]</td><td style="padding:2px 10px; text-align:right;">[AB11]</td><td style="padding:2px 10px; text-align:right;">[AB12]</td></tr>
+</table>
+
+<p>Are the expected counts large enough? [AB13]</p>
+
+<p>Is the independence condition met?<br/>[AB14]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Contribution of each category, `((O - E)^2)/E`:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Group</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 1</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 2</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 3</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Contribution</td><td style="padding:2px 10px; text-align:right;">[AB15]</td><td style="padding:2px 10px; text-align:right;">[AB16]</td><td style="padding:2px 10px; text-align:right;">[AB17]</td></tr>
+</table>
+
+<p>Degrees of freedom: `df` = [AB18]</p>
+
+<p>Test statistic: `X^2` = [AB19]</p>
+
+<p>p-value: [AB20]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB21]</p>
+
+<p>Which conclusion is correct?<br/>[AB22]</p>
+
+<p>(c) Complete an appropriate hypothesis test to check whether there is evidence that there is a higher rate of site visitors clicking on the textbook link in any of the three groups.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:<br/>[AB23]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Expected counts under `H_0`:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Download</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">No Download</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 1</td><td style="padding:2px 10px; text-align:right;">[AB24]</td><td style="padding:2px 10px; text-align:right;">[AB25]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 2</td><td style="padding:2px 10px; text-align:right;">[AB26]</td><td style="padding:2px 10px; text-align:right;">[AB27]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 3</td><td style="padding:2px 10px; text-align:right;">[AB28]</td><td style="padding:2px 10px; text-align:right;">[AB29]</td></tr>
+</table>
+
+<p>Are the expected counts large enough? [AB30]</p>
+
+<p>Is the independence condition met?<br/>[AB31]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: `df` = [AB32]</p>
+
+<p>Test statistic: `X^2` = [AB33]</p>
+
+<p>p-value: [AB34]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB35]</p>
+
+<p>Which conclusion is correct?<br/>[AB36]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Multiply each percent by $swt (and round):</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Download</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">No Download</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 1</td><td style="padding:2px 10px; text-align:right;">$w11</td><td style="padding:2px 10px; text-align:right;">$w12</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 2</td><td style="padding:2px 10px; text-align:right;">$w21</td><td style="padding:2px 10px; text-align:right;">$w22</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 3</td><td style="padding:2px 10px; text-align:right;">$w31</td><td style="padding:2px 10px; text-align:right;">$w32</td></tr>
+</table>
+
+<p>(b) The group totals are $g1, $g2 and $g3; this is a goodness of fit problem.</p>
+
+<p><strong>Prepare.</strong> H<sub>0</sub>: The chance a visitor is in any experiment group is equal among the three groups (each is 1/3). H<sub>A</sub>: The chance of being in one group or another varies by the group. The null proportions are 1/3 &asymp; 0.3333, 1/3 &asymp; 0.3333, 1/3 &asymp; 0.3333.</p>
+
+<p><strong>Check.</strong> Each visitor was randomly assigned to a group and is counted only once in the table, so the observations are independent. Sample size: the expected counts, `E = n xx p_0`, are</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Group</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 1</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 2</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 3</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Observed</td><td style="padding:2px 10px; text-align:right;">$g1</td><td style="padding:2px 10px; text-align:right;">$g2</td><td style="padding:2px 10px; text-align:right;">$g3</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Expected</td><td style="padding:2px 10px; text-align:right;">$bde0</td><td style="padding:2px 10px; text-align:right;">$bde1</td><td style="padding:2px 10px; text-align:right;">$bde2</td></tr>
+</table>
+<p>These are all at least 5.</p>
+
+<p><strong>Calculate.</strong></p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Group</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 1</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 2</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Position 3</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`((O - E)^2)/E`</td><td style="padding:2px 10px; text-align:right;">$bdc0</td><td style="padding:2px 10px; text-align:right;">$bdc1</td><td style="padding:2px 10px; text-align:right;">$bdc2</td></tr>
+</table>
+<p>`X^2 = sum ((O - E)^2)/E ~~ $bdx2`, `df = 3 - 1 = 2`, and the p-value is P(`chi_2^2 > $bdx2`) &asymp; $bdpv.</p>
+<p style="text-align:center;">$bcurve</p>
+
+<p><strong>Conclude.</strong> $bdec $bctext</p>
+
+<p>(c)</p>
+
+<p><strong>Prepare.</strong> H<sub>0</sub>: There is no difference in download rate across the experiment groups (download is independent of position). H<sub>A</sub>: There is some difference in download rate across the groups.</p>
+
+<p><strong>Check.</strong> Each visitor was randomly assigned to a group and is counted only once in the table, so the observations are independent. Sample size: each expected count is `E = ((row total) xx (column total))/(table total)`:</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="2" style="padding:2px 10px; border-bottom:1px solid #000;"><em>(observed, with expected counts in parentheses)</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Download</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">No Download</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 1</td><td style="padding:2px 10px; text-align:right;">$w11 ($cde00)</td><td style="padding:2px 10px; text-align:right;">$w12 ($cde01)</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 2</td><td style="padding:2px 10px; text-align:right;">$w21 ($cde10)</td><td style="padding:2px 10px; text-align:right;">$w22 ($cde11)</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Position 3</td><td style="padding:2px 10px; text-align:right;">$w31 ($cde20)</td><td style="padding:2px 10px; text-align:right;">$w32 ($cde21)</td></tr>
+</table>
+<p>All expected counts are at least 5.</p>
+
+<p><strong>Calculate.</strong> `X^2 = sum ((O - E)^2)/E ~~ $cdx2`, `df = (3 - 1)(2 - 1) = 2`, and the p-value is P(`chi_2^2 > $cdx2`) &asymp; $cdpv.</p>
+<p style="text-align:center;">$ccurve</p>
+
+<p><strong>Conclude.</strong> $cdec $cctext</p>

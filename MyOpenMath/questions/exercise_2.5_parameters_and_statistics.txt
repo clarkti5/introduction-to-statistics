@@ -1,0 +1,62 @@
+MyOpenMath question: Exercise 2.5, Parameters and statistics
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four drop-downs, equally weighted, all sharing one list of options
+  ($sp in the Common Control): sample mean or claimed population mean.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.5 (OpenIntro Statistics 4e): Parameters and statistics
+$anstypes = "choices,choices,choices,choices"
+
+$sp = array("Sample mean","Claimed population mean")
+for ($i=0..3) {
+  $questions[$i] = $sp
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 1   // population mean
+$answer[1] = 0   // sample mean
+$answer[2] = 1   // population mean
+$answer[3] = 0   // sample mean
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>For each scenario, identify which value represents the sample mean and which value represents the claimed population mean.</p>
+
+<p>(a) American households spent an average of about &#36;52 in 2007 on Halloween merchandise such as costumes, decorations and candy. To see if this number had changed, researchers conducted a new survey in 2008 before industry numbers were reported. The survey included 1,500 households and found that average Halloween spending was &#36;58 per household.</p>
+
+<p>(b) The average GPA of students in 2001 at a private university was 3.37. A survey on a sample of 203 students from this university yielded an average GPA of 3.59 a decade later.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Value</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th></tr>
+<tr><td style="padding:2px 10px;">(a) &#36;52</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">(a) &#36;58</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">(b) 3.37</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">(b) 3.59</td><td style="padding:2px 10px;">[AB3]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Population mean, `mu_2007 = 52`; sample mean, `bar x_2008 = 58`.</p>
+
+<p>(b) Population mean, `mu_2001 = 3.37`; sample mean, `bar x_2012 = 3.59`.</p>

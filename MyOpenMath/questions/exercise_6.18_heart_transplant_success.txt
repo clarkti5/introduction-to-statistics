@@ -1,0 +1,58 @@
+MyOpenMath question: Exercise 6.18, Heart transplant success
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, equally weighted, with the reasoning built in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.18 (OpenIntro Statistics 4e): Heart transplant success
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("The success-failure condition is not met: there are only 4 survivors in the control group (fewer than 10).","The patients were randomly assigned, so the groups are not independent.","The two groups have different sizes.","The sample is smaller than 100.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("The sampling distribution of the difference would not be nearly normal, so the interval&rsquo;s actual confidence level could be quite different from the stated level (the interval could be misleading).","Nothing would go wrong; the normal approximation always works.","The interval would be too narrow by exactly 4%.","The interval would not include the point estimate.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan. Each patient entering the program was officially designated a heart transplant candidate, meaning that he was gravely ill and might benefit from a new heart. Patients were randomly assigned into treatment and control groups. Patients in the treatment group received a transplant, and those in the control group did not. The table below displays how many patients survived and died in each group.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">control</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">treatment</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">alive</td><td style="padding:2px 10px; text-align:right;">4</td><td style="padding:2px 10px; text-align:right;">24</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">dead</td><td style="padding:2px 10px; text-align:right;">30</td><td style="padding:2px 10px; text-align:right;">45</td></tr>
+</table>
+
+<p>Suppose we are interested in estimating the difference in survival rate between the control and treatment groups using a confidence interval.</p>
+
+<p>(a) Why can we not construct such an interval using the normal approximation?<br/>[AB0]</p>
+
+<p>(b) What might go wrong if we constructed the confidence interval despite this problem?<br/>[AB1]</p>
+
+<p><small>Source: Turnbull, B., B. Brown, and M. Hu. 1974. Journal of the American Statistical Association 69: 74&ndash;80. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>Independence holds, since patients were randomly assigned. However, the success-failure condition is not met: there are only 4 survivors in the control group. Since the success-failure condition is not met, `hat(p)_C - hat(p)_T` is not expected to be approximately normal, and we cannot calculate a confidence interval using large sample techniques and a critical Z score. If we did so anyway, the interval&rsquo;s actual coverage could differ from the stated confidence level, so it could be misleading.</p>

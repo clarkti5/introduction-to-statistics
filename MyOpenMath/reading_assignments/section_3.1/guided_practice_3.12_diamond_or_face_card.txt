@@ -1,0 +1,56 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.12, Drawing a diamond; drawing a face card
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted (calculated; the book shows 0.250 and
+  0.231).
+- Probability boxes use the "calculated" answer type: students may enter
+  an exact fraction (e.g. 1/6) or a decimal rounded to four places
+  (0.1667); accepted within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.12, Drawing a diamond; drawing a face card (OpenIntro Statistics 4e)
+$anstypes = "calculated,calculated"
+
+loadlibrary("stats")
+$answer[0] = "13/52"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "13/52 = 1/4 = 0.25"
+$answer[1] = "12/52"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "12/52 = 3/13 &asymp; 0.2308"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A regular deck has 52 cards: 13 ranks (2 through 10, jack J, queen Q, king K, and ace A) in each of four suits: clubs &clubs;, diamonds <span style="color:#c0392b;">&diams;</span>, hearts <span style="color:#c0392b;">&hearts;</span>, and spades &spades;. The jack, queen, and king are called <em>face cards</em>. Assume the deck is thoroughly shuffled, so every card is equally likely to be drawn.</p>
+<p>Enter each probability as a fraction (such as 1/6) or as a decimal rounded to four decimal places.</p>
+
+<p>Probability that a randomly selected card is a diamond: [AB0]</p>
+
+<p>Probability that a randomly selected card is a face card: [AB1]</p>
+
+<p><small>Guided Practice 3.12, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) There are 52 cards and 13 diamonds. If the cards are thoroughly shuffled, each card has an equal chance of being drawn, so the probability that a randomly selected card is a diamond is `P(diamondsuit) = 13/52 = 0.25`. (b) Likewise, there are 12 face cards, so `P(text(face card)) = 12/52 = 3/13 ~~ 0.2308`.</p>

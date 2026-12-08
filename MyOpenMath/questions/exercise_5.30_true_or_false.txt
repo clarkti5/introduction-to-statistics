@@ -1,0 +1,63 @@
+MyOpenMath question: Exercise 5.30, True or false
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted, with the reasoning built
+  into the choices.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.30 (OpenIntro Statistics 4e): True or false
+$anstypes = "choices,choices,choices,choices"
+
+$questions[0] = array("True. A 99% confidence interval is wider than a 95% interval built from the same data, so it contains everything in the 95% interval.","False. A 99% interval is narrower, so the value might fall outside it.","False. The two intervals are centered at different values.","True. Every confidence interval contains the null value.")
+$answer[0] = 0
+$questions[1] = array("False. The significance level is the probability of a Type 1 Error, so decreasing it decreases that probability.","True. A smaller significance level makes it easier to reject the null hypothesis.","True. The significance level and the Type 1 Error rate move in opposite directions.","False. The significance level does not affect Type 1 Errors.")
+$answer[1] = 0
+$questions[2] = array("False. Failing to reject H0 only means there wasn&rsquo;t sufficient evidence to reject it, not that it has been confirmed.","True. Not rejecting H0 proves that it is true.","True. The point estimate must have been exactly 0.5.","False. It means the true proportion is not 0.5.")
+$answer[2] = 0
+$questions[3] = array("True. With a large sample the standard error is tiny, so even a small difference gives a large test statistic and a small p-value.","False. Large samples make it harder to find significance.","False. Statistical significance does not depend on the sample size.","True, but only when the difference is also large.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine if the following statements are true or false, and choose the explanation for your reasoning.</p>
+
+<p>(a) If a given value (for example, the null hypothesized value of a parameter) is within a 95% confidence interval, it will also be within a 99% confidence interval.<br/>[AB0]</p>
+
+<p>(b) Decreasing the significance level (`alpha`) will increase the probability of making a Type 1 Error.<br/>[AB1]</p>
+
+<p>(c) Suppose the null hypothesis is `p = 0.5` and we fail to reject `H_0`. Under this scenario, the true population proportion is 0.5.<br/>[AB2]</p>
+
+<p>(d) With large sample sizes, even small differences between the null value and the observed point estimate, a difference often called the effect size, will be identified as statistically significant.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) True.</p>
+
+<p>(b) False. The significance level is the probability of the Type 1 Error.</p>
+
+<p>(c) False. Failure to reject `H_0` only means there wasn&rsquo;t sufficient evidence to reject it, not that it has been confirmed.</p>
+
+<p>(d) True.</p>

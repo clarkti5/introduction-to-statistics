@@ -1,0 +1,148 @@
+MyOpenMath question: Exercise 3.11, Educational attainment of couples
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a)-(c) probabilities rounded to four
+  decimal places, then the assumption needed for (c) and whether it is
+  reasonable (multiple choice, the reasoning built in).
+- The table is randomized: each of the first six entries in each column
+  moves by up to 0.02 from the book's value, and the last row makes the
+  column total 1.00 (kept between 0.05 and 0.13). Set $usebook = 1 for
+  the book's table.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.11 (OpenIntro Statistics 4e): Educational attainment of couples
+$anstypes = "number,number,number,choices,choices"
+
+$usebook = 0
+// percents for each education level; the last row makes each column total 100
+if ($usebook == 1) {
+  $m0 = 7
+  $m1 = 10
+  $m2 = 30
+  $m3 = 22
+  $m4 = 6
+  $m5 = 16
+  $m6 = 9
+  $f0 = 13
+  $f1 = 9
+  $f2 = 20
+  $f3 = 24
+  $f4 = 8
+  $f5 = 17
+  $f6 = 9
+} else {
+  {
+    $m0 = 7 + rand(-2,2)
+    $m1 = 10 + rand(-2,2)
+    $m2 = 30 + rand(-2,2)
+    $m3 = 22 + rand(-2,2)
+    $m4 = 6 + rand(-2,2)
+    $m5 = 16 + rand(-2,2)
+    $f0 = 13 + rand(-2,2)
+    $f1 = 9 + rand(-2,2)
+    $f2 = 20 + rand(-2,2)
+    $f3 = 24 + rand(-2,2)
+    $f4 = 8 + rand(-2,2)
+    $f5 = 17 + rand(-2,2)
+    $m6 = 100 - ($m0+$m1+$m2+$m3+$m4+$m5)
+    $f6 = 100 - ($f0+$f1+$f2+$f3+$f4+$f5)
+  } where ($m6 >= 5 && $m6 <= 13 && $f6 >= 5 && $f6 <= 13)
+}
+$dm0 = prettyreal($m0/100,2,"")
+$dm1 = prettyreal($m1/100,2,"")
+$dm2 = prettyreal($m2/100,2,"")
+$dm3 = prettyreal($m3/100,2,"")
+$dm4 = prettyreal($m4/100,2,"")
+$dm5 = prettyreal($m5/100,2,"")
+$dm6 = prettyreal($m6/100,2,"")
+$df0 = prettyreal($f0/100,2,"")
+$df1 = prettyreal($f1/100,2,"")
+$df2 = prettyreal($f2/100,2,"")
+$df3 = prettyreal($f3/100,2,"")
+$df4 = prettyreal($f4/100,2,"")
+$df5 = prettyreal($f5/100,2,"")
+$df6 = prettyreal($f6/100,2,"")
+$pm = ($m5 + $m6)/100
+$pf = ($f5 + $f6)/100
+$dpm = prettyreal($pm,2,"")
+$dpf = prettyreal($pf,2,"")
+$dprod = prettyreal($pm*$pf,4,"")
+
+// (a)
+$answer[0] = $pm
+$reqdecimals[0] = 4
+$showanswer[0] = "$dm5 + $dm6 = $dpm"
+// (b)
+$answer[1] = $pf
+$reqdecimals[1] = 4
+$showanswer[1] = "$df5 + $df6 = $dpf"
+// (c)
+$answer[2] = $pm*$pf
+$reqdecimals[2] = 4
+$showanswer[2] = "`$dpm xx $dpf = $dprod`"
+
+// (c) assumption
+$questions[3] = array("That the education levels of the husband and wife are independent","That the husband and wife are the same age","That the husband and wife have the same education level","That education levels are the same for men and women")
+$answer[3] = 0
+// (d)
+$questions[4] = array("No. People often marry someone with a comparable level of education, so the education levels of spouses are probably not independent.","Yes. The table shows that men and women have similar education levels.","Yes. The data come from a large census survey.","No. Men and women never have the same education level.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The table below shows the distribution of education level attained by US residents by gender based on data collected in the 2010 American Community Survey.</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td></td><td></td><th colspan="2" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Gender</em></th></tr>
+<tr><td></td><td></td><th style="padding:2px 10px; text-align:right;">Male</th><th style="padding:2px 10px; text-align:right;">Female</th></tr>
+<tr style="border-top:1px solid #000;"><td rowspan="7" style="padding:2px 10px;"><em>Highest education attained</em></td><td style="padding:2px 10px;">Less than 9th grade</td><td style="padding:2px 10px; text-align:right;">$dm0</td><td style="padding:2px 10px; text-align:right;">$df0</td></tr>
+<tr><td style="padding:2px 10px;">9th to 12th grade, no diploma</td><td style="padding:2px 10px; text-align:right;">$dm1</td><td style="padding:2px 10px; text-align:right;">$df1</td></tr>
+<tr><td style="padding:2px 10px;">HS graduate (or equivalent)</td><td style="padding:2px 10px; text-align:right;">$dm2</td><td style="padding:2px 10px; text-align:right;">$df2</td></tr>
+<tr><td style="padding:2px 10px;">Some college, no degree</td><td style="padding:2px 10px; text-align:right;">$dm3</td><td style="padding:2px 10px; text-align:right;">$df3</td></tr>
+<tr><td style="padding:2px 10px;">Associate&rsquo;s degree</td><td style="padding:2px 10px; text-align:right;">$dm4</td><td style="padding:2px 10px; text-align:right;">$df4</td></tr>
+<tr><td style="padding:2px 10px;">Bachelor&rsquo;s degree</td><td style="padding:2px 10px; text-align:right;">$dm5</td><td style="padding:2px 10px; text-align:right;">$df5</td></tr>
+<tr><td style="padding:2px 10px;">Graduate or professional degree</td><td style="padding:2px 10px; text-align:right;">$dm6</td><td style="padding:2px 10px; text-align:right;">$df6</td></tr>
+<tr style="border-top:1px solid #000;"><td></td><td style="padding:2px 10px;">Total</td><td style="padding:2px 10px; text-align:right;">1.00</td><td style="padding:2px 10px; text-align:right;">1.00</td></tr>
+</table>
+
+<p>(a) What is the probability that a randomly chosen man has at least a Bachelor&rsquo;s degree? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) What is the probability that a randomly chosen woman has at least a Bachelor&rsquo;s degree? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) What is the probability that a man and a woman getting married both have at least a Bachelor&rsquo;s degree? Use your unrounded answers from (a) and (b). Round to four decimal places.<br/>[AB2]</p>
+
+<p>What assumption must you make to answer part (c)?<br/>[AB3]</p>
+
+<p>(d) Do you think the assumption in part (c) is reasonable?<br/>[AB4]</p>
+
+<p><small>Source: U.S. Census Bureau, 2010 American Community Survey 1-Year Estimates, Educational Attainment. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) $dm5 + $dm6 = $dpm.</p>
+
+<p>(b) $df5 + $df6 = $dpf.</p>
+
+<p>(c) Assuming that the education level of the husband and wife are independent: `$dpm xx $dpf ~~` $dprod. You might also notice we actually made a second assumption: that the decision to get married is unrelated to education level.</p>
+
+<p>(d) The husband/wife independence assumption is probably not reasonable, because people often marry another person with a comparable level of education. We will leave it to you to think about whether the second assumption noted in part (c) is reasonable.</p>

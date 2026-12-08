@@ -1,0 +1,257 @@
+MyOpenMath question: Exercise 9.1, Baby weights, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 20 parts: (a) the equation (drop-downs and boxes); (b) the indicator
+  sentence and the two predicted birth weights; (c) the test for the slope:
+  hypotheses, T and the p-value read from the output, the decision and the
+  conclusion.
+- Indicator-variable slope: a fill-in sentence with a drop-down for the group
+  coded 1, a box for the size of the difference (absolute value of the
+  coefficient), a more/less drop-down keyed to the sign, and a drop-down for
+  the group coded 0.
+- Slope test in Prepare-Check-Calculate-Conclude form: hypotheses (symbol /
+  relation / value drop-downs and boxes, with β₁ among b₁, β₀, b₀, ρ, R;
+  two-sided, following the course convention), T and the p-value read from
+  the output, the decision and the conclusion (fixed order, with the
+  direction keyed to the sign of the slope).
+- No Check step: the exercise states the conditions are satisfied.
+- Randomized (output table only): the intercept (121.00-125.00), slope
+  (-8.00 to -9.90) and their SEs (0.60-0.70, 0.95-1.10) vary around the
+  book's values, with T and p recomputed (df = 1234, from the 1,236 babies in
+  Part III). Set $usebook = 1 for the book's output, which shows the book's
+  own t values (189.60 and -8.65). With these ranges T is always far below
+  -2, so H0 is always rejected.
+- Book numbers: predicted 114.11 ounces for smokers and 123.05 for
+  non-smokers.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.1 (OpenIntro Statistics 4e): Baby weights, Part I
+$anstypes = "choices,number,number,choices,choices,number,choices,choices,number,number,choices,choices,number,choices,choices,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$usebook = 0
+if ($usebook == 1) {
+  $b0 = 123.05
+  $se0 = 0.65
+  $b1 = -8.94
+  $se1 = 1.03
+} else {
+  $b0 = rand(12100,12500)/100
+  $se0 = rand(60,70)/100
+  $b1 = -rand(800,990)/100
+  $se1 = rand(95,110)/100
+}
+$df = 1234
+$t0 = $b0/$se0
+$t1 = $b1/$se1
+if ($usebook == 1) {
+  $t0 = 189.60
+  $t1 = -8.65
+}
+$tat = abs($t0)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv0 = 2*$tup
+$tat = abs($t1)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv1 = 2*$tup
+$dt0 = prettyreal($t0,2,"")
+$dt1 = prettyreal($t1,2,"")
+$dp0 = prettyreal($pv0,4,"")
+$dp1 = prettyreal($pv1,4,"")
+$ab1 = abs($b1)
+$ys = $b0 + $b1
+$vars = array("birth weight (ounces)","smoke")
+// response
+$questions[0] = $vars
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// intercept b0
+$answer[1] = $b0
+$abstolerance[1] = 0.005
+$showanswer[1] = "$b0"
+// slope b1
+$answer[2] = $b1
+$abstolerance[2] = 0.005
+$showanswer[2] = "$b1"
+// explanatory
+$questions[3] = $vars
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+$grp = array("babies of smokers","babies of non-smokers")
+$moreless = array("more","less")
+$mldir = 0
+if ($b1 < 0) {
+  $mldir = 1
+}
+// group with smoke = 1
+$questions[4] = $grp
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// indicator sentence: value
+$answer[5] = abs($b1)
+$abstolerance[5] = 0.005
+$showanswer[5] = "$ab1"
+// more or less
+$questions[6] = $moreless
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = $mldir
+// group with smoke = 0
+$questions[7] = $grp
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = 1
+$answer[8] = $b0 + $b1
+$abstolerance[8] = 0.005
+$showanswer[8] = "$ys"
+$answer[9] = $b0
+$abstolerance[9] = 0.005
+$showanswer[9] = "$b0"
+$syb = array("β₁","b₁","β₀","b₀","ρ","R")
+$rels = array("=","≠")
+// H0 symbol beta1
+$questions[10] = $syb
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = 0
+// H0 relation
+$questions[11] = $rels
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = 0
+// H0 value
+$answer[12] = 0
+// HA symbol
+$questions[13] = $syb
+$displayformat[13] = "select"
+$noshuffle[13] = "all"
+$answer[13] = 0
+// HA relation
+$questions[14] = $rels
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = 1
+// HA value
+$answer[15] = 0
+// T from the output
+$answer[16] = $t1
+$abstolerance[16] = 0.005
+$showanswer[16] = "$dt1"
+// p-value from the output
+$answer[17] = $pv1
+$abstolerance[17] = 0.0001
+$showanswer[17] = "$dp1"
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv1 < 0.05) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = 0.05`, we reject `H_0`."
+  if ($t1 < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+$questions[19] = array("The data do not provide convincing evidence that smoking and average birth weight are related.","The data provide convincing evidence that babies of smokers weigh more on average: the true slope is greater than 0.","The data provide convincing evidence that babies of smokers weigh less on average (a real relationship between smoking and birth weight): the true slope is less than 0.","The data prove that the sample slope is exactly the true slope.")
+$answer[19] = $concl
+$noshuffle[19] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide convincing evidence that smoking and average birth weight are related."
+}
+if ($concl == 1) {
+  $dir = "The data provide convincing evidence that babies of smokers weigh more on average: the true slope is greater than 0."
+}
+if ($concl == 2) {
+  $dir = "The data provide convincing evidence that babies of smokers weigh less on average (a real relationship between smoking and birth weight): the true slope is less than 0."
+}
+// decision
+$questions[18] = $decide
+$displayformat[18] = "select"
+$noshuffle[18] = "all"
+$answer[18] = $reject
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Child Health and Development Studies investigate a range of topics. One study considered all pregnancies between 1960 and 1967 among women in the Kaiser Foundation Health Plan in the San Francisco East Bay area. Here, we study the relationship between smoking and weight of the baby. The variable smoke is coded 1 if the mother is a smoker, and 0 if not. The summary table below shows the results of a linear regression model for predicting the average birth weight of babies, measured in ounces, based on the smoking status of the mother.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">$b0</td><td style="padding:2px 10px; text-align:right;">$se0</td><td style="padding:2px 10px; text-align:right;">$dt0</td><td style="padding:2px 10px; text-align:right;">$dp0</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">smoke</td><td style="padding:2px 10px; text-align:right;">$b1</td><td style="padding:2px 10px; text-align:right;">$se1</td><td style="padding:2px 10px; text-align:right;">$dt1</td><td style="padding:2px 10px; text-align:right;">$dp1</td></tr>
+</table>
+
+<p>The variability within the smokers and non-smokers are about equal and the distributions are symmetric. With these conditions satisfied, it is reasonable to apply the model. (Note that we don't need to check linearity since the predictor has only two levels.)</p>
+
+<p>(a) Write the equation of the regression model.</p>
+<p>predicted [AB0] = [AB1] + [AB2] &times; [AB3]</p>
+
+<p>(b) Interpret the slope in this context by completing the sentence.</p>
+<p>On average, the model predicts that the birth weight for [AB4] (`smoke = 1`) is [AB5] ounces [AB6] than for [AB7] (`smoke = 0`).</p>
+
+<p>Calculate the predicted birth weight (in ounces) of babies born to smoker mothers.<br/>[AB8]</p>
+
+<p>Calculate the predicted birth weight (in ounces) of babies born to non-smoker mothers.<br/>[AB9]</p>
+
+<p>(c) Is there a statistically significant relationship between the average birth weight and smoking? Use `alpha = 0.05`.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+<p>Hypotheses:</p>
+<p>`H_0`: [AB10] [AB11] [AB12]</p>
+<p>`H_A`: [AB13] [AB14] [AB15]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+<p>Read the test statistic and p-value for the slope from the output.</p>
+<p>`T` = [AB16] &nbsp; p-value = [AB17]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+<p>Decision: [AB18]</p>
+<p>Which conclusion is correct?<br/>[AB19]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `hat(text{birth weight}) = $b0 + ($b1) * text{smoke}`</p>
+
+<p>(b) The estimated birth weight of babies born to smoking mothers is $ab1 ounces lower than for babies born to non-smoking mothers. Smoker: `hat(text{birth weight}) = $b0 + ($b1)(1) = $ys` ounces. Non-smoker: `hat(text{birth weight}) = $b0 + ($b1)(0) = $b0` ounces.</p>
+
+<p>(c) <strong>Prepare.</strong> `H_0`: `beta_1 = 0` (the true slope coefficient for smoke is zero). `H_A`: `beta_1 != 0`. The question asks whether any relationship exists between smoking and birth weight, which requires a two-sided alternative.</p>
+<p><strong>Calculate.</strong> From the output, `T = $dt1`, and the p-value is approximately 0.</p>
+<p><strong>Conclude.</strong> $dec $dir The relationship between birth weight and smoking is real.</p>

@@ -1,0 +1,94 @@
+MyOpenMath question: Exercise 1.34, Exercise and mental health
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven multiple-choice parts, equally weighted: (a) through (d), two
+  for (e) (causal conclusion; generalizing), and (f).
+- Where the book asks students to comment, the reason is built into the
+  options. The wrong answers were written for this question, not taken
+  from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.34 (OpenIntro Statistics 4e): Exercise and mental health
+$anstypes = "choices,choices,choices,choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("Observational study","Experiment")
+$answer[0] = 1
+$noshuffle[0] = "all"
+
+// (b)
+$questions[1] = array("Treatment: exercise twice a week. Control: no exercise.","Treatment: no exercise. Control: exercise twice a week.","Treatment: the 18-30 year olds. Control: the 41-55 year olds.","Treatment: the mental health exam at the end of the study. Control: the exam at the beginning.")
+$answer[1] = 0
+
+// (c)
+$questions[2] = array("Yes, the blocking variable is age group","Yes, the blocking variable is exercise","Yes, the blocking variable is the mental health exam score","No, the study does not use blocking")
+$answer[2] = 0
+
+// (d)
+$questions[3] = array("No, the subjects will know whether or not they are exercising","Yes, the subjects do not know which group they are in","Yes, it is double-blind")
+$answer[3] = 0
+
+// (e) causal
+$questions[4] = array("Yes, since this is an experiment, although we should be cautious because of a possible placebo effect","No, since this is an observational study","No, since the subjects were stratified by age","Yes, since the subjects were randomly sampled, whether or not they were randomly assigned")
+$answer[4] = 0
+
+// (e) generalize
+$questions[5] = array("Yes, since the sample is random","No, since the study is an experiment","No, since the subjects were split into age groups","Yes, since the subjects were randomly assigned to exercise or not")
+$answer[5] = 0
+
+// (f)
+$questions[6] = array("Yes: it would be very difficult, if not impossible, to carry out, since randomly sampled people cannot be required to participate in a clinical trial.","No: the design uses random sampling and random assignment, so there are no practical concerns.","Yes: the study has no control group.","Yes: stratifying by age makes the results impossible to generalize.")
+$answer[6] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A researcher is interested in the effects of exercise on mental health and he proposes the following study: Use stratified random sampling to ensure representative proportions of 18-30, 31-40 and 41-55 year olds from the population. Next, randomly assign half the subjects from each age group to exercise twice a week, and instruct the rest not to exercise. Conduct a mental health exam at the beginning and at the end of the study, and compare the results.</p>
+
+<p>(a) What type of study is this?<br/>[AB0]</p>
+
+<p>(b) What are the treatment and control groups in this study?<br/>[AB1]</p>
+
+<p>(c) Does this study make use of blocking? If so, what is the blocking variable?<br/>[AB2]</p>
+
+<p>(d) Does this study make use of blinding?<br/>[AB3]</p>
+
+<p>(e) Can the results of the study be used to establish a causal relationship between exercise and mental health?<br/>[AB4]</p>
+
+<p>Can the conclusions be generalized to the population at large?<br/>[AB5]</p>
+
+<p>(f) Suppose you are given the task of determining if this proposed study should get funding. Would you have any reservations about the study proposal?<br/>[AB6]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) This is an experiment.</p>
+
+<p>(b) The treatment is exercise twice a week and control is no exercise.</p>
+
+<p>(c) Yes, the blocking variable is age.</p>
+
+<p>(d) No, the study is not blinded since the patients will know whether or not they are exercising.</p>
+
+<p>(e) Since this is an experiment, we can make a causal statement. Since the sample is random, the causal statement can be generalized to the population at large. However, we should be cautious about making a causal statement because of a possible placebo effect.</p>
+
+<p>(f) It would be very difficult, if not impossible, to successfully conduct this study since randomly sampled people cannot be required to participate in a clinical trial.</p>

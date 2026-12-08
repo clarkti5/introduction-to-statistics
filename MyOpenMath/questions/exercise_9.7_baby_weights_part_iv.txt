@@ -1,0 +1,44 @@
+MyOpenMath question: Exercise 9.7, Baby weights, Part IV
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 1 multiple-choice part with the reasoning built in.
+- Nothing is randomized: the answer depends on the exact pattern in the table.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.7 (OpenIntro Statistics 4e): Baby weights, Part IV
+$anstypes = "choices"
+
+$questions[0] = array("Remove age: the model without age has the highest adjusted R² (0.2547), which is higher than the full model&rsquo;s (0.2541).","Remove gestation: the model without gestation has the lowest adjusted R².","Remove weight: the model without weight has the adjusted R² closest to the full model&rsquo;s.","Do not remove any variable: removing any variable lowers the adjusted R².")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise "Baby weights, Part III" considers a model that predicts a newborn's weight using several predictors (gestation length, parity, age of mother, height of mother, weight of mother, smoking status of mother). The table below shows the adjusted R-squared for the full model as well as adjusted R-squared values for all models we evaluate in the first step of the backwards elimination process.</p>
+<table class="gridded"><thead><tr><th>Model</th><th>Adjusted `R^2`</th></tr></thead><tbody><tr><td>Full model</td><td>0.2541</td></tr><tr><td>No gestation</td><td>0.1031</td></tr><tr><td>No parity</td><td>0.2492</td></tr><tr><td>No age</td><td>0.2547</td></tr><tr><td>No height</td><td>0.2311</td></tr><tr><td>No weight</td><td>0.2536</td></tr><tr><td>No smoking status</td><td>0.2072</td></tr></tbody></table>
+
+<p>Which, if any, variable should be removed from the model first?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Remove age. Dropping age gives the highest adjusted `R^2` (0.2547), which is higher than the adjusted `R^2` of the full model (0.2541).</p>

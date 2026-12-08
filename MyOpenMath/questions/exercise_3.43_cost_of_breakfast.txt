@@ -1,0 +1,106 @@
+MyOpenMath question: Exercise 3.43, Cost of breakfast
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four numbers, equally weighted, rounded to the nearest cent.
+- The prices are randomized (coffee mean $1.20-$1.80 in steps of 5 cents
+  with SD 20-40 cents; muffin mean $2.00-$3.00 in steps of 5 cents with SD
+  10-25 cents). Set $usebook = 1 for the book's numbers ($1.40, 30 cents;
+  $2.50, 15 cents).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.43 (OpenIntro Statistics 4e): Cost of breakfast
+$anstypes = "number,number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $cm = 28
+  $cs = 30
+  $mm = 50
+  $ms = 15
+} else {
+  $cm = rand(24,36)
+  $cs = rand(20,40)
+  $mm = rand(40,60)
+  $ms = rand(10,25)
+}
+// means are stored in nickels (multiples of 5 cents), SDs in cents
+$cmean = $cm*5/100
+$mmean = $mm*5/100
+$csd = $cs/100
+$msd = $ms/100
+$e = $cmean + $mmean
+$v = $csd*$csd + $msd*$msd
+$sd = sqrt($v)
+$ew = 7*$e
+$vw = 7*$v
+$sdw = sqrt($vw)
+$dcm = prettyreal($cmean,2,"")
+$dmm = prettyreal($mmean,2,"")
+$dcs = prettyreal($csd,2,"")
+$dms = prettyreal($msd,2,"")
+$de = prettyreal($e,2,"")
+$dv = prettyreal($v,4,"")
+$dsd = prettyreal($sd,2,"")
+$dew = prettyreal($ew,2,"")
+$dvw = prettyreal($vw,4,"")
+$dsdw = prettyreal($sdw,2,"")
+// (a) mean
+$answer[0] = $e
+$reqdecimals[0] = 2
+$showanswer[0] = "$de"
+// (a) SD
+$answer[1] = $sd
+$reqdecimals[1] = 2
+$showanswer[1] = "$dsd"
+// (b) mean
+$answer[2] = $ew
+$reqdecimals[2] = 2
+$showanswer[2] = "$dew"
+// (b) SD
+$answer[3] = $sdw
+$reqdecimals[3] = 2
+$showanswer[3] = "$dsdw"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Sally gets a cup of coffee and a muffin every day for breakfast from one of the many coffee shops in her neighborhood. She picks a coffee shop each morning at random and independently of previous days. The average price of a cup of coffee is &#36;$dcm with a standard deviation of {$cs}&cent; (&#36;$dcs), the average price of a muffin is &#36;$dmm with a standard deviation of {$ms}&cent;, and the two prices are independent of each other. Round to the nearest cent.</p>
+
+<p>(a) What is the mean and standard deviation of the amount she spends on breakfast daily?</p>
+
+<p>Mean = &#36;[AB0]</p>
+
+<p>Standard deviation = &#36;[AB1]</p>
+
+<p>(b) What is the mean and standard deviation of the amount she spends on breakfast weekly (7 days)?</p>
+
+<p>Mean = &#36;[AB2]</p>
+
+<p>Standard deviation = &#36;[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Let C be the price of the coffee and M the price of the muffin.</p>
+
+<p>(a) E(C + M) = $dcm + $dmm = &#36;$de. Since the prices are independent, V(C + M) = $dcs<sup>2</sup> + $dms<sup>2</sup> = $dv, so SD(C + M) = `sqrt($dv) ~~` &#36;$dsd.</p>
+
+<p>(b) The 7 days are independent. E = 7 &times; $de = &#36;$dew. V = 7 &times; $dv = $dvw, so SD = `sqrt($dvw) ~~` &#36;$dsdw.</p>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 2.26</title>
+<meta name="example-number" content="2.26">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="2">
+<meta name="section" content="2.2 Considering categorical data">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 2.26</h1>
+<div class="prompt"><p>Look back to Tables <a class="xref" href="#rowPropAppTypeHomeownership">2.20</a> and <a class="xref" href="#colPropAppTypeHomeownership">2.21</a>. Are there any obvious scenarios where one might be more useful than the other?</p></div>
+<h2>Solution</h2>
+<div class="solution"><p>None that we thought were obvious! What is distinct about <code>app_type</code> and <code>homeownership</code> vs the email example is that these two variables don’t have a clear explanatory-response variable relationship that we might hypothesize (see Section <a class="xref" href="../../ch_intro_to_data/HTML/1-2-data-basics.html#explanatoryAndResponse">1.2.4</a> for these terms). Usually it is most useful to “condition” on the explanatory variable. For instance, in the email example, the email format was seen as a possible explanatory variable of whether the message was spam, so we would find it more interesting to compute the relative frequencies (proportions) for each email format.</p></div>
+<h2>Referenced figures</h2>
+<figure id="rowPropAppTypeHomeownership">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">rent</th>
+<th style="text-align: right;">mortgage</th>
+<th style="text-align: right;">own</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">individual</td>
+<td style="text-align: right;">0.411</td>
+<td style="text-align: right;">0.451</td>
+<td style="text-align: right;">0.138</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">joint</td>
+<td style="text-align: right;">0.242</td>
+<td style="text-align: right;">0.635</td>
+<td style="text-align: right;">0.122</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">0.386</td>
+<td style="text-align: right;">0.479</td>
+<td style="text-align: right;">0.135</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table></div>
+<figcaption><span class="fig-num">Figure 2.20.</span> A contingency table with row proportions for the <code>app_type</code> and <code>homeownership</code> variables. The row total is off by 0.001 for the <code>joint</code> row due to a rounding error.</figcaption>
+</figure>
+<figure id="colPropAppTypeHomeownership">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">rent</th>
+<th style="text-align: right;">mortgage</th>
+<th style="text-align: right;">own</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">individual</td>
+<td style="text-align: right;">0.906</td>
+<td style="text-align: right;">0.802</td>
+<td style="text-align: right;">0.865</td>
+<td style="text-align: right;">0.851</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">joint</td>
+<td style="text-align: right;">0.094</td>
+<td style="text-align: right;">0.198</td>
+<td style="text-align: right;">0.135</td>
+<td style="text-align: right;">0.150</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table></div>
+<figcaption><span class="fig-num">Figure 2.21.</span> A contingency table with column proportions for the <code>app_type</code> and <code>homeownership</code> variables. The total for the last column is off by 0.001 due to a rounding error.</figcaption>
+</figure>
+<p class="meta">Example 2.26, from <a href="../../ch_summarizing_data/HTML/2-2-considering-categorical-data.html">2.2 Considering categorical data</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

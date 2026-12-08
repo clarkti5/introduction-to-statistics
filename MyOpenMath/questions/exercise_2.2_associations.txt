@@ -1,0 +1,68 @@
+MyOpenMath question: Exercise 2.2, Associations
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload associations.png (it is in this folder),
+   set its variable name to:   assoc
+   and its description to:
+   Four scatterplots labeled 1 to 4, without axis labels. Plot 1: points trend steadily upward from lower left to upper right. Plot 2: points scattered randomly. Plot 3: points tightly clustered, rising gradually and then more steeply to the right. Plot 4: points trend steadily downward from upper left to lower right.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four drop-downs, equally weighted, one per plot, all sharing one list
+  of options ($assoc in the Common Control). Each option combines the
+  direction and the form, so both parts of the book's question are
+  graded at once.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.2 (OpenIntro Statistics 4e): Associations
+$anstypes = "choices,choices,choices,choices"
+
+$assoc = array("Positive, linear","Positive, nonlinear","Negative, linear","Negative, nonlinear","No association")
+for ($i=0..3) {
+  $questions[$i] = $assoc
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 0   // plot 1: positive, linear
+$answer[1] = 4   // plot 2: none
+$answer[2] = 1   // plot 3: positive, nonlinear
+$answer[3] = 2   // plot 4: negative, linear
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>For each of the plots below, indicate whether it shows a positive association, a negative association, or no association. Also determine if the positive and negative associations are linear or nonlinear.</p>
+
+<p style="text-align:center;">$assoc</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Plot</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Association</th></tr>
+<tr><td style="padding:2px 10px;">Plot (1)</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">Plot (2)</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">Plot (3)</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">Plot (4)</td><td style="padding:2px 10px;">[AB3]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Positive association: plots 1 and 3. Plot 1 is linear; plot 3 is nonlinear.</p>
+
+<p>(b) Negative association: plot 4, which is linear.</p>
+
+<p>(c) No association: plot 2.</p>

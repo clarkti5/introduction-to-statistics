@@ -1,0 +1,82 @@
+MyOpenMath question: Exercise 6.41, Shipping holiday gifts
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice and drop-down parts, equally weighted: the
+  hypotheses, independence, whether all expected counts are at least 5,
+  and whether a chi-square test is appropriate.
+- Nothing is randomized (the table gives the book's expected counts).
+- The book's expected counts are rounded to whole numbers; the exact
+  values (for example, 4.29 for "Not sure" at 18-34) are also below 5
+  in several cells.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.41 (OpenIntro Statistics 4e): Shipping holiday gifts
+$anstypes = "choices,choices,choices,choices"
+
+$cnt5 = array("Yes, all expected counts are at least 5","No, at least one expected count is less than 5")
+// (a) hypotheses
+$questions[0] = array("H<sub>0</sub>: The age of Los Angeles residents is independent of shipping carrier preference. H<sub>A</sub>: The age of Los Angeles residents is associated with shipping carrier preference.","H<sub>0</sub>: Age is associated with shipping carrier preference. H<sub>A</sub>: They are independent.","H<sub>0</sub>: Each shipping method is equally popular. H<sub>A</sub>: Some methods are more popular.","H<sub>0</sub>: Getting older causes people to prefer USPS. H<sub>A</sub>: It does not.")
+$answer[0] = 0
+// independence
+$questions[1] = array("The residents are a random sample (fewer than 10% of Los Angeles residents), so the observations are independent.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[1] = 0
+// expected counts at least 5
+$questions[2] = $cnt5
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 1
+// (b)
+$questions[3] = array("No. Several expected counts (in the &ldquo;Something else&rdquo; and &ldquo;Not sure&rdquo; rows) are less than 5, so the sample size condition is not satisfied.","Yes. The sample is random and large (500 residents), so the conditions are satisfied.","Yes. Every observed count is at least 3.","No. The sample is not random.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A local news survey asked 500 randomly sampled Los Angeles residents which shipping carrier they prefer to use for shipping holiday gifts. The table below shows the distribution of responses by age group as well as the expected counts for each cell (shown in parentheses).</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="4" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Age</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Shipping Method</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">18-34</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">35-54</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">55+</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Total</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">USPS</td><td style="padding:2px 10px; text-align:right;">72 (81)</td><td style="padding:2px 10px; text-align:right;">97 (102)</td><td style="padding:2px 10px; text-align:right;">76 (62)</td><td style="padding:2px 10px; text-align:right;">245</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">UPS</td><td style="padding:2px 10px; text-align:right;">52 (53)</td><td style="padding:2px 10px; text-align:right;">76 (68)</td><td style="padding:2px 10px; text-align:right;">34 (41)</td><td style="padding:2px 10px; text-align:right;">162</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">FedEx</td><td style="padding:2px 10px; text-align:right;">31 (21)</td><td style="padding:2px 10px; text-align:right;">24 (27)</td><td style="padding:2px 10px; text-align:right;">9 (16)</td><td style="padding:2px 10px; text-align:right;">64</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Something else</td><td style="padding:2px 10px; text-align:right;">7 (5)</td><td style="padding:2px 10px; text-align:right;">6 (7)</td><td style="padding:2px 10px; text-align:right;">3 (4)</td><td style="padding:2px 10px; text-align:right;">16</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Not sure</td><td style="padding:2px 10px; text-align:right;">3 (5)</td><td style="padding:2px 10px; text-align:right;">6 (5)</td><td style="padding:2px 10px; text-align:right;">4 (3)</td><td style="padding:2px 10px; text-align:right;">13</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">165</td><td style="padding:2px 10px; text-align:right;">209</td><td style="padding:2px 10px; text-align:right;">126</td><td style="padding:2px 10px; text-align:right;">500</td></tr>
+</table>
+
+<p>(a) State the null and alternative hypotheses for testing for independence of age and preferred shipping method for holiday gifts among Los Angeles residents.<br/>[AB0]</p>
+
+<p>(b) Are the conditions for inference using a chi-square test satisfied?</p>
+
+<p>Is the independence condition met?<br/>[AB1]</p>
+
+<p>Are all expected counts at least 5? [AB2]</p>
+
+<p>Can we use a chi-square test?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `H_0`: The age of Los Angeles residents is independent of shipping carrier preference variable. `H_A`: The age of Los Angeles residents is associated with the shipping carrier preference variable.</p>
+
+<p>(b) The sample is random, so independence is reasonable, but the conditions are not satisfied since some expected counts are below 5.</p>

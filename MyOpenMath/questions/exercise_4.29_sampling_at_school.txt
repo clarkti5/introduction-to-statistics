@@ -1,0 +1,84 @@
+MyOpenMath question: Exercise 4.29, Sampling at school
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: (a) and (d) multiple choice with the
+  reasoning built in; (b) a probability rounded to four decimal places;
+  (c) the binomial coefficient (exact).
+- The percent female is randomized (45-65%); the 4th person and 2nd
+  female stay as in the book, since part (c) lists the orderings. Set
+  $usebook = 1 for the book's 55%.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.29 (OpenIntro Statistics 4e): Sampling at school
+$anstypes = "choices,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $pf = 55
+} else {
+  $pf = rand(45,65)
+}
+$pm = 100 - $pf
+$p = $pf/100
+$q = round(1 - $p,2)
+$pb = 3*$p^2*$q^2
+$dpb = prettyreal($pb,4,"")
+// (a)
+$questions[0] = array("Negative binomial with n = 4 and p = $p (success = female): the last trial is fixed (the 4th person is the 2nd female), but the order of the first 3 trials is not.","Binomial with n = 4 and p = $p, since we want 2 females among 4 people.","Geometric with p = $p, since we are waiting for a female.","Poisson, since we are counting females.")
+$answer[0] = 0
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "`((3),(1)) $p^2 $q^2 ~~ $dpb`"
+// (c)
+$answer[2] = 3
+$showanswer[2] = "`((3),(1)) = 3`"
+// (d)
+$questions[3] = array("In the binomial model there are no restrictions on the outcome of the last trial. In the negative binomial model the last trial is fixed as a success, so we count only the orderings of the other k &minus; 1 successes in the first n &minus; 1 trials.","The negative binomial model has one fewer trial because the first trial is always a failure.","The two coefficients are the same; the formulas only look different.","The negative binomial coefficient counts the failures instead of the successes.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>For a sociology class project you are asked to conduct a survey on 20 students at your school. You decide to stand outside of your dorm&rsquo;s cafeteria and conduct the survey on a random sample of 20 students leaving the cafeteria after dinner one evening. Your dorm is comprised of $pm% males and $pf% females.</p>
+
+<p>(a) Which probability model is most appropriate for calculating the probability that the `4^(th)` person you survey is the `2^(nd)` female?<br/>[AB0]</p>
+
+<p>(b) Compute the probability from part (a). Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) The three possible scenarios that lead to `4^(th)` person you survey being the `2^(nd)` female are</p>
+<p style="text-align:center;">{M, M, F, F}, {M, F, M, F}, {F, M, M, F}</p>
+<p>One common feature among these scenarios is that the last trial is always female. In the first three trials there are 2 males and 1 female. Use the binomial coefficient to confirm that there are 3 ways of ordering 2 males and 1 female: what is `((3),(1))`?<br/>[AB2]</p>
+
+<p>(d) Use the findings presented in part (c) to explain why the formula for the coefficient for the negative binomial is `((n-1),(k-1))` while the formula for the binomial coefficient is `((n),(k))`.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Negative binomial with n = 4 and p = $p, where a success is defined here as a female student. The negative binomial setting is appropriate since the last trial is fixed but the order of the first 3 trials is unknown.</p>
+
+<p>(b) `P = ((3),(1)) $p^2 $q^2 ~~` $dpb.</p>
+
+<p>(c) `((3),(1)) = (3!)/(1! 2!) = 3`.</p>
+
+<p>(d) In the binomial model there are no restrictions on the outcome of the last trial. In the negative binomial model the last trial is fixed. Therefore we are interested in the number of ways of orderings of the other k &minus; 1 successes in the first n &minus; 1 trials.</p>

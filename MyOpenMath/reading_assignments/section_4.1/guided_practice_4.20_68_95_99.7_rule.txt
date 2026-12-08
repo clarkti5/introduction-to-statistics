@@ -1,0 +1,54 @@
+MyOpenMath question: Reading 4.1, Guided Practice 4.20, Confirming the 68-95-99.7 rule
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted (within 0.0001).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.1: Guided Practice 4.20, Confirming the 68-95-99.7 rule (OpenIntro Statistics 4e)
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 0.6827
+$abstolerance[0] = 0.0001
+$showanswer[0] = "0.6827"
+$answer[1] = 0.9545
+$abstolerance[1] = 0.0001
+$showanswer[1] = "0.9545"
+$answer[2] = 0.9973
+$abstolerance[2] = 0.0001
+$showanswer[2] = "0.9973"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Use software to confirm that about 68%, 95%, and 99.7% of observations fall within 1, 2, and 3 standard deviations of the mean in the normal distribution. Round to four decimal places.</p>
+
+<p>Area between `Z = -1` and `Z = 1`: [AB0]</p>
+<p>Area between `Z = -2` and `Z = 2`: [AB1]</p>
+<p>Area between `Z = -3` and `Z = 3`: [AB2]</p>
+
+<p><small>Guided Practice 4.20, OpenIntro Statistics Section 4.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Using software, we get 0.6827 within 1 standard deviation, 0.9545 within 2 standard deviations, and 0.9973 within 3 standard deviations.</p>

@@ -1,0 +1,33 @@
+MyOpenMath Reading Assignment: Section 6.4, Testing for independence in two-way tables
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 6.38          iPod: expected disclosures
+  2. Guided Practice 6.39  iPod: expected hiders
+  3. Example 6.40          iPod: p-value and conclusion
+  4. Example 6.41          Diabetes: hypotheses
+  5. Guided Practice 6.42  Diabetes: expected counts
+  6. Guided Practice 6.43  Diabetes: X²
+  7. Guided Practice 6.44  Diabetes: evaluating the test
+
+All 7 items fit one reading assignment. Expected counts are to two decimal
+places; as in the exercises, independence tests do not ask for each
+cell's contribution.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 6.4 HTML page is hosted; locally it
+is ch_inference_for_props/HTML/6-4-testing-for-independence-in-two-way-tables.html)
+---------------------------------------------------------------------
+<p><strong>Reading 6.4: Testing for independence in two-way tables.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 6.4</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

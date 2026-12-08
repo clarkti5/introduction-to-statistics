@@ -1,0 +1,60 @@
+MyOpenMath question: Reading 3.2, Guided Practice 3.33, Smallpox: observational study or experiment?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: study type and causal inference
+  (drop-downs), and a possible confounding variable (multiple choice;
+  the book gives access to medical care and notes other answers).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Guided Practice 3.33, Smallpox: observational study or experiment? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("an observational study","an experiment")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("No","Yes")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("Access to the latest and best medical care","The year the data were collected (every case is from 1721)","The total number of people in the data set","The name of each person")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>smallpox</code> data set has 6,224 individuals exposed to smallpox in Boston in 1721. Doctors at the time believed that inoculation, which involves exposing a person to the disease in a controlled form, could reduce the likelihood of death. Each person has two variables: <code>inoculated</code> (yes or no) and <code>result</code> (lived or died).</p>
+<p>The people of Boston self-selected whether or not to be inoculated.</p>
+
+<p>Is this study observational or was this an experiment? [AB0]</p>
+
+<p>Can we infer a causal connection using these data? [AB1]</p>
+
+<p>Which is a potential confounding variable that might influence whether someone lived or died and also affect whether that person was inoculated?<br/>[AB2]</p>
+
+<p><small>Guided Practice 3.33, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Brief answers: (a) Observational. (b) No, we cannot infer causation from this observational study. (c) Accessibility to the latest and best medical care. There are other valid answers for part (c).</p>

@@ -1,0 +1,60 @@
+MyOpenMath question: Exercise 8.17, Units of regression
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 3 drop-down parts sharing one list of units (no units, kg, cm, kg/cm,
+  cm/kg, kg&middot;cm).
+- Nothing is randomized: there are no numbers to vary.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.17 (OpenIntro Statistics 4e): Units of regression
+$anstypes = "choices,choices,choices"
+
+$units = array("no units","kg","cm","kg/cm","cm/kg","kg&middot;cm")
+// the correlation coefficient
+$questions[0] = $units
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// the intercept
+$questions[1] = $units
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 1
+// the slope
+$questions[2] = $units
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 3
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Consider a regression predicting weight (kg) from height (cm) for a sample of adult males. What are the units of the correlation coefficient, the intercept, and the slope?</p>
+
+<p>Units of the correlation coefficient: [AB0]</p>
+
+<p>Units of the intercept: [AB1]</p>
+
+<p>Units of the slope: [AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Correlation: no units. Intercept: kg. Slope: kg/cm.</p>

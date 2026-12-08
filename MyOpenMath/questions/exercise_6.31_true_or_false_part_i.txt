@@ -1,0 +1,62 @@
+MyOpenMath question: Exercise 6.31, True or false, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 multiple-choice parts, equally weighted, each a true/false
+  statement with the reasoning built into the choices.
+- Nothing is randomized (the statements use the book's numbers).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.31 (OpenIntro Statistics 4e): True or false, Part I
+$anstypes = "choices,choices,choices,choices"
+
+$questions[0] = array("False. The chi-square distribution has only one parameter, the degrees of freedom.","True. Every distribution is described by its mean and standard deviation.","False. It has three parameters: mean, standard deviation and degrees of freedom.","True. Its mean and standard deviation are its only parameters.")
+$answer[0] = 0
+$questions[1] = array("True. It is right skewed for every number of degrees of freedom (though less skewed as the degrees of freedom increase).","False. With many degrees of freedom it becomes left skewed.","False. With 2 or more degrees of freedom it is symmetric.","True, but only when the degrees of freedom are less than 5.")
+$answer[1] = 0
+$questions[2] = array("True. It is a sum of squared differences divided by positive expected counts, so it can never be negative.","False. It is negative when observed counts are below expected counts.","False. It is negative about half of the time.","True, because the observed counts are always larger than the expected counts.")
+$answer[2] = 0
+$questions[3] = array("False. As the degrees of freedom increases, the shape of the chi-square distribution becomes more symmetric.","True. More degrees of freedom stretch out the right tail.","False. The shape does not depend on the degrees of freedom.","True. It becomes more left skewed.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine if the statements below are true or false, and choose the explanation for your reasoning. (For each false statement, the correct explanation gives a wording that makes it true.)</p>
+
+<p>(a) The chi-square distribution, just like the normal distribution, has two parameters, mean and standard deviation.<br/>[AB0]</p>
+
+<p>(b) The chi-square distribution is always right skewed, regardless of the value of the degrees of freedom parameter.<br/>[AB1]</p>
+
+<p>(c) The chi-square statistic is always positive.<br/>[AB2]</p>
+
+<p>(d) As the degrees of freedom increases, the shape of the chi-square distribution becomes more skewed.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) False. The chi-square distribution has one parameter called degrees of freedom.</p>
+
+<p>(b) True.</p>
+
+<p>(c) True.</p>
+
+<p>(d) False. As the degrees of freedom increases, the shape of the chi-square distribution becomes more symmetric.</p>

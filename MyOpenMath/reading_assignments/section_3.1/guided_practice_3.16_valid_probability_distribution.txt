@@ -1,0 +1,67 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.16, Which income distribution is valid?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: which distribution is correct, and what
+  is wrong with each of the other two (drop-downs; the same four
+  choices, not shuffled).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.16, Which income distribution is valid? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("(a)","(b)","(c)")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 2
+$questions[1] = array("The probabilities do not sum to 1.","One of the probabilities is negative.","Nothing is wrong with it.","The outcomes are not disjoint.")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("The probabilities do not sum to 1.","One of the probabilities is negative.","Nothing is wrong with it.","The outcomes are not disjoint.")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A probability distribution is a list of the possible outcomes with corresponding probabilities that satisfies three rules: the outcomes listed must be disjoint, each probability must be between 0 and 1, and the probabilities must total 1. The table suggests three distributions for household income in the United States. Only one is correct.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.6em;">Income Range</th><th style="padding:0.2em 0.6em;">$0&ndash;25k</th><th style="padding:0.2em 0.6em;">$25k&ndash;50k</th><th style="padding:0.2em 0.6em;">$50k&ndash;100k</th><th style="padding:0.2em 0.6em;">$100k+</th></tr>
+<tr><td style="padding:0.2em 0.6em; text-align:center;">(a)</td><td style="padding:0.2em 0.6em; text-align:center;">0.18</td><td style="padding:0.2em 0.6em; text-align:center;">0.39</td><td style="padding:0.2em 0.6em; text-align:center;">0.33</td><td style="padding:0.2em 0.6em; text-align:center;">0.16</td></tr>
+<tr><td style="padding:0.2em 0.6em; text-align:center;">(b)</td><td style="padding:0.2em 0.6em; text-align:center;">0.38</td><td style="padding:0.2em 0.6em; text-align:center;">-0.27</td><td style="padding:0.2em 0.6em; text-align:center;">0.52</td><td style="padding:0.2em 0.6em; text-align:center;">0.37</td></tr>
+<tr><td style="padding:0.2em 0.6em; text-align:center;">(c)</td><td style="padding:0.2em 0.6em; text-align:center;">0.28</td><td style="padding:0.2em 0.6em; text-align:center;">0.27</td><td style="padding:0.2em 0.6em; text-align:center;">0.29</td><td style="padding:0.2em 0.6em; text-align:center;">0.16</td></tr>
+</table>
+
+<p>Which one must be correct? [AB0]</p>
+
+<p>What is wrong with (a)? [AB1]</p>
+
+<p>What is wrong with (b)? [AB2]</p>
+
+<p><small>Guided Practice 3.16, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The probabilities of (a) do not sum to 1 (they sum to 1.06). The second probability in (b) is negative. This leaves (c), which sure enough satisfies the requirements of a distribution. One of the three was said to be the actual distribution of US household incomes, so it must be (c).</p>

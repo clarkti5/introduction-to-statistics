@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 7.31: Prison isolation experiment, Part I</title>
+<meta name="exercise-number" content="7.31">
+<meta name="exercise-title" content="Prison isolation experiment, Part I">
+<meta name="exercise-label" content="prison_isolation_T">
+<meta name="chapter" content="7">
+<meta name="section" content="7.3 Difference of two means">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="prison_isolation_T" data-number="7.31">
+<p><span class="eoce-num">7.31</span> <strong class="eoce-title">Prison isolation experiment, Part I.</strong> Subjects from Central Prison in Raleigh, NC, volunteered for an experiment involving an “isolation” experience. The goal of the experiment was to find a treatment that reduces subjects’ psychopathic deviant T scores. This score measures a person’s need for control or their rebellion against control, and it is part of a commonly used mental health test called the Minnesota Multiphasic Personality Inventory (MMPI) test. The experiment had three treatment groups:</p>
+<ol type="1">
+<li><p>Four hours of sensory restriction plus a 15 minute “therapeutic" tape advising that professional help is available.</p></li>
+<li><p>Four hours of sensory restriction plus a 15 minute “emotionally neutral” tape on training hunting dogs.</p></li>
+<li><p>Four hours of sensory restriction but no taped message.</p></li>
+</ol>
+<p>Forty-two subjects were randomly assigned to these treatment groups, and an MMPI test was administered before and after the treatment. Distributions of the differences between pre and post treatment scores (pre - post) are shown below, along with some sample statistics. Use this information to independently test the effectiveness of each treatment. Make sure to clearly state your hypotheses, check conditions, and interpret results in the context of the data.</p>
+<div class="center">
+<p><img alt='Three box plots are shown for Treatments 1, 2, and 3. The box plot for "Treatment 1" is slightly right skewed with values ranging from about -10 to about positive 40, and this distribution has one borderline outlier between 30 and 40. The box plot for "Treatment 2" is about symmetric with values ranging from about -20 to about positive 20. The box plot for "Treatment 3" is left skewed with values ranging from about -30 to about positive 10.' class="oi-figure" src="figures/prison_isolation_hist.svg" style="max-width:100%"/><br/>
+<span class="math inline">\(\:\)</span><br/>
+</p>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Tr 1</th>
+<th style="text-align: right;">Tr 2</th>
+<th style="text-align: right;">Tr 3</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">6.21</td>
+<td style="text-align: right;">2.86</td>
+<td style="text-align: right;">-3.21</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">7.94</td>
+<td style="text-align: right;">8.57</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> <a href="https://www.openintro.org/redirect.php?go=textbook-prison_isolation_exp">Prison isolation experiment, stat.duke.edu/resources/datasets/prison-isolation</a>.</p>
+<h2>Solution</h2>
+<div class="solution"><p>Let <span class="math inline">\(\mu_{diff} = \mu_{pre} - \mu_{post}\)</span>. <span class="math inline">\(H_0: \mu_{diff} = 0\)</span>: Treatment has no effect. <span class="math inline">\(H_A: \mu_{diff} \neq 0\)</span>: Treatment has an effect on P.D.T. scores, either positive or negative. Conditions: The subjects are randomly assigned to treatments, so independence within and between groups is satisfied. All three sample sizes are smaller than 30, so we look for clear outliers. There is a borderline outlier in the first treatment group. Since it is borderline, we will proceed, but we should report this caveat with any results. For all three groups: <span class="math inline">\(df=13\)</span>. <span class="math inline">\(T_1 = 1.89 \to\)</span> p-value = 0.081, <span class="math inline">\(T_2 = 1.35 \to\)</span> p-value = 0.200), <span class="math inline">\(T_3 = -1.40 \to\)</span> (p-value = 0.185). We do not reject the null hypothesis for any of these groups. As earlier noted, there is some uncertainty about if the method applied is reasonable for the first group.</p></div>
+<p class="meta">Exercise 7.31, from <a href="../../ch_inference_for_means/HTML/7-3-difference-of-two-means.html#prison_isolation_T">7.3 Difference of two means</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

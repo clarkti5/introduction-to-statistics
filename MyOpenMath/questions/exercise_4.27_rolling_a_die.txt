@@ -1,0 +1,136 @@
+MyOpenMath question: Exercise 4.27, Rolling a die
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Six parts, equally weighted.
+- Each case has two parts: the distribution, chosen from one drop-down
+  list shared by all cases ($models: Binomial, Geometric, Negative
+  binomial, Poisson, Normal; not shuffled), and the probability, rounded
+  to four decimal places.
+- Binomial, geometric, negative binomial and Poisson probabilities are
+  exact, rounded to four decimal places (strict, as in Chapter 3).
+- The rolls are randomized: (a) the first 6 on roll r (r = 3-6), (b)
+  exactly k sixes in n rolls and (c) the k-th 6 on roll n (n = 5-7, k =
+  2-3). Set $usebook = 1 for the book's numbers (5th roll; three 6s in
+  5 rolls; third 6 on the fifth roll).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.27 (OpenIntro Statistics 4e): Rolling a die
+$anstypes = "choices,number,choices,number,choices,number"
+
+$models = array("Binomial","Geometric","Negative binomial","Poisson","Normal")
+$usebook = 0
+if ($usebook == 1) {
+  $r = 5
+  $n = 5
+  $k = 3
+} else {
+  $r = rand(3,6)
+  $n = rand(5,7)
+  $k = rand(2,3)
+}
+$r1 = $r - 1
+$n1 = $n - 1
+$k1 = $k - 1
+$nk = $n - $k
+$pa = (5/6)^$r1*(1/6)
+$pb = nCr($n,$k)*(1/6)^($k)*(1-(1/6))^(($n)-($k))
+$pc = nCr($n1,$k1)*(1/6)^($k1)*(1-(1/6))^(($n1)-($k1))*(1/6)
+$dpa = prettyreal($pa,4,"")
+$dpb = prettyreal($pb,4,"")
+$dpc = prettyreal($pc,4,"")
+if ($k == 2) {
+  $kw = "two"
+  $ko = "second"
+} else {
+  $kw = "three"
+  $ko = "third"
+}
+if ($r == 3) {
+  $ro = "third"
+}
+if ($r == 4) {
+  $ro = "fourth"
+}
+if ($r == 5) {
+  $ro = "fifth"
+}
+if ($r == 6) {
+  $ro = "sixth"
+}
+if ($n == 5) {
+  $no = "fifth"
+}
+if ($n == 6) {
+  $no = "sixth"
+}
+if ($n == 7) {
+  $no = "seventh"
+}
+// (a) geometric
+$questions[0] = $models
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+// (a)
+$answer[1] = $pa
+$reqdecimals[1] = 4
+$showanswer[1] = "`(5/6)^$r1 xx 1/6 ~~ $dpa`"
+// (b) binomial
+$questions[2] = $models
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+// (b)
+$answer[3] = $pb
+$reqdecimals[3] = 4
+$showanswer[3] = "`(($n),($k)) (1/6)^$k (5/6)^$nk ~~ $dpb`"
+// (c) negative binomial
+$questions[4] = $models
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 2
+// (c)
+$answer[5] = $pc
+$reqdecimals[5] = 4
+$showanswer[5] = "`(($n1),($k1)) (1/6)^$k (5/6)^$nk ~~ $dpc`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Calculate the following probabilities and indicate which probability distribution model is appropriate in each case. You roll a fair die repeatedly. Round to four decimal places. What is the probability of rolling:</p>
+
+<p>(a) the first 6 on the $ro roll?</p>
+<p>Model: [AB0] &nbsp;&nbsp; Probability: [AB1]</p>
+
+<p>(b) exactly $kw 6s in $n rolls?</p>
+<p>Model: [AB2] &nbsp;&nbsp; Probability: [AB3]</p>
+
+<p>(c) the $ko 6 on the $no roll?</p>
+<p>Model: [AB4] &nbsp;&nbsp; Probability: [AB5]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Geometric (first success on a given trial), p = 1/6: `(5/6)^$r1 xx 1/6 ~~` $dpa.</p>
+
+<p>(b) Binomial (a given number of successes in a fixed number of trials): `(($n),($k)) (1/6)^$k (5/6)^$nk ~~` $dpb.</p>
+
+<p>(c) Negative binomial (the k-th success on a given trial): `(($n1),($k1)) (1/6)^$k (5/6)^$nk ~~` $dpc.</p>

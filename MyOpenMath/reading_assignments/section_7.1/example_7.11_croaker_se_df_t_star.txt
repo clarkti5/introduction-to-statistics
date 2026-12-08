@@ -1,0 +1,53 @@
+MyOpenMath question: Reading 7.1, Example 7.11, Croaker fish: SE, df, and t*
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: SE (within 0.0001), df (exact), t* (within
+  0.01).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.1: Example 7.11, Croaker fish: SE, df, and t* (OpenIntro Statistics 4e)
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 0.0178
+$abstolerance[0] = 0.0001
+$showanswer[0] = "0.069/sqrt(15) ≈ 0.0178"
+$answer[1] = 14
+$answer[2] = 1.7613
+$abstolerance[2] = 0.01
+$showanswer[2] = "1.7613"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Based on a sample of 15 croaker white fish (Pacific), the FDA reports a sample mean and standard deviation of 0.287 and 0.069 ppm (parts per million) of mercury. The 15 observations ranged from 0.18 to 0.41 ppm. Assume the observations are independent.</p><p>Use software (such as GeoGebra&rsquo;s probability calculator) for areas and cutoffs of the `t`-distribution.</p><p>Estimate the standard error of `bar(x) = 0.287` ppm. To create a 90% confidence interval for the average mercury content, identify the degrees of freedom and `t^**_(df)`. Round to four decimal places.</p>
+
+<p>`SE` = [AB0]</p>
+<p>`df` = [AB1]</p>
+<p>`t^**` = [AB2]</p>
+
+<p><small>Example 7.11, OpenIntro Statistics Section 7.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The standard error: `SE = 0.069/sqrt(15) ~~ 0.0178`. Degrees of freedom: `df = n - 1 = 14`. Since the goal is a 90% confidence interval, we choose `t^**_(14)` so that the two-tail area is 0.1: `t^**_(14) ~~ 1.7613` (the book: 1.76).</p>

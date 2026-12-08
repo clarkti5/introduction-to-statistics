@@ -1,0 +1,85 @@
+MyOpenMath question: Exercise 1.35, Pet names
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload seattlepetnames.png (it is in this folder),
+   set its variable name to:   petnames
+   and its description to:
+   A scatterplot where each point is labeled with a pet name. The horizontal axis is Proportion of cats and the vertical axis is Proportion of dogs, both running from 0.002 to 0.010. A diagonal line (y = x) is drawn, and only two points fall below it: Oliver at about (0.0045, 0.004) and Lily at about (0.005, 0.004). The trend is slightly positive; the most extreme names are Lucy at (0.006, 0.0095), Charlie at (0.005, 0.009), Luna at (0.0065, 0.007), and Bella at (0.005, 0.007).
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) type of study, (b) most common dog
+  name and most common cat name (same five options, $names), (c) names
+  more common for cats than dogs (select all that apply), (d) direction
+  of the relationship and its meaning.
+- In (c), Luna and Max are close to the line but above it, so they are
+  more common for dogs.
+- Select-all parts give partial credit by default. Add
+  $scoremethod[3] = "allornothing" to the Common Control to remove it.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.35 (OpenIntro Statistics 4e): Pet names
+$anstypes = "choices,choices,choices,multans,choices"
+
+// (a)
+$questions[0] = array("Observational study","Experiment")
+$answer[0] = 0
+$noshuffle[0] = "all"
+
+$names = array("Lucy","Charlie","Luna","Bella","Max")
+// (b) most common dog name, most common cat name
+$questions[1] = $names
+$answer[1] = 0
+$questions[2] = $names
+$answer[2] = 2
+
+// (c) select all that apply
+$questions[3] = array("Oliver","Lily","Luna","Max","Charlie","Daisy")
+$answers[3] = "0,1"
+$noshuffle[3] = "all"
+
+// (d)
+$questions[4] = array("Positive: as the popularity of a name for dogs increases, so does the popularity of that name for cats","Negative: names that are popular for dogs tend to be unpopular for cats","Positive: most names are more common for dogs than for cats","There is no relationship between the two variables")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The city of Seattle, WA has an open data portal that includes pets registered in the city. For each registered pet, we have information on the pet&rsquo;s name and species. The following visualization plots the proportion of dogs with a given name versus the proportion of cats with the same name. The 20 most common cat and dog names are displayed. The diagonal line on the plot is the `x = y` line; if a name appeared on this line, the name&rsquo;s popularity would be exactly the same for dogs and cats.</p>
+
+<p style="text-align:center;">$petnames</p>
+
+<p>(a) Are these data collected as part of an experiment or an observational study?<br/>[AB0]</p>
+
+<p>(b) What is the most common dog name?<br/>[AB1]</p>
+
+<p>What is the most common cat name?<br/>[AB2]</p>
+
+<p>(c) Which names are more common for cats than dogs? Select all that apply.<br/>[AB3]</p>
+
+<p>(d) Is the relationship between the two variables positive or negative? What does this mean in context of the data?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) These data collected as part of an observational study.</p>
+
+<p>(b) The most common dog name is Lucy, and the most common cat name is Luna.</p>
+
+<p>(c) Oliver and Lily are more common for cats than dogs.</p>
+
+<p>(d) The relationship is positive, which means that as the popularity of a name for dogs increases, so does the popularity of that name for cats.</p>

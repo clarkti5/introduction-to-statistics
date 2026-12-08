@@ -1,0 +1,44 @@
+MyOpenMath question: Reading 3.4, Guided Practice 3.67, Would a loss be surprising?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.4: Guided Practice 3.67, Would a loss be surprising? (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("No: while stocks tend to rise over time, they are often volatile in the short term.","Yes: a positive expected gain means he cannot lose money.","Yes: stocks never lose value in a single month.","No: stocks always lose money in the short term.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Leonard has invested $6000 in Caterpillar Inc (stock ticker: CAT) and $2000 in Exxon Mobil Corp (XOM). Let `X` represent the change in Caterpillar&rsquo;s stock next month and `Y` the change in Exxon Mobil&rsquo;s stock next month, in decimal form (e.g. if Caterpillar&rsquo;s stock increases 1%, then `X = 0.01`; if it loses 1%, then `X = -0.01`).</p>
+<p>Leonard&rsquo;s expected gain for next month is $124. Would you be surprised if he actually had a loss this month?<br/>[AB0]</p>
+
+<p><small>Guided Practice 3.67, OpenIntro Statistics Section 3.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>No. While stocks tend to rise over time, they are often volatile in the short term.</p>

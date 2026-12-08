@@ -1,0 +1,46 @@
+MyOpenMath question: Reading 9.1, Guided Practice 9.7, Verified vs. source only
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (within 0.01).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.1: Guided Practice 9.7, Verified vs. source only (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = 1.83
+$abstolerance[0] = 0.01
+$showanswer[0] = "3.25 - 1.42 = 1.83"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>loans</code> data set has 10,000 loans from the peer-to-peer lender Lending Club. The outcome is the loan&rsquo;s interest rate (in percent). The variable <code>income_ver</code> describes whether the borrower&rsquo;s income source and amount have been verified (levels <code>verified</code>, <code>source_only</code>, and <code>not</code>), and <code>bankruptcy</code> is 1 if the borrower has a past bankruptcy in their record and 0 if not.</p>
+<p>The fitted model is `hat(rate) = 11.10 + 1.42 xx` income_ver<sub>source_only</sub> `+ 3.25 xx` income_ver<sub>verified</sub>, where each indicator is 1 if income_ver takes that level and 0 otherwise. The level <code>not</code> is the reference level.</p>
+<p>How much larger of an interest rate would we expect for a borrower who has verified their income source and amount vs a borrower whose income source has only been verified? [AB0] percentage points</p>
+
+<p><small>Guided Practice 9.7, OpenIntro Statistics Section 9.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Relative to the not category, the verified category has an interest rate of 3.25% higher, while the source_only category is only 1.42% higher. Thus, verified borrowers will tend to get an interest rate about 3.25% &minus; 1.42% = 1.83% higher than source_only borrowers.</p>

@@ -1,0 +1,68 @@
+MyOpenMath question: Exercise 1.14, Cheaters, scope of inference
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted: (a) the population of
+  interest, (a) the sample, (b) whether the results generalize, and
+  (b) whether they support a causal conclusion.
+- The book asks students to identify and comment. Here each is multiple
+  choice so it is graded automatically; the wrong answers were written
+  for this question, not taken from the book.
+- The book gives no separate source for this exercise; the citation is
+  the one for Exercise 1.5, which introduces the same study.
+- Nothing is randomized: the numbers describe a real study.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.14 (OpenIntro Statistics 4e): Cheaters, scope of inference
+$anstypes = "choices,choices,choices,choices"
+
+// (a) population
+$questions[0] = array("All children between the ages of 5 and 15","The 160 children in the study","All children who cheat","All children who were told not to cheat")
+$answer[0] = 0
+
+// (a) sample
+$questions[1] = array("The 160 children between the ages of 5 and 15 in the study","All children between the ages of 5 and 15","The 80 children who were told not to cheat","The children who reported white")
+$answer[1] = 0
+
+// (b) generalize
+$questions[2] = array("Only if the children in the sample, who were likely not randomly sampled, can be considered representative of all children aged 5 to 15","Yes, to all children aged 5 to 15, because the children were randomly assigned to groups","No, the results of an experiment can never be generalized","Yes, to people of all ages, because honesty does not depend on age")
+$answer[2] = 0
+
+// (b) causal
+$questions[3] = array("Yes, because the study is an experiment: the children were assigned to receive or not receive instructions","No, because the study is observational","No, because the children were not randomly sampled","Yes, because 160 children is a large sample")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 1.5 introduces a study where researchers studying the relationship between honesty, age, and self-control conducted an experiment on 160 children between the ages of 5 and 15. The researchers asked each child to toss a fair coin in private and to record the outcome (white or black) on a paper sheet, and said they would only reward children who report white. Half the students were explicitly told not to cheat and the others were not given any explicit instructions. Differences were observed in the cheating rates in the instruction and no instruction groups, as well as some differences across children&rsquo;s characteristics within each group.</p>
+
+<p>(a) What is the population of interest in this study?<br/>[AB0]</p>
+<p>What is the sample in this study?<br/>[AB1]</p>
+
+<p>(b) Can the results of the study be generalized to the population?<br/>[AB2]</p>
+<p>Can the findings of the study be used to establish causal relationships?<br/>[AB3]</p>
+
+<p><small>Source: Bucciol, Alessandro, and Marco Piovesan. 2011. <em>Journal of Economic Psychology</em> 32 (1): 73&ndash;78. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The population of interest is all children between the ages of 5 and 15. The sample consists of 160 children between these ages.</p>
+
+<p>(b) If the children in this sample, who are likely not randomly sampled, can be considered to be representative of all children between the ages of 5 and 15, then the results are generalizable to the population defined above. Additionally, since the study is experimental, the findings can be used to establish causal relationships.</p>

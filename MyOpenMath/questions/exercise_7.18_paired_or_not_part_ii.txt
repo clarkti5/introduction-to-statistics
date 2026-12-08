@@ -1,0 +1,59 @@
+MyOpenMath question: Exercise 7.18, Paired or not? Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 3 multiple-choice parts, equally weighted, with the reasoning built in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.18 (OpenIntro Statistics 4e): Paired or not? Part II
+$anstypes = "choices,choices,choices"
+
+// (a)
+$questions[0] = array("Paired: on the same day the stock prices may be dependent on external factors that affect the price of both stocks.","Not paired: they are different companies.","Not paired: the days are a random sample.","Paired: all stock prices are paired.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("Paired: the prices are for the same items.","Not paired: they are different stores.","Not paired: the items were randomly sampled.","Paired: any two samples of 50 are paired.")
+$answer[1] = 0
+// (c)
+$questions[2] = array("Not paired: these are two independent random samples; individual students are not matched.","Paired: there are 100 students in each sample.","Paired: the schools are in the same district.","Not paired: SAT scores are never paired.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In each of the following scenarios, determine if the data are paired.</p>
+
+<p>(a) We would like to know if Intel&rsquo;s stock and Southwest Airlines&rsquo; stock have similar rates of return. To find out, we take a random sample of 50 days, and record Intel&rsquo;s and Southwest&rsquo;s stock on those same days.<br/>[AB0]</p>
+
+<p>(b) We randomly sample 50 items from Target stores and note the price for each. Then we visit Walmart and collect the price for each of those same 50 items.<br/>[AB1]</p>
+
+<p>(c) A school board would like to determine whether there is a difference in average SAT scores for students at one high school versus another high school in the district. To check, they take a simple random sample of 100 students from each high school.<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Paired, on the same day the stock prices may be dependent on external factors that affect the price of both stocks.</p>
+
+<p>(b) Paired, the prices are for the same items.</p>
+
+<p>(c) Not paired, these are two independent random samples, individual students are not matched.</p>

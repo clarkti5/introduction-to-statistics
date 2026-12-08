@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 3.15: Global warming</title>
+<meta name="exercise-number" content="3.15">
+<meta name="exercise-title" content="Global warming">
+<meta name="exercise-label" content="global_warming">
+<meta name="chapter" content="3">
+<meta name="section" content="3.2 Conditional probability">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="global_warming" data-number="3.15">
+<p><span class="eoce-num">3.15</span> <strong class="eoce-title">Global warming.</strong> A Pew Research poll asked 1,306 Americans “From what you’ve read and heard, is there solid evidence that the average temperature on earth has been getting warmer over the past few decades, or not?". The table below shows the distribution of responses by party and ideology, where the counts have been replaced with relative frequencies.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="3" style="text-align: center;"><em>Response</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Earth is</td>
+<td style="text-align: center;">Not</td>
+<td style="text-align: center;">Don’t Know</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">warming</td>
+<td style="text-align: center;">warming</td>
+<td style="text-align: center;">Refuse</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Conservative Republican</td>
+<td style="text-align: center;">0.11</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Party and</em></td>
+<td style="text-align: left;">Mod/Lib Republican</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Ideology</em></td>
+<td style="text-align: left;">Mod/Cons Democrat</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.07</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.34</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Liberal Democrat</td>
+<td style="text-align: center;">0.18</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">0.60</td>
+<td style="text-align: center;">0.34</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">1.00</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Are believing that the earth is warming and being a liberal Democrat mutually exclusive?</p></li>
+<li><p>What is the probability that a randomly chosen respondent believes the earth is warming or is a liberal Democrat?</p></li>
+<li><p>What is the probability that a randomly chosen respondent believes the earth is warming given that he is a liberal Democrat?</p></li>
+<li><p>What is the probability that a randomly chosen respondent believes the earth is warming given that he is a conservative Republican?</p></li>
+<li><p>Does it appear that whether or not a respondent believes the earth is warming is independent of their party and ideology? Explain your reasoning.</p></li>
+<li><p>What is the probability that a randomly chosen respondent is a moderate/liberal Republican given that he does not believe that the earth is warming?</p></li>
+</ol>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> Pew Research Center, <a href="https://www.openintro.org/redirect.php?go=textbook-republicans_global_warming_2010">Majority of Republicans No Longer See Evidence of Global Warming</a>, data collected on October 27, 2010.</p>
+<h2>Solution</h2>
+<div class="solution"><p>(a) No, 0.18 of respondents fall into this combination. (b) <span class="math inline">\(0.60 + 0.20 - 0.18 = 0.62\)</span>. (c) <span class="math inline">\(0.18 / 0.20 = 0.9\)</span>. (d) <span class="math inline">\(0.11 / 0.33 \approx 0.33\)</span>. (e) No, otherwise the answers to (c) and (d) would be the same. (f) <span class="math inline">\(0.06 / 0.34 \approx 0.18\)</span>.</p></div>
+<p class="meta">Exercise 3.15, from <a href="../../ch_probability/HTML/3-2-conditional-probability.html#global_warming">3.2 Conditional probability</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

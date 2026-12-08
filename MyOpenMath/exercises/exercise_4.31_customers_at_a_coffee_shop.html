@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 4.31: Customers at a coffee shop</title>
+<meta name="exercise-number" content="4.31">
+<meta name="exercise-title" content="Customers at a coffee shop">
+<meta name="exercise-label" content="coffee_shop_customers">
+<meta name="chapter" content="4">
+<meta name="section" content="4.5 Poisson distribution">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="coffee_shop_customers" data-number="4.31">
+<p><span class="eoce-num">4.31</span> <strong class="eoce-title">Customers at a coffee shop.</strong> A coffee shop serves an average of 75 customers per hour during the morning rush.</p>
+<ol class="parts" type="a">
+<li><p>Which distribution have we studied that is most appropriate for calculating the probability of a given number of customers arriving within one hour during this time of day?</p></li>
+<li><p>What are the mean and the standard deviation of the number of customers this coffee shop serves in one hour during this time of day?</p></li>
+<li><p>Would it be considered unusually low if only 60 customers showed up to this coffee shop in one hour during this time of day?</p></li>
+<li><p>Calculate the probability that this coffee shop serves 70 customers in one hour during this time of day.</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) Poisson with <span class="math inline">\(\lambda=75\)</span>. (b) <span class="math inline">\(\mu=\lambda=75\)</span>, <span class="math inline">\(\sigma=\sqrt{\lambda} = 8.66\)</span>. (c) <span class="math inline">\(Z=-1.73\)</span>. Since 60 is within 2 standard deviations of the mean, it would not generally be considered unusual. Note that we often use this rule of thumb even when the normal model does not apply. (d) Using Poisson with <span class="math inline">\(\lambda = 75\)</span>: 0.0402.</p></div>
+<p class="meta">Exercise 4.31, from <a href="../../ch_distributions/HTML/4-5-poisson-distribution.html#coffee_shop_customers">4.5 Poisson distribution</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

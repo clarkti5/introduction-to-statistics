@@ -1,0 +1,122 @@
+MyOpenMath question: Exercise 4.10, Find the SD
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the Z-score for the cutoff (rounded to
+  two decimal places, accepted within 0.01) and the standard deviation
+  (rounded to two decimal places, accepted within 1%, since a table
+  Z-score changes it by up to about 1%).
+- The Detailed Solution has normal curves drawn from the student's own
+  numbers with showasciisvg (the region shaded, the cutoff marked, and
+  the axis labeled in the variable's own units), as in the solutions
+  manual.
+- Probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator. Each answer is accepted within a small
+  tolerance (stated below), so a student who uses a normal table or
+  rounds Z first is not marked wrong.
+- The numbers are randomized (mean 170-200, cutoff 25-50 above the
+  mean, 10.0-30.0% above the cutoff). Set $usebook = 1 for the book's
+  numbers (185, 220, 18.5%).
+- With the book's numbers the key gives 39.04; the solutions manual's
+  38.9 comes from the table Z-score 0.90.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.10 (OpenIntro Statistics 4e): Find the SD
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $m = 185
+  $t = 220
+  $p = 18.5
+} else {
+  $m = rand(170,200)
+  $t = $m + rand(25,50)
+  $p = rand(100,300)/10
+}
+$z = invnormalcdf(1 - $p/100,6)
+$sd = ($t - $m)/$z
+$pp = 100 - $p
+$dz = prettyreal($z,2,"")
+$dz4 = prettyreal($z,4,"")
+$dsd = prettyreal($sd,2,"")
+
+// Z
+$answer[0] = $z
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dz4"
+// SD, within 1% (relative)
+$answer[1] = $sd
+$reltolerance[1] = 0.01
+$showanswer[1] = "$dsd"
+
+$sdt0 = $m - 2*$sd
+$sdt1 = $m - $sd
+$sdt3 = $m + $sd
+$sdt4 = $m + 2*$sd
+$st0 = round($sdt0,0)
+$st1 = round($sdt1,0)
+$st3 = round($sdt3,0)
+$st4 = round($sdt4,0)
+$s = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa29 = $z
+if ($sa29 < -3.5) {
+  $sa29 = -3.5
+}
+$sb29 = 9
+if ($sb29 > 3.5) {
+  $sb29 = 3.5
+}
+$sh29 = "[" . $sa29 . ",0]"
+for ($i=0..40) {
+  $sx29 = $sa29 + ($sb29 - $sa29)*$i/40
+  $sh29 .= ",[" . round($sx29,4) . "," . round(0.398942*exp(-$sx29*$sx29/2),4) . "]"
+}
+$sh29 .= ",[" . $sb29 . ",0]"
+$s .= 'stroke="none";fill="lightblue";path([' . $sh29 . ']);'
+$s .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$s .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$s .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $st0 . '","below");'
+$s .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $st1 . '","below");'
+$s .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $m . '","below");'
+$s .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $st3 . '","below");'
+$s .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $st4 . '","below");'
+$s .= 'line([' . ($z) . ',0],[' . ($z) . ',0.45]);text([' . ($z) . ',0.45],"' . "" . $t . '","above");'
+$s = showasciisvg($s,420,170,"Cholesterol N($m, $dsd), the top $p% above $t shaded")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Cholesterol levels for women aged 20 to 34 follow an approximately normal distribution with mean $m milligrams per deciliter (mg/dl). Women with cholesterol levels above $t mg/dl are considered to have high cholesterol and about $p% of women fall into this category. What is the standard deviation of the distribution of cholesterol levels for women aged 20 to 34? Round Z-scores to two decimal places. Round to two decimal places.</p>
+
+<p>Z-score of the cutoff: Z = [AB0]</p>
+<p>Standard deviation = [AB1] mg/dl</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>The Z-score corresponding to the top $p% (or the `$pp^(th)` percentile) is $dz4. Then</p>
+<p>`Z = $dz4 = ($t - $m)/sigma`, so `sigma = ($t - $m)/$dz4 ~~ $dsd` mg/dl.</p>
+<p style="text-align:center;">$s</p>
+
+<p><small>Probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

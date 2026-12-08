@@ -1,0 +1,56 @@
+MyOpenMath question: Reading 5.1, Example 5.4, How often is p̂ within 0.02 of p?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the two Z-scores (within 0.01) and the
+  probability (within 0.0001; software gives 0.9545, the book 0.9544).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.1: Example 5.4, How often is p̂ within 0.02 of p? (OpenIntro Statistics 4e)
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$answer[0] = -2
+$abstolerance[0] = 0.01
+$answer[1] = 2
+$abstolerance[1] = 0.01
+$answer[2] = 0.9545
+$abstolerance[2] = 0.0001
+$showanswer[2] = "0.9545"
+$c1 = showasciisvg('initPicture(-3.7,3.7,-0.12,0.52);stroke="none";fill="lightblue";path([[-2.000,0.0000],[-2.000,0.0540],[-1.900,0.0656],[-1.800,0.0790],[-1.700,0.0940],[-1.600,0.1109],[-1.500,0.1295],[-1.400,0.1497],[-1.300,0.1714],[-1.200,0.1942],[-1.100,0.2179],[-1.000,0.2420],[-0.900,0.2661],[-0.800,0.2897],[-0.700,0.3123],[-0.600,0.3332],[-0.500,0.3521],[-0.400,0.3683],[-0.300,0.3814],[-0.200,0.3910],[-0.100,0.3970],[0.000,0.3989],[0.100,0.3970],[0.200,0.3910],[0.300,0.3814],[0.400,0.3683],[0.500,0.3521],[0.600,0.3332],[0.700,0.3123],[0.800,0.2897],[0.900,0.2661],[1.000,0.2420],[1.100,0.2179],[1.200,0.1942],[1.300,0.1714],[1.400,0.1497],[1.500,0.1295],[1.600,0.1109],[1.700,0.0940],[1.800,0.0790],[1.900,0.0656],[2.000,0.0540],[2.000,0.0000]]);stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3.0,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2.0,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1.0,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0.0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1.0,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2.0,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3.0,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);strokewidth="1";line([-3.6,0],[3.6,0]);line([0.000,0],[0.000,-0.015]);text([0.000,-0.015],"0.88","below");line([-2.000,0],[-2.000,-0.015]);text([-2.000,-0.015],"0.86","below");line([2.000,0],[2.000,-0.015]);text([2.000,-0.015],"0.90","below");',420,170,"Normal curve centered at 0.88 with the region between 0.86 and 0.90 shaded.")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A Pew Research poll asked a random sample of 1000 American adults whether they supported expanding the role of solar power; 88.7% did. To study sampling variability, the section simulates many samples of size `n = 1000` from a population where the true proportion is `p = 0.88`.</p><p>The sampling distribution of `hat(p)` is approximately `N(mu_(hat(p)) = 0.88, SE_(hat(p)) = 0.010)`. Estimate how frequently `hat(p)` should be within 0.02 of the population value, that is, between 0.86 and 0.90. Use software for the normal areas.</p>
+
+<p>Z-score of 0.86: [AB0] &nbsp; Z-score of 0.90: [AB1]</p>
+
+<p>Probability `hat(p)` is between 0.86 and 0.90 (four decimal places): [AB2]</p>
+
+<p><small>Example 5.4, OpenIntro Statistics Section 5.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We would like to understand the fraction of `hat(p)`&rsquo;s between 0.86 and 0.90:</p>
+<p style="text-align:center;">$c1</p>
+<p>With `mu_(hat(p)) = 0.88` and `SE_(hat(p)) = 0.010`, `Z_(0.86) = (0.86 - 0.88)/0.010 = -2` and `Z_(0.90) = (0.90 - 0.88)/0.010 = 2`. Using software, each tail area is 0.0228, so the shaded area is about `1 - 2 xx 0.0228 ~~ 0.9545`. That is, about 95% of the sampling distribution is within `+-0.02` of the population proportion, `p = 0.88`.</p>

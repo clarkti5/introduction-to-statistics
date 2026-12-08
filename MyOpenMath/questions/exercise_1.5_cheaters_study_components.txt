@@ -1,0 +1,106 @@
+MyOpenMath question: Exercise 1.5, Cheaters, study components
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Parts: (a) research question, (b) who the subjects are and how many,
+  (c) how many variables, (d) seven drop-downs classifying each item.
+  Parts (a), (b), the count and (c) are worth twice as much as each
+  drop-down ($answeights).
+- Part (c) accepts 4 or 5. The solutions manual lists four variables, but
+  whether a child was told not to cheat is also recorded and is needed
+  for the findings, so 5 is accepted too. Change $answer[3] to 4 if you
+  want only the manual's answer.
+- Age is graded as numerical, continuous, as in the solutions manual.
+- Two items (height, GPA) were written for this question and are not
+  variables in the study.
+- The variable-type parts are drop-down menus that all share one list
+  of options ($vt in the Common Control). As in the 4th edition, there
+  is a single "Categorical" option, with no ordinal/not-ordinal split,
+  even where the solutions manual makes that distinction. Each drop-down is its own part,
+  so students get partial credit for each one they classify correctly.
+- Nothing is randomized: the numbers describe a real study.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.5 (OpenIntro Statistics 4e): Cheaters, study components
+$anstypes = "choices,choices,number,number,choices,choices,choices,choices,choices,choices,choices"
+$answeights = array(2,2,2,2,1,1,1,1,1,1,1)
+
+// (a) research question
+$questions[0] = array("Does explicitly telling children not to cheat affect their likelihood to cheat?","Is the coin used in the study fair?","Do only children get better grades than children with siblings?","At what age do children learn to toss a coin?")
+$answer[0] = 0
+
+// (b) subjects, and how many
+$questions[1] = array("Children between the ages of 5 and 15","Teachers of children aged 5 to 15","Coin tosses","Parents of only children")
+$answer[1] = 0
+$answer[2] = 160
+
+// (c) number of variables. The solutions manual says 4 (age, sex, only
+// child, cheated). Whether the child was told not to cheat is also
+// recorded, so 5 is accepted too.
+$answer[3] = "4 or 5"
+
+// (d) variable types, one drop-down per item
+$vt = array("Numerical, continuous","Numerical, discrete","Categorical","Not a variable in this study")
+for ($i=4..10) {
+  $questions[$i] = $vt
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[4] = 0   // continuous
+$answer[5] = 2   // categorical
+$answer[6] = 2   // categorical
+$answer[7] = 2   // categorical
+$answer[8] = 2   // categorical (the group)
+$answer[9] = 3   // not in this study
+$answer[10] = 3   // not in this study
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Researchers studying the relationship between honesty, age and self-control conducted an experiment on 160 children between the ages of 5 and 15. Participants reported their age, sex, and whether they were an only child or not. The researchers asked each child to toss a fair coin in private and to record the outcome (white or black) on a paper sheet, and said they would only reward children who report white. The study&rsquo;s findings can be summarized as follows: &ldquo;Half the students were explicitly told not to cheat and the others were not given any explicit instructions. In the no instruction group probability of cheating was found to be uniform across groups based on child&rsquo;s characteristics. In the group that was explicitly told to not cheat, girls were less likely to cheat, and while rate of cheating didn&rsquo;t vary by age for boys, it decreased with age for girls.&rdquo;</p>
+
+<p>(a) Identify the main research question of the study.<br/>[AB0]</p>
+
+<p>(b) Who are the subjects in this study?<br/>[AB1]</p>
+<p>How many subjects are included?<br/>[AB2]</p>
+
+<p>(c) How many variables were recorded for each subject in the study in order to conclude these findings?<br/>[AB3]</p>
+
+<p>(d) For each item below, decide whether it is a variable in this study. If it is, identify it as numerical or categorical. If numerical, state whether it is continuous or discrete. (Some of the items are not variables in this study.)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Item</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">Age</td><td style="padding:2px 10px;">[AB4]</td></tr>
+<tr><td style="padding:2px 10px;">Sex</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">Whether or not the child is an only child</td><td style="padding:2px 10px;">[AB6]</td></tr>
+<tr><td style="padding:2px 10px;">Whether or not the child cheated</td><td style="padding:2px 10px;">[AB7]</td></tr>
+<tr><td style="padding:2px 10px;">Whether or not the child was explicitly told not to cheat</td><td style="padding:2px 10px;">[AB8]</td></tr>
+<tr><td style="padding:2px 10px;">Child's height</td><td style="padding:2px 10px;">[AB9]</td></tr>
+<tr><td style="padding:2px 10px;">Child's grade point average</td><td style="padding:2px 10px;">[AB10]</td></tr>
+</table>
+
+<p><small>Source: Bucciol, Alessandro, and Marco Piovesan. 2011. <em>Journal of Economic Psychology</em> 32 (1): 73&ndash;78. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The research question is &ldquo;Does explicitly telling children not to cheat affect their likelihood to cheat?&rdquo;</p>
+
+<p>(b) The subjects are 160 children between the ages of 5 and 15.</p>
+
+<p>(c) Four variables were recorded for each subject: (1) age (numerical, continuous), (2) sex (categorical), (3) whether they were an only child or not (categorical), and (4) whether they cheated or not (categorical). The group each child was in, explicitly told not to cheat or given no instructions, is also recorded for each child (categorical), so 5 is accepted as well.</p>
+
+<p>(d) Age is numerical and continuous; sex, only child or not, cheated or not, and told not to cheat or not are all categorical. The child's height and grade point average are not described as part of this study.</p>

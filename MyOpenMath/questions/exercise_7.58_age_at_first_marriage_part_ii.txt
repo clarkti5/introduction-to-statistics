@@ -1,0 +1,78 @@
+MyOpenMath question: Exercise 7.58, Age at first marriage, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven parts: the errors (select all; partial credit), then the
+  corrected H0 and HA (symbol drop-down p, p-hat, mu, x-bar; relation =
+  or not-equal; value).
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.58 (OpenIntro Statistics 4e): Age at first marriage, Part II
+$anstypes = "multans,choices,choices,number,choices,choices,number"
+
+// errors
+$questions[0] = array("The hypotheses should be about the population mean (μ), not the sample mean (x̄).","The = and &ne; signs are flipped: the null hypothesis should say there is no change (=), and the alternative that there is a change (&ne;).","The null value should be her own guess for the new average, not 23.44.","The test should be one-sided, since she thinks the value has changed.")
+$answers[0] = "0,1"
+$noshuffle[0] = "all"
+$syms = array("p","p̂","μ","x̄")
+$rels = array("=","≠")
+// H0 symbol
+$questions[1] = $syms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 2
+// H0 relation
+$questions[2] = $rels
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+$answer[3] = 23.44
+// HA symbol
+$questions[4] = $syms
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 2
+// HA relation
+$questions[5] = $rels
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 1
+$answer[6] = 23.44
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 7.56 presents the results of a 2006 &ndash; 2010 survey showing that the average age of women at first marriage is 23.44. Suppose a social scientist thinks this value has changed since the survey was taken. Below is how she set up her hypotheses. Indicate any errors you see.</p>
+<p>`H_0: bar(x) != 23.44` years old<br/>`H_A: bar(x) = 23.44` years old</p>
+
+<p>Which errors do you see? Select all that apply.<br/>[AB0]</p>
+
+<p>Write the corrected hypotheses (two-sided):</p>
+<p>`H_0`: [AB1] [AB2] [AB3]</p>
+<p>`H_A`: [AB4] [AB5] [AB6]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>First, the hypotheses should be about the population mean (`mu`), not the sample mean. Second, the = and &ne; signs are flipped; she should be skeptical about there being a change. The correct hypotheses are:</p>
+<p>`H_0: mu = 23.44` years old<br/>`H_A: mu != 23.44` years old</p>

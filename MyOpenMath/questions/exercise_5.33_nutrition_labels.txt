@@ -1,0 +1,42 @@
+MyOpenMath question: Exercise 5.33, Nutrition labels
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice parts, equally weighted, with the reasoning built
+  into the choices.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.33 (OpenIntro Statistics 4e): Nutrition labels
+$anstypes = "choices"
+
+$questions[0] = array("No. Because 130 is inside the confidence interval, we do not have convincing evidence that the true average is any different than what the nutrition label suggests.","Yes. The interval is centered at 139, not 130.","Yes. The interval includes values above 130.","No. A confidence interval cannot be used to check a claim.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The nutrition label on a bag of potato chips says that a one ounce (28 gram) serving of potato chips has 130 calories and contains ten grams of fat, with three grams of saturated fat. A random sample of 35 bags yielded a confidence interval for the number of calories per bag of 128.2 to 139.8 calories. Is there evidence that the nutrition label does not provide an accurate measure of calories in the bags of potato chips?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Because 130 is inside the confidence interval, we do not have convincing evidence that the true average is any different than what the nutrition label suggests.</p>

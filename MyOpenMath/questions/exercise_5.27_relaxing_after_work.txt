@@ -1,0 +1,59 @@
+MyOpenMath question: Exercise 5.27, Relaxing after work
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three multiple-choice parts, equally weighted, with the reasoning built
+  into the choices.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.27 (OpenIntro Statistics 4e): Relaxing after work
+$anstypes = "choices,choices,choices"
+
+// (a)
+$questions[0] = array("We are 95% confident that Americans spend an average of 1.38 to 1.92 hours per day relaxing or pursuing activities they enjoy.","We are 95% confident that the 1,155 respondents spent an average of 1.38 to 1.92 hours relaxing.","95% of Americans spend 1.38 to 1.92 hours per day relaxing.","There is a 95% chance that an American relaxes 1.38 to 1.92 hours per day.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("Their confidence level must be higher, since the width of the confidence interval increases as the confidence level increases.","Their confidence level must be lower, since a larger margin of error means less confidence.","The confidence level is the same, since the sample is the same.","It cannot be determined from the margin of error.")
+$answer[1] = 0
+// (c)
+$questions[2] = array("Smaller: as the sample size increases, the standard error decreases, which decreases the margin of error.","Larger: more people means more variability.","About the same, since the population has not changed.","Larger, since the 95% confidence level stays the same.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The General Social Survey asked the question: &ldquo;After an average work day, about how many hours do you have to relax or pursue activities that you enjoy?&rdquo; to a random sample of 1,155 Americans. A 95% confidence interval for the mean number of hours spent relaxing or pursuing activities they enjoy was (1.38, 1.92).</p>
+
+<p>(a) Interpret this interval in context of the data.<br/>[AB0]</p>
+
+<p>(b) Suppose another set of researchers reported a confidence interval with a larger margin of error based on the same sample of 1,155 Americans. How does their confidence level compare to the confidence level of the interval stated above?<br/>[AB1]</p>
+
+<p>(c) Suppose next year a new survey asking the same question is conducted, and this time the sample size is 2,500. Assuming that the population characteristics, with respect to how much time people spend relaxing after work, have not changed much within a year. How will the margin of error of the 95% confidence interval constructed based on data from the new survey compare to the margin of error of the interval stated above?<br/>[AB2]</p>
+
+<p><small>Source: National Opinion Research Center, General Social Survey, 2018. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) We are 95% confident that Americans spend an average of 1.38 to 1.92 hours per day relaxing or pursuing activities they enjoy.</p>
+
+<p>(b) Their confidence level must be higher as the width of the confidence interval increases as the confidence level increases.</p>
+
+<p>(c) The new margin of error will be smaller, since as the sample size increases, the standard error decreases, which will decrease the margin of error.</p>

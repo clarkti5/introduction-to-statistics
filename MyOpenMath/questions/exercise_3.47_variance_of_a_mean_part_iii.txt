@@ -1,0 +1,51 @@
+MyOpenMath question: Exercise 3.47, Variance of a mean, Part III
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One answer, a formula in sigma and n, graded by MyOpenMath as an
+  algebraic expression ($anstypes "numfunc"), so any equivalent form is
+  accepted (for example sigma^2/n or (1/n)sigma^2).
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.47 (OpenIntro Statistics 4e): Variance of a mean, Part III
+$anstypes = "numfunc"
+
+$answer[0] = "sigma^2/n"
+$variables[0] = "sigma,n"
+$domain[0] = "1,10,1,20,integers"
+$showanswer[0] = "`sigma^2 / n`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose we have `n` independent observations `X_1`, `X_2`, ..., `X_n` from a distribution with mean `mu` and standard deviation `sigma`. What is the variance of the mean of these `n` values: `(X_1 + X_2 + cdots + X_n)/n`?</p>
+
+<p>Variance = [AB0]</p>
+
+<p><small>Type `sigma` as <code>sigma</code> and `n` as <code>n</code>, for example <code>sigma^2</code>.</small></p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`Var((X_1 + X_2 + cdots + X_n)/n) = Var(X_1/n + X_2/n + cdots + X_n/n) = (Var(X_1))/n^2 + (Var(X_2))/n^2 + cdots + (Var(X_n))/n^2`</p>
+
+<p>`= sigma^2/n^2 + sigma^2/n^2 + cdots + sigma^2/n^2` (there are `n` of these terms)</p>
+
+<p>`= n sigma^2/n^2 = sigma^2/n`</p>

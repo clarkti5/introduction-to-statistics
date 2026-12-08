@@ -1,0 +1,103 @@
+MyOpenMath question: Exercise 7.6, Working backwards, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts: the sample mean and margin of error (four decimal places,
+  within 0.001), df (exact), t* (within 0.01) and the sample standard
+  deviation (within 0.02, so a t-table value of t* is accepted).
+- The interval, sample size and confidence level are randomized; the
+  interval's bounds are computed from a random mean and SD and shown as
+  given. Set $usebook = 1 for the book's.
+- With the book's numbers the key gives t* = 1.7109 and s = 17.5348 (the
+  manual: 17.54 with 1.71, accepted; its "t*_35" is a typo for t*_24).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.6 (OpenIntro Statistics 4e): Working backwards, Part II
+$anstypes = "number,number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $lo = 65
+  $hi = 77
+  $n = 25
+  $conf = 90
+} else {
+  $n = randfrom(array(16,20,25,30,36))
+  $conf = randfrom(array(90,95))
+  $mm = rand(40,90)
+  $mh = rand(3,10)
+  $lo = $mm - $mh
+  $hi = $mm + $mh
+}
+$df = $n - 1
+$ts = abs(invtcdf(1 - (1 - $conf/100)/2,$df,8))
+$xb = ($lo + $hi)/2
+$me = ($hi - $lo)/2
+$s = $me*sqrt($n)/$ts
+$dts = prettyreal($ts,4,"")
+$dxb = prettyreal($xb,4,"")
+$dme = prettyreal($me,4,"")
+$ds = prettyreal($s,4,"")
+// mean
+$answer[0] = $xb
+$abstolerance[0] = 0.001
+$showanswer[0] = "`($lo + $hi)/2 = $dxb`"
+// ME
+$answer[1] = $me
+$abstolerance[1] = 0.001
+$showanswer[1] = "`$hi - $dxb = $dme`"
+// df
+$answer[2] = $df
+$showanswer[2] = "$n - 1 = $df"
+// t*
+$answer[3] = $ts
+$abstolerance[3] = 0.01
+$showanswer[3] = "$dts"
+// s (table t* accepted)
+$answer[4] = $s
+$abstolerance[4] = 0.02
+$showanswer[4] = "`$dme xx sqrt($n)/$dts ~~ $ds`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A $conf% confidence interval for a population mean is ($lo, $hi). The population distribution is approximately normal and the population standard deviation is unknown. This confidence interval is based on a simple random sample of $n observations. Calculate the sample mean, the margin of error, and the sample standard deviation. Round to four decimal places.</p>
+
+<p>Sample mean: `bar(x)` = [AB0]</p>
+
+<p>Margin of error: `ME` = [AB1]</p>
+
+<p>Degrees of freedom: `df` = [AB2]</p>
+
+<p>Critical value: `t^**` = [AB3]</p>
+
+<p>Sample standard deviation: `s` = [AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>The sample mean is the midpoint of the confidence interval: `bar(x) = ($lo + $hi)/2 = $dxb`. The margin of error is `$hi - $dxb = $dme`. Since `n = $n`, `df = $df` and the critical value is `t^**_($df) = $dts`. Then</p>
+<p>`$dme = $dts xx s/sqrt($n) -> s = ($dme xx sqrt($n))/$dts ~~ $ds`.</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>

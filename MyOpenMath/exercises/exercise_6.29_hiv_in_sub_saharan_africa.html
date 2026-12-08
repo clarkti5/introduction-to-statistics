@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 6.29: HIV in sub-Saharan Africa</title>
+<meta name="exercise-number" content="6.29">
+<meta name="exercise-title" content="HIV in sub-Saharan Africa">
+<meta name="exercise-label" content="hiv_africa_HT">
+<meta name="chapter" content="6">
+<meta name="section" content="6.2 Difference of two proportions">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="hiv_africa_HT" data-number="6.29">
+<p><span class="eoce-num">6.29</span> <strong class="eoce-title">HIV in sub-Saharan Africa.</strong> In July 2008 the US National Institutes of Health announced that it was stopping a clinical study early because of unexpected results. The study population consisted of HIV-infected women in sub-Saharan Africa who had been given single dose Nevaripine (a treatment for HIV) while giving birth, to prevent transmission of HIV to the infant. The study was a randomized comparison of continued treatment of a woman (after successful childbirth) with Nevaripine vs Lopinavir, a second drug used to treat HIV. 240 women participated in the study; 120 were randomized to each of the two treatments. Twenty-four weeks after starting the study treatment, each woman was tested to determine if the HIV infection was becoming worse (an outcome called <em>virologic failure</em>). Twenty-six of the 120 women treated with Nevaripine experienced virologic failure, while 10 of the 120 women treated with the other drug experienced virologic failure.</p>
+<ol class="parts" type="a">
+<li><p>Create a two-way table presenting the results of this study.</p></li>
+<li><p>State appropriate hypotheses to test for difference in virologic failure rates between treatment groups.</p></li>
+<li><p>Complete the hypothesis test and state an appropriate conclusion. (Reminder: Verify any necessary conditions for the test.)</p></li>
+</ol>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> Lockman, S., R. L. Shapiro, L. M. Smeaton, C. Wester, I. Thior, L.
+Stevens, F. Chand, et al. 2007. <em>Obstetrical &amp; Gynecological
+Survey</em> 62 (6): 361.</p>
+<h2>Solution</h2>
+<div class="solution"><p>(a) Summary of the study:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Virol. failure</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="odd">
+<td rowspan="2" style="text-align: left;"><em>Treatment</em></td>
+<td style="text-align: left;">Nevaripine</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">94</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lopinavir</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">110</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">36</td>
+<td style="text-align: center;">204</td>
+<td style="text-align: center;">240</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>(b) <span class="math inline">\(H_0: p_N = p_L\)</span>. There is no difference in virologic failure rates between the Nevaripine and Lopinavir groups. <span class="math inline">\(H_A: p_N \ne p_L\)</span>. There is some difference in virologic failure rates between the Nevaripine and Lopinavir groups. (c) Random assignment was used, so the observations in each group are independent. If the patients in the study are representative of those in the general population (something impossible to check with the given information), then we can also confidently generalize the findings to the population. The success-failure condition, which we would check using the pooled proportion (<span class="math inline">\(\hat{p}_{pool} = 36/240 = 0.15\)</span>), is satisfied. <span class="math inline">\(Z = 2.89\)</span> <span class="math inline">\(\to\)</span> p-value <span class="math inline">\(=0.0039\)</span>. Since the p-value is low, we reject <span class="math inline">\(H_0\)</span>. There is strong evidence of a difference in virologic failure rates between the Nevaripine and Lopinavir groups. Treatment and virologic failure do not appear to be independent.</p></div>
+<p class="meta">Exercise 6.29, from <a href="../../ch_inference_for_props/HTML/6-2-difference-of-two-proportions.html#hiv_africa_HT">6.2 Difference of two proportions</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

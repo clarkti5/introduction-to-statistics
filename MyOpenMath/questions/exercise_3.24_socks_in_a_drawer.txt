@@ -1,0 +1,113 @@
+MyOpenMath question: Exercise 3.24, Socks in a drawer
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five probabilities, equally weighted, rounded to four decimal places.
+- The numbers of socks are randomized (blue 3-6, gray 3-6, black 2-5).
+  Set $usebook = 1 for the book's numbers (4, 5, 3).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.24 (OpenIntro Statistics 4e): Socks in a drawer
+$anstypes = "number,number,number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $bl = 4
+  $g = 5
+  $k = 3
+} else {
+  $bl = rand(3,6)
+  $g = rand(3,6)
+  $k = rand(2,5)
+}
+$n = $bl + $g + $k
+$n1 = $n - 1
+$bl1 = $bl - 1
+$g1 = $g - 1
+$k1 = $k - 1
+$ng = $n - $g
+$ng1 = $ng - 1
+$nk = $n - $k
+$nk1 = $nk - 1
+$pa = $bl*$bl1/($n*$n1)
+$pb = $ng*$ng1/($n*$n1)
+$pnb = $nk*$nk1/($n*$n1)
+$pc = 1 - $pnb
+$pgg = $g*$g1/($n*$n1)
+$pkk = $k*$k1/($n*$n1)
+$pe = $pa + $pgg + $pkk
+$da = prettyreal($pa,4,"")
+$db = prettyreal($pb,4,"")
+$dnb = prettyreal($pnb,4,"")
+$dc = prettyreal($pc,4,"")
+$dgg = prettyreal($pgg,4,"")
+$dkk = prettyreal($pkk,4,"")
+$de = prettyreal($pe,4,"")
+// (a) 2 blue
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`$bl/$n * $bl1/$n1 ~~ $da`"
+// (b) no gray
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "`$ng/$n * $ng1/$n1 ~~ $db`"
+// (c) at least 1 black
+$answer[2] = $pc
+$reqdecimals[2] = 4
+$showanswer[2] = "`1 - $dnb = $dc`"
+// (d) a green sock
+$answer[3] = 0
+$reqdecimals[3] = 4
+$showanswer[3] = "0"
+// (e) matching
+$answer[4] = $pe
+$reqdecimals[4] = 4
+$showanswer[4] = "`$da + $dgg + $dkk = $de`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In your sock drawer you have $bl blue, $g gray, and $k black socks. Half asleep one morning you grab 2 socks at random and put them on. Find the probability you end up wearing each of the following. Round to four decimal places.</p>
+
+<p>(a) 2 blue socks<br/>[AB0]</p>
+
+<p>(b) no gray socks<br/>[AB1]</p>
+
+<p>(c) at least 1 black sock<br/>[AB2]</p>
+
+<p>(d) a green sock<br/>[AB3]</p>
+
+<p>(e) matching socks<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>There are $n socks, and the 2 socks are drawn without replacement.</p>
+
+<p>(a) P(blue, blue) = `$bl/$n xx $bl1/$n1 ~~` $da.</p>
+
+<p>(b) P(not gray, not gray) = `$ng/$n xx $ng1/$n1 ~~` $db.</p>
+
+<p>(c) P(at least 1 black) = 1 &minus; P(no black). P(not black, not black) = `$nk/$n xx $nk1/$n1 ~~` $dnb, so P(at least 1 black) = 1 &minus; $dnb = $dc.</p>
+
+<p>(d) 0, there are no green socks in the drawer.</p>
+
+<p>(e) P(blue, blue) = $da; P(black, black) = `$k/$n xx $k1/$n1 ~~` $dkk; P(gray, gray) = `$g/$n xx $g1/$n1 ~~` $dgg. P(matching socks) = $da + $dkk + $dgg = $de.</p>

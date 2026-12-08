@@ -1,0 +1,95 @@
+MyOpenMath question: Exercise 5.18, Married at 25
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven parts, equally weighted: a select-all of possible errors (the
+  list mixes real errors with plausible non-errors; partial credit by
+  default), then the corrected hypotheses in symbols (a symbol drop-down,
+  a relation drop-down and a box for the null value, for each of H0 and
+  HA).
+- The percents (study 20-30%, sample 1-3 points lower) and the sample size (700-900) are randomized. Set $usebook = 1 for the book's numbers (25%, 24%, 776).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.18 (OpenIntro Statistics 4e): Married at 25
+$anstypes = "multans,choices,choices,number,choices,choices,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $p0p = 25
+  $php = 24
+  $n = 776
+} else {
+  $p0p = rand(20,30)
+  $php = $p0p - rand(1,3)
+  $n = rand(700,900)
+}
+$q0 = $p0p/100
+$qh = $php/100
+$syms = array("p","p̂","μ","x̄")
+$rels = array("=","≠")
+// errors
+$questions[0] = array("The hypotheses should be about the population proportion p, not the sample proportion p̂.","The null hypothesis should use an equal sign.","The alternative hypothesis should use a not-equals sign.","The hypotheses should use the null value from the study, not the observed sample proportion.","The sample size is too small for a hypothesis test.","The null and alternative hypotheses should use different values.","The hypotheses should be about the sample proportion, since that is what was measured.")
+$answers[0] = "0,3"
+$noshuffle[0] = "all"
+// corrected H0 symbol
+$questions[1] = $syms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 relation: =
+$questions[2] = $rels
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+// H0 value
+$answer[3] = $q0
+// corrected HA symbol
+$questions[4] = $syms
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// HA relation: not equal
+$questions[5] = $rels
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 1
+// HA value
+$answer[6] = $q0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A study suggests that $p0p% of 25 year olds have gotten married. You believe that this is incorrect and decide to collect your own sample for a hypothesis test. From a random sample of 25 year olds in census data with size $n, you find that $php% of them are married. A friend of yours offers to help you with setting up the hypothesis test and comes up with the following hypotheses.</p>
+
+<p style="margin-left:2em;">`H_0: hat(p) = $qh`<br/>`H_A: hat(p) != $qh`</p>
+
+<p>Indicate any errors you see (select all that apply).<br/>[AB0]</p>
+
+<p>Write the correct hypotheses:</p>
+<p>`H_0`: [AB1] [AB2] [AB3]</p>
+<p>`H_A`: [AB4] [AB5] [AB6]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>First, the hypotheses should be about the population proportion (p), not the sample proportion. Second, the null value should be what we are testing ($q0), not the observed value ($qh). The correct way to set up these hypotheses is: `H_0: p = $q0` and `H_A: p != $q0`.</p>

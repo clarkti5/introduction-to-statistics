@@ -1,0 +1,47 @@
+MyOpenMath question: Exercise 3.45, Variance of a mean, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One answer, a formula in sigma, graded by MyOpenMath as an
+  algebraic expression ($anstypes "numfunc"), so any equivalent form is
+  accepted (for example sigma^2/2 or (1/2)sigma^2).
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.45 (OpenIntro Statistics 4e): Variance of a mean, Part I
+$anstypes = "numfunc"
+
+$answer[0] = "sigma^2/2"
+$variables[0] = "sigma"
+$domain[0] = "1,10"
+$showanswer[0] = "`sigma^2 / 2`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose we have independent observations `X_1` and `X_2` from a distribution with mean `mu` and standard deviation `sigma`. What is the variance of the mean of the two values: `(X_1 + X_2)/2`?</p>
+
+<p>Variance = [AB0]</p>
+
+<p><small>Type `sigma` as <code>sigma</code>, for example <code>sigma^2</code>.</small></p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`Var((X_1 + X_2)/2) = Var(X_1/2 + X_2/2) = (Var(X_1))/2^2 + (Var(X_2))/2^2 = sigma^2/4 + sigma^2/4 = sigma^2/2`</p>

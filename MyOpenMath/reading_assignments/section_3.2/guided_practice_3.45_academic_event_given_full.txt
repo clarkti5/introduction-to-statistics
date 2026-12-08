@@ -1,0 +1,56 @@
+MyOpenMath question: Reading 3.2, Guided Practice 3.45, The parking garage: academic event, given full
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the numerator and P(A2 | B), within
+  0.0001.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Guided Practice 3.45, The parking garage: academic event, given full (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = 0.0875
+$abstolerance[0] = 0.0001
+$showanswer[0] = "(0.25)(0.35) = 0.0875"
+$answer[1] = 0.35
+$abstolerance[1] = 0.0001
+$showanswer[1] = "0.0875/0.25 = 0.35"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Let `A_1` be a sporting event, `A_2` an academic event, and `A_3` no event on campus, and let `B` be the event that the parking lot is full. Then</p>
+<p style="text-align:center;">`P(A_1) = 0.2`, `P(A_2) = 0.35`, `P(A_3) = 0.45`, &nbsp; `P(B|A_1) = 0.7`, `P(B|A_2) = 0.25`, `P(B|A_3) = 0.05`</p>
+<p><strong>Bayes&rsquo; Theorem:</strong></p>
+<p style="text-align:center;">`P(A_1|B) = (P(B|A_1)P(A_1))/(P(B|A_1)P(A_1) + P(B|A_2)P(A_2) + P(B|A_3)P(A_3))`</p>
+<p>The denominator works out to 0.25. Verify that the probability there is an academic event, given the parking lot is full, is 0.35. Round to four decimal places.</p>
+
+<p>Numerator, `P(B|A_2)P(A_2)`: [AB0]</p>
+
+<p>`P(A_2|B)`: [AB1]</p>
+
+<p><small>Guided Practice 3.45, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`P(A_2|B) = ((0.25)(0.35))/((0.7)(0.2) + (0.25)(0.35) + (0.05)(0.45)) = 0.0875/0.25 = 0.35`</p>

@@ -1,0 +1,43 @@
+MyOpenMath question: Reading 7.3, Guided Practice 7.27, How to detect a difference
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.3: Guided Practice 7.27, How to detect a difference (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("Collect more data: larger samples give a better chance of detecting a difference if one exists.","Use a smaller significance level.","Collect less data.","Use a one-sided test after seeing the data.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>If we made a Type 2 Error in the birth weight study and there is a difference, what could we have done differently in data collection to be more likely to detect it?<br/>[AB0]</p>
+
+<p><small>Guided Practice 7.27, OpenIntro Statistics Section 7.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We could have collected more data. If the sample sizes are larger, we tend to have a better shot at finding a difference if one exists. In fact, this is exactly what we would find if we examined a larger data set!</p>

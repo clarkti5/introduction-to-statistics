@@ -1,0 +1,56 @@
+MyOpenMath question: Exercise 3.14, PB & J
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- One probability, rounded to four decimal places.
+- The percents are randomized (peanut butter 70-85%, jelly 80-92%, both
+  between the smallest possible overlap and P(peanut butter) - 1).
+  Set $usebook = 1 for the book's numbers (80%, 89%, 78%).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.14 (OpenIntro Statistics 4e): PB & J
+$anstypes = "number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $p = 80
+  $j = 89
+  $b = 78
+} else {
+  $p = rand(70,85)
+  $j = rand(80,92)
+  $b = rand($p + $j - 99, $p - 1)
+}
+$ans = $b/$p
+$d = prettyreal($ans,4,"")
+$answer[0] = $b/$p
+$reqdecimals[0] = 4
+$showanswer[0] = "`0.$b / 0.$p ~~ $d`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose $p% of people like peanut butter, $j% like jelly, and $b% like both. Given that a randomly sampled person likes peanut butter, what&rsquo;s the probability that he also likes jelly? Round to four decimal places.<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>P(J | PB) = P(PB and J) / P(PB) = `0.$b / 0.$p ~~` $d.</p>

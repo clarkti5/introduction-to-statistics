@@ -1,0 +1,91 @@
+MyOpenMath question: Exercise 2.33, Stats scores
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload statsscoresboxplots.png (it is in this folder),
+   set its variable name to:   boxplots
+   and its description to:
+   Four horizontal box plots of scores from 55 to 95, labeled Plot A to Plot D. Plot A: box 72.5 to 82.5, median 78.5, whiskers 57 to 94, no points. Plot B: box 66 to 89, median 78.5, whiskers 57 to 94. Plot C: box 72.5 to 82.5, median 78.5, whiskers 57 to 89, one point at 94. Plot D: box 72.5 to 82.5, median 78.5, whiskers 66 to 94, one point at 57.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: the IQR, the lower and upper fences,
+  which scores are outliers, and which box plot is correct.
+- The book asks students to create a box plot. Here they choose it from
+  four box plots drawn for this question (statsscoresboxplots.png); the
+  correct one is Plot D. The IQR and fence parts were added so the steps
+  are graded; the solutions manual gives only the finished box plot.
+- The plot options are not shuffled, so the letters always match the
+  figure.
+- Nothing is randomized, because the box plots are drawn for the book's
+  data.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.33 (OpenIntro Statistics 4e): Stats scores
+$anstypes = "number,number,number,choices,choices"
+
+// IQR and fences
+$answer[0] = 10
+$answer[1] = 57.5
+$answer[2] = 97.5
+
+// outliers
+$questions[3] = array("Only 57","57 and 94","Only 94","There are no outliers")
+$answer[3] = 0
+$noshuffle[3] = "all"
+
+// box plot
+$questions[4] = array("Plot A","Plot B","Plot C","Plot D")
+$answer[4] = 3
+$noshuffle[4] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Below are the final exam scores of twenty introductory statistics students.</p>
+
+<p style="text-align:center;">57, 66, 69, 71, 72, 73, 74, 77, 78, 78, 79, 79, 81, 81, 82, 83, 83, 88, 89, 94</p>
+
+<p>The five number summary is:</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto; text-align:center;">
+<tr style="border-bottom:1px solid #000;"><th style="padding:2px 10px;">Min</th><th style="padding:2px 10px;">Q1</th><th style="padding:2px 10px;">Q2 (Median)</th><th style="padding:2px 10px;">Q3</th><th style="padding:2px 10px;">Max</th></tr>
+<tr><td style="padding:2px 10px;">57</td><td style="padding:2px 10px;">72.5</td><td style="padding:2px 10px;">78.5</td><td style="padding:2px 10px;">82.5</td><td style="padding:2px 10px;">94</td></tr>
+</table>
+
+<p>(a) What is the IQR?<br/>[AB0]</p>
+
+<p>(b) What is the lower fence, Q1 &minus; 1.5 &times; IQR?<br/>[AB1]</p>
+
+<p>What is the upper fence, Q3 + 1.5 &times; IQR?<br/>[AB2]</p>
+
+<p>(c) Which scores, if any, are outliers?<br/>[AB3]</p>
+
+<p>(d) Which of the box plots below correctly displays the distribution of these scores?</p>
+
+<p style="text-align:center;">$boxplots</p>
+
+<p>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) IQR = Q3 &minus; Q1 = 82.5 &minus; 72.5 = 10.</p>
+
+<p>(b) Lower fence: 72.5 &minus; 1.5 &times; 10 = 57.5. Upper fence: 82.5 + 1.5 &times; 10 = 97.5.</p>
+
+<p>(c) Only 57 lies outside the fences, so it is the only outlier.</p>
+
+<p>(d) Plot D. The box runs from Q1 = 72.5 to Q3 = 82.5 with the median at 78.5. The upper whisker reaches the maximum, 94, which is inside the upper fence. The lower whisker reaches 66, the smallest score inside the lower fence, and 57 is plotted as an outlier.</p>

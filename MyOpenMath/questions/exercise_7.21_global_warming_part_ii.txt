@@ -1,0 +1,223 @@
+MyOpenMath question: Exercise 7.21, Global warming, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Fifteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: the parameter (multiple choice) and the point estimate
+      (symbol drop-down: mu_diff, x-bar_diff, and the two-sample symbols as distractors; then its value);
+    Check: independence and normality (multiple choice);
+    Calculate: df, t*, SE, ME and the bounds (ME and bounds accepted
+      within 0.01, so a t-table value of t* is accepted);
+    Conclude: "We are __% confident that [drop-down] is between __ and
+      __." (drop-down not shuffled: the population mean first).
+- The paired symbols are written "μ_diff" and "x̄_diff" (Unicode has no
+  subscript d).
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- Nothing is randomized: the exercise uses the data from Exercise 7.19.
+- The solutions manual uses z* = 1.65 and gets (0.87, 4.93); the key uses
+  t* with df = 196 (1.6527), giving (0.8747, 4.9253). Both are accepted.
+  The wrong answers were written for this question, not taken from
+  the book.- An extra part at the end (the book's (c)), multiple choice, following
+  the interval. Sixteen parts in all.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.21 (OpenIntro Statistics 4e): Global warming, Part II
+$anstypes = "choices,choices,number,choices,choices,number,number,number,number,number,number,number,choices,number,number,choices"
+
+loadlibrary("stats")
+$n = 197
+$xb = 2.9
+$s = 17.2
+$conf = 90
+$df = $n - 1
+$se = $s/sqrt($n)
+$dxb = prettyreal($xb,4,"")
+$dse = prettyreal($se,4,"")
+$ts = abs(invtcdf(1 - (1 - $conf/100)/2,$df,8))
+$me = $ts*$se
+$lo = $xb - $me
+$hi = $xb + $me
+$dts = prettyreal($ts,4,"")
+$dme = prettyreal($me,4,"")
+$dlo = prettyreal($lo,4,"")
+$dhi = prettyreal($hi,4,"")
+
+// Prepare
+// parameter
+$questions[0] = array("μ_diff, the average difference (2018 &minus; 1948) in the number of days exceeding 90&deg;F for all NOAA locations","x̄_diff, the average difference (2018 &minus; 1948) in the number of days exceeding 90&deg;F for all NOAA locations","μ_diff, the average difference for the 197 sampled locations","μ₁ − μ₂, the difference between two independent means")
+$answer[0] = 0
+$syp = array("μ_diff","x̄_diff","μ₁ − μ₂","x̄₁ − x̄₂")
+// point estimate symbol
+$questions[1] = $syp
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 1
+// point estimate
+$answer[2] = $xb
+$abstolerance[2] = 0.001
+$showanswer[2] = "$dxb"
+
+// Check
+// independence
+$questions[3] = array("We checked this in Exercise 7.19: the locations were randomly sampled, so the differences are independent.","The sample size is at least 10, so the observations are independent.","The sample is large, so independence holds automatically.","The two years are independent of each other.")
+$answer[3] = 0
+// normality
+$questions[4] = array("We checked this in Exercise 7.19: n = 197 is at least 30, and there are no particularly extreme outliers.","No. The sample size is less than 30, so a t procedure can never be used.","Yes, because the sample mean is close to the null value.","Yes, because the standard deviation is small.")
+$answer[4] = 0
+
+// Calculate
+// df
+$answer[5] = $df
+$showanswer[5] = "$n - 1 = $df"
+// t*
+$answer[6] = $ts
+$abstolerance[6] = 0.01
+$showanswer[6] = "$dts"
+// SE
+$answer[7] = $se
+$abstolerance[7] = 0.001
+$showanswer[7] = "`$s/sqrt($n) ~~ $dse`"
+// ME
+$answer[8] = $me
+$abstolerance[8] = 0.01
+$showanswer[8] = "`$dts xx $dse ~~ $dme`"
+// lower
+$answer[9] = $lo
+$abstolerance[9] = 0.01
+$showanswer[9] = "$dlo"
+// upper
+$answer[10] = $hi
+$abstolerance[10] = 0.01
+$showanswer[10] = "$dhi"
+
+// Conclude
+$subj = array("the average difference (2018 minus 1948) in the number of days exceeding 90°F at all NOAA stations","the average difference for the 197 sampled locations","the sample mean in a new random sample")
+// confidence level
+$answer[11] = $conf
+// what the interval is about
+$questions[12] = $subj
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = 0
+// lower
+$answer[13] = $lo
+$abstolerance[13] = 0.01
+$showanswer[13] = "$dlo"
+// upper
+$answer[14] = $hi
+$abstolerance[14] = 0.01
+$showanswer[14] = "$dhi"
+
+$t5df = $df
+$t5v = abs($ts)
+$t5m = $t5v
+if ($t5m > 4.3) {
+  $t5m = 4.3
+}
+$t5pts = ""
+for ($i=0..90) {
+  $t5x = -4.5 + 9*$i/90
+  $t5y = 0.4*(1 + $t5x*$t5x/$t5df)^(-($t5df + 1)/2)
+  if ($i > 0) {
+    $t5pts .= ","
+  }
+  $t5pts .= "[" . round($t5x,4) . "," . round($t5y,5) . "]"
+}
+$t5sm = "[" . (-$t5m) . ",0]"
+for ($i=0..40) {
+  $t5x = (-$t5m) + ($t5m - ((-$t5m)))*$i/40
+  $t5y = 0.4*(1 + $t5x*$t5x/$t5df)^(-($t5df + 1)/2)
+  $t5sm .= ",[" . round($t5x,4) . "," . round($t5y,5) . "]"
+}
+$t5sm .= ",[" . $t5m . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t5sm . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t5pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t5m) . ',0],[' . (-$t5m) . ',0.46]);text([' . (-$t5m) . ',0.46],"-' . "" . $dts . '","above");'
+$scurve .= 'line([' . $t5m . ',0],[' . $t5m . ',0.46]);text([' . $t5m . ',0.46],"' . "" . $dts . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t5df degrees of freedom, the middle area between -t* and t* shaded")
+if ($lo > 0) {
+  $pos = 0
+} else {
+  $pos = 1
+}
+$questions[15] = array("Yes, since the interval lies entirely above 0.","No, since the interval includes 0.","No, a confidence interval cannot provide evidence.","Yes, since the sample mean difference is positive, whatever the interval.")
+$answer[15] = $pos
+$noshuffle[15] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>We considered the change in the number of days exceeding 90&deg;F from 1948 and 2018 at 197 randomly sampled locations from the NOAA database in Exercise 7.19. The mean and standard deviation of the reported differences (2018 &minus; 1948) are 2.9 days and 17.2 days. Calculate a 90% confidence interval for the average difference between number of days exceeding 90&deg;F between 1948 and 2018, and interpret the interval in context. (We&rsquo;ve already checked the conditions in Exercise 7.19.) Round to four decimal places.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>What parameter is being estimated?<br/>[AB0]</p>
+
+<p>Point estimate: [AB1] = [AB2]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB3]</p>
+
+<p>Is the normality condition met?<br/>[AB4]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: `df` = [AB5]</p>
+
+<p>Critical value: `t^**` = [AB6]</p>
+
+<p>Standard error: `SE` = [AB7]</p>
+
+<p>Margin of error: `ME` = [AB8]</p>
+
+<p>Confidence interval: ( [AB9] , [AB10] )</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Complete the interpretation of the confidence interval:</p>
+<p>We are [AB11]% confident that [AB12] is between [AB13] and [AB14].</p>
+
+<p>(c) Does the confidence interval provide convincing evidence that there were more days exceeding 90&deg;F in 2018 than in 1948 at NOAA stations?<br/>[AB15]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p><strong>Prepare.</strong> Let diff = days in 2018 &minus; days in 1948. The parameter is `mu_(diff)`, the average difference (2018 minus 1948) in the number of days exceeding 90°F at all NOAA stations. The point estimate is `bar(x)_(diff) = $dxb`.</p>
+
+<p><strong>Check.</strong> We checked this in Exercise 7.19: the locations were randomly sampled, so the differences are independent. We checked this in Exercise 7.19: n = 197 is at least 30, and there are no particularly extreme outliers.</p>
+
+<p><strong>Calculate.</strong> `df = $n - 1 = $df`, so for $conf% confidence `t^** = $dts`.</p>
+<p style="text-align:center;">$scurve</p>
+<p>`SE = s_(diff)/sqrt(n) = $s/sqrt($n) ~~ $dse`, and `ME = t^** xx SE = $dts xx $dse ~~ $dme`.</p>
+<p>`bar(x)_(diff) +- ME = $dxb +- $dme`, so the interval is ($dlo, $dhi).</p>
+
+<p><strong>Conclude.</strong> We are $conf% confident that the average difference (2018 minus 1948) in the number of days exceeding 90°F at all NOAA stations is between $dlo and $dhi. That is, there was an increase of $dlo to $dhi in the average number of days that hit 90&deg;F in 2018 relative to 1948 for NOAA stations.</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>
+
+<p>(c) Yes, since the interval lies entirely above 0.</p>

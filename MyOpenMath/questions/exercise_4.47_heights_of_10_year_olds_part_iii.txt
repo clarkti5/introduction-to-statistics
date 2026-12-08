@@ -1,0 +1,167 @@
+MyOpenMath question: Exercise 4.47, Heights of 10 year olds, Part III
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted. Part (a) is the tail probability rounded
+  to four decimal places. Because that probability is tiny, the book
+  rounds it (to 0.0002) before using it, while software users keep the
+  exact value; parts (b)-(d) accept anything between the two answers
+  (plus a little either side): (b) the expected number (two decimal
+  places), (c) the binomial probability and (d) the Poisson probability
+  (four decimal places).
+- Normal probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator, and are accepted within a small tolerance so
+  that a student who uses a normal table or rounds Z first is not marked
+  wrong.
+- The height (72-78 inches) and the number of 10 year olds (1,000-3,000
+  in steps of 500) are randomized; the distribution stays as in Exercise
+  4.44 (mean 55, SD 6). Set $usebook = 1 for the book's numbers (76,
+  2,000).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.47 (OpenIntro Statistics 4e): Heights of 10 year olds, Part III
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $h = 76
+  $n = 2000
+} else {
+  $h = rand(72,78)
+  $n = 500*rand(2,6)
+}
+$z = ($h - 55)/6
+$zm = $z
+if ($zm > 3.55) {
+  $zm = 3.55
+}
+$p = 1 - normalcdf($z,8)
+$pr = round($p,4)
+$eb = $n*$p
+$ebr = $n*$pr
+$pc = (1-$p)^$n
+$pcr = (1-$pr)^$n
+$pd = exp(-$eb)
+$pdr = exp(-$ebr)
+$sn = prettyint($n)
+$dz = prettyreal($z,2,"")
+$deb = prettyreal($eb,2,"")
+$debr = prettyreal($ebr,2,"")
+$dpr = prettyreal($pr,4,"")
+$dpc = prettyreal($pc,4,"")
+$dpcr = prettyreal($pcr,4,"")
+$dpd = prettyreal($pd,4,"")
+$dpdr = prettyreal($pdr,4,"")
+$dp6 = prettyreal($p,6,"")
+// (a)
+$answer[0] = $p
+$abstolerance[0] = 5e-05
+$showanswer[0] = "$dpr (more precisely $dp6)"
+// (b) expected number
+$lo1 = $eb
+$hi1 = $eb
+if ($ebr < $lo1) {
+  $lo1 = $ebr
+}
+if ($ebr > $hi1) {
+  $hi1 = $ebr
+}
+$answer[1] = ($lo1 + $hi1)/2
+$abstolerance[1] = ($hi1 - $lo1)/2 + 0.002
+$showanswer[1] = "$debr (using $dpr); $deb (using the exact value)"
+// (c) binomial P(0)
+$lo2 = $pc
+$hi2 = $pc
+if ($pcr < $lo2) {
+  $lo2 = $pcr
+}
+if ($pcr > $hi2) {
+  $hi2 = $pcr
+}
+$answer[2] = ($lo2 + $hi2)/2
+$abstolerance[2] = ($hi2 - $lo2)/2 + 0.002
+$showanswer[2] = "$dpcr (using $dpr); $dpc (using the exact value)"
+// (d) Poisson P(0)
+$lo3 = $pd
+$hi3 = $pd
+if ($pdr < $lo3) {
+  $lo3 = $pdr
+}
+if ($pdr > $hi3) {
+  $hi3 = $pdr
+}
+$answer[3] = ($lo3 + $hi3)/2
+$abstolerance[3] = ($hi3 - $lo3)/2 + 0.002
+$showanswer[3] = "$dpdr (using $dpr); $dpd (using the exact value)"
+$sa = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa14 = $z
+if ($sa14 < -3.5) {
+  $sa14 = -3.5
+}
+$sb14 = 9
+if ($sb14 > 3.5) {
+  $sb14 = 3.5
+}
+$sh14 = "[" . $sa14 . ",0]"
+for ($i=0..40) {
+  $sx14 = $sa14 + ($sb14 - $sa14)*$i/40
+  $sh14 .= ",[" . round($sx14,4) . "," . round(0.398942*exp(-$sx14*$sx14/2),4) . "]"
+}
+$sh14 .= ",[" . $sb14 . ",0]"
+$sa .= 'stroke="none";fill="lightblue";path([' . $sh14 . ']);'
+$sa .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sa .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sa .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . 43 . '","below");'
+$sa .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . 49 . '","below");'
+$sa .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . 55 . '","below");'
+$sa .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . 61 . '","below");'
+$sa .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . 67 . '","below");'
+$sa .= 'line([' . (3) . ',0],[' . (3) . ',-0.015]);text([' . (3) . ',-0.015],"' . 73 . '","below");'
+$sa .= 'line([' . ($zm) . ',0],[' . ($zm) . ',0.45]);text([' . ($zm) . ',0.45],"' . "" . $h . '","above");'
+$sa = showasciisvg($sa,420,170,"Heights N(55, 6), the tiny region above $h shaded")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Heights of 10 year olds, regardless of gender, closely follow a normal distribution with mean 55 inches and standard deviation 6 inches.</p>
+
+<p>(a) What fraction of 10 year olds are taller than $h inches? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) If there are $sn 10 year olds entering Six Flags Magic Mountain in a single day, then compute the expected number of 10 year olds who are at least $h inches tall. (You may assume the heights of the 10-year olds are independent.) Round to two decimal places.<br/>[AB1]</p>
+
+<p>(c) Using the binomial distribution, compute the probability that 0 of the $sn 10 year olds will be at least $h inches tall. Round to four decimal places.<br/>[AB2]</p>
+
+<p>(d) The number of 10 year olds who enter Six Flags Magic Mountain and are at least $h inches tall in a given day follows a Poisson distribution with mean equal to the value found in part (b). Use the Poisson distribution to identify the probability no 10 year old will enter the park who is $h inches or taller. Round to four decimal places.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Z = `($h - 55)/6 ~~ $dz`; the upper tail is $dpr (more precise value: $dp6). The tail is so small that the shaded region is hard to see:</p>
+<p style="text-align:center;">$sa</p>
+
+<p>(b) Using $dpr: $dpr &times; $sn = $debr. (With the more precise value: $deb.)</p>
+
+<p>(c) `((n),(0)) p^0 (1 - p)^n`: with p = $dpr, `(1 - $dpr)^$n ~~` $dpcr (with the more precise value: $dpc).</p>
+
+<p>(d) `(lambda^0 e^(-lambda))/(0!) = e^(-lambda)`: with `lambda = $debr`, `e^(-$debr) ~~` $dpdr (with the more precise value: $dpd). The binomial and Poisson answers are nearly identical.</p>
+
+<p><small>Normal probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

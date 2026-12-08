@@ -1,0 +1,73 @@
+MyOpenMath question: Reading 9.5, Example 9.33, Discrimination between groups of different sizes
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Seven parts, equally weighted, following the book's solution: for
+  100 men, the number of women among the 500 reviewers, how many are
+  biased, and the percent of reviewers who are biased; the same three
+  for 100 women; then who experiences more discrimination (drop-down).
+- Counts exact; percents within 0.01.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.5: Example 9.33, Discrimination between groups of different sizes (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number,number,number,choices"
+
+loadlibrary("stats")
+$answer[0] = 100
+$answer[1] = 10
+$answer[2] = 2
+$abstolerance[2] = 0.01
+$answer[3] = 400
+$answer[4] = 40
+$answer[5] = 8
+$abstolerance[5] = 0.01
+$questions[6] = array("Women","Men","Neither; both experience the same amount of discrimination")
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Let&rsquo;s consider a sex-imbalanced company that consists of 20% women and 80% men, and we&rsquo;ll suppose that the company is very large, consisting of perhaps 20,000 employees. Suppose when someone goes up for promotion at this company, 5 of their colleagues are randomly chosen to provide feedback on their work.</p>
+<p>Now let&rsquo;s imagine that 10% of the people in the company are prejudiced against the other sex. That is, 10% of men are prejudiced against women, and similarly, 10% of women are prejudiced against men.</p>
+<p>Who is discriminated against more at the company, men or women?</p>
+
+<p>Suppose 100 men have gone up for promotion, so 500 colleagues are chosen to give feedback.<br/>
+About how many of these 500 colleagues are women? [AB0]<br/>
+About how many of those women are biased against the man they are reviewing? [AB1]<br/>
+What percent of the 500 colleagues are biased against the men? [AB2]%</p>
+
+<p>Now suppose 100 women have gone up for promotion, again with 500 colleagues giving feedback.<br/>
+About how many of these 500 colleagues are men? [AB3]<br/>
+About how many of those men are biased against the woman they are reviewing? [AB4]<br/>
+What percent of the 500 colleagues are biased against the women? [AB5]%</p>
+
+<p>Who is discriminated against more? [AB6]</p>
+
+<p><small>Example 9.33, OpenIntro Statistics Section 9.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Let&rsquo;s suppose we took 100 men who have gone up for promotion in the past few years. For these men, `5 xx 100 = 500` random colleagues will be tapped for their feedback, of which about 20% will be women (100 women). Of these 100 women, 10 are expected to be biased against the man they are reviewing. Then, of the 500 colleagues reviewing them, men will experience discrimination by about 2% of their colleagues when they go up for promotion.</p>
+<p>Let&rsquo;s do a similar calculation for 100 women who have gone up for promotion in the last few years. They will also have 500 random colleagues providing feedback, of which about 400 (80%) will be men. Of these 400 men, about 40 (10%) hold a bias against women. Of the 500 colleagues providing feedback on the promotion packet for these women, 8% of the colleagues hold a bias against the women.</p>
+<p>Even when each group has the same degree of prejudice against the other, the smaller group experiences the negative effects more frequently.</p>

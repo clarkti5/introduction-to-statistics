@@ -1,0 +1,46 @@
+MyOpenMath question: Reading 3.3, Guided Practice 3.53, How much does the sampling method matter?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.3: Guided Practice 3.53, How much does the sampling method matter? (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("Sampling without replacement gives about a 10% larger chance of winning, but then at most one prize can be won.","Sampling with replacement gives a much larger chance of winning.","The sampling method makes no difference at all.","Sampling without replacement doubles the chance of winning.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Your department is holding a raffle. They sell 30 tickets and offer seven prizes, drawing one ticket for each prize. You buy one ticket.</p>
+<p>In Guided Practice 3.52, the probability of winning a prize was about 0.2333 when tickets were sampled without replacement and about 0.2113 when sampled with replacement.</p>
+
+<p>How much influence does the sampling method have on your chances of winning a prize?<br/>[AB0]</p>
+
+<p><small>Guided Practice 3.53, OpenIntro Statistics Section 3.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>There is about a 10% larger chance of winning a prize when using sampling without replacement (`0.2333/0.2113 ~~ 1.10`). However, at most one prize may be won under this sampling procedure.</p>

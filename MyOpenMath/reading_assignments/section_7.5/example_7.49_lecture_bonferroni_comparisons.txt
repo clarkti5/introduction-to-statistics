@@ -1,0 +1,97 @@
+MyOpenMath question: Reading 7.5, Example 7.49, Three lectures: pairwise comparisons with Bonferroni
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Ten parts, equally weighted: the Bonferroni significance level (within
+  0.0001), then for each pair T (within 0.01; the book's 1.46 and 2.60 are
+  within 0.01 of the keys), the two-sided p-value on df = 161 (within
+  0.002), and whether there is strong evidence of a difference.
+- t-distribution conventions as in the Chapter 7 exercises: t* from software
+  (within 0.01), SE to four decimal places, T to two decimal places (within
+  0.01), two-sided p-values to four decimal places (within 0.002).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.5: Example 7.49, Three lectures: pairwise comparisons with Bonferroni (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,choices,number,number,choices,number,number,choices"
+
+loadlibrary("stats")
+$answer[0] = 0.0167
+$abstolerance[0] = 0.0001
+$showanswer[0] = "0.05/3 ≈ 0.0167"
+$answer[1] = 1.21
+$abstolerance[1] = 0.01
+$showanswer[1] = "3.1/2.56 ≈ 1.21"
+$answer[2] = 0.228
+$abstolerance[2] = 0.002
+$showanswer[2] = "0.2280"
+$questions[3] = array("Yes, strong evidence of a difference","No, not strong evidence of a difference")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+$answer[4] = 1.45
+$abstolerance[4] = 0.01
+$showanswer[4] = "3.8/2.61 ≈ 1.45"
+$answer[5] = 0.1478
+$abstolerance[5] = 0.002
+$showanswer[5] = "0.1478 (the book: 0.1462)"
+$questions[6] = array("Yes, strong evidence of a difference","No, not strong evidence of a difference")
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+$answer[7] = 2.61
+$abstolerance[7] = 0.01
+$showanswer[7] = "6.9/2.65 ≈ 2.61 (the book: 2.60)"
+$answer[8] = 0.01
+$abstolerance[8] = 0.002
+$showanswer[8] = "0.0100 (the book: 0.0102)"
+$questions[9] = array("Yes, strong evidence of a difference","No, not strong evidence of a difference")
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A statistics department runs three lectures (A, B, and C) of an introductory statistics course in the same semester. First midterm scores:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">Class `i`</th><th style="padding:0.2em 0.7em;">A</th><th style="padding:0.2em 0.7em;">B</th><th style="padding:0.2em 0.7em;">C</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`n_i`</td><td style="padding:0.2em 0.7em; text-align:center;">58</td><td style="padding:0.2em 0.7em; text-align:center;">55</td><td style="padding:0.2em 0.7em; text-align:center;">51</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`bar(x)_i`</td><td style="padding:0.2em 0.7em; text-align:center;">75.1</td><td style="padding:0.2em 0.7em; text-align:center;">72.0</td><td style="padding:0.2em 0.7em; text-align:center;">78.9</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`s_i`</td><td style="padding:0.2em 0.7em; text-align:center;">13.9</td><td style="padding:0.2em 0.7em; text-align:center;">13.8</td><td style="padding:0.2em 0.7em; text-align:center;">13.1</td></tr>
+</table><p>The ANOVA found strong evidence of differences among the three lectures, with `s_(pooled) = 13.61` on `df = 161`. Complete the three possible pairwise comparisons using the Bonferroni correction, `alpha^** = alpha/K` with `alpha = 0.05` and `K = 3` comparisons. For each pair, `SE = sqrt(s_(pooled)^2/n_1 + s_(pooled)^2/n_2)` and the `t`-distribution uses `df = 161`. Round to four decimal places, except T (two).</p>
+
+<p>`alpha^**` = [AB0]</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">Pair (difference, SE)</th><th style="padding:0.2em 0.7em;">T</th><th style="padding:0.2em 0.7em;">p-value</th><th style="padding:0.2em 0.7em;">Strong evidence at `alpha^**`?</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">A vs. B (3.1, SE 2.56)</td><td style="padding:0.2em 0.7em; text-align:center;">[AB1]</td><td style="padding:0.2em 0.7em; text-align:center;">[AB2]</td><td style="padding:0.2em 0.7em; text-align:center;">[AB3]</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">A vs. C (3.8, SE 2.61)</td><td style="padding:0.2em 0.7em; text-align:center;">[AB4]</td><td style="padding:0.2em 0.7em; text-align:center;">[AB5]</td><td style="padding:0.2em 0.7em; text-align:center;">[AB6]</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">B vs. C (6.9, SE 2.65)</td><td style="padding:0.2em 0.7em; text-align:center;">[AB7]</td><td style="padding:0.2em 0.7em; text-align:center;">[AB8]</td><td style="padding:0.2em 0.7em; text-align:center;">[AB9]</td></tr>
+</table>
+
+<p><small>Example 7.49, OpenIntro Statistics Section 7.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We use a modified significance level of `alpha^** = 0.05/3 ~~ 0.0167` and the pooled estimate of the standard deviation, `s_(pooled) = 13.61` on `df = 161`.</p>
+<p><strong>A versus B:</strong> `bar(x)_A - bar(x)_B = 75.1 - 72 = 3.1` and `SE = sqrt(13.61^2/58 + 13.61^2/55) ~~ 2.56`, so `T ~~ 1.21` and the two-sided p-value is about 0.228, larger than `alpha^**`: not strong evidence of a difference.</p>
+<p><strong>A versus C:</strong> the difference and standard error are 3.8 and 2.61, so `T ~~ 1.46` and the p-value is about 0.146: not strong evidence of a difference.</p>
+<p><strong>B versus C:</strong> the difference and standard error are 6.9 and 2.65, so `T ~~ 2.60` and the p-value is about 0.010, smaller than `alpha^**`. Here we find strong evidence of a difference in the means of lectures B and C.</p>

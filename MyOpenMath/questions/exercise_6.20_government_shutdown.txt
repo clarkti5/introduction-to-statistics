@@ -1,0 +1,63 @@
+MyOpenMath question: Exercise 6.20, Government shutdown
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 multiple-choice parts, equally weighted, each a true/false
+  statement with the reasoning built into the choices.
+- Nothing is randomized (the statements use the book's numbers).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.20 (OpenIntro Statistics 4e): Government shutdown
+$anstypes = "choices,choices,choices,choices"
+
+$questions[0] = array("False. The confidence interval includes 0, so the data do not provide convincing evidence of a difference.","True. The sample proportions, 48% and 55%, are different.","True. The interval is mostly below 0.","False. The interval is entirely above 0.")
+$answer[0] = 0
+$questions[1] = array("False. It is reversed: we are 95% confident that 16% fewer to 2% more Americans who make less than &#36;40,000 per year are not at all personally affected.","True. That is how the interval reads.","True. The interval is (&minus;0.16, 0.02).","False. The interval is about the sample, not all Americans.")
+$answer[1] = 0
+$questions[2] = array("False. As the confidence level decreases, the width of the confidence interval decreases as well.","True. A lower confidence level needs a wider interval.","True. The two intervals have the same center, so the 90% one is wider.","False. The intervals have the same width.")
+$answer[2] = 0
+$questions[3] = array("True. Reversing the order of the difference negates and reorders the bounds.","False. It is (&minus;0.16, 0.02), the same interval.","False. It cannot be found without the data.","False. It is (0.02, 0.16).")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The United States federal government shutdown of 2018&ndash;2019 occurred from December 22, 2018 until January 25, 2019, a span of 35 days. A Survey USA poll of 614 randomly sampled Americans during this time period reported that 48% of those who make less than &#36;40,000 per year and 55% of those who make &#36;40,000 or more per year said the government shutdown has not at all affected them personally. A 95% confidence interval for `(p_(lt 40K) - p_(ge 40K))`, where p is the proportion of those who said the government shutdown has not at all affected them personally, is (&minus;0.16, 0.02). Based on this information, determine if the following statements are true or false, and choose the explanation for your reasoning.</p>
+
+<p>(a) At the 5% significance level, the data provide convincing evidence of a real difference in the proportion who are not affected personally between Americans who make less than &#36;40,000 annually and Americans who make &#36;40,000 annually.<br/>[AB0]</p>
+
+<p>(b) We are 95% confident that 16% more to 2% fewer Americans who make less than &#36;40,000 per year are not at all personally affected by the government shutdown compared to those who make &#36;40,000 or more per year.<br/>[AB1]</p>
+
+<p>(c) A 90% confidence interval for `(p_(lt 40K) - p_(ge 40K))` would be wider than the (&minus;0.16, 0.02) interval.<br/>[AB2]</p>
+
+<p>(d) A 95% confidence interval for `(p_(ge 40K) - p_(lt 40K))` is (&minus;0.02, 0.16).<br/>[AB3]</p>
+
+<p><small>Source: Survey USA, News Poll #24568, data collected on April 21, 2019. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) False. The confidence interval includes 0.</p>
+
+<p>(b) False. We are 95% confident that 16% fewer to 2% more Americans who make less than &#36;40,000 per year are not at all personally affected by the government shutdown compared to those who make &#36;40,000 or more per year.</p>
+
+<p>(c) False. As the confidence level decreases the width of the confidence interval decreases as well.</p>
+
+<p>(d) True.</p>

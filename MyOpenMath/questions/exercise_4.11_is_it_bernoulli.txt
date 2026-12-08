@@ -1,0 +1,52 @@
+MyOpenMath question: Exercise 4.11, Is it Bernoulli?
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, equally weighted, with the reasoning built
+  in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.11 (OpenIntro Statistics 4e): Is it Bernoulli?
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("No. The cards are not independent (if the first card is the ace of clubs, the second cannot be), and each card has many possible outcomes, not two.","Yes. Each card is either a good card or a bad card.","Yes. The deck is well shuffled, so the cards are independent.","No. A Bernoulli trial must have a probability of success of 0.5.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("No. There are six possible outcomes, and a Bernoulli trial has only two (though we could simplify to two outcomes, such as rolling a 6 or not).","Yes. Each roll is independent of the others, so each is a Bernoulli trial.","No. The rolls are not independent of each other.","Yes. Every outcome has the same probability, 1/6.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine if each trial can be considered an independent Bernoulli trial for the following situations.</p>
+
+<p>(a) Cards dealt in a hand of poker.<br/>[AB0]</p>
+
+<p>(b) Outcome of each roll of a die.<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) No. The cards are not independent. For example, if the first card is an ace of clubs, that implies the second card cannot be an ace of clubs. Additionally, there are many possible categories, which would need to be simplified.</p>
+
+<p>(b) No. There are six events under consideration. The Bernoulli distribution allows for only two events or categories. Note that rolling a die could be a Bernoulli trial if we simplify to two events, e.g. rolling a 6 and not rolling a 6, though specifying such details would be necessary.</p>

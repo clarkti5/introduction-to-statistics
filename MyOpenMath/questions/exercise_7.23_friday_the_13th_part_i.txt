@@ -1,0 +1,300 @@
+MyOpenMath question: Exercise 7.23, Friday the 13th, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload friday_13th_traffic_hist.png (it is in this folder),
+   set its variable name to:   fri
+   and its description to:
+   Three histograms: the number of cars on Friday the 6th and on Friday the 13th, both from about 110,000 to 140,000 and roughly uniform, and the differences, mostly between 0 and 3,000 with one value between 4,000 and 5,000.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Sixteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: H0 and HA (symbol drop-down: mu_diff, x-bar_diff, and the two-sample symbols as distractors; relation;
+      value) and the point estimate (symbol, then value);
+    Check: independence and normality (multiple choice with the
+      reasoning built in);
+    Calculate: df, SE, T and the two-sided p-value;
+    Conclude: the decision and the conclusion (not shuffled).
+- The paired symbols are written "μ_diff" and "x̄_diff" (Unicode has no
+  subscript d).
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- As in the book's solutions, the test is two-sided; when H0 is rejected,
+  the sign of the point estimate gives the one-sided conclusion. The
+  conclusion choices follow the student's numbers: the decision can be
+  "reject" or "do not reject" depending on the random draw, and the
+  direction follows the sample proportion.
+- Nothing is randomized: the exercise has a figure of the data.
+- With the book's numbers the key gives T = 4.93 and p = 0.0008 (the
+  manual: 0.001).
+  The wrong answers were written for this question, not taken from
+  the book.- Extra parts: (a) the paired structure (before the test), (f) the
+  meaning of the p-value and (g) the type of error. Nineteen parts in
+  all.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.23 (OpenIntro Statistics 4e): Friday the 13th, Part I
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,choices,choices,number,number,number,number,choices,choices,choices,choices,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$n = 10
+$xb = 1835
+$s = 1176
+$mu0 = 0
+$alpha = 0.05
+$df = $n - 1
+$se = $s/sqrt($n)
+$dxb = prettyreal($xb,4,"")
+$dse = prettyreal($se,4,"")
+$t = ($xb - $mu0)/$se
+$tat = abs($t)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv = 2*$tup
+$dt = prettyreal($t,2,"")
+$dpv = prettyreal($pv,4,"")
+
+// Prepare
+$syp = array("μ_diff","x̄_diff","μ₁ − μ₂","x̄₁ − x̄₂")
+$rels = array("=","≠")
+// H0 symbol
+$questions[0] = $syp
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = $mu0
+// HA symbol
+$questions[3] = $syp
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = $mu0
+// point estimate symbol
+$questions[6] = $syp
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+// point estimate
+$answer[7] = $xb
+$abstolerance[7] = 0.001
+$showanswer[7] = "$dxb"
+
+// Check
+// independence
+$questions[8] = array("The dates are not a random sample; if they are roughly equivalent to a simple random sample of all such Friday 6th/13th date pairs, independence is reasonable. We must make this strong assumption (and note it in any reported results).","Met: each Friday the 6th is independent of the following Friday the 13th.","The sample size is at least 10, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[8] = 0
+// normality
+$questions[9] = array("With only 10 differences, we look for clear outliers: there is a borderline outlier on the right of the histogram of the differences, so we proceed, but should report it.","No. With fewer than 30 observations, the t procedure can never be used.","Yes, because the histograms of the 6th and 13th look uniform.","Yes, because the mean difference is large.")
+$answer[9] = 0
+
+// Calculate
+// df
+$answer[10] = $df
+$showanswer[10] = "$n - 1 = $df"
+// SE
+$answer[11] = $se
+$abstolerance[11] = 0.001
+$showanswer[11] = "`$s/sqrt($n) ~~ $dse`"
+// T
+$answer[12] = $t
+$abstolerance[12] = 0.01
+$showanswer[12] = "`($dxb - $mu0)/$dse ~~ $dt`"
+// p-value
+$answer[13] = $pv
+$abstolerance[13] = 0.002
+$showanswer[13] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < $alpha) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = $alpha`, we reject `H_0`."
+  if ($t < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = $alpha`, we do not reject `H_0`."
+}
+$questions[15] = array("The data do not provide strong evidence of a difference between the average numbers of cars on Friday the 6th and Friday the 13th.","The data provide strong evidence of a difference; since the mean difference (6th &minus; 13th) is positive, the average number of cars at the intersection is higher on Friday the 6th than on Friday the 13th.","The data provide strong evidence of a difference; since the mean difference (6th &minus; 13th) is negative, the average number of cars is lower on Friday the 6th.","The data prove that people are afraid to go out on Friday the 13th.")
+$answer[15] = $concl
+$noshuffle[15] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide strong evidence of a difference between the average numbers of cars on Friday the 6th and Friday the 13th."
+}
+if ($concl == 1) {
+  $dir = "The data provide strong evidence of a difference; since the mean difference (6th &minus; 13th) is positive, the average number of cars at the intersection is higher on Friday the 6th than on Friday the 13th."
+}
+if ($concl == 2) {
+  $dir = "The data provide strong evidence of a difference; since the mean difference (6th &minus; 13th) is negative, the average number of cars is lower on Friday the 6th."
+}
+// decision
+$questions[14] = $decide
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = $reject
+
+$t7df = $df
+$t7v = abs($t)
+$t7m = $t7v
+if ($t7m > 4.3) {
+  $t7m = 4.3
+}
+$t7pts = ""
+for ($i=0..90) {
+  $t7x = -4.5 + 9*$i/90
+  $t7y = 0.4*(1 + $t7x*$t7x/$t7df)^(-($t7df + 1)/2)
+  if ($i > 0) {
+    $t7pts .= ","
+  }
+  $t7pts .= "[" . round($t7x,4) . "," . round($t7y,5) . "]"
+}
+$t7sl = "[" . -4.5 . ",0]"
+for ($i=0..40) {
+  $t7x = -4.5 + ((-$t7m) - (-4.5))*$i/40
+  $t7y = 0.4*(1 + $t7x*$t7x/$t7df)^(-($t7df + 1)/2)
+  $t7sl .= ",[" . round($t7x,4) . "," . round($t7y,5) . "]"
+}
+$t7sl .= ",[" . (-$t7m) . ",0]"
+$t7sr = "[" . $t7m . ",0]"
+for ($i=0..40) {
+  $t7x = $t7m + (4.5 - ($t7m))*$i/40
+  $t7y = 0.4*(1 + $t7x*$t7x/$t7df)^(-($t7df + 1)/2)
+  $t7sr .= ",[" . round($t7x,4) . "," . round($t7y,5) . "]"
+}
+$t7sr .= ",[" . 4.5 . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t7sl . ']);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t7sr . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t7pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t7m) . ',0],[' . (-$t7m) . ',0.46]);text([' . (-$t7m) . ',0.46],"-' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve .= 'line([' . $t7m . ',0],[' . $t7m . ',0.46]);text([' . $t7m . ',0.46],"' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t7df degrees of freedom, both tails beyond the test statistic shaded (the p-value)")
+// (a)
+$questions[16] = array("Yes. The data are paired: each Friday the 13th is probably more similar to the Friday the 6th of the same month than to a Friday the 6th in another month or year.","No. The two Fridays are independent samples.","Yes. The data are stratified by intersection.","No. The histograms look uniform.")
+$answer[16] = 0
+// (f)
+$questions[17] = array("If the average number of cars passing the intersection actually was the same on Friday the 6th and the 13th, the probability of a test statistic at least this far from zero would be $dpv.","The p-value is the probability that the number of cars is the same on the two Fridays.","The p-value is the probability that Friday the 13th is unlucky.","The p-value is the proportion of Fridays with fewer cars on the 13th.")
+$answer[17] = 0
+if ($reject == 0) {
+  $et = 0
+  $etx = "Type 1 Error, since we rejected `H_0`: we may have rejected a true null hypothesis."
+} else {
+  $et = 1
+  $etx = "Type 2 Error, since we did not reject `H_0`: we may have failed to reject a false null hypothesis."
+}
+$questions[18] = array("A Type 1 Error: we rejected H<sub>0</sub>, but it might be true.","A Type 2 Error: we did not reject H<sub>0</sub>, but it might be false.","No error is possible, since the test was done correctly.","A Type 1 Error: we did not reject H<sub>0</sub>, but it might be false.")
+$answer[18] = $et
+$noshuffle[18] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In the early 1990&rsquo;s, researchers in the UK collected data on traffic flow, number of shoppers, and traffic accident related emergency room admissions on Friday the 13th and the previous Friday, Friday the 6th. The histograms below show the distribution of number of cars passing by a specific intersection on Friday the 6th and Friday the 13th for many such date pairs. Also given are some sample statistics, where the difference is the number of cars on the 6th minus the number of cars on the 13th.</p>
+
+<p style="text-align:center;">$fri</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">6th</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">13th</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Diff.</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`bar(x)`</td><td style="padding:2px 10px; text-align:right;">128,385</td><td style="padding:2px 10px; text-align:right;">126,550</td><td style="padding:2px 10px; text-align:right;">1,835</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`s`</td><td style="padding:2px 10px; text-align:right;">7,259</td><td style="padding:2px 10px; text-align:right;">7,664</td><td style="padding:2px 10px; text-align:right;">1,176</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`n`</td><td style="padding:2px 10px; text-align:right;">10</td><td style="padding:2px 10px; text-align:right;">10</td><td style="padding:2px 10px; text-align:right;">10</td></tr>
+</table>
+
+<p>(b)&ndash;(e) Let diff = 6th &minus; 13th, and evaluate whether the number of people out on Friday the 6th is different than the number out on Friday the 13th. Use a significance level of `alpha = 0.05`. Round to four decimal places, except the test statistic (two decimal places).</p>
+
+<p>(a) Are there any underlying structures in these data that should be considered in an analysis?<br/>[AB16]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB8]</p>
+
+<p>Is the normality condition met?<br/>[AB9]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: `df` = [AB10]</p>
+
+<p>Standard error: `SE` = [AB11]</p>
+
+<p>Test statistic: `T` = [AB12] (round to two decimal places)</p>
+
+<p>p-value: [AB13]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB14]</p>
+
+<p>Which conclusion is correct?<br/>[AB15]</p>
+
+<p>(f) Interpret the p-value in this context.<br/>[AB17]</p>
+
+<p>(g) What type of error might have been made in the conclusion of your test?<br/>[AB18]</p>
+
+<p><small>Source: Scanlon, T. J., et al. 1993. Is Friday the 13th Bad For Your Health? BMJ 307: 1584&ndash;1586. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) These data are paired. For example, the Friday the 13th in, say, September 1991, would probably be more similar to the Friday the 6th in September 1991 than to Friday the 6th in another month or year.</p>
+
+<p><strong>Prepare.</strong> Let diff = cars on the 6th &minus; cars on the 13th. `H_0: mu_(diff) = $mu0`, `H_A: mu_(diff) != $mu0`. The point estimate is `bar(x)_(diff) = $dxb`.</p>
+
+<p><strong>Check.</strong> The dates are not a random sample; if they are roughly equivalent to a simple random sample of all such Friday 6th/13th date pairs, independence is reasonable. We must make this strong assumption (and note it in any reported results). With only 10 differences, we look for clear outliers: there is a borderline outlier on the right of the histogram of the differences, so we proceed, but should report it.</p>
+
+<p><strong>Calculate.</strong> `SE = s_(diff)/sqrt(n) = $s/sqrt($n) ~~ $dse`. `T = (bar(x)_(diff) - $mu0)/(SE) = ($dxb - $mu0)/$dse ~~ $dt` with `df = $n - 1 = $df`, so the p-value is $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec $dir</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>
+
+<p>(f) If the average number of cars passing the intersection actually was the same on Friday the 6th and 13th, then the probability that we would observe a test statistic so far from zero is $dpv. (We should exercise caution about generalizing to all intersections or roads.)</p>
+
+<p>(g) $etx</p>

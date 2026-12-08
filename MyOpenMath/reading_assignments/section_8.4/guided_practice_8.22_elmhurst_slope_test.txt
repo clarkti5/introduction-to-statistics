@@ -1,0 +1,94 @@
+MyOpenMath question: Reading 8.4, Guided Practice 8.22, Elmhurst: testing the slope
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Ten parts, equally weighted: the hypotheses (six parts), T (accepts the
+  output's -3.98 and -3.99 from the rounded estimate and SE), the p-value
+  (within 0.002), the decision, and the conclusion.
+- Slope hypotheses as in the Chapter 8 exercises: a symbol drop-down (β₁,
+  b₁, β₀, b₀, ρ, R), a relation drop-down (= or ≠), and the null value.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.4: Guided Practice 8.22, Elmhurst: testing the slope (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,number,choices,choices,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$syb = array("β₁","b₁","β₀","b₀","ρ","R")
+$questions[0] = $syb
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$rels = array("=","≠")
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$answer[2] = 0
+$abstolerance[2] = 0.0001
+$questions[3] = $syb
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+$answer[5] = 0
+$abstolerance[5] = 0.0001
+$answer[6] = -3.985
+$abstolerance[6] = 0.0051
+$showanswer[6] = "-3.98 (from the output; -0.0431/0.0108 ≈ -3.99)"
+$answer[7] = 0.0002
+$abstolerance[7] = 0.002
+$showanswer[7] = "0.0002"
+$questions[8] = array("Reject H₀","Do not reject H₀")
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 0
+$questions[9] = array("Family income and gift aid at Elmhurst are negatively associated: the true slope is less than 0.","There is no evidence of a relationship between family income and gift aid.","Higher family income causes students to receive less aid.","The true slope is exactly -0.0431.")
+$answer[9] = 0
+$noshuffle[9] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The Elmhurst data: family income (`x`) and gift aid from the university (`y`) for a random sample of 50 freshman students at Elmhurst College.</p>
+<p>Software output from fitting the least squares regression line:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">Estimate</th><th style="padding:0.2em 0.7em;">Std. Error</th><th style="padding:0.2em 0.7em;">t value</th><th style="padding:0.2em 0.7em;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">(Intercept)</td><td style="padding:0.2em 0.7em; text-align:center;">24319.3</td><td style="padding:0.2em 0.7em; text-align:center;">1291.5</td><td style="padding:0.2em 0.7em; text-align:center;">18.83</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">family_income</td><td style="padding:0.2em 0.7em; text-align:center;">-0.0431</td><td style="padding:0.2em 0.7em; text-align:center;">0.0108</td><td style="padding:0.2em 0.7em; text-align:center;">-3.98</td><td style="padding:0.2em 0.7em; text-align:center;">0.0002</td></tr>
+</table><p style="text-align:center;">`df = 48`</p>
+<p>Use this output to formally evaluate the hypotheses that the true coefficient for family income is zero versus not zero, using `alpha = 0.05`.</p>
+
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+<p>`T` = [AB6]</p>
+<p>p-value: [AB7]</p>
+<p>Decision: [AB8]</p>
+<p>Conclusion:<br/>[AB9]</p>
+
+<p><small>Guided Practice 8.22, OpenIntro Statistics Section 8.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We look in the second row corresponding to the family income variable. We see the point estimate of the slope of the line is &minus;0.0431, the standard error of this estimate is 0.0108, and the `t`-test statistic is `T = -3.98`. The p-value corresponds exactly to the two-sided test we are interested in: 0.0002. The p-value is so small that we reject the null hypothesis and conclude that family income and financial aid at Elmhurst College for freshman entering in the year 2011 are negatively correlated and the true slope parameter is indeed less than 0, just as we believed in Example 8.21.</p>

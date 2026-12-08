@@ -1,0 +1,66 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.24, Sex and handedness of three people
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted (calculated; key 0.4550, 0.2070, 0.0450,
+  0.0093 as in the book).
+- Probability boxes use the "calculated" answer type: students may enter
+  an exact fraction (e.g. 1/6) or a decimal rounded to four places
+  (0.1667); accepted within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.24, Sex and handedness of three people (OpenIntro Statistics 4e)
+$anstypes = "calculated,calculated,calculated,calculated"
+
+loadlibrary("stats")
+$answer[0] = "0.5*0.91"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "0.50 &times; 0.91 = 0.4550"
+$answer[1] = "(0.5*0.91)^2"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "0.455^2 &asymp; 0.2070"
+$answer[2] = "0.5*0.09"
+$abstolerance[2] = 0.00005
+$showanswer[2] = "0.50 &times; 0.09 = 0.0450"
+$answer[3] = "(0.5*0.91)^2*0.5*0.09"
+$abstolerance[3] = 0.00005
+$showanswer[3] = "0.2070 &times; 0.0450 &asymp; 0.0093"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>About 9% of people are left-handed. Assume the proportion of people who are ambidextrous is nearly 0, so 91% are right-handed. People selected at random from the U.S. population can be treated as independent.</p>
+<p>Suppose half of people are male and half female, and that handedness and sex are independent: knowing someone&rsquo;s sex provides no useful information about their handedness. For example, `P(text(right-handed and female)) = 0.91 xx 0.50 = 0.455`. Three people are selected at random. Round to four decimal places.</p>
+
+<p>Probability that the first person is male and right-handed: [AB0]</p>
+
+<p>Probability that the first two people are male and right-handed: [AB1]</p>
+
+<p>Probability that the third person is female and left-handed: [AB2]</p>
+
+<p>Probability that the first two people are male and right-handed and the third person is female and left-handed: [AB3]</p>
+
+<p><small>Guided Practice 3.24, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `P(text(male and right-handed)) = 0.50 xx 0.91 = 0.455`. (b) The first two people are independent: `0.455 xx 0.455 ~~ 0.2070`. (c) `0.50 xx 0.09 = 0.045`. (d) `0.2070 xx 0.045 ~~ 0.0093`.</p>

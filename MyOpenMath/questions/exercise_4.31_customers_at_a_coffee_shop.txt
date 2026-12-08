@@ -1,0 +1,105 @@
+MyOpenMath question: Exercise 4.31, Customers at a coffee shop
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: (a) multiple choice; (b) the mean (exact)
+  and standard deviation (rounded to two decimal places); (c) the Z-score
+  (accepted within 0.01) and multiple choice; (d) a Poisson probability
+  rounded to four decimal places.
+- The rate (50-100 per hour) and the counts are randomized ((c) 1.0-1.9
+  standard deviations below the mean, so it is always "not unusual";
+  (d) 3-8 below the mean). Set $usebook = 1 for the book's numbers (75,
+  60, 70).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.31 (OpenIntro Statistics 4e): Customers at a coffee shop
+$anstypes = "choices,number,number,number,choices,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $lam = 75
+  $c = 0
+  $d = 5
+} else {
+  $lam = rand(50,100)
+  $c = rand(100,190)/100
+  $d = rand(3,8)
+}
+$sd = sqrt($lam)
+if ($usebook == 1) {
+  $x = 60
+} else {
+  $x = round($lam - $c*$sd,0)
+}
+$k = $lam - $d
+$z = ($x - $lam)/$sd
+$pd = ($lam)^($k)*exp(-($lam))/factorial($k)
+$dsd = prettyreal($sd,2,"")
+$dz = prettyreal($z,2,"")
+$dpd = prettyreal($pd,4,"")
+// (a)
+$questions[0] = array("Poisson, since we are counting events (arrivals) that happen independently at a steady average rate over a fixed time interval.","Binomial, since each customer either arrives or does not.","Normal, since the counts are large.","Geometric, since we are waiting for the next arrival.")
+$answer[0] = 0
+// (b) mean
+$answer[1] = $lam
+// (b) SD
+$answer[2] = $sd
+$reqdecimals[2] = 2
+$showanswer[2] = "`sqrt($lam) ~~ $dsd`"
+// (c) Z
+$answer[3] = $z
+$abstolerance[3] = 0.01
+$showanswer[3] = "`($x - $lam)/$dsd ~~ $dz`"
+// (c)
+$questions[4] = array("No. $x is within 2 standard deviations of the mean (Z = $dz), so it would not generally be considered unusual.","Yes. $x is below the mean, so it is unusually low.","Yes. $x is more than 2 standard deviations below the mean.","No. A Poisson count can never be unusual.")
+$answer[4] = 0
+// (d)
+$answer[5] = $pd
+$reqdecimals[5] = 4
+$showanswer[5] = "`($lam^$k e^(-$lam))/($k!) ~~ $dpd`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A coffee shop serves an average of $lam customers per hour during the morning rush.</p>
+
+<p>(a) Which distribution have we studied that is most appropriate for calculating the probability of a given number of customers arriving within one hour during this time of day?<br/>[AB0]</p>
+
+<p>(b) What are the mean and the standard deviation of the number of customers this coffee shop serves in one hour during this time of day? Round the standard deviation to two decimal places.</p>
+<p>Mean = [AB1] &nbsp;&nbsp; Standard deviation = [AB2]</p>
+
+<p>(c) Would it be considered unusually low if only $x customers showed up to this coffee shop in one hour during this time of day? First find the Z-score of $x. Round Z-scores to two decimal places.</p>
+<p>Z = [AB3]</p>
+<p>[AB4]</p>
+
+<p>(d) Calculate the probability that this coffee shop serves $k customers in one hour during this time of day. Round to four decimal places.<br/>[AB5]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Poisson with `lambda = $lam`.</p>
+
+<p>(b) `mu = lambda = $lam`, `sigma = sqrt(lambda) ~~ $dsd`.</p>
+
+<p>(c) `Z = ($x - $lam)/$dsd ~~ $dz`. Since $x is within 2 standard deviations of the mean, it would not generally be considered unusual. Note that we often use this rule of thumb even when the normal model does not apply.</p>
+
+<p>(d) Using Poisson with `lambda = $lam`: `P(X = $k) = ($lam^$k e^(-$lam))/($k!) ~~` $dpd.</p>

@@ -1,0 +1,27 @@
+MyOpenMath Reading Assignment: Section 9.3, Checking model conditions using graphs
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Reading Check 9.3a    Four conditions and diagnostic plots
+  2. Reading Check 9.3b    Improving the model fit
+
+This section has no Examples or Guided Practices, so both items are
+Reading Checks written from the section text. They ask about the text
+rather than the figures, so no images are needed.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 9.3 HTML page is hosted; locally it
+is ch_regr_mult_and_log/HTML/9-3-checking-model-conditions-using-graphs.html)
+---------------------------------------------------------------------
+<p><strong>Reading 9.3: Checking model conditions using graphs.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 9.3</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

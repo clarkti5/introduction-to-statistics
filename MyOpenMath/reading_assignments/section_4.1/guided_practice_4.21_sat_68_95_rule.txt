@@ -1,0 +1,52 @@
+MyOpenMath question: Reading 4.1, Guided Practice 4.21, SAT scores and the 68-95-99.7 rule
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, in percent (within 0.5: the rule gives 95
+  and 47.5; exact areas, 95.45 and 47.72, also count).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.1: Guided Practice 4.21, SAT scores and the 68-95-99.7 rule (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = 95
+$abstolerance[0] = 0.5
+$showanswer[0] = "about 95%"
+$answer[1] = 47.5
+$abstolerance[1] = 0.5
+$showanswer[1] = "about 47.5%"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>SAT scores closely follow a normal distribution, `N(mu = 1100, sigma = 200)`.</p><p>About 68%, 95%, and 99.7% of observations fall within 1, 2, and 3 standard deviations of the mean in a normal distribution.</p>
+
+<p>About what percent of test takers score 700 to 1500? [AB0]%</p>
+
+<p>About what percent score between 1100 and 1500? [AB1]%</p>
+
+<p><small>Guided Practice 4.21, OpenIntro Statistics Section 4.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) 700 and 1500 represent two standard deviations below and above the mean, which means about 95% of test takers will score between 700 and 1500. (b) These test takers would be evenly split by the center of the distribution, 1100, so `95%/2 = 47.5%` of all test takers score between 1100 and 1500.</p>

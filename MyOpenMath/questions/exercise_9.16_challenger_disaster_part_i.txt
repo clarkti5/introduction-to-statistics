@@ -1,0 +1,87 @@
+MyOpenMath question: Exercise 9.16, Challenger disaster, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 parts: (a), (b) and (d) multiple choice with the reasoning built in;
+  (c) the logistic equation.
+- Logistic equation: the left side, log(p̂/(1 − p̂)), is printed; there is a
+  box for the intercept and for each coefficient, with the predictor names
+  printed (tolerance 0.00005: the coefficients are copied from the output).
+- Nothing is randomized: these are the real mission data, and the model is
+  reused in Part II.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.16 (OpenIntro Statistics 4e): Challenger disaster, Part I
+$anstypes = "choices,choices,number,number,choices"
+
+// a
+$questions[0] = array("More damaged O-rings are observed at lower temperatures; the coldest launch (53&deg;F) had five damaged O-rings, far more than any other, so it will be especially influential.","More damaged O-rings are observed at higher temperatures.","There is no relationship between temperature and damage.","Every launch below 70&deg;F had at least one damaged O-ring, and no launch above 70&deg;F did.")
+$answer[0] = 0
+$questions[1] = array("The Temperature coefficient is negative, so higher temperatures are associated with a lower probability of O-ring damage; its p-value is near 0, so the data provide strong evidence that the coefficient is less than 0.","The Temperature coefficient is negative, so higher temperatures are associated with a higher probability of O-ring damage.","The intercept is the most important row: an O-ring has an 11.66% chance of damage.","The p-value for Temperature is near 0, so temperature has no effect on O-ring damage.")
+$answer[1] = 0
+// intercept
+$answer[2] = 11.6630
+$abstolerance[2] = 5e-05
+$showanswer[2] = "11.6630"
+// Temperature
+$answer[3] = -0.2162
+$abstolerance[3] = 5e-05
+$showanswer[3] = "-0.2162"
+// d
+$questions[4] = array("Yes. While the data are observational, the relationship between temperature and O-ring damage is very strong, and with lives at stake it must be carefully investigated.","No. The data are observational, so they tell us nothing about O-rings.","No. Most launches had no damaged O-rings at all.","Yes, because the model proves that cold temperatures cause O-ring failure.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>On January 28, 1986, a routine launch was anticipated for the Challenger space shuttle. Seventy-three seconds into the flight, disaster happened: the shuttle broke apart, killing all seven crew members on board. An investigation into the cause of the disaster focused on a critical seal called an O-ring, and it is believed that damage to these O-rings during a shuttle launch may be related to the ambient temperature during the launch. The table below summarizes observational data on O-rings for 23 shuttle missions, where the mission order is based on the temperature at the time of the launch. Temp gives the temperature in Fahrenheit, Damaged represents the number of damaged O-rings, and Undamaged represents the number of O-rings that were not damaged.</p>
+
+<table class="gridded"><thead><tr><th>Shuttle Mission</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead><tbody><tr><td>Temperature</td><td>53</td><td>57</td><td>58</td><td>63</td><td>66</td><td>67</td><td>67</td><td>67</td><td>68</td><td>69</td><td>70</td><td>70</td></tr><tr><td>Damaged</td><td>5</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>Undamaged</td><td>1</td><td>5</td><td>5</td><td>5</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>6</td></tr></tbody></table>
+<table class="gridded"><thead><tr><th>Shuttle Mission</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th><th>23</th></tr></thead><tbody><tr><td>Temperature</td><td>70</td><td>70</td><td>72</td><td>73</td><td>75</td><td>75</td><td>76</td><td>76</td><td>78</td><td>79</td><td>81</td></tr><tr><td>Damaged</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Undamaged</td><td>5</td><td>6</td><td>6</td><td>6</td><td>6</td><td>5</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr></tbody></table>
+
+<p>(a) Each column of the table represents a different shuttle mission. What do you observe with respect to the relationship between temperatures and damaged O-rings?<br/>[AB0]</p>
+
+<p>(b) Failures have been coded as 1 for a damaged O-ring and 0 for an undamaged O-ring, and a logistic regression model was fit to these data. A summary of this model is given below.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">z value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|z|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">11.6630</td><td style="padding:2px 10px; text-align:right;">3.2963</td><td style="padding:2px 10px; text-align:right;">3.54</td><td style="padding:2px 10px; text-align:right;">0.0004</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Temperature</td><td style="padding:2px 10px; text-align:right;">-0.2162</td><td style="padding:2px 10px; text-align:right;">0.0532</td><td style="padding:2px 10px; text-align:right;">-4.07</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+</table>
+
+<p>Which statement best describes the key components of this summary table?<br/>[AB1]</p>
+
+<p>(c) Write out the logistic model using the point estimates of the model parameters, where `hat(p)` is the probability of damage to an O-ring.</p>
+<p>`log(hat(p)/(1 - hat(p)))` = [AB2] + [AB3] &times; Temperature</p>
+
+<p>(d) Based on the model, do you think concerns regarding O-rings are justified?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) More damaged O-rings are observed for lower temperatures, with fewer damaged O-rings seen for higher temperatures. The lowest-temperature shuttle mission had five damaged O-rings, much more than any other shuttle launch, so this observation will be especially influential on the results of an analysis.</p>
+
+<p>(b) We are generally most interested in the coefficients of variables, so in this case, the Temperature row. The coefficient of this term is negative, indicating that increasing temperatures are associated with a lower probability of O-ring damage. This coefficient was statistically significant with a p-value near 0 (`H_0`: `beta_text{Temp} = 0`, `H_A`: `beta_text{Temp} != 0`), indicating that the data provide strong evidence that the coefficient is less than 0.</p>
+
+<p>(c) `log(hat(p)/(1 - hat(p))) = 11.6630 - 0.2162 xx text{Temperature}`, where `hat(p)` represents the probability of damage to an O-ring.</p>
+
+<p>(d) Yes. While the data are observational, the relationship between temperature and damage to O-rings is very strong. Since lives are at stake, such a strong association indicates something important is going on that must be carefully investigated. (Ultimately, O-rings were cited as the cause for the shuttle disaster, though this investigation required much more investigation than what was completed in this exercise to come to a causal conclusion.)</p>

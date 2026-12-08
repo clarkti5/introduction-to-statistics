@@ -1,0 +1,3082 @@
+[
+ {
+  "num": "1.1",
+  "title": "Migraine and acupuncture, Part I",
+  "label": "migraine_and_acupuncture_intro",
+  "chnum": 1,
+  "section": "1.1 Case study: using stents to prevent strokes",
+  "file": "exercise_1.1_migraine_and_acupuncture_part_i.html"
+ },
+ {
+  "num": "1.2",
+  "title": "Sinusitis and antibiotics, Part I",
+  "label": "sinusitis_and_antibiotics_intro",
+  "chnum": 1,
+  "section": "1.1 Case study: using stents to prevent strokes",
+  "file": "exercise_1.2_sinusitis_and_antibiotics_part_i.html"
+ },
+ {
+  "num": "1.3",
+  "title": "Air pollution and birth outcomes, study components",
+  "label": "study_components_airpoll",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "exercise_1.3_air_pollution_and_birth_outcomes_study_components.html"
+ },
+ {
+  "num": "1.4",
+  "title": "Buteyko method, study components",
+  "label": "study_components_buteyko",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "exercise_1.4_buteyko_method_study_components.html"
+ },
+ {
+  "num": "1.5",
+  "title": "Cheaters, study components",
+  "label": "study_components_cheaters",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "exercise_1.5_cheaters_study_components.html"
+ },
+ {
+  "num": "1.6",
+  "title": "Stealers, study components",
+  "label": "study_components_stealers",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "exercise_1.6_stealers_study_components.html"
+ },
+ {
+  "num": "1.7",
+  "title": "Migraine and acupuncture, Part II",
+  "label": "migraine_and_acupuncture_exp_resp",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "exercise_1.7_migraine_and_acupuncture_part_ii.html"
+ },
+ {
+  "num": "1.8",
+  "title": "Sinusitis and antibiotics, Part II",
+  "label": "sinusitis_and_antibiotics_exp_resp",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "exercise_1.8_sinusitis_and_antibiotics_part_ii.html"
+ },
+ {
+  "num": "1.9",
+  "title": "Fisher\u2019s irises",
+  "label": "fisher_irises",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "exercise_1.9_fishers_irises.html"
+ },
+ {
+  "num": "1.10",
+  "title": "Smoking habits of UK residents",
+  "label": "smoking_habits_UK_datamatrix",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "exercise_1.10_smoking_habits_of_uk_residents.html"
+ },
+ {
+  "num": "1.11",
+  "title": "US Airports",
+  "label": "US Airports",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "exercise_1.11_us_airports.html"
+ },
+ {
+  "num": "1.12",
+  "title": "UN Votes",
+  "label": "unvotes",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "exercise_1.12_un_votes.html"
+ },
+ {
+  "num": "1.13",
+  "title": "Air pollution and birth outcomes, scope of inference",
+  "label": "scope_airpoll",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.13_air_pollution_and_birth_outcomes_scope_of_inference.html"
+ },
+ {
+  "num": "1.14",
+  "title": "Cheaters, scope of inference",
+  "label": "scope_cheaters",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.14_cheaters_scope_of_inference.html"
+ },
+ {
+  "num": "1.15",
+  "title": "Buteyko method, scope of inference",
+  "label": "scope_buteyko",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.15_buteyko_method_scope_of_inference.html"
+ },
+ {
+  "num": "1.16",
+  "title": "Stealers, scope of inference",
+  "label": "scope_stealers",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.16_stealers_scope_of_inference.html"
+ },
+ {
+  "num": "1.17",
+  "title": "Relaxing after work",
+  "label": "relax_after_work_definitions",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.17_relaxing_after_work.html"
+ },
+ {
+  "num": "1.18",
+  "title": "Cats on YouTube",
+  "label": "cats_on_youtube_definitions",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.18_cats_on_youtube.html"
+ },
+ {
+  "num": "1.19",
+  "title": "Course satisfaction across sections",
+  "label": "course_satisfaction_sections",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.19_course_satisfaction_across_sections.html"
+ },
+ {
+  "num": "1.20",
+  "title": "Housing proposal across dorms",
+  "label": "housing_proposal_dorms",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.20_housing_proposal_across_dorms.html"
+ },
+ {
+  "num": "1.21",
+  "title": "Internet use and life expectancy",
+  "label": "internet_life_expectancy",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.21_internet_use_and_life_expectancy.html"
+ },
+ {
+  "num": "1.22",
+  "title": "Stressed out, Part I",
+  "label": "stressed_out_observational",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.22_stressed_out_part_i.html"
+ },
+ {
+  "num": "1.23",
+  "title": "Evaluate sampling methods",
+  "label": "evaluate_sampling_methods",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.23_evaluate_sampling_methods.html"
+ },
+ {
+  "num": "1.24",
+  "title": "Random digit dialing",
+  "label": "random_digit_dialing",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.24_random_digit_dialing.html"
+ },
+ {
+  "num": "1.25",
+  "title": "Haters are gonna hate, study confirms",
+  "label": "scope_haters",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.25_haters_are_gonna_hate_study_confirms.html"
+ },
+ {
+  "num": "1.26",
+  "title": "Family size",
+  "label": "family_size",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.26_family_size.html"
+ },
+ {
+  "num": "1.27",
+  "title": "Sampling strategies",
+  "label": "sampling_strategies",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.27_sampling_strategies.html"
+ },
+ {
+  "num": "1.28",
+  "title": "Reading the paper",
+  "label": "reading_paper",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "exercise_1.28_reading_the_paper.html"
+ },
+ {
+  "num": "1.29",
+  "title": "Light and exam performance",
+  "label": "light_exam_performance",
+  "chnum": 1,
+  "section": "1.4 Experiments",
+  "file": "exercise_1.29_light_and_exam_performance.html"
+ },
+ {
+  "num": "1.30",
+  "title": "Vitamin supplements",
+  "label": "vitamin_supplement",
+  "chnum": 1,
+  "section": "1.4 Experiments",
+  "file": "exercise_1.30_vitamin_supplements.html"
+ },
+ {
+  "num": "1.31",
+  "title": "Light, noise, and exam performance",
+  "label": "light_noise_exam_performance",
+  "chnum": 1,
+  "section": "1.4 Experiments",
+  "file": "exercise_1.31_light_noise_and_exam_performance.html"
+ },
+ {
+  "num": "1.32",
+  "title": "Music and learning",
+  "label": "music_learning",
+  "chnum": 1,
+  "section": "1.4 Experiments",
+  "file": "exercise_1.32_music_and_learning.html"
+ },
+ {
+  "num": "1.33",
+  "title": "Soda preference",
+  "label": "soda_preference",
+  "chnum": 1,
+  "section": "1.4 Experiments",
+  "file": "exercise_1.33_soda_preference.html"
+ },
+ {
+  "num": "1.34",
+  "title": "Exercise and mental health",
+  "label": "exercise_mental_health",
+  "chnum": 1,
+  "section": "1.4 Experiments",
+  "file": "exercise_1.34_exercise_and_mental_health.html"
+ },
+ {
+  "num": "1.35",
+  "title": "Pet names",
+  "label": "seattle_pet_names",
+  "chnum": 1,
+  "section": "Chapter 1 exercises",
+  "file": "exercise_1.35_pet_names.html"
+ },
+ {
+  "num": "1.36",
+  "title": "Stressed out, Part II",
+  "label": "stressed_out_experiment",
+  "chnum": 1,
+  "section": "Chapter 1 exercises",
+  "file": "exercise_1.36_stressed_out_part_ii.html"
+ },
+ {
+  "num": "1.37",
+  "title": "Chia seeds and weight loss",
+  "label": "chia_weight_lostt",
+  "chnum": 1,
+  "section": "Chapter 1 exercises",
+  "file": "exercise_1.37_chia_seeds_and_weight_loss.html"
+ },
+ {
+  "num": "1.38",
+  "title": "City council survey",
+  "label": "city_council_survey",
+  "chnum": 1,
+  "section": "Chapter 1 exercises",
+  "file": "exercise_1.38_city_council_survey.html"
+ },
+ {
+  "num": "1.39",
+  "title": "Flawed reasoning",
+  "label": "flawed_reasoning",
+  "chnum": 1,
+  "section": "Chapter 1 exercises",
+  "file": "exercise_1.39_flawed_reasoning.html"
+ },
+ {
+  "num": "1.40",
+  "title": "Income and education in US counties",
+  "label": "income_education_county",
+  "chnum": 1,
+  "section": "Chapter 1 exercises",
+  "file": "exercise_1.40_income_and_education_in_us_counties.html"
+ },
+ {
+  "num": "1.41",
+  "title": "Eat better, feel better?",
+  "label": "eat_better_feel_better",
+  "chnum": 1,
+  "section": "Chapter 1 exercises",
+  "file": "exercise_1.41_eat_better_feel_better.html"
+ },
+ {
+  "num": "1.42",
+  "title": "Screens, teens, and psychological well-being",
+  "label": "screen_time_well_being",
+  "chnum": 1,
+  "section": "Chapter 1 exercises",
+  "file": "exercise_1.42_screens_teens_and_psychological_well_being.html"
+ },
+ {
+  "num": "1.43",
+  "title": "Stanford Open Policing",
+  "label": "stanford_open_policing",
+  "chnum": 1,
+  "section": "Chapter 1 exercises",
+  "file": "exercise_1.43_stanford_open_policing.html"
+ },
+ {
+  "num": "1.44",
+  "title": "Space launches",
+  "label": "space_launches",
+  "chnum": 1,
+  "section": "Chapter 1 exercises",
+  "file": "exercise_1.44_space_launches.html"
+ },
+ {
+  "num": "2.1",
+  "title": "Mammal life spans",
+  "label": "mammal_life_spans",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.1_mammal_life_spans.html"
+ },
+ {
+  "num": "2.2",
+  "title": "Associations",
+  "label": "association_plots",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.2_associations.html"
+ },
+ {
+  "num": "2.3",
+  "title": "Reproducing bacteria",
+  "label": "reproducing_bacteria",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.3_reproducing_bacteria.html"
+ },
+ {
+  "num": "2.4",
+  "title": "Office productivity",
+  "label": "office_productivity",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.4_office_productivity.html"
+ },
+ {
+  "num": "2.5",
+  "title": "Parameters and statistics",
+  "label": "parameters_stats",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.5_parameters_and_statistics.html"
+ },
+ {
+  "num": "2.6",
+  "title": "Sleeping in college",
+  "label": "college_sleeping",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.6_sleeping_in_college.html"
+ },
+ {
+  "num": "2.7",
+  "title": "Days off at a mining plant",
+  "label": "days_off_mining",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.7_days_off_at_a_mining_plant.html"
+ },
+ {
+  "num": "2.8",
+  "title": "Medians and IQRs",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.8_medians_and_iqrs.html"
+ },
+ {
+  "num": "2.9",
+  "title": "Means and SDs",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.9_means_and_sds.html"
+ },
+ {
+  "num": "2.10",
+  "title": "Mix-and-match",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.10_mix_and_match.html"
+ },
+ {
+  "num": "2.11",
+  "title": "Air quality",
+  "label": "air_quality_durham",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.11_air_quality.html"
+ },
+ {
+  "num": "2.12",
+  "title": "Median vs. mean",
+  "label": "estimate_mean_median_simple",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.12_median_vs_mean.html"
+ },
+ {
+  "num": "2.13",
+  "title": "Histograms vs. box plots",
+  "label": "hist_vs_box",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.13_histograms_vs_box_plots.html"
+ },
+ {
+  "num": "2.14",
+  "title": "Facebook friends",
+  "label": "dist_shape_fb_friends",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.14_facebook_friends.html"
+ },
+ {
+  "num": "2.15",
+  "title": "Distributions and appropriate statistics, Part I",
+  "label": "dist_shape_pets_dist_height",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.15_distributions_and_appropriate_statistics_part_i.html"
+ },
+ {
+  "num": "2.16",
+  "title": "Distributions and appropriate statistics, Part II",
+  "label": "dist_shape_housing_alcohol_salary",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.16_distributions_and_appropriate_statistics_part_ii.html"
+ },
+ {
+  "num": "2.17",
+  "title": "Income at the coffee shop",
+  "label": "income_coffee_shop",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.17_income_at_the_coffee_shop.html"
+ },
+ {
+  "num": "2.18",
+  "title": "Midrange",
+  "label": "midrange",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.18_midrange.html"
+ },
+ {
+  "num": "2.19",
+  "title": "Commute times",
+  "label": "county_commute_times",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.19_commute_times.html"
+ },
+ {
+  "num": "2.20",
+  "title": "Hispanic population",
+  "label": "county_hispanic_pop",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "exercise_2.20_hispanic_population.html"
+ },
+ {
+  "num": "2.21",
+  "title": "Antibiotic use in children",
+  "label": "antibiotic_use_children",
+  "chnum": 2,
+  "section": "2.2 Considering categorical data",
+  "file": "exercise_2.21_antibiotic_use_in_children.html"
+ },
+ {
+  "num": "2.22",
+  "title": "Views on immigration",
+  "label": "immigration",
+  "chnum": 2,
+  "section": "2.2 Considering categorical data",
+  "file": "exercise_2.22_views_on_immigration.html"
+ },
+ {
+  "num": "2.23",
+  "title": "Views on the DREAM Act",
+  "label": "dream_act_mosaic",
+  "chnum": 2,
+  "section": "2.2 Considering categorical data",
+  "file": "exercise_2.23_views_on_the_dream_act.html"
+ },
+ {
+  "num": "2.24",
+  "title": "Raise taxes",
+  "label": "raise_taxes_mosaic",
+  "chnum": 2,
+  "section": "2.2 Considering categorical data",
+  "file": "exercise_2.24_raise_taxes.html"
+ },
+ {
+  "num": "2.25",
+  "title": "Side effects of Avandia",
+  "label": "randomization_avandia",
+  "chnum": 2,
+  "section": "2.3 Case study: malaria vaccine",
+  "file": "exercise_2.25_side_effects_of_avandia.html"
+ },
+ {
+  "num": "2.26",
+  "title": "Heart transplants",
+  "label": "randomization_heart_transplants",
+  "chnum": 2,
+  "section": "2.3 Case study: malaria vaccine",
+  "file": "exercise_2.26_heart_transplants.html"
+ },
+ {
+  "num": "2.27",
+  "title": "Make-up exam",
+  "label": "makeup_exam",
+  "chnum": 2,
+  "section": "Chapter 2 exercises",
+  "file": "exercise_2.27_make_up_exam.html"
+ },
+ {
+  "num": "2.28",
+  "title": "Infant mortality",
+  "label": "infant_mortality",
+  "chnum": 2,
+  "section": "Chapter 2 exercises",
+  "file": "exercise_2.28_infant_mortality.html"
+ },
+ {
+  "num": "2.29",
+  "title": "TV watchers",
+  "label": "dist_shape_TV_watchers",
+  "chnum": 2,
+  "section": "Chapter 2 exercises",
+  "file": "exercise_2.29_tv_watchers.html"
+ },
+ {
+  "num": "2.30",
+  "title": "A new statistic",
+  "label": "new_stat",
+  "chnum": 2,
+  "section": "Chapter 2 exercises",
+  "file": "exercise_2.30_a_new_statistic.html"
+ },
+ {
+  "num": "2.31",
+  "title": "Oscar winners",
+  "label": "oscar_winners",
+  "chnum": 2,
+  "section": "Chapter 2 exercises",
+  "file": "exercise_2.31_oscar_winners.html"
+ },
+ {
+  "num": "2.32",
+  "title": "Exam scores",
+  "label": "dist_shape_exam_scores",
+  "chnum": 2,
+  "section": "Chapter 2 exercises",
+  "file": "exercise_2.32_exam_scores.html"
+ },
+ {
+  "num": "2.33",
+  "title": "Stats scores",
+  "label": "stats_scores_box",
+  "chnum": 2,
+  "section": "Chapter 2 exercises",
+  "file": "exercise_2.33_stats_scores.html"
+ },
+ {
+  "num": "2.34",
+  "title": "Marathon winners",
+  "label": "marathon_winners",
+  "chnum": 2,
+  "section": "Chapter 2 exercises",
+  "file": "exercise_2.34_marathon_winners.html"
+ },
+ {
+  "num": "3.1",
+  "title": "True or false",
+  "label": "tf_prob_definitions",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.1_true_or_false.html"
+ },
+ {
+  "num": "3.2",
+  "title": "Roulette wheel",
+  "label": "roulette_wheel",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.2_roulette_wheel.html"
+ },
+ {
+  "num": "3.3",
+  "title": "Four games, one winner",
+  "label": "four_games_one_winner",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.3_four_games_one_winner.html"
+ },
+ {
+  "num": "3.4",
+  "title": "Backgammon",
+  "label": "backgammon",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.4_backgammon.html"
+ },
+ {
+  "num": "3.5",
+  "title": "Coin flips",
+  "label": "coin_flips",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.5_coin_flips.html"
+ },
+ {
+  "num": "3.6",
+  "title": "Dice rolls",
+  "label": "dice_rolls",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.6_dice_rolls.html"
+ },
+ {
+  "num": "3.7",
+  "title": "Swing voters",
+  "label": "swing_voters",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.7_swing_voters.html"
+ },
+ {
+  "num": "3.8",
+  "title": "Poverty and language",
+  "label": "poverty_language",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.8_poverty_and_language.html"
+ },
+ {
+  "num": "3.9",
+  "title": "Disjoint vs. independent",
+  "label": "disjoint_indep",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.9_disjoint_vs_independent.html"
+ },
+ {
+  "num": "3.10",
+  "title": "Guessing on an exam",
+  "label": "guessing_on_exam",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.10_guessing_on_an_exam.html"
+ },
+ {
+  "num": "3.11",
+  "title": "Educational attainment of couples",
+  "label": "edu_attain_couples",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.11_educational_attainment_of_couples.html"
+ },
+ {
+  "num": "3.12",
+  "title": "School absences",
+  "label": "school_absences",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "exercise_3.12_school_absences.html"
+ },
+ {
+  "num": "3.13",
+  "title": "Joint and conditional probabilities",
+  "label": "joint_cond",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "exercise_3.13_joint_and_conditional_probabilities.html"
+ },
+ {
+  "num": "3.14",
+  "title": "PB & J",
+  "label": "pbj",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "exercise_3.14_pb_j.html"
+ },
+ {
+  "num": "3.15",
+  "title": "Global warming",
+  "label": "global_warming",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "exercise_3.15_global_warming.html"
+ },
+ {
+  "num": "3.16",
+  "title": "Health coverage, relative frequencies",
+  "label": "health_coverage_rel_freqs",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "exercise_3.16_health_coverage_relative_frequencies.html"
+ },
+ {
+  "num": "3.17",
+  "title": "Burger preferences",
+  "label": "burger_preferences",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "exercise_3.17_burger_preferences.html"
+ },
+ {
+  "num": "3.18",
+  "title": "Assortative mating",
+  "label": "assortative_mating",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "exercise_3.18_assortative_mating.html"
+ },
+ {
+  "num": "3.19",
+  "title": "Drawing box plots",
+  "label": "tree_drawing_box_plots",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "exercise_3.19_drawing_box_plots.html"
+ },
+ {
+  "num": "3.20",
+  "title": "Predisposition for thrombosis",
+  "label": "tree_thrombosis",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "exercise_3.20_predisposition_for_thrombosis.html"
+ },
+ {
+  "num": "3.21",
+  "title": "It\u2019s never lupus",
+  "label": "tree_lupus",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "exercise_3.21_its_never_lupus.html"
+ },
+ {
+  "num": "3.22",
+  "title": "Exit poll",
+  "label": "tree_exit_poll",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "exercise_3.22_exit_poll.html"
+ },
+ {
+  "num": "3.23",
+  "title": "Marbles in an urn",
+  "label": "marbles_in_urn",
+  "chnum": 3,
+  "section": "3.3 Sampling from a small population",
+  "file": "exercise_3.23_marbles_in_an_urn.html"
+ },
+ {
+  "num": "3.24",
+  "title": "Socks in a drawer",
+  "label": "socks_in_drawer",
+  "chnum": 3,
+  "section": "3.3 Sampling from a small population",
+  "file": "exercise_3.24_socks_in_a_drawer.html"
+ },
+ {
+  "num": "3.25",
+  "title": "Chips in a bag",
+  "label": "chips_in_bag",
+  "chnum": 3,
+  "section": "3.3 Sampling from a small population",
+  "file": "exercise_3.25_chips_in_a_bag.html"
+ },
+ {
+  "num": "3.26",
+  "title": "Books on a bookshelf",
+  "label": "books_on_shelf",
+  "chnum": 3,
+  "section": "3.3 Sampling from a small population",
+  "file": "exercise_3.26_books_on_a_bookshelf.html"
+ },
+ {
+  "num": "3.27",
+  "title": "Student outfits",
+  "label": "student_outfits",
+  "chnum": 3,
+  "section": "3.3 Sampling from a small population",
+  "file": "exercise_3.27_student_outfits.html"
+ },
+ {
+  "num": "3.28",
+  "title": "The birthday problem",
+  "label": "birthday_problem",
+  "chnum": 3,
+  "section": "3.3 Sampling from a small population",
+  "file": "exercise_3.28_the_birthday_problem.html"
+ },
+ {
+  "num": "3.29",
+  "title": "College smokers",
+  "label": "college_smokers",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "exercise_3.29_college_smokers.html"
+ },
+ {
+  "num": "3.30",
+  "title": "Ace of clubs wins",
+  "label": "ace_of_clubs",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "exercise_3.30_ace_of_clubs_wins.html"
+ },
+ {
+  "num": "3.31",
+  "title": "Hearts win",
+  "label": "hearts",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "exercise_3.31_hearts_win.html"
+ },
+ {
+  "num": "3.32",
+  "title": "Is it worth it?",
+  "label": "worth_it",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "exercise_3.32_is_it_worth_it.html"
+ },
+ {
+  "num": "3.33",
+  "title": "Portfolio return",
+  "label": "portfolio_return",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "exercise_3.33_portfolio_return.html"
+ },
+ {
+  "num": "3.34",
+  "title": "Baggage fees",
+  "label": "baggage_fees",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "exercise_3.34_baggage_fees.html"
+ },
+ {
+  "num": "3.35",
+  "title": "American roulette",
+  "label": "roulette_american",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "exercise_3.35_american_roulette.html"
+ },
+ {
+  "num": "3.36",
+  "title": "European roulette",
+  "label": "roulette_european",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "exercise_3.36_european_roulette.html"
+ },
+ {
+  "num": "3.37",
+  "title": "Cat weights",
+  "label": "cat_weights",
+  "chnum": 3,
+  "section": "3.5 Continuous distributions",
+  "file": "exercise_3.37_cat_weights.html"
+ },
+ {
+  "num": "3.38",
+  "title": "Income and gender",
+  "label": "income_gender",
+  "chnum": 3,
+  "section": "3.5 Continuous distributions",
+  "file": "exercise_3.38_income_and_gender.html"
+ },
+ {
+  "num": "3.39",
+  "title": "Grade distributions",
+  "label": "grade_dists",
+  "chnum": 3,
+  "section": "Chapter 3 exercises",
+  "file": "exercise_3.39_grade_distributions.html"
+ },
+ {
+  "num": "3.40",
+  "title": "Health coverage, frequencies",
+  "label": "health_coverage_freqs",
+  "chnum": 3,
+  "section": "Chapter 3 exercises",
+  "file": "exercise_3.40_health_coverage_frequencies.html"
+ },
+ {
+  "num": "3.41",
+  "title": "HIV in Swaziland",
+  "label": "tree_hiv_swaziland",
+  "chnum": 3,
+  "section": "Chapter 3 exercises",
+  "file": "exercise_3.41_hiv_in_swaziland.html"
+ },
+ {
+  "num": "3.42",
+  "title": "Twins",
+  "label": "tree_twins",
+  "chnum": 3,
+  "section": "Chapter 3 exercises",
+  "file": "exercise_3.42_twins.html"
+ },
+ {
+  "num": "3.43",
+  "title": "Cost of breakfast",
+  "label": "cost_of_breakfast",
+  "chnum": 3,
+  "section": "Chapter 3 exercises",
+  "file": "exercise_3.43_cost_of_breakfast.html"
+ },
+ {
+  "num": "3.44",
+  "title": "Scooping ice cream",
+  "label": "scoop_ice_cream",
+  "chnum": 3,
+  "section": "Chapter 3 exercises",
+  "file": "exercise_3.44_scooping_ice_cream.html"
+ },
+ {
+  "num": "3.45",
+  "title": "Variance of a mean, Part I",
+  "label": "var_of_mean_1",
+  "chnum": 3,
+  "section": "Chapter 3 exercises",
+  "file": "exercise_3.45_variance_of_a_mean_part_i.html"
+ },
+ {
+  "num": "3.46",
+  "title": "Variance of a mean, Part II",
+  "label": "var_of_mean_2",
+  "chnum": 3,
+  "section": "Chapter 3 exercises",
+  "file": "exercise_3.46_variance_of_a_mean_part_ii.html"
+ },
+ {
+  "num": "3.47",
+  "title": "Variance of a mean, Part III",
+  "label": "var_of_mean_3",
+  "chnum": 3,
+  "section": "Chapter 3 exercises",
+  "file": "exercise_3.47_variance_of_a_mean_part_iii.html"
+ },
+ {
+  "num": "4.1",
+  "title": "Area under the curve, Part I",
+  "label": "area_under_curve_1",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "exercise_4.1_area_under_the_curve_part_i.html"
+ },
+ {
+  "num": "4.2",
+  "title": "Area under the curve, Part II",
+  "label": "area_under_curve_2",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "exercise_4.2_area_under_the_curve_part_ii.html"
+ },
+ {
+  "num": "4.3",
+  "title": "GRE scores, Part I",
+  "label": "GRE_intro",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "exercise_4.3_gre_scores_part_i.html"
+ },
+ {
+  "num": "4.4",
+  "title": "Triathlon times, Part I",
+  "label": "triathlon_times_intro",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "exercise_4.4_triathlon_times_part_i.html"
+ },
+ {
+  "num": "4.5",
+  "title": "GRE scores, Part II",
+  "label": "GRE_cutoffs",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "exercise_4.5_gre_scores_part_ii.html"
+ },
+ {
+  "num": "4.6",
+  "title": "Triathlon times, Part II",
+  "label": "triathlon_times_cutoffs",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "exercise_4.6_triathlon_times_part_ii.html"
+ },
+ {
+  "num": "4.7",
+  "title": "LA weather, Part I",
+  "label": "la_weather_intro",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "exercise_4.7_la_weather_part_i.html"
+ },
+ {
+  "num": "4.8",
+  "title": "CAPM",
+  "label": "CAPM",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "exercise_4.8_capm.html"
+ },
+ {
+  "num": "4.9",
+  "title": "LA weather, Part II",
+  "label": "la_weather_unit_change",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "exercise_4.9_la_weather_part_ii.html"
+ },
+ {
+  "num": "4.10",
+  "title": "Find the SD",
+  "label": "find_sd_cholesterol",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "exercise_4.10_find_the_sd.html"
+ },
+ {
+  "num": "4.11",
+  "title": "Is it Bernoulli?",
+  "label": "is_it_bernouilli",
+  "chnum": 4,
+  "section": "4.2 Geometric distribution",
+  "file": "exercise_4.11_is_it_bernoulli.html"
+ },
+ {
+  "num": "4.12",
+  "title": "With and without replacement",
+  "label": "with_without_replacement",
+  "chnum": 4,
+  "section": "4.2 Geometric distribution",
+  "file": "exercise_4.12_with_and_without_replacement.html"
+ },
+ {
+  "num": "4.13",
+  "title": "Eye color, Part I",
+  "label": "eye_color_geometric",
+  "chnum": 4,
+  "section": "4.2 Geometric distribution",
+  "file": "exercise_4.13_eye_color_part_i.html"
+ },
+ {
+  "num": "4.14",
+  "title": "Defective rate",
+  "label": "defective_rate",
+  "chnum": 4,
+  "section": "4.2 Geometric distribution",
+  "file": "exercise_4.14_defective_rate.html"
+ },
+ {
+  "num": "4.15",
+  "title": "Bernoulli, the mean",
+  "label": "bernoulli_mean_derivation",
+  "chnum": 4,
+  "section": "4.2 Geometric distribution",
+  "file": "exercise_4.15_bernoulli_the_mean.html"
+ },
+ {
+  "num": "4.16",
+  "title": "Bernoulli, the standard deviation",
+  "label": "bernoulli_sd_derivation",
+  "chnum": 4,
+  "section": "4.2 Geometric distribution",
+  "file": "exercise_4.16_bernoulli_the_standard_deviation.html"
+ },
+ {
+  "num": "4.17",
+  "title": "Underage drinking, Part I",
+  "label": "underage_drinking_intro",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "exercise_4.17_underage_drinking_part_i.html"
+ },
+ {
+  "num": "4.18",
+  "title": "Chickenpox, Part I",
+  "label": "chicken_pox_intro",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "exercise_4.18_chickenpox_part_i.html"
+ },
+ {
+  "num": "4.19",
+  "title": "Underage drinking, Part II",
+  "label": "underage_drinking_normal_approx",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "exercise_4.19_underage_drinking_part_ii.html"
+ },
+ {
+  "num": "4.20",
+  "title": "Chickenpox, Part II",
+  "label": "chicken_pox_normal_approx",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "exercise_4.20_chickenpox_part_ii.html"
+ },
+ {
+  "num": "4.21",
+  "title": "Game of dreidel",
+  "label": "dreidel",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "exercise_4.21_game_of_dreidel.html"
+ },
+ {
+  "num": "4.22",
+  "title": "Arachnophobia",
+  "label": "arachnophobia",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "exercise_4.22_arachnophobia.html"
+ },
+ {
+  "num": "4.23",
+  "title": "Eye color, Part II",
+  "label": "eye_color_binomial",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "exercise_4.23_eye_color_part_ii.html"
+ },
+ {
+  "num": "4.24",
+  "title": "Sickle cell anemia",
+  "label": "sickle_cell_anemia",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "exercise_4.24_sickle_cell_anemia.html"
+ },
+ {
+  "num": "4.25",
+  "title": "Exploring permutations",
+  "label": "explore_combinations",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "exercise_4.25_exploring_permutations.html"
+ },
+ {
+  "num": "4.26",
+  "title": "Male children",
+  "label": "male_children",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "exercise_4.26_male_children.html"
+ },
+ {
+  "num": "4.27",
+  "title": "Rolling a die",
+  "label": "roll_die",
+  "chnum": 4,
+  "section": "4.4 Negative binomial distribution",
+  "file": "exercise_4.27_rolling_a_die.html"
+ },
+ {
+  "num": "4.28",
+  "title": "Playing darts",
+  "label": "play_darts",
+  "chnum": 4,
+  "section": "4.4 Negative binomial distribution",
+  "file": "exercise_4.28_playing_darts.html"
+ },
+ {
+  "num": "4.29",
+  "title": "Sampling at school",
+  "label": "sampling_at_school",
+  "chnum": 4,
+  "section": "4.4 Negative binomial distribution",
+  "file": "exercise_4.29_sampling_at_school.html"
+ },
+ {
+  "num": "4.30",
+  "title": "Serving in volleyball",
+  "label": "serving_volleyball",
+  "chnum": 4,
+  "section": "4.4 Negative binomial distribution",
+  "file": "exercise_4.30_serving_in_volleyball.html"
+ },
+ {
+  "num": "4.31",
+  "title": "Customers at a coffee shop",
+  "label": "coffee_shop_customers",
+  "chnum": 4,
+  "section": "4.5 Poisson distribution",
+  "file": "exercise_4.31_customers_at_a_coffee_shop.html"
+ },
+ {
+  "num": "4.32",
+  "title": "Stenographer\u2019s typos",
+  "label": "stenographer_typos",
+  "chnum": 4,
+  "section": "4.5 Poisson distribution",
+  "file": "exercise_4.32_stenographers_typos.html"
+ },
+ {
+  "num": "4.33",
+  "title": "How many cars show up?",
+  "label": "cars_in_parking_lot",
+  "chnum": 4,
+  "section": "4.5 Poisson distribution",
+  "file": "exercise_4.33_how_many_cars_show_up.html"
+ },
+ {
+  "num": "4.34",
+  "title": "Lost baggage",
+  "label": "lost_baggage",
+  "chnum": 4,
+  "section": "4.5 Poisson distribution",
+  "file": "exercise_4.34_lost_baggage.html"
+ },
+ {
+  "num": "4.35",
+  "title": "Roulette winnings",
+  "label": "roulette_winnings",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.35_roulette_winnings.html"
+ },
+ {
+  "num": "4.36",
+  "title": "Speeding on the I-5, Part I",
+  "label": "speeding_i5_intro",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.36_speeding_on_the_i_5_part_i.html"
+ },
+ {
+  "num": "4.37",
+  "title": "University admissions",
+  "label": "university_admissions",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.37_university_admissions.html"
+ },
+ {
+  "num": "4.38",
+  "title": "Speeding on the I-5, Part II",
+  "label": "speeding_i5_geometric",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.38_speeding_on_the_i_5_part_ii.html"
+ },
+ {
+  "num": "4.39",
+  "title": "Auto insurance premiums",
+  "label": "auto_insurance_premiums",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.39_auto_insurance_premiums.html"
+ },
+ {
+  "num": "4.40",
+  "title": "SAT scores",
+  "label": "sat_scores",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.40_sat_scores.html"
+ },
+ {
+  "num": "4.41",
+  "title": "Married women",
+  "label": "married_women",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.41_married_women.html"
+ },
+ {
+  "num": "4.42",
+  "title": "Survey response rate",
+  "label": "survey_response_rate",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.42_survey_response_rate.html"
+ },
+ {
+  "num": "4.43",
+  "title": "Overweight baggage",
+  "label": "overweight_baggage",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.43_overweight_baggage.html"
+ },
+ {
+  "num": "4.44",
+  "title": "Heights of 10 year olds, Part I",
+  "label": "heights_10_yrs",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.44_heights_of_10_year_olds_part_i.html"
+ },
+ {
+  "num": "4.45",
+  "title": "Buying books on Ebay",
+  "label": "buy_boooks_ebay",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.45_buying_books_on_ebay.html"
+ },
+ {
+  "num": "4.46",
+  "title": "Heights of 10 year olds, Part II",
+  "label": "heights_10_yrs_prob",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.46_heights_of_10_year_olds_part_ii.html"
+ },
+ {
+  "num": "4.47",
+  "title": "Heights of 10 year olds, Part III",
+  "label": "heights_10_yrs_dist",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.47_heights_of_10_year_olds_part_iii.html"
+ },
+ {
+  "num": "4.48",
+  "title": "Multiple choice quiz",
+  "label": "mc_quiz",
+  "chnum": 4,
+  "section": "Chapter 4 exercises",
+  "file": "exercise_4.48_multiple_choice_quiz.html"
+ },
+ {
+  "num": "5.1",
+  "title": "Identify the parameter, Part I",
+  "label": "identify_parameter_1",
+  "chnum": 5,
+  "section": "5.1 Point estimates and sampling variability",
+  "file": "exercise_5.1_identify_the_parameter_part_i.html"
+ },
+ {
+  "num": "5.2",
+  "title": "Identify the parameter, Part II",
+  "label": "identify_parameter_2",
+  "chnum": 5,
+  "section": "5.1 Point estimates and sampling variability",
+  "file": "exercise_5.2_identify_the_parameter_part_ii.html"
+ },
+ {
+  "num": "5.3",
+  "title": "Quality control",
+  "label": "comp_chips_quality_ctrl_prop",
+  "chnum": 5,
+  "section": "5.1 Point estimates and sampling variability",
+  "file": "exercise_5.3_quality_control.html"
+ },
+ {
+  "num": "5.4",
+  "title": "Unexpected expense",
+  "label": "us_emergency_expense_prop",
+  "chnum": 5,
+  "section": "5.1 Point estimates and sampling variability",
+  "file": "exercise_5.4_unexpected_expense.html"
+ },
+ {
+  "num": "5.5",
+  "title": "Repeated water samples",
+  "label": "repeated_water_samples_prop",
+  "chnum": 5,
+  "section": "5.1 Point estimates and sampling variability",
+  "file": "exercise_5.5_repeated_water_samples.html"
+ },
+ {
+  "num": "5.6",
+  "title": "Repeated student samples",
+  "label": "repeated_student_samples_prop",
+  "chnum": 5,
+  "section": "5.1 Point estimates and sampling variability",
+  "file": "exercise_5.6_repeated_student_samples.html"
+ },
+ {
+  "num": "5.7",
+  "title": "Chronic illness, Part I",
+  "label": "chronic_illness_intro",
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "exercise_5.7_chronic_illness_part_i.html"
+ },
+ {
+  "num": "5.8",
+  "title": "Twitter users and news, Part I",
+  "label": "twitter_users_intro",
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "exercise_5.8_twitter_users_and_news_part_i.html"
+ },
+ {
+  "num": "5.9",
+  "title": "Chronic illness, Part II",
+  "label": "chronic_illness_tf",
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "exercise_5.9_chronic_illness_part_ii.html"
+ },
+ {
+  "num": "5.10",
+  "title": "Twitter users and news, Part II",
+  "label": "twitter_users_tf",
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "exercise_5.10_twitter_users_and_news_part_ii.html"
+ },
+ {
+  "num": "5.11",
+  "title": "Waiting at an ER, Part I",
+  "label": "er_wait_intro_prop_ok",
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "exercise_5.11_waiting_at_an_er_part_i.html"
+ },
+ {
+  "num": "5.12",
+  "title": "Mental health",
+  "label": "mental_health",
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "exercise_5.12_mental_health.html"
+ },
+ {
+  "num": "5.13",
+  "title": "Website registration",
+  "label": "website_registration_design_prop",
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "exercise_5.13_website_registration.html"
+ },
+ {
+  "num": "5.14",
+  "title": "Coupons driving visits",
+  "label": "store_coupon_prop",
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "exercise_5.14_coupons_driving_visits.html"
+ },
+ {
+  "num": "5.15",
+  "title": "Identify hypotheses, Part I",
+  "label": "\n",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.15_identify_hypotheses_part_i.html"
+ },
+ {
+  "num": "5.16",
+  "title": "Identify hypotheses, Part II",
+  "label": "identify_hypotheses_prop_and_mean_2",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.16_identify_hypotheses_part_ii.html"
+ },
+ {
+  "num": "5.17",
+  "title": "Online communication",
+  "label": "online_communication_prop_ht_errors",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.17_online_communication.html"
+ },
+ {
+  "num": "5.18",
+  "title": "Married at 25",
+  "label": "married_at_25_prop_ht_errors",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.18_married_at_25.html"
+ },
+ {
+  "num": "5.19",
+  "title": "Cyberbullying rates",
+  "label": "cyberbullying_prop_ci_ht",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.19_cyberbullying_rates.html"
+ },
+ {
+  "num": "5.20",
+  "title": "Waiting at an ER, Part II",
+  "label": "er_wait_ci_ht_prop_ok",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.20_waiting_at_an_er_part_ii.html"
+ },
+ {
+  "num": "5.21",
+  "title": "Minimum wage, Part I",
+  "label": "minimum_wage_prop_1",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.21_minimum_wage_part_i.html"
+ },
+ {
+  "num": "5.22",
+  "title": "Getting enough sleep",
+  "label": "univ_students_enough_sleep",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.22_getting_enough_sleep.html"
+ },
+ {
+  "num": "5.23",
+  "title": "Working backwards, Part I",
+  "label": "backwards_prop_1",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.23_working_backwards_part_i.html"
+ },
+ {
+  "num": "5.24",
+  "title": "Working backwards, Part II",
+  "label": "backwards_prop_2",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.24_working_backwards_part_ii.html"
+ },
+ {
+  "num": "5.25",
+  "title": "Testing for Fibromyalgia",
+  "label": "errors_fibromyalgia",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.25_testing_for_fibromyalgia.html"
+ },
+ {
+  "num": "5.26",
+  "title": "Which is higher?",
+  "label": "prop_which_higher_found_inf",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "exercise_5.26_which_is_higher.html"
+ },
+ {
+  "num": "5.27",
+  "title": "Relaxing after work",
+  "label": "relax_after_work",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.27_relaxing_after_work.html"
+ },
+ {
+  "num": "5.28",
+  "title": "Minimum wage, Part II",
+  "label": "minimum_wage_prop_2",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.28_minimum_wage_part_ii.html"
+ },
+ {
+  "num": "5.29",
+  "title": "Testing for food safety",
+  "label": "errors_food_safety",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.29_testing_for_food_safety.html"
+ },
+ {
+  "num": "5.30",
+  "title": "True or false",
+  "label": "tf_found_inf_prop_friendly",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.30_true_or_false.html"
+ },
+ {
+  "num": "5.31",
+  "title": "Unemployment and relationship problems",
+  "label": "unemployment_relationship",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.31_unemployment_and_relationship_problems.html"
+ },
+ {
+  "num": "5.32",
+  "title": "Nearsighted",
+  "label": "nearsighted_updated",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.32_nearsighted.html"
+ },
+ {
+  "num": "5.33",
+  "title": "Nutrition labels",
+  "label": "nutrition_labels",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.33_nutrition_labels.html"
+ },
+ {
+  "num": "5.34",
+  "title": "CLT for proportions",
+  "label": "CLT_prop",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.34_clt_for_proportions.html"
+ },
+ {
+  "num": "5.35",
+  "title": "Practical vs. statistical significance",
+  "label": "prac_stat_sig",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.35_practical_vs_statistical_significance.html"
+ },
+ {
+  "num": "5.36",
+  "title": "Same observation, different sample size",
+  "label": "same_obs_diff_n",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.36_same_observation_different_sample_size.html"
+ },
+ {
+  "num": "5.37",
+  "title": "Gender pay gap in medicine",
+  "label": "gender_pay_gap_medicine",
+  "chnum": 5,
+  "section": "Chapter 5 exercises",
+  "file": "exercise_5.37_gender_pay_gap_in_medicine.html"
+ },
+ {
+  "num": "6.1",
+  "title": "Vegetarian college students",
+  "label": "veg_coll_students_CLT",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.1_vegetarian_college_students.html"
+ },
+ {
+  "num": "6.2",
+  "title": "Young Americans, Part I",
+  "label": "young_americans_CLT_1",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.2_young_americans_part_i.html"
+ },
+ {
+  "num": "6.3",
+  "title": "Orange tabbies",
+  "label": "orange_tabbies_CLT",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.3_orange_tabbies.html"
+ },
+ {
+  "num": "6.4",
+  "title": "Young Americans, Part II",
+  "label": "young_americans_CLT_2",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.4_young_americans_part_ii.html"
+ },
+ {
+  "num": "6.5",
+  "title": "Gender equality",
+  "label": "gender_equality",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.5_gender_equality.html"
+ },
+ {
+  "num": "6.6",
+  "title": "Elderly drivers",
+  "label": "elderly_drivers_CI_concept",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.6_elderly_drivers.html"
+ },
+ {
+  "num": "6.7",
+  "title": "Fireworks on July 4 \\(^{\\text{th}}\\) ",
+  "label": "fireworks_CI_concept",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.7_fireworks_on_july_4_text_th.html"
+ },
+ {
+  "num": "6.8",
+  "title": "Life rating in Greece",
+  "label": "greece_life_rating_CI",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.8_life_rating_in_greece.html"
+ },
+ {
+  "num": "6.9",
+  "title": "Study abroad",
+  "label": "study_abroad_CI_decision",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.9_study_abroad.html"
+ },
+ {
+  "num": "6.10",
+  "title": "Legalization of marijuana, Part I",
+  "label": "legalize_marijuana_CI_decision",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.10_legalization_of_marijuana_part_i.html"
+ },
+ {
+  "num": "6.11",
+  "title": "National Health Plan, Part I",
+  "label": "national_health_plan_HT",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.11_national_health_plan_part_i.html"
+ },
+ {
+  "num": "6.12",
+  "title": "Is college worth it? Part I",
+  "label": "college_worth_it_HT_CI",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.12_is_college_worth_it_part_i.html"
+ },
+ {
+  "num": "6.13",
+  "title": "Taste test",
+  "label": "taste_test_HT_2_sided",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.13_taste_test.html"
+ },
+ {
+  "num": "6.14",
+  "title": "Is college worth it? Part II",
+  "label": "college_worth_it_CI_sample_size",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.14_is_college_worth_it_part_ii.html"
+ },
+ {
+  "num": "6.15",
+  "title": "National Health Plan, Part II",
+  "label": "national_health_plan_CI_sample_size_replaced",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.15_national_health_plan_part_ii.html"
+ },
+ {
+  "num": "6.16",
+  "title": "Legalize Marijuana, Part II",
+  "label": "legalize_marijuana_CI_sample_size",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "exercise_6.16_legalize_marijuana_part_ii.html"
+ },
+ {
+  "num": "6.17",
+  "title": "Social experiment, Part I",
+  "label": "social_experiment_conditions",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.17_social_experiment_part_i.html"
+ },
+ {
+  "num": "6.18",
+  "title": "Heart transplant success",
+  "label": "heart_transplant_conditions",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.18_heart_transplant_success.html"
+ },
+ {
+  "num": "6.19",
+  "title": "Gender and color preference",
+  "label": "gender_color_preference_CI_concept",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.19_gender_and_color_preference.html"
+ },
+ {
+  "num": "6.20",
+  "title": "Government shutdown",
+  "label": "government_shutdown_CI_concept",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.20_government_shutdown.html"
+ },
+ {
+  "num": "6.21",
+  "title": "National Health Plan, Part III",
+  "label": "national_health_plan_CI_replaced",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.21_national_health_plan_part_iii.html"
+ },
+ {
+  "num": "6.22",
+  "title": "Sleep deprivation, CA vs. OR, Part I",
+  "label": "sleep_OR_CA_CI",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.22_sleep_deprivation_ca_vs_or_part_i.html"
+ },
+ {
+  "num": "6.23",
+  "title": "Offshore drilling, Part I",
+  "label": "offshore_drill_edu_dontknow_HT",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.23_offshore_drilling_part_i.html"
+ },
+ {
+  "num": "6.24",
+  "title": "Sleep deprivation, CA vs. OR, Part II",
+  "label": "sleep_OR_CA_HT",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.24_sleep_deprivation_ca_vs_or_part_ii.html"
+ },
+ {
+  "num": "6.25",
+  "title": "Offshore drilling, Part II",
+  "label": "offshore_drill_edu_support_HT",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.25_offshore_drilling_part_ii.html"
+ },
+ {
+  "num": "6.26",
+  "title": "Full body scan, Part I",
+  "label": "full_body_scan_HT_Error",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.26_full_body_scan_part_i.html"
+ },
+ {
+  "num": "6.27",
+  "title": "Sleep deprived transportation workers",
+  "label": "sleep_deprived_driver_HT",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.27_sleep_deprived_transportation_workers.html"
+ },
+ {
+  "num": "6.28",
+  "title": "Prenatal vitamins and Autism",
+  "label": "prenatal_vitamin_autism_HT",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.28_prenatal_vitamins_and_autism.html"
+ },
+ {
+  "num": "6.29",
+  "title": "HIV in sub-Saharan Africa",
+  "label": "hiv_africa_HT",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.29_hiv_in_sub_saharan_africa.html"
+ },
+ {
+  "num": "6.30",
+  "title": "An apple a day keeps the doctor away",
+  "label": "apple_doctor_HT_concept",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "exercise_6.30_an_apple_a_day_keeps_the_doctor_away.html"
+ },
+ {
+  "num": "6.31",
+  "title": "True or false, Part I",
+  "label": "tf_chisq_1",
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "exercise_6.31_true_or_false_part_i.html"
+ },
+ {
+  "num": "6.32",
+  "title": "True or false, Part II",
+  "label": "tf_chisq_2",
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "exercise_6.32_true_or_false_part_ii.html"
+ },
+ {
+  "num": "6.33",
+  "title": "Open source textbook",
+  "label": "opensource_text_chisq_GOF",
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "exercise_6.33_open_source_textbook.html"
+ },
+ {
+  "num": "6.34",
+  "title": "Barking deer",
+  "label": "barking_deer_chisq_GOF",
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "exercise_6.34_barking_deer.html"
+ },
+ {
+  "num": "6.35",
+  "title": "Quitters",
+  "label": "quitters_chisq_independence",
+  "chnum": 6,
+  "section": "6.4 Testing for independence in two-way tables",
+  "file": "exercise_6.35_quitters.html"
+ },
+ {
+  "num": "6.36",
+  "title": "Full body scan, Part II",
+  "label": "full_body_scan_chisq_indep",
+  "chnum": 6,
+  "section": "6.4 Testing for independence in two-way tables",
+  "file": "exercise_6.36_full_body_scan_part_ii.html"
+ },
+ {
+  "num": "6.37",
+  "title": "Offshore drilling, Part III",
+  "label": "offshore_drilling_chisq_indep",
+  "chnum": 6,
+  "section": "6.4 Testing for independence in two-way tables",
+  "file": "exercise_6.37_offshore_drilling_part_iii.html"
+ },
+ {
+  "num": "6.38",
+  "title": "Parasitic worm",
+  "label": "parasitic_worm_chisq",
+  "chnum": 6,
+  "section": "6.4 Testing for independence in two-way tables",
+  "file": "exercise_6.38_parasitic_worm.html"
+ },
+ {
+  "num": "6.39",
+  "title": "Active learning",
+  "label": "active_learning_HT_concept",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.39_active_learning.html"
+ },
+ {
+  "num": "6.40",
+  "title": "Website experiment",
+  "label": "web_ctr_exp_chisq",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.40_website_experiment.html"
+ },
+ {
+  "num": "6.41",
+  "title": "Shipping holiday gifts",
+  "label": "ship_gifts_chisq_indep_conditions",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.41_shipping_holiday_gifts.html"
+ },
+ {
+  "num": "6.42",
+  "title": "The Civil War",
+  "label": "civil_war_HT_CI_2_sided",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.42_the_civil_war.html"
+ },
+ {
+  "num": "6.43",
+  "title": "College smokers",
+  "label": "college_smokers_CI_sample_size",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.43_college_smokers.html"
+ },
+ {
+  "num": "6.44",
+  "title": "Acetaminophen and liver damage",
+  "label": "acetaminophen_CI_sample_size",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.44_acetaminophen_and_liver_damage.html"
+ },
+ {
+  "num": "6.45",
+  "title": "Life after college",
+  "label": "life_after_college_CI",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.45_life_after_college.html"
+ },
+ {
+  "num": "6.46",
+  "title": "Diabetes and unemployment",
+  "label": "diabetes_unemp_effect_size",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.46_diabetes_and_unemployment.html"
+ },
+ {
+  "num": "6.47",
+  "title": "Rock-paper-scissors",
+  "label": "rps_chisq_GOF",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.47_rock_paper_scissors.html"
+ },
+ {
+  "num": "6.48",
+  "title": "2010 Healthcare Law",
+  "label": "healthcare_CI_concept",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.48_2010_healthcare_law.html"
+ },
+ {
+  "num": "6.49",
+  "title": "Browsing on the mobile device",
+  "label": "mobile_browsing_HT_CI",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.49_browsing_on_the_mobile_device.html"
+ },
+ {
+  "num": "6.50",
+  "title": "Coffee and Depression",
+  "label": "coffee_depression_chisq_indep",
+  "chnum": 6,
+  "section": "Chapter 6 exercises",
+  "file": "exercise_6.50_coffee_and_depression.html"
+ },
+ {
+  "num": "7.1",
+  "title": "Identify the critical \\(t\\) ",
+  "label": "identify_critical_t",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.1_identify_the_critical_t.html"
+ },
+ {
+  "num": "7.2",
+  "title": "\\(t\\) -distribution",
+  "label": "t_distribution",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.2_t_distribution.html"
+ },
+ {
+  "num": "7.3",
+  "title": "Find the p-value, Part I",
+  "label": "find_T_pval_1_2_sided",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.3_find_the_p_value_part_i.html"
+ },
+ {
+  "num": "7.4",
+  "title": "Find the p-value, Part II",
+  "label": "find_T_pval_2_2_sided",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.4_find_the_p_value_part_ii.html"
+ },
+ {
+  "num": "7.5",
+  "title": "Working backwards, Part I",
+  "label": "work_backwards_1",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.5_working_backwards_part_i.html"
+ },
+ {
+  "num": "7.6",
+  "title": "Working backwards, Part II",
+  "label": "work_backwards_2",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.6_working_backwards_part_ii.html"
+ },
+ {
+  "num": "7.7",
+  "title": "Sleep habits of New Yorkers",
+  "label": "ny_sleep_habits_2_sided",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.7_sleep_habits_of_new_yorkers.html"
+ },
+ {
+  "num": "7.8",
+  "title": "Heights of adults",
+  "label": "adult_heights",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.8_heights_of_adults.html"
+ },
+ {
+  "num": "7.9",
+  "title": "Find the mean",
+  "label": "find_mean_2_sided",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.9_find_the_mean.html"
+ },
+ {
+  "num": "7.10",
+  "title": "\\(t^\\star\\) vs. \\(z^\\star\\) ",
+  "label": "critical_t_vs_z",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.10_t_star_vs_z_star.html"
+ },
+ {
+  "num": "7.11",
+  "title": "Play the piano",
+  "label": "play_piano_2_sided",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.11_play_the_piano.html"
+ },
+ {
+  "num": "7.12",
+  "title": "Auto exhaust and lead exposure",
+  "label": "auto_exhaust_lead_exposure_2_sided",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.12_auto_exhaust_and_lead_exposure.html"
+ },
+ {
+  "num": "7.13",
+  "title": "Car insurance savings",
+  "label": "car_insurance_savings",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.13_car_insurance_savings.html"
+ },
+ {
+  "num": "7.14",
+  "title": "SAT scores",
+  "label": "sat_scores_CI",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "exercise_7.14_sat_scores.html"
+ },
+ {
+  "num": "7.15",
+  "title": "Air quality",
+  "label": "air_quality_shortened",
+  "chnum": 7,
+  "section": "7.2 Paired data",
+  "file": "exercise_7.15_air_quality.html"
+ },
+ {
+  "num": "7.16",
+  "title": "True / False: paired",
+  "label": "tf_paired",
+  "chnum": 7,
+  "section": "7.2 Paired data",
+  "file": "exercise_7.16_true_false_paired.html"
+ },
+ {
+  "num": "7.17",
+  "title": "Paired or not? Part I",
+  "label": "paired_or_not_1",
+  "chnum": 7,
+  "section": "7.2 Paired data",
+  "file": "exercise_7.17_paired_or_not_part_i.html"
+ },
+ {
+  "num": "7.18",
+  "title": "Paired or not? Part II",
+  "label": "paired_or_not_2",
+  "chnum": 7,
+  "section": "7.2 Paired data",
+  "file": "exercise_7.18_paired_or_not_part_ii.html"
+ },
+ {
+  "num": "7.19",
+  "title": "Global warming, Part I",
+  "label": "global_warming_v2_1",
+  "chnum": 7,
+  "section": "7.2 Paired data",
+  "file": "exercise_7.19_global_warming_part_i.html"
+ },
+ {
+  "num": "7.20",
+  "title": "High School and Beyond, Part I",
+  "label": "hs_beyond_1",
+  "chnum": 7,
+  "section": "7.2 Paired data",
+  "file": "exercise_7.20_high_school_and_beyond_part_i.html"
+ },
+ {
+  "num": "7.21",
+  "title": "Global warming, Part II",
+  "label": "global_warming_v2_2",
+  "chnum": 7,
+  "section": "7.2 Paired data",
+  "file": "exercise_7.21_global_warming_part_ii.html"
+ },
+ {
+  "num": "7.22",
+  "title": "High school and beyond, Part II",
+  "label": "hs_beyond_2",
+  "chnum": 7,
+  "section": "7.2 Paired data",
+  "file": "exercise_7.22_high_school_and_beyond_part_ii.html"
+ },
+ {
+  "num": "7.23",
+  "title": "Friday the 13 \\(^{\\text{th}}\\) , Part I",
+  "label": "friday_13th_traffic",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "exercise_7.23_friday_the_13_text_th_part_i.html"
+ },
+ {
+  "num": "7.24",
+  "title": "Diamonds, Part I",
+  "label": "diamonds_1",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "exercise_7.24_diamonds_part_i.html"
+ },
+ {
+  "num": "7.25",
+  "title": "Friday the 13 \\(^{\\text{th}}\\) , Part II",
+  "label": "friday_13th_accident",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "exercise_7.25_friday_the_13_text_th_part_ii.html"
+ },
+ {
+  "num": "7.26",
+  "title": "Diamonds, Part II",
+  "label": "diamonds_2",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "exercise_7.26_diamonds_part_ii.html"
+ },
+ {
+  "num": "7.27",
+  "title": "Chicken diet and weight, Part I",
+  "label": "chick_wts_linseed_horsebean",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "exercise_7.27_chicken_diet_and_weight_part_i.html"
+ },
+ {
+  "num": "7.28",
+  "title": "Fuel efficiency of manual and automatic cars, Part I",
+  "label": "fuel_eff_city",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "exercise_7.28_fuel_efficiency_of_manual_and_automatic_cars_part_i.html"
+ },
+ {
+  "num": "7.29",
+  "title": "Chicken diet and weight, Part II",
+  "label": "chick_wts_casein_soybean",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "exercise_7.29_chicken_diet_and_weight_part_ii.html"
+ },
+ {
+  "num": "7.30",
+  "title": "Fuel efficiency of manual and automatic cars, Part II",
+  "label": "fuel_eff_hway",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "exercise_7.30_fuel_efficiency_of_manual_and_automatic_cars_part_ii.html"
+ },
+ {
+  "num": "7.31",
+  "title": "Prison isolation experiment, Part I",
+  "label": "prison_isolation_T",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "exercise_7.31_prison_isolation_experiment_part_i.html"
+ },
+ {
+  "num": "7.32",
+  "title": "True / False: comparing means",
+  "label": "tf_compare_means",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "exercise_7.32_true_false_comparing_means.html"
+ },
+ {
+  "num": "7.33",
+  "title": "Increasing corn yield",
+  "label": "increase_corn_yield",
+  "chnum": 7,
+  "section": "7.4 Power calculations for a difference of means",
+  "file": "exercise_7.33_increasing_corn_yield.html"
+ },
+ {
+  "num": "7.34",
+  "title": "Email outreach efforts",
+  "label": "email_outreach_efforts",
+  "chnum": 7,
+  "section": "7.4 Power calculations for a difference of means",
+  "file": "exercise_7.34_email_outreach_efforts.html"
+ },
+ {
+  "num": "7.35",
+  "title": "Fill in the blank",
+  "label": "fitb_anova",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.35_fill_in_the_blank.html"
+ },
+ {
+  "num": "7.36",
+  "title": "Which test?",
+  "label": "which_test_anova",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.36_which_test.html"
+ },
+ {
+  "num": "7.37",
+  "title": "Chicken diet and weight, Part III",
+  "label": "chick_wts_anova",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.37_chicken_diet_and_weight_part_iii.html"
+ },
+ {
+  "num": "7.38",
+  "title": "Teaching descriptive statistics",
+  "label": "teach_descriptive_stats",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.38_teaching_descriptive_statistics.html"
+ },
+ {
+  "num": "7.39",
+  "title": "Coffee, depression, and physical activity",
+  "label": "coffee_depression_phys_act",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.39_coffee_depression_and_physical_activity.html"
+ },
+ {
+  "num": "7.40",
+  "title": "Student performance across discussion sections",
+  "label": "student_performance_sections",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.40_student_performance_across_discussion_sections.html"
+ },
+ {
+  "num": "7.41",
+  "title": "GPA and major",
+  "label": "gpa_major",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.41_gpa_and_major.html"
+ },
+ {
+  "num": "7.42",
+  "title": "Work hours and education",
+  "label": "work_hours_education",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.42_work_hours_and_education.html"
+ },
+ {
+  "num": "7.43",
+  "title": "True / False: ANOVA, Part I",
+  "label": "tf_anova_1",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.43_true_false_anova_part_i.html"
+ },
+ {
+  "num": "7.44",
+  "title": "Child care hours",
+  "label": "child_care_hours",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.44_child_care_hours.html"
+ },
+ {
+  "num": "7.45",
+  "title": "Prison isolation experiment, Part II",
+  "label": "prison_isolation_anova",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.45_prison_isolation_experiment_part_ii.html"
+ },
+ {
+  "num": "7.46",
+  "title": "True / False: ANOVA, Part II",
+  "label": "tf_anova_2",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "exercise_7.46_true_false_anova_part_ii.html"
+ },
+ {
+  "num": "7.47",
+  "title": "Gaming and distracted eating, Part I",
+  "label": "gaming_distracted_eating_intake",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.47_gaming_and_distracted_eating_part_i.html"
+ },
+ {
+  "num": "7.48",
+  "title": "Gaming and distracted eating, Part II",
+  "label": "gaming_distracted_eating_recall",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.48_gaming_and_distracted_eating_part_ii.html"
+ },
+ {
+  "num": "7.49",
+  "title": "Sample size and pairing",
+  "label": "sample_size_pairing",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.49_sample_size_and_pairing.html"
+ },
+ {
+  "num": "7.50",
+  "title": "College credits",
+  "label": "college_credits",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.50_college_credits.html"
+ },
+ {
+  "num": "7.51",
+  "title": "Hen eggs",
+  "label": "hen_eggs",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.51_hen_eggs.html"
+ },
+ {
+  "num": "7.52",
+  "title": "Forest management",
+  "label": "forest_mgmt_tree_growth",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.52_forest_management.html"
+ },
+ {
+  "num": "7.53",
+  "title": "Experiment resizing",
+  "label": "tech_exp_resizing",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.53_experiment_resizing.html"
+ },
+ {
+  "num": "7.54",
+  "title": "Torque on a rusty bolt",
+  "label": "torque_on_rusty_bolt",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.54_torque_on_a_rusty_bolt.html"
+ },
+ {
+  "num": "7.55",
+  "title": "Exclusive relationships",
+  "label": "exclusive_relationships",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.55_exclusive_relationships.html"
+ },
+ {
+  "num": "7.56",
+  "title": "Age at first marriage, Part I",
+  "label": "age_at_first_marriage_intro",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.56_age_at_first_marriage_part_i.html"
+ },
+ {
+  "num": "7.57",
+  "title": "Online communication",
+  "label": "online_communication",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.57_online_communication.html"
+ },
+ {
+  "num": "7.58",
+  "title": "Age at first marriage, Part II",
+  "label": "age_at_first_marriage_hyp_errors",
+  "chnum": 7,
+  "section": "Chapter 7 exercises",
+  "file": "exercise_7.58_age_at_first_marriage_part_ii.html"
+ },
+ {
+  "num": "8.1",
+  "title": "Visualize the residuals",
+  "label": "visualize_residuals",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.1_visualize_the_residuals.html"
+ },
+ {
+  "num": "8.2",
+  "title": "Trends in the residuals",
+  "label": "trends_in_residuals",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.2_trends_in_the_residuals.html"
+ },
+ {
+  "num": "8.3",
+  "title": "Identify relationships, Part I",
+  "label": "identify_relationships_1",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.3_identify_relationships_part_i.html"
+ },
+ {
+  "num": "8.4",
+  "title": "Identify relationships, Part II",
+  "label": "identify_relationships_2",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.4_identify_relationships_part_ii.html"
+ },
+ {
+  "num": "8.5",
+  "title": "Exams and grades",
+  "label": "exams_grades_correlation",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.5_exams_and_grades.html"
+ },
+ {
+  "num": "8.6",
+  "title": "Husbands and wives, Part I",
+  "label": "husbands_wives_correlation",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.6_husbands_and_wives_part_i.html"
+ },
+ {
+  "num": "8.7",
+  "title": "Match the correlation, Part I",
+  "label": "match_corr_1",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.7_match_the_correlation_part_i.html"
+ },
+ {
+  "num": "8.8",
+  "title": "Match the correlation, Part II",
+  "label": "match_corr_2",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.8_match_the_correlation_part_ii.html"
+ },
+ {
+  "num": "8.9",
+  "title": "Speed and height",
+  "label": "speed_height_gender",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.9_speed_and_height.html"
+ },
+ {
+  "num": "8.10",
+  "title": "Guess the correlation",
+  "label": "guess_correlation",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.10_guess_the_correlation.html"
+ },
+ {
+  "num": "8.11",
+  "title": "The Coast Starlight, Part I",
+  "label": "coast_starlight_corr_units",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.11_the_coast_starlight_part_i.html"
+ },
+ {
+  "num": "8.12",
+  "title": "Crawling babies, Part I",
+  "label": "crawling_babies_corr_units",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.12_crawling_babies_part_i.html"
+ },
+ {
+  "num": "8.13",
+  "title": "Body measurements, Part I",
+  "label": "body_measurements_shoulder_height_corr_units",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.13_body_measurements_part_i.html"
+ },
+ {
+  "num": "8.14",
+  "title": "Body measurements, Part II",
+  "label": "body_measurements_hip_weight_corr_units",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.14_body_measurements_part_ii.html"
+ },
+ {
+  "num": "8.15",
+  "title": "Correlation, Part I",
+  "label": "corr_husband_wife_age",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.15_correlation_part_i.html"
+ },
+ {
+  "num": "8.16",
+  "title": "Correlation, Part II",
+  "label": "corr_men_women_salary",
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "exercise_8.16_correlation_part_ii.html"
+ },
+ {
+  "num": "8.17",
+  "title": "Units of regression",
+  "label": "regression_units",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "exercise_8.17_units_of_regression.html"
+ },
+ {
+  "num": "8.18",
+  "title": "Which is higher?",
+  "label": "which_higher_scatter",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "exercise_8.18_which_is_higher.html"
+ },
+ {
+  "num": "8.19",
+  "title": "Over-under, Part I",
+  "label": "residual_apple_weight",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "exercise_8.19_over_under_part_i.html"
+ },
+ {
+  "num": "8.20",
+  "title": "Over-under, Part II",
+  "label": "residual_sun_cancer",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "exercise_8.20_over_under_part_ii.html"
+ },
+ {
+  "num": "8.21",
+  "title": "Tourism spending",
+  "label": "tourism_spending_reg_conds",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "exercise_8.21_tourism_spending.html"
+ },
+ {
+  "num": "8.22",
+  "title": "Nutrition at Starbucks, Part I",
+  "label": "starbucks_cals_carbos",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "exercise_8.22_nutrition_at_starbucks_part_i.html"
+ },
+ {
+  "num": "8.23",
+  "title": "The Coast Starlight, Part II",
+  "label": "coast_starlight_reg",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "exercise_8.23_the_coast_starlight_part_ii.html"
+ },
+ {
+  "num": "8.24",
+  "title": "Body measurements, Part III",
+  "label": "body_measurements_shoulder_height_reg",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "exercise_8.24_body_measurements_part_iii.html"
+ },
+ {
+  "num": "8.25",
+  "title": "Murders and poverty, Part I",
+  "label": "murders_poverty_reg",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "exercise_8.25_murders_and_poverty_part_i.html"
+ },
+ {
+  "num": "8.26",
+  "title": "Cats, Part I",
+  "label": "cat_body_heart_reg",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "exercise_8.26_cats_part_i.html"
+ },
+ {
+  "num": "8.27",
+  "title": "Outliers, Part I",
+  "label": "outliers_1",
+  "chnum": 8,
+  "section": "8.3 Types of outliers in linear regression",
+  "file": "exercise_8.27_outliers_part_i.html"
+ },
+ {
+  "num": "8.28",
+  "title": "Outliers, Part II",
+  "label": "outliers_2",
+  "chnum": 8,
+  "section": "8.3 Types of outliers in linear regression",
+  "file": "exercise_8.28_outliers_part_ii.html"
+ },
+ {
+  "num": "8.29",
+  "title": "Urban homeowners, Part I",
+  "label": "urban_homeowners_outlier",
+  "chnum": 8,
+  "section": "8.3 Types of outliers in linear regression",
+  "file": "exercise_8.29_urban_homeowners_part_i.html"
+ },
+ {
+  "num": "8.30",
+  "title": "Crawling babies, Part II",
+  "label": "crawling_babies_outlier",
+  "chnum": 8,
+  "section": "8.3 Types of outliers in linear regression",
+  "file": "exercise_8.30_crawling_babies_part_ii.html"
+ },
+ {
+  "num": "8.31",
+  "title": "Body measurements, Part IV",
+  "label": "body_measurements_weight_height_inf",
+  "chnum": 8,
+  "section": "8.4 Inference for linear regression",
+  "file": "exercise_8.31_body_measurements_part_iv.html"
+ },
+ {
+  "num": "8.32",
+  "title": "Beer and blood alcohol content",
+  "label": "beer_blood_alcohol_inf",
+  "chnum": 8,
+  "section": "8.4 Inference for linear regression",
+  "file": "exercise_8.32_beer_and_blood_alcohol_content.html"
+ },
+ {
+  "num": "8.33",
+  "title": "Husbands and wives, Part II",
+  "label": "husbands_wives_height_inf",
+  "chnum": 8,
+  "section": "8.4 Inference for linear regression",
+  "file": "exercise_8.33_husbands_and_wives_part_ii.html"
+ },
+ {
+  "num": "8.34",
+  "title": "Urban homeowners, Part II",
+  "label": "urban_homeowners_cond",
+  "chnum": 8,
+  "section": "8.4 Inference for linear regression",
+  "file": "exercise_8.34_urban_homeowners_part_ii.html"
+ },
+ {
+  "num": "8.35",
+  "title": "Murders and poverty, Part II",
+  "label": "murders_poverty_inf",
+  "chnum": 8,
+  "section": "8.4 Inference for linear regression",
+  "file": "exercise_8.35_murders_and_poverty_part_ii.html"
+ },
+ {
+  "num": "8.36",
+  "title": "Babies",
+  "label": "babies_head_gestation_inf",
+  "chnum": 8,
+  "section": "8.4 Inference for linear regression",
+  "file": "exercise_8.36_babies.html"
+ },
+ {
+  "num": "8.37",
+  "title": "True / False",
+  "label": "tf_correlation",
+  "chnum": 8,
+  "section": "Chapter 8 exercises",
+  "file": "exercise_8.37_true_false.html"
+ },
+ {
+  "num": "8.38",
+  "title": "Trees",
+  "label": "trees_volume_height_diameter",
+  "chnum": 8,
+  "section": "Chapter 8 exercises",
+  "file": "exercise_8.38_trees.html"
+ },
+ {
+  "num": "8.39",
+  "title": "Husbands and wives, Part III",
+  "label": "husbands_wives_age_inf",
+  "chnum": 8,
+  "section": "Chapter 8 exercises",
+  "file": "exercise_8.39_husbands_and_wives_part_iii.html"
+ },
+ {
+  "num": "8.40",
+  "title": "Cats, Part II",
+  "label": "cat_body_heart_inf",
+  "chnum": 8,
+  "section": "Chapter 8 exercises",
+  "file": "exercise_8.40_cats_part_ii.html"
+ },
+ {
+  "num": "8.41",
+  "title": "Nutrition at Starbucks, Part II",
+  "label": "starbucks_cals_protein",
+  "chnum": 8,
+  "section": "Chapter 8 exercises",
+  "file": "exercise_8.41_nutrition_at_starbucks_part_ii.html"
+ },
+ {
+  "num": "8.42",
+  "title": "Helmets and lunches",
+  "label": "helmet_lunch",
+  "chnum": 8,
+  "section": "Chapter 8 exercises",
+  "file": "exercise_8.42_helmets_and_lunches.html"
+ },
+ {
+  "num": "8.43",
+  "title": "Match the correlation, Part III",
+  "label": "match_corr_3",
+  "chnum": 8,
+  "section": "Chapter 8 exercises",
+  "file": "exercise_8.43_match_the_correlation_part_iii.html"
+ },
+ {
+  "num": "8.44",
+  "title": "Rate my professor",
+  "label": "rate_my_prof",
+  "chnum": 8,
+  "section": "Chapter 8 exercises",
+  "file": "exercise_8.44_rate_my_professor.html"
+ },
+ {
+  "num": "9.1",
+  "title": "Baby weights, Part I",
+  "label": "baby_weights_smoke",
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "exercise_9.1_baby_weights_part_i.html"
+ },
+ {
+  "num": "9.2",
+  "title": "Baby weights, Part II",
+  "label": "baby_weights_parity",
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "exercise_9.2_baby_weights_part_ii.html"
+ },
+ {
+  "num": "9.3",
+  "title": "Baby weights, Part III",
+  "label": "baby_weights_mlr",
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "exercise_9.3_baby_weights_part_iii.html"
+ },
+ {
+  "num": "9.4",
+  "title": "Absenteeism, Part I",
+  "label": "absent_from_school_mlr",
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "exercise_9.4_absenteeism_part_i.html"
+ },
+ {
+  "num": "9.5",
+  "title": "GPA",
+  "label": "gpa",
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "exercise_9.5_gpa.html"
+ },
+ {
+  "num": "9.6",
+  "title": "Cherry trees",
+  "label": "cherry_trees",
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "exercise_9.6_cherry_trees.html"
+ },
+ {
+  "num": "9.7",
+  "title": "Baby weights, Part IV",
+  "label": "baby_weights_model_select_backward",
+  "chnum": 9,
+  "section": "9.2 Model selection",
+  "file": "exercise_9.7_baby_weights_part_iv.html"
+ },
+ {
+  "num": "9.8",
+  "title": "Absenteeism, Part II",
+  "label": "absent_from_school_model_select_backward",
+  "chnum": 9,
+  "section": "9.2 Model selection",
+  "file": "exercise_9.8_absenteeism_part_ii.html"
+ },
+ {
+  "num": "9.9",
+  "title": "Baby weights, Part V",
+  "label": "baby_weights_model_select_forward",
+  "chnum": 9,
+  "section": "9.2 Model selection",
+  "file": "exercise_9.9_baby_weights_part_v.html"
+ },
+ {
+  "num": "9.10",
+  "title": "Absenteeism, Part III",
+  "label": "absent_from_school_model_select_forward",
+  "chnum": 9,
+  "section": "9.2 Model selection",
+  "file": "exercise_9.10_absenteeism_part_iii.html"
+ },
+ {
+  "num": "9.11",
+  "title": "Movie lovers, Part I",
+  "label": "movie_lovers_pval_select",
+  "chnum": 9,
+  "section": "9.2 Model selection",
+  "file": "exercise_9.11_movie_lovers_part_i.html"
+ },
+ {
+  "num": "9.12",
+  "title": "Movie lovers, Part II",
+  "label": "movie_lovers_adjrsq_select",
+  "chnum": 9,
+  "section": "9.2 Model selection",
+  "file": "exercise_9.12_movie_lovers_part_ii.html"
+ },
+ {
+  "num": "9.13",
+  "title": "Baby weights, Part VI",
+  "label": "baby_weights_conds",
+  "chnum": 9,
+  "section": "9.3 Checking model conditions using graphs",
+  "file": "exercise_9.13_baby_weights_part_vi.html"
+ },
+ {
+  "num": "9.14",
+  "title": "Movie returns, Part I",
+  "label": "movie_returns_altogether",
+  "chnum": 9,
+  "section": "9.3 Checking model conditions using graphs",
+  "file": "exercise_9.14_movie_returns_part_i.html"
+ },
+ {
+  "num": "9.15",
+  "title": "Possum classification, Part I",
+  "label": "possum_classification_model_select",
+  "chnum": 9,
+  "section": "9.5 Introduction to logistic regression",
+  "file": "exercise_9.15_possum_classification_part_i.html"
+ },
+ {
+  "num": "9.16",
+  "title": "Challenger disaster, Part I",
+  "label": "challenger_disaster_model_select",
+  "chnum": 9,
+  "section": "9.5 Introduction to logistic regression",
+  "file": "exercise_9.16_challenger_disaster_part_i.html"
+ },
+ {
+  "num": "9.17",
+  "title": "Possum classification, Part II",
+  "label": "possum_classification_predict",
+  "chnum": 9,
+  "section": "9.5 Introduction to logistic regression",
+  "file": "exercise_9.17_possum_classification_part_ii.html"
+ },
+ {
+  "num": "9.18",
+  "title": "Challenger disaster, Part II",
+  "label": "challenger_disaster_predict",
+  "chnum": 9,
+  "section": "9.5 Introduction to logistic regression",
+  "file": "exercise_9.18_challenger_disaster_part_ii.html"
+ },
+ {
+  "num": "9.19",
+  "title": "Multiple regression fact checking",
+  "label": "mult_regr_facts",
+  "chnum": 9,
+  "section": "Chapter 9 exercises",
+  "file": "exercise_9.19_multiple_regression_fact_checking.html"
+ },
+ {
+  "num": "9.20",
+  "title": "Logistic regression fact checking",
+  "label": "log_regr_facts",
+  "chnum": 9,
+  "section": "Chapter 9 exercises",
+  "file": "exercise_9.20_logistic_regression_fact_checking.html"
+ },
+ {
+  "num": "9.21",
+  "title": "Spam filtering, Part I",
+  "label": "spam_filtering_model_sel",
+  "chnum": 9,
+  "section": "Chapter 9 exercises",
+  "file": "exercise_9.21_spam_filtering_part_i.html"
+ },
+ {
+  "num": "9.22",
+  "title": "Movie returns, Part II",
+  "label": "movie_returns_by_genre",
+  "chnum": 9,
+  "section": "Chapter 9 exercises",
+  "file": "exercise_9.22_movie_returns_part_ii.html"
+ },
+ {
+  "num": "9.23",
+  "title": "Spam filtering, Part II",
+  "label": "spam_filtering_predict",
+  "chnum": 9,
+  "section": "Chapter 9 exercises",
+  "file": "exercise_9.23_spam_filtering_part_ii.html"
+ }
+]

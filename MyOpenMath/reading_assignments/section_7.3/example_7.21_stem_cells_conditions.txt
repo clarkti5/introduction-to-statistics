@@ -1,0 +1,65 @@
+MyOpenMath question: Reading 7.3, Example 7.21, Stem cells in sheep: can we use the t-distribution?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload stemCellTherapyForHearts.png (it is in this folder),
+   set its variable name to:   esc
+   and its description to:
+   Two histograms of the change in heart pumping function. Embryonic stem cell group (9 sheep): values from about -5% to 15%. Control group (9 sheep): values from about -10% to 2%. Neither shows clear outliers.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: independence (multiple choice),
+  normality (drop-down with the reasoning built in), and the decision.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.3: Example 7.21, Stem cells in sheep: can we use the t-distribution? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("The sheep were randomized into the groups, so independence within and between groups is satisfied.","Both groups have at least 30 sheep.","The two groups have the same sample size.","The ESC group is more variable.")
+$answer[0] = 0
+$questions[1] = array("Yes: neither histogram shows clear outliers","No: the ESC group is more variable, so normality fails","No: the samples are too small for any inference")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("Yes","No")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Does treatment using embryonic stem cells (ESCs) help improve heart function following a heart attack? Sheep that had a heart attack were randomly assigned to the ESC or control group, and the change in their hearts&rsquo; pumping capacity (percent) was measured.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">`n`</th><th style="padding:0.2em 0.7em;">`bar(x)`</th><th style="padding:0.2em 0.7em;">`s`</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">ESCs</td><td style="padding:0.2em 0.7em; text-align:center;">9</td><td style="padding:0.2em 0.7em; text-align:center;">3.50</td><td style="padding:0.2em 0.7em; text-align:center;">5.17</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">control</td><td style="padding:0.2em 0.7em; text-align:center;">9</td><td style="padding:0.2em 0.7em; text-align:center;">&minus;4.33</td><td style="padding:0.2em 0.7em; text-align:center;">2.76</td></tr>
+</table><p style="text-align:center;">$esc</p>
+<p>Can the `t`-distribution be used to make inference using the point estimate `bar(x)_(esc) - bar(x)_(control) = 7.83`? (With samples under 30, check for clear outliers.)</p>
+
+<p>Independence:<br/>[AB0]</p>
+<p>Normality: [AB1]</p>
+<p>Can we use the `t`-distribution? [AB2]</p>
+
+<p><small>Example 7.21, OpenIntro Statistics Section 7.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>First, we check for independence. Because the sheep were randomized into the groups, independence within and between groups is satisfied. The histograms do not reveal any clear outliers in either group. (The ESC group does look a bit more variable, but this is not the same as having clear outliers.) With both conditions met, we can use the `t`-distribution to model the difference of sample means.</p>

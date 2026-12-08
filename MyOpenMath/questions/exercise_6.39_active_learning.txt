@@ -1,0 +1,41 @@
+MyOpenMath question: Exercise 6.39, Active learning
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice part with the reasoning built in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.39 (OpenIntro Statistics 4e): Active learning
+$anstypes = "choices"
+
+$questions[0] = array("No. The samples at the beginning and at the end of the semester are not independent, since the survey is conducted on the same students.","Yes. She can compare the two proportions with a two-proportion test.","Yes. She can use a chi-square goodness of fit test with two categories.","No. The class is too small for any test.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A teacher wanting to increase the active learning component of her course is concerned about student reactions to changes she is planning to make. She conducts a survey in her class, asking students whether they believe more active learning in the classroom (hands on exercises) instead of traditional lecture will help improve their learning. She does this at the beginning and end of the semester and wants to evaluate whether students&rsquo; opinions have changed over the semester. Can she use the methods we learned in this chapter for this analysis?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>No. The samples at the beginning and at the end of the semester are not independent since the survey is conducted on the same students.</p>

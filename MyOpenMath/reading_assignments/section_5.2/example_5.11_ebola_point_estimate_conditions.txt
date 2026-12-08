@@ -1,0 +1,70 @@
+MyOpenMath question: Reading 5.2, Example 5.11, Ebola poll: point estimate and conditions
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: the point estimate (symbol, value),
+  independence (multiple choice), the successes and failures (nearest
+  whole number, within 0.5), and whether both are at least 10.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.2: Example 5.11, Ebola poll: point estimate and conditions (OpenIntro Statistics 4e)
+$anstypes = "choices,number,choices,number,number,choices"
+
+loadlibrary("stats")
+$syms = array("p","p̂","μ","x̄")
+$questions[0] = $syms
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+$answer[1] = 0.82
+$abstolerance[1] = 0.0001
+$questions[2] = array("The poll is based on a simple random sample, so the observations are independent.","The sample size is at least 30.","The sample proportion is close to 0.5.","The sample is large, so independence holds automatically.")
+$answer[2] = 0
+$answer[3] = 854.44
+$abstolerance[3] = 0.5
+$showanswer[3] = "1042 × 0.82 ≈ 854"
+$answer[4] = 187.56
+$abstolerance[4] = 0.5
+$showanswer[4] = "1042 × 0.18 ≈ 188"
+$questions[5] = array("Yes, both are at least 10","No, at least one is less than 10")
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>In New York City on October 23rd, 2014, a doctor who had recently been treating Ebola patients in Guinea was diagnosed with Ebola. Soon thereafter, a poll of 1,042 randomly sampled New York adults found that 82% favored a &ldquo;mandatory 21-day quarantine for anyone who has come in contact with an Ebola patient.&rdquo;</p><p>What is the point estimate, and is it reasonable to use a normal distribution to model that point estimate?</p>
+
+<p>Point estimate: [AB0] = [AB1]</p>
+
+<p>Independence:<br/>[AB2]</p>
+
+<p>Success-failure condition (use `hat(p)`; nearest whole number): successes [AB3], failures [AB4]</p>
+
+<p>Are both at least 10? [AB5]</p>
+
+<p><small>Example 5.11, OpenIntro Statistics Section 5.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The point estimate, based on a sample of size `n = 1042`, is `hat(p) = 0.82`. To check whether `hat(p)` can be reasonably modeled using a normal distribution, we check independence (the poll is based on a simple random sample) and the success-failure condition (`1042 xx hat(p) ~~ 854` and `1042 xx (1 - hat(p)) ~~ 188`, both easily greater than 10). With the conditions met, the sampling distribution of `hat(p)` can be reasonably modeled using a normal distribution.</p>

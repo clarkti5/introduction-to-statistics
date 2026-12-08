@@ -1,0 +1,62 @@
+MyOpenMath question: Exercise 8.41, Nutrition at Starbucks, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload starbucks_cals_protein.png (it is in this folder),
+   set its variable name to:   sp
+   and its description to:
+   Top: scatterplot of protein (0 to about 34 grams) against calories (about 80 to 500) for Starbucks food items, with an upward least squares line. Items under 220 calories have 0 to 5 grams of protein; items with more calories range from about 3 to 34 grams, forming one group above the line and another below it. Bottom: the residual plot, with residuals near 0 on the left and spread from about -10 to 23 on the right.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 3 parts: the direction (drop-down), the notable features and whether a
+  simple linear model is appropriate (multiple choice), following the
+  manual (which does not give a strength or form).
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.41 (OpenIntro Statistics 4e): Nutrition at Starbucks, Part II
+$anstypes = "choices,choices,choices"
+
+$dirs = array("positive","negative","no clear direction")
+// direction
+$questions[0] = $dirs
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("The variability in protein is higher for items with more calories, and there might be two clusters of observations above and below the line on the right.","The residuals are randomly scattered around 0 with constant variability.","The relationship is a clear U shape.","There is a single outlier that determines the slope.")
+$answer[1] = 0
+$questions[2] = array("We should be cautious: the trend is upward, but the non-constant variability and the possible clusters mean a simple linear model may not be appropriate.","Yes. The trend is upward and the line passes through the middle of the data.","Yes, because the residuals average to 0.","No, because protein cannot be predicted from calories in any way.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise "Nutrition at Starbucks, Part I" introduced a data set on nutrition information on Starbucks food menu items. Based on the scatterplot and the residual plot provided, describe the relationship between the protein content and calories of these menu items, and determine if a simple linear model is appropriate to predict amount of protein from the number of calories.</p>
+
+<p style="text-align:center;">$sp</p>
+
+<p>Direction of the trend: [AB0]</p>
+
+<p>Which features of the plots stand out?<br/>[AB1]</p>
+
+<p>Is a simple linear model appropriate to predict amount of protein from the number of calories?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>There is an upwards trend. However, the variability is higher for higher calorie counts, and it looks like there might be two clusters of observations above and below the line on the right, so we should be cautious about fitting a linear model to these data.</p>

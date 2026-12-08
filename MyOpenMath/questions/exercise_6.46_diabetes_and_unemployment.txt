@@ -1,0 +1,147 @@
+MyOpenMath question: Exercise 6.46, Diabetes and unemployment
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Fourteen parts, equally weighted: (a) the two-way table (whole
+  numbers; each count accepted within 1 of the key and each total within
+  2, so small rounding differences are not marked wrong); (b) the
+  hypotheses (symbol, relation and value for H0 and HA, with numbered
+  groups: group 1 employed, group 2 unemployed); (c) statistical vs
+  practical significance (multiple choice).
+- Two-sample symbols use numbered groups with Unicode subscripts (p₁ − p₂,
+  p̂₁ − p̂₂, μ₁ − μ₂, x̄₁ − x̄₂); the Question Text says which group is 1
+  and which is 2.
+- The sample sizes are randomized (44,000-50,000 employed, 5,500-6,200
+  unemployed); the percents stay as in the book. Set $usebook = 1 for
+  the book's numbers (47,774 and 5,855).
+- The solutions manual's table treats 47,774 as the total of both groups
+  (41,919 employed); the exercise says 47,774 employed and 5,855
+  unemployed, which the key follows (717 and 47,057 employed; 146 and
+  5,709 unemployed).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.46 (OpenIntro Statistics 4e): Diabetes and unemployment
+$anstypes = "number,number,number,number,number,number,number,choices,choices,number,choices,choices,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $n1 = 47774
+  $n2 = 5855
+} else {
+  $n1 = rand(44000,50000)
+  $n2 = rand(5500,6200)
+}
+$y1 = round(0.015*$n1,0)
+$m1 = $n1 - $y1
+$y2 = round(0.025*$n2,0)
+$m2 = $n2 - $y2
+$ty = $y1 + $y2
+$tm = $m1 + $m2
+$tt = $n1 + $n2
+$sn1 = prettyint($n1)
+$sn2 = prettyint($n2)
+$sm1 = prettyint($m1)
+$sm2 = prettyint($m2)
+$stm = prettyint($tm)
+$stt = prettyint($tt)
+$answer[0] = $y1
+$abstolerance[0] = 1
+$answer[1] = $m1
+$abstolerance[1] = 1
+$answer[2] = $y2
+$abstolerance[2] = 1
+$answer[3] = $m2
+$abstolerance[3] = 1
+$answer[4] = $ty
+$abstolerance[4] = 2
+$answer[5] = $tm
+$abstolerance[5] = 2
+$answer[6] = $tt
+$abstolerance[6] = 0
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$rels = array("=","≠")
+// H0 symbol
+$questions[7] = $sy
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = 0
+// H0 relation
+$questions[8] = $rels
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 0
+// H0 value
+$answer[9] = 0
+// HA symbol
+$questions[10] = $sy
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = 0
+// HA relation
+$questions[11] = $rels
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = 1
+// HA value
+$answer[12] = 0
+// (c)
+$questions[13] = array("The difference is statistically significant (the p-value is tiny because the samples are huge), but a 1 percentage point difference may be too small to matter in practice, so it may not be practically significant.","Since the p-value is about 0, the difference must be large and important in practice.","Statistically significant and practically significant mean the same thing.","Since the difference is only 1%, the result cannot be statistically significant.")
+$answer[13] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A Gallup poll surveyed Americans about their employment status and whether or not they have diabetes. The survey results indicate that 1.5% of the $sn1 employed (full or part time) and 2.5% of the $sn2 unemployed 18-29 year olds have diabetes.</p>
+
+<p>(a) Create a two-way table presenting the results of this study. Round counts to whole numbers.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="3" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Diabetes</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Employment</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Yes</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">No</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Total</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Employed</td><td style="padding:2px 10px; text-align:right;">[AB0]</td><td style="padding:2px 10px; text-align:right;">[AB1]</td><td style="padding:2px 10px; text-align:right;">$sn1</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Unemployed</td><td style="padding:2px 10px; text-align:right;">[AB2]</td><td style="padding:2px 10px; text-align:right;">[AB3]</td><td style="padding:2px 10px; text-align:right;">$sn2</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">[AB4]</td><td style="padding:2px 10px; text-align:right;">[AB5]</td><td style="padding:2px 10px; text-align:right;">[AB6]</td></tr>
+</table>
+
+<p>(b) State appropriate hypotheses to test for difference in proportions of diabetes between employed and unemployed Americans. Let group 1 be employed and group 2 be unemployed 18-29 year olds.</p>
+
+<p>`H_0`: [AB7] [AB8] [AB9]</p>
+<p>`H_A`: [AB10] [AB11] [AB12]</p>
+
+<p>(c) The sample difference is about 1%. If we completed the hypothesis test, we would find that the p-value is very small (about 0), meaning the difference is statistically significant. Use this result to explain the difference between statistically significant and practically significant findings.<br/>[AB13]</p>
+
+<p><small>Source: Gallup Wellbeing, Employed Americans in Better Health Than the Unemployed, data collected Jan. 2, 2011 - May 21, 2012. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="3" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Diabetes</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Employment</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Yes</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">No</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Total</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Employed</td><td style="padding:2px 10px; text-align:right;">$y1</td><td style="padding:2px 10px; text-align:right;">$sm1</td><td style="padding:2px 10px; text-align:right;">$sn1</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Unemployed</td><td style="padding:2px 10px; text-align:right;">$y2</td><td style="padding:2px 10px; text-align:right;">$sm2</td><td style="padding:2px 10px; text-align:right;">$sn2</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">$ty</td><td style="padding:2px 10px; text-align:right;">$stm</td><td style="padding:2px 10px; text-align:right;">$stt</td></tr>
+</table>
+
+<p>(b) `H_0: p_1 - p_2 = 0`: there is no difference in the rate of diabetes between employed and unemployed 18-29 year olds. `H_A: p_1 - p_2 != 0`: there is some difference.</p>
+
+<p>(c) With a small p-value we reject `H_0` and conclude that the data provide strong evidence of a difference in the diabetes rates of employed and unemployed people. However the observed difference between the sample proportions is very small (1%) and the sample sizes are very large. Therefore while the results are statistically significant, they may not be practically significant.</p>

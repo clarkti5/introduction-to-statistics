@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 9.18: Challenger disaster, Part II</title>
+<meta name="exercise-number" content="9.18">
+<meta name="exercise-title" content="Challenger disaster, Part II">
+<meta name="exercise-label" content="challenger_disaster_predict">
+<meta name="chapter" content="9">
+<meta name="section" content="9.5 Introduction to logistic regression">
+<meta name="has-solution" content="false">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="false" data-label="challenger_disaster_predict" data-number="9.18">
+<p><span class="eoce-num">9.18</span> <strong class="eoce-title">Challenger disaster, Part II.</strong> Exercise <a class="xref" href="exercise_9.16_challenger_disaster_part_i.html">9.16</a> introduced us to O-rings that were identified as a plausible explanation for the breakup of the Challenger space shuttle 73 seconds into takeoff in 1986. The investigation found that the ambient temperature at the time of the shuttle launch was closely related to the damage of O-rings, which are a critical component of the shuttle. See this earlier exercise if you would like to browse the original data.</p>
+<div class="center">
+<p><img alt='A scatterplot is shown. The horizontal axis is "Temperature (Fahrenheit)" with values ranging from about 53 to 82. The vertical axis is "Probability of damage" with values ranging from about 0 to 0.8. Only one point has a temperature below 55, which has a probability of damage at about 0.8. Three points have temperature between 55 and 65, and these have probabilities of about 0.2. For the couple dozen points with temperature between 65 and 82, probabilities are almost all 0 with only a few values at 0.2.' class="oi-figure" src="figures/challenger_disaster_damage_temp.svg" style="width:60%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>The data provided in the previous exercise are shown in the plot. The logistic model fit to these data may be written as <span class="math display">\[\begin{aligned}
+\log\left( \frac{\hat{p}}{1 - \hat{p}} \right) = 11.6630 - 0.2162\times Temperature
+\end{aligned}\]</span> where <span class="math inline">\(\hat{p}\)</span> is the model-estimated probability that an O-ring will become damaged. Use the model to calculate the probability that an O-ring will become damaged at each of the following ambient temperatures: 51, 53, and 55 degrees Fahrenheit. The model-estimated probabilities for several additional ambient temperatures are provided below, where subscripts indicate the temperature: <span class="math display">\[\begin{aligned}
+&amp;\hat{p}_{57} = 0.341
+    &amp;&amp; \hat{p}_{59} = 0.251
+    &amp;&amp; \hat{p}_{61} = 0.179
+    &amp;&amp; \hat{p}_{63} = 0.124 \\
+&amp;\hat{p}_{65} = 0.084
+    &amp;&amp; \hat{p}_{67} = 0.056
+    &amp;&amp; \hat{p}_{69} = 0.037
+    &amp;&amp; \hat{p}_{71} = 0.024
+\end{aligned}\]</span></p></li>
+<li><p>Add the model-estimated probabilities from part (a) on the plot, then connect these dots using a smooth curve to represent the model-estimated probabilities.</p></li>
+<li><p>Describe any concerns you may have regarding applying logistic regression in this application, and note any assumptions that are required to accept the model’s validity.</p></li>
+</ol>
+</div>
+
+<p class="meta">Exercise 9.18, from <a href="../../ch_regr_mult_and_log/HTML/9-5-introduction-to-logistic-regression.html#challenger_disaster_predict">9.5 Introduction to logistic regression</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

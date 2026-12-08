@@ -1,0 +1,104 @@
+MyOpenMath question: Exercise 4.32, Stenographer's typos
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: (a) multiple choice; (b) the mean and
+  standard deviation (rounded to two decimal places); (c) the Z-score
+  (accepted within 0.01) and multiple choice; (d) a Poisson probability
+  rounded to four decimal places.
+- The rate (1-3 typos per hour), the count in (c) (at least 2.5 standard
+  deviations above the mean, so it is always "unusual") and the "at
+  most" count in (d) (1-3) are randomized. Set
+  $usebook = 1 for the book's numbers (1, 4, 2).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.32 (OpenIntro Statistics 4e): Stenographer's typos
+$anstypes = "choices,number,number,number,choices,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $lam = 1
+  $m = 2
+} else {
+  $lam = rand(1,3)
+  $m = rand(1,3)
+}
+$sd = sqrt($lam)
+$x = ceil($lam + 2.5*$sd)
+$z = ($x - $lam)/$sd
+$pd = 0
+for ($i=0..$m) {
+  $pd = $pd + ($lam)^$i*exp(-$lam)/factorial($i)
+}
+$dsd = prettyreal($sd,2,"")
+$dz = prettyreal($z,2,"")
+$dpd = prettyreal($pd,4,"")
+// (a)
+$questions[0] = array("Poisson, since we are counting events (typos) that happen independently at a steady average rate over a fixed time interval.","Binomial, since each word either has a typo or not, with a known number of words.","Normal, since typos are common.","Geometric, since we are waiting for the next typo.")
+$answer[0] = 0
+// (b) mean
+$answer[1] = $lam
+$reqdecimals[1] = 2
+$showanswer[1] = "$lam"
+// (b) SD
+$answer[2] = $sd
+$reqdecimals[2] = 2
+$showanswer[2] = "`sqrt($lam) ~~ $dsd`"
+// (c) Z
+$answer[3] = $z
+$abstolerance[3] = 0.01
+$showanswer[3] = "`($x - $lam)/$dsd ~~ $dz`"
+// (c)
+$questions[4] = array("Yes. $x typos is more than 2 standard deviations above the mean (Z = $dz), so it would be an unusually high number of typos.","No. $x is within 2 standard deviations of the mean.","No. The stenographer averages at least one typo per hour, so any number is normal.","Yes. Any number of typos above the mean is unusual.")
+$answer[4] = 0
+// (d) at most m
+$answer[5] = $pd
+$reqdecimals[5] = 4
+$showanswer[5] = "$dpd"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A very skilled court stenographer makes $lam typographical error(s) (typos) per hour on average.</p>
+
+<p>(a) What probability distribution is most appropriate for calculating the probability of a given number of typos this stenographer makes in an hour?<br/>[AB0]</p>
+
+<p>(b) What are the mean and the standard deviation of the number of typos this stenographer makes? Round to two decimal places.</p>
+<p>Mean = [AB1] &nbsp;&nbsp; Standard deviation = [AB2]</p>
+
+<p>(c) Would it be considered unusual if this stenographer made $x typos in a given hour? First find the Z-score of $x. Round Z-scores to two decimal places.</p>
+<p>Z = [AB3]</p>
+<p>[AB4]</p>
+
+<p>(d) Calculate the probability that this stenographer makes at most $m typos in a given hour. Round to four decimal places.<br/>[AB5]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Poisson with `lambda = $lam`.</p>
+
+<p>(b) Mean = `lambda = $lam`, standard deviation = `sqrt(lambda) ~~ $dsd`.</p>
+
+<p>(c) `Z = ($x - $lam)/$dsd ~~ $dz`. Since $x typos is more than 2 standard deviations above the mean, this would be considered an unusually high number of typos for this stenographer.</p>
+
+<p>(d) Using Poisson with `lambda = $lam`: P(X &le; $m) = P(X = 0) + &hellip; + P(X = $m) = `sum_(k=0)^($m) ($lam^k e^(-$lam))/(k!) ~~` $dpd.</p>

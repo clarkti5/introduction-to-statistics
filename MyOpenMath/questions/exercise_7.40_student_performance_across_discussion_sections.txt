@@ -1,0 +1,306 @@
+MyOpenMath question: Exercise 7.40, Student performance across discussion sections
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Eleven parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: the hypotheses (multiple choice);
+    Check: independence, normality and constant variance (one multiple-
+      choice part each), then which conditions we must assume (or accept
+      with a caveat) to proceed (select all; partial credit);
+    Calculate: df for groups and residuals (exact), F and the p-value,
+      read from the output;
+    Conclude: the decision and the conclusion (not shuffled; distractors
+      claim all means differ, or that the TAs cause the differences).
+- ANOVA conditions follow the solutions manual's three verdicts: met,
+  questionable (not clearly met), or cannot be checked from the
+  information given (so we must assume it to proceed). Each condition is
+  its own multiple-choice part with the reasoning built in, followed by a
+  select-all part: which conditions must we assume (or accept with a
+  caveat) to proceed? Constant variance is judged from the box plots when
+  the exercise has them, as in the manual.
+- p-values for F come from MyOpenMath's stats library (fcdf); the control
+  code first checks which tail fcdf returns, so it works either way. F is
+  rounded to two decimal places (accepted within 0.01, or within 0.05
+  where students compute it from rounded table entries).
+- The section means are randomized (each moves by up to 1.5 points); the
+  standard deviations and sample sizes stay as in the book, so the
+  condition checks never change. The ANOVA output is computed from the
+  summary statistics, so some versions reject H0. Set $usebook = 1 for
+  the book's means; the computed output (SSG = 525.36, SSE = 7585.40,
+  F = 1.87, p = 0.0766) differs slightly from the book's (525.01,
+  7584.11, 0.0767) because the summary statistics are rounded.
+- The manual says we must assume independence and normality; it calls
+  constant variance "reasonable for most groups, but not all" but leaves
+  it off that list. The key counts all three (constant variance is
+  accepted with a caveat). Remove "2" from $answers[4] to match the
+  manual exactly. The manual also writes F(7,198) for F(7,189).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.40 (OpenIntro Statistics 4e): Student performance across discussion sections
+$anstypes = "choices,choices,choices,choices,multans,number,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$fck = fcdf(3,1,10,10)
+$fleft = 1
+if ($fck < 0.5) {
+  $fleft = 0
+}
+$usebook = 0
+$n1 = 33
+$n2 = 19
+$n3 = 10
+$n4 = 29
+$n5 = 33
+$n6 = 10
+$n7 = 32
+$n8 = 31
+$s1 = 4.21
+$s2 = 5.58
+$s3 = 3.43
+$s4 = 5.92
+$s5 = 9.32
+$s6 = 7.27
+$s7 = 6.93
+$s8 = 4.57
+if ($usebook == 1) {
+  $m1 = 92.94
+  $m2 = 91.11
+  $m3 = 91.80
+  $m4 = 92.45
+  $m5 = 89.30
+  $m6 = 88.30
+  $m7 = 90.12
+  $m8 = 93.35
+} else {
+  $m1 = 92.94 + rand(-150,150)/100
+  $m2 = 91.11 + rand(-150,150)/100
+  $m3 = 91.80 + rand(-150,150)/100
+  $m4 = 92.45 + rand(-150,150)/100
+  $m5 = 89.30 + rand(-150,150)/100
+  $m6 = 88.30 + rand(-150,150)/100
+  $m7 = 90.12 + rand(-150,150)/100
+  $m8 = 93.35 + rand(-150,150)/100
+}
+$dm1 = prettyreal($m1,2,"")
+$dm2 = prettyreal($m2,2,"")
+$dm3 = prettyreal($m3,2,"")
+$dm4 = prettyreal($m4,2,"")
+$dm5 = prettyreal($m5,2,"")
+$dm6 = prettyreal($m6,2,"")
+$dm7 = prettyreal($m7,2,"")
+$dm8 = prettyreal($m8,2,"")
+$N = $n1 + $n2 + $n3 + $n4 + $n5 + $n6 + $n7 + $n8
+$gm = ($n1*$m1 + $n2*$m2 + $n3*$m3 + $n4*$m4 + $n5*$m5 + $n6*$m6 + $n7*$m7 + $n8*$m8)/$N
+$ssg = $n1*($m1 - $gm)^2 + $n2*($m2 - $gm)^2 + $n3*($m3 - $gm)^2 + $n4*($m4 - $gm)^2 + $n5*($m5 - $gm)^2 + $n6*($m6 - $gm)^2 + $n7*($m7 - $gm)^2 + $n8*($m8 - $gm)^2
+$sse = ($n1 - 1)*$s1^2 + ($n2 - 1)*$s2^2 + ($n3 - 1)*$s3^2 + ($n4 - 1)*$s4^2 + ($n5 - 1)*$s5^2 + ($n6 - 1)*$s6^2 + ($n7 - 1)*$s7^2 + ($n8 - 1)*$s8^2
+$dfg = 7
+$dfe = $N - 8
+$msg = $ssg/$dfg
+$mse = $sse/$dfe
+$F = $msg/$mse
+$pv = fcdf($F,$dfg,$dfe,10)
+if ($fleft == 1) {
+  $pv = 1 - $pv
+}
+$dssg = prettyreal($ssg,2,"")
+$dsse = prettyreal($sse,2,"")
+$dmsg = prettyreal($msg,2,"")
+$dmse = prettyreal($mse,2,"")
+$dF = prettyreal($F,2,"")
+$dpv = prettyreal($pv,4,"")
+$Fr = round($F,2)
+if ($pv < 0.05) {
+  $reject = 0
+  $concl = 1
+  $dec = "With a p-value less than 0.05, we reject `H_0`. The data provide convincing evidence that the average score varies across some (or all) sections."
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "With a p-value greater than 0.05, we fail to reject `H_0`. The data do not provide convincing evidence that the average score varies across some (or all) groups."
+}
+$decide = array("Reject H₀","Do not reject H₀")
+
+// Prepare
+// hypotheses
+$questions[0] = array("H<sub>0</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>8</sub> (the average score is the same in all eight sections). H<sub>A</sub>: The average score varies across some (or all) sections.","H<sub>0</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>8</sub>. H<sub>A</sub>: All eight average scores are different from one another.","H<sub>0</sub>: x̄<sub>1</sub> = x̄<sub>2</sub> = &hellip; = x̄<sub>8</sub>. H<sub>A</sub>: At least one x̄<sub>i</sub> is different.","H<sub>0</sub>: μ<sub>1</sub> &ne; μ<sub>2</sub> &ne; &hellip; &ne; μ<sub>8</sub>. H<sub>A</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>8</sub>.")
+$answer[0] = 0
+
+// Check: the three conditions, then which must be assumed
+// independence
+$questions[1] = array("We cannot check it: we are not told whether students were randomly assigned to sections, so we must assume the scores are independent (and, since the data are observational, we could not attribute any differences to the teaching assistants).","Met: the students are a random sample of all students.","Met: there are 197 students, so independence holds automatically.","Not met: students in the same course can never be independent.")
+$answer[1] = 0
+// normality
+$questions[2] = array("We cannot check it: there are no plots of the scores, and some sections are small (10 students), so we cannot rely on large samples; we must assume it.","Met: the total sample size is 197, which is at least 30.","Met: the means are all close to each other.","Not met: exam scores are never normally distributed.")
+$answer[2] = 0
+// constant variance
+$questions[3] = array("Questionable: the standard deviations range from 3.43 to 9.32 (more than double), and the sample sizes are not consistent, so we cannot relax this condition.","Met: the standard deviations are all less than 10.","Met: the means are similar, so the variances must be too.","We cannot check it without the raw data.")
+$answer[3] = 0
+// which conditions must be assumed (or accepted with a caveat)
+$questions[4] = array("Independence","Approximately normal data within each group","Constant variance across groups","None of them: all three conditions are reasonably met")
+$answers[4] = "0,1,2"
+$noshuffle[4] = "all"
+
+// Calculate (read from the output)
+// df groups
+$answer[5] = $dfg
+$showanswer[5] = "8 - 1 = 7"
+// df residuals
+$answer[6] = $dfe
+$showanswer[6] = "$N - 8 = $dfe"
+// F
+$answer[7] = $Fr
+$abstolerance[7] = 0.01
+$showanswer[7] = "$dF"
+// p-value
+$answer[8] = $pv
+$abstolerance[8] = 0.002
+$showanswer[8] = "$dpv"
+
+// Conclude
+// decision
+$questions[9] = $decide
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = $reject
+// conclusion
+$questions[10] = array("The data do not provide convincing evidence that the average score varies across some (or all) sections.","The data provide convincing evidence that the average score varies across some (or all) sections.","The data provide convincing evidence that all eight sections have different average scores.","The data provide convincing evidence that the teaching assistants cause differences in student performance.")
+$answer[10] = $concl
+$noshuffle[10] = "all"
+$f1a = $dfg
+$f1b = $dfe
+$f1s = $F
+$f1R = 5
+if ($f1s > 4) {
+  $f1R = $f1s + 1.5
+}
+if ($f1R > 12) {
+  $f1R = 12
+}
+$f1edge = 0
+if ($f1s > $f1R) {
+  $f1s = $f1R
+  $f1edge = 1
+}
+$f1ymax = 0
+$f1pts = "[0,0]"
+for ($i=1..90) {
+  $f1x = $f1R*$i/90
+  $f1y = $f1x^($f1a/2 - 1)*(1 + $f1a*$f1x/$f1b)^(-($f1a + $f1b)/2)
+  if ($f1y > $f1ymax) {
+    $f1ymax = $f1y
+  }
+  $f1pts .= ",[" . round($f1x,4) . "," . $f1y . "]"
+}
+$f1sh = "[" . $f1s . ",0]"
+for ($i=0..40) {
+  $f1x = $f1s + ($f1R - $f1s)*$i/40
+  $f1y = $f1x^($f1a/2 - 1)*(1 + $f1a*$f1x/$f1b)^(-($f1a + $f1b)/2)
+  $f1sh .= ",[" . round($f1x,4) . "," . $f1y . "]"
+}
+$f1sh .= ",[" . $f1R . ",0]"
+$f1top = 1.3*$f1ymax
+$f1bot = -0.2*$f1ymax
+$f1mt = 1.12*$f1ymax
+$f1tk = -0.04*$f1ymax
+$f1lab = "F = " . $dF
+if ($f1edge == 1) {
+  $f1lab = $f1lab . " (off the chart)"
+}
+$f1an = "above"
+if ($f1s > 0.6*$f1R) {
+  $f1an = "left"
+}
+$scurve = 'initPicture(' . (-0.03*$f1R) . ',' . (1.03*$f1R) . ',' . $f1bot . ',' . $f1top . ');'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $f1sh . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $f1pts . ']);strokewidth="1";line([0,0],[' . $f1R . ',0]);'
+$scurve .= 'line([0,0],[0,' . $f1tk . ']);text([0,' . $f1tk . '],"0","below");'
+$scurve .= 'line([' . $f1s . ',0],[' . $f1s . ',' . $f1mt . ']);text([' . $f1s . ',' . $f1mt . '],"' . $f1lab . '","' . $f1an . '");'
+$scurve = showasciisvg($scurve,420,170,"F curve with $f1a and $f1b degrees of freedom; the upper tail beyond the F statistic is shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A professor who teaches a large introductory statistics class (197 students) with eight discussion sections would like to test if student performance differs by discussion section, where each discussion section has a different teaching assistant. The summary table below shows the average final exam score for each discussion section as well as the standard deviation of scores and the number of students in each section.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sec 1</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sec 2</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sec 3</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sec 4</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sec 5</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sec 6</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sec 7</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sec 8</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`n_i`</td><td style="padding:2px 10px; text-align:right;">33</td><td style="padding:2px 10px; text-align:right;">19</td><td style="padding:2px 10px; text-align:right;">10</td><td style="padding:2px 10px; text-align:right;">29</td><td style="padding:2px 10px; text-align:right;">33</td><td style="padding:2px 10px; text-align:right;">10</td><td style="padding:2px 10px; text-align:right;">32</td><td style="padding:2px 10px; text-align:right;">31</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`bar(x)_i`</td><td style="padding:2px 10px; text-align:right;">$dm1</td><td style="padding:2px 10px; text-align:right;">$dm2</td><td style="padding:2px 10px; text-align:right;">$dm3</td><td style="padding:2px 10px; text-align:right;">$dm4</td><td style="padding:2px 10px; text-align:right;">$dm5</td><td style="padding:2px 10px; text-align:right;">$dm6</td><td style="padding:2px 10px; text-align:right;">$dm7</td><td style="padding:2px 10px; text-align:right;">$dm8</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`s_i`</td><td style="padding:2px 10px; text-align:right;">4.21</td><td style="padding:2px 10px; text-align:right;">5.58</td><td style="padding:2px 10px; text-align:right;">3.43</td><td style="padding:2px 10px; text-align:right;">5.92</td><td style="padding:2px 10px; text-align:right;">9.32</td><td style="padding:2px 10px; text-align:right;">7.27</td><td style="padding:2px 10px; text-align:right;">6.93</td><td style="padding:2px 10px; text-align:right;">4.57</td></tr>
+</table>
+
+<p>The ANOVA output below can be used to test for differences between the average scores from the different discussion sections.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Df</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sum Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Mean Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">F value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;F)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">section</td><td style="padding:2px 10px; text-align:right;">7</td><td style="padding:2px 10px; text-align:right;">$dssg</td><td style="padding:2px 10px; text-align:right;">$dmsg</td><td style="padding:2px 10px; text-align:right;">$dF</td><td style="padding:2px 10px; text-align:right;">$dpv</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Residuals</td><td style="padding:2px 10px; text-align:right;">$dfe</td><td style="padding:2px 10px; text-align:right;">$dsse</td><td style="padding:2px 10px; text-align:right;">$dmse</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td></tr>
+</table>
+
+<p>Conduct a hypothesis test to determine if these data provide convincing evidence that the average score varies across some (or all) groups, using `alpha = 0.05`. Check conditions and describe any assumptions you must make to proceed with the test.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:<br/>[AB0]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Independence:<br/>[AB1]</p>
+
+<p>Approximately normal data within each group:<br/>[AB2]</p>
+
+<p>Constant variance across groups:<br/>[AB3]</p>
+
+<p>To proceed with the test, which conditions must we assume (or accept with a caveat)? Select all that apply.<br/>[AB4]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: groups [AB5] &nbsp; residuals [AB6]</p>
+
+<p>F statistic: [AB7]</p>
+
+<p>p-value: [AB8]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB9]</p>
+
+<p>Which conclusion is correct?<br/>[AB10]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p><strong>Prepare.</strong> `H_0: mu_1 = mu_2 = cdots = mu_8`. `H_A`: The average score varies across some (or all) groups.</p>
+
+<p><strong>Check.</strong></p>
+<ol>
+<li>Independence: We are not told if the students are randomly assigned to discussion sections, so we cannot be sure of independence of observations. That is, these data will not allow us to attribute any differences in scores to the teaching assistants since these data are observational. Students with different academic strengths may have tended to enroll in different sections.</li>
+<li>Approximately normal: We are not given plots of the distributions of grades by discussion section, therefore we cannot check this condition. Also, the sample sizes are not all large, so we can&rsquo;t relax this condition.</li>
+<li>Constant variance: Based on the standard deviations given in the summary table, the constant variance assumption appears to be reasonable for most groups, but not all. Also, the sample sizes aren&rsquo;t consistent so we can&rsquo;t relax this condition.</li>
+</ol>
+<p>In order to proceed with the test we will need to assume independence and approximately normal distributions within groups, and keep in mind that the constant variance condition is questionable.</p>
+
+<p><strong>Calculate.</strong> From the output, `F_(7, $dfe) = $dF` and the p-value is $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec</p>

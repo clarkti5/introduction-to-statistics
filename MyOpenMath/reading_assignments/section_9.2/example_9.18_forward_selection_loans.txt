@@ -1,0 +1,94 @@
+MyOpenMath question: Reading 9.2, Example 9.18, Forward selection for the loans model
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: the baseline adjusted R² (exact) and five
+  drop-downs following the procedure.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.2: Example 9.18, Forward selection for the loans model (OpenIntro Statistics 4e)
+$anstypes = "number,choices,choices,choices,choices,choices"
+
+loadlibrary("stats")
+$answer[0] = 0
+$preds = array("income_ver","debt_to_income","credit_util","bankruptcy","term","issued","credit_checks")
+$questions[1] = $preds
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 4
+$questions[2] = $preds
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 2
+$questions[3] = $preds
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+$questions[4] = array("No: excluding it gives the higher adjusted R² (0.25854 vs. 0.25843)","Yes: adding it improves the adjusted R²")
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+$questions[5] = array("the same model","a different model")
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The <code>loans</code> data set has 10,000 loans from the peer-to-peer lender Lending Club. The outcome is the loan&rsquo;s interest rate (in percent). The variable <code>income_ver</code> describes whether the borrower&rsquo;s income source and amount have been verified (levels <code>verified</code>, <code>source_only</code>, and <code>not</code>), and <code>bankruptcy</code> is 1 if the borrower has a past bankruptcy in their record and 0 if not.</p>
+<p>Under <em>forward selection</em>, we start with a model with no predictors and add one predictor at a time: at each step, add the predictor that gives the highest adjusted `R^2`, as long as it improves on the current baseline.</p>
+<p>What is the adjusted `R^2` of the model with no predictors? [AB0]</p>
+<p style="text-align:center;">Add &hellip;</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td style="padding:0.2em 0.7em; text-align:center;">income_ver</td><td style="padding:0.2em 0.7em; text-align:center;">debt_to_income</td><td style="padding:0.2em 0.7em; text-align:center;">credit_util</td><td style="padding:0.2em 0.7em; text-align:center;">bankruptcy</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.05926`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.01946`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.06452`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.00222`</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">term</td><td style="padding:0.2em 0.7em; text-align:center;">issued</td><td style="padding:0.2em 0.7em; text-align:center;">credit_checks</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.12855`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.00018`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.01711`</td></tr>
+</table>
+<p>Step 1: add [AB1]</p>
+<p style="text-align:center;">Add term and &hellip;</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td style="padding:0.2em 0.7em; text-align:center;">income_ver</td><td style="padding:0.2em 0.7em; text-align:center;">debt_to_income</td><td style="padding:0.2em 0.7em; text-align:center;">credit_util</td><td style="padding:0.2em 0.7em; text-align:center;">bankruptcy</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.16851`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.14368`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.20046`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.13070`</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">issued</td><td style="padding:0.2em 0.7em; text-align:center;">credit_checks</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.12840`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.14294`</td></tr>
+</table>
+<p>Step 2: add [AB2]</p>
+<p style="text-align:center;">Add term, credit_util, and &hellip;</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td style="padding:0.2em 0.7em; text-align:center;">income_ver</td><td style="padding:0.2em 0.7em; text-align:center;">debt_to_income</td><td style="padding:0.2em 0.7em; text-align:center;">bankruptcy</td><td style="padding:0.2em 0.7em; text-align:center;">issued</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.24183`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.20810`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.20169`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.20031`</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">credit_checks</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.21629`</td></tr>
+</table>
+<p>Step 3: add [AB3]</p>
+<p>Continuing, we next add debt_to_income, then credit_checks, then bankruptcy. Finally, adding issued gives `R_(adj)^2 = 0.25843`, while the model with every other variable has `R_(adj)^2 = 0.25854`. Do we add issued? [AB4]</p>
+<p>Compared with backward elimination (Example 9.17), forward selection arrives at [AB5].</p>
+
+<p><small>Example 9.18, OpenIntro Statistics Section 9.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We start with the model that includes no variables; the no-predictors model always has `R_(adj)^2 = 0`. Then we fit each of the possible models with just one variable. The model with one predictor that has the largest adjusted `R^2` is the model with the term predictor (0.12855), and because this is larger than 0, we add this variable to our model.</p>
+<p>We repeat the process with a new baseline of `R_(adj)^2 = 0.12855`. The best second predictor, credit_util, has a higher adjusted `R^2` (0.20046) than the baseline, so we also add credit_util. Adding income_ver then improves the adjusted `R^2` (from 0.20046 to 0.24183), so we add income_ver to the model.</p>
+<p>We continue on in this way, next adding debt_to_income, then credit_checks, and bankruptcy. At this point, we come again to the issued variable: adding this variable leads to `R_(adj)^2 = 0.25843`, while keeping all the other variables but excluding issued leads to a higher `R_(adj)^2 = 0.25854`. This means we do not add issued. In this example, we have arrived at the same model that we identified from backward elimination.</p>

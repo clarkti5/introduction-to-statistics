@@ -1,0 +1,46 @@
+MyOpenMath question: Reading 4.3, Guided Practice 4.34, At least 2 of 4
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (calculated).
+- Probability boxes are "calculated": an exact expression (e.g. 0.3*0.7) or a
+  decimal rounded to four places, within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.3: Guided Practice 4.34, At least 2 of 4 (OpenIntro Statistics 4e)
+$anstypes = "calculated"
+
+loadlibrary("stats")
+$answer[0] = "1-0.6517"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "1 - 0.6517 = 0.3483"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The probability that a random smoker will develop a severe lung condition in his or her lifetime is about 0.3.</p><p>Suppose four friends who smoke do not know each other and we can treat them as a random sample from the population.</p><p>In Guided Practice 4.33 you found the probability that no more than one of the four friends will develop a severe lung condition is 0.6517. What is the probability that at least 2 of your 4 smoking friends will develop a severe lung condition in their lifetimes? Give probabilities to four decimal places (or as an exact expression such as 0.3*0.7). [AB0]</p>
+
+<p><small>Guided Practice 4.34, OpenIntro Statistics Section 4.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The complement (no more than one will develop a severe lung condition) was computed in Guided Practice 4.33 as 0.6517, so we compute one minus this value: 0.3483.</p>

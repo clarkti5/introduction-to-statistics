@@ -1,0 +1,161 @@
+MyOpenMath question: Exercise 3.15, Global warming
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: (a) and (e) multiple choice with the
+  reasoning built in, (b)-(d) and (f) probabilities rounded to four
+  decimal places.
+- The table is randomized: each cell moves by a small amount (up to
+  +/-0.01 or +0.02) from the book's value, and the Mod/Cons Democrat
+  "warming" cell makes the table total 1.00. Set $usebook = 1 for the
+  book's table.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.15 (OpenIntro Statistics 4e): Global warming
+$anstypes = "choices,number,number,number,choices,number"
+
+$usebook = 0
+// cells are in hundredths; Mod/Cons Democrat "warming" makes the total 100
+if ($usebook == 1) {
+  $g00 = 11
+  $g01 = 20
+  $g02 = 2
+  $g10 = 6
+  $g11 = 6
+  $g12 = 1
+  $g20 = 25
+  $g21 = 7
+  $g22 = 2
+  $g30 = 18
+  $g31 = 1
+  $g32 = 1
+} else {
+  {
+    $g00 = 11 + rand(-1,2)
+    $g01 = 20 + rand(-1,2)
+    $g02 = 2 + rand(-1,1)
+    $g10 = 6 + rand(-1,2)
+    $g11 = 6 + rand(-1,2)
+    $g12 = 1 + rand(0,1)
+    $g21 = 7 + rand(-1,2)
+    $g22 = 2 + rand(-1,1)
+    $g30 = 18 + rand(-1,2)
+    $g31 = 1 + rand(0,1)
+    $g32 = 1 + rand(0,1)
+    $g20 = 100 - ($g00+$g01+$g02+$g10+$g11+$g12+$g21+$g22+$g30+$g31+$g32)
+  } where ($g20 >= 20 && $g20 <= 30)
+}
+$rt0 = $g00 + $g01 + $g02
+$rt1 = $g10 + $g11 + $g12
+$rt2 = $g20 + $g21 + $g22
+$rt3 = $g30 + $g31 + $g32
+$ct0 = $g00 + $g10 + $g20 + $g30
+$ct1 = $g01 + $g11 + $g21 + $g31
+$ct2 = $g02 + $g12 + $g22 + $g32
+$d00 = prettyreal($g00/100,2,"")
+$d01 = prettyreal($g01/100,2,"")
+$d02 = prettyreal($g02/100,2,"")
+$drt0 = prettyreal($rt0/100,2,"")
+$d10 = prettyreal($g10/100,2,"")
+$d11 = prettyreal($g11/100,2,"")
+$d12 = prettyreal($g12/100,2,"")
+$drt1 = prettyreal($rt1/100,2,"")
+$d20 = prettyreal($g20/100,2,"")
+$d21 = prettyreal($g21/100,2,"")
+$d22 = prettyreal($g22/100,2,"")
+$drt2 = prettyreal($rt2/100,2,"")
+$d30 = prettyreal($g30/100,2,"")
+$d31 = prettyreal($g31/100,2,"")
+$d32 = prettyreal($g32/100,2,"")
+$drt3 = prettyreal($rt3/100,2,"")
+$dct0 = prettyreal($ct0/100,2,"")
+$dct1 = prettyreal($ct1/100,2,"")
+$dct2 = prettyreal($ct2/100,2,"")
+$db = prettyreal(($ct0 + $rt3 - $g30)/100,4,"")
+$dc = prettyreal($g30/$rt3,4,"")
+$ddd = prettyreal($g00/$rt0,4,"")
+$df = prettyreal($g11/$ct1,4,"")
+
+// (a)
+$questions[0] = array("No. Some respondents are liberal Democrats who believe the earth is warming.","Yes. Liberal Democrats are a different group from those who believe the earth is warming.","Yes. The two probabilities add to less than 1.","No. Every liberal Democrat believes the earth is warming.")
+$answer[0] = 0
+// (b)
+$answer[1] = ($ct0 + $rt3 - $g30)/100
+$reqdecimals[1] = 4
+$showanswer[1] = "$db"
+// (c)
+$answer[2] = $g30/$rt3
+$reqdecimals[2] = 4
+$showanswer[2] = "$dc"
+// (d)
+$answer[3] = $g00/$rt0
+$reqdecimals[3] = 4
+$showanswer[3] = "$ddd"
+// (e)
+$questions[4] = array("No. If they were independent, the answers to (c) and (d) would be about the same, but they are very different.","Yes. Each party and ideology group includes people with every response.","Yes. The table total is 1.00.","No. More Democrats than Republicans were surveyed.")
+$answer[4] = 0
+// (f)
+$answer[5] = $g11/$ct1
+$reqdecimals[5] = 4
+$showanswer[5] = "$df"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A Pew Research poll asked 1,306 Americans &ldquo;From what you&rsquo;ve read and heard, is there solid evidence that the average temperature on earth has been getting warmer over the past few decades, or not?&rdquo; The table below shows the distribution of responses by party and ideology, where the counts have been replaced with relative frequencies.</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td></td><td></td><th colspan="3" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Response</em></th><td></td></tr>
+<tr><td></td><td></td><th style="padding:2px 10px; text-align:right;">Earth is warming</th><th style="padding:2px 10px; text-align:right;">Not warming</th><th style="padding:2px 10px; text-align:right;">Don&rsquo;t Know / Refuse</th><th style="padding:2px 10px; text-align:right;">Total</th></tr>
+<tr style="border-top:1px solid #000;"><td rowspan="4" style="padding:2px 10px;"><em>Party and Ideology</em></td><td style="padding:2px 10px; text-align:left;">Conservative Republican</td><td style="padding:2px 10px; text-align:right;">$d00</td><td style="padding:2px 10px; text-align:right;">$d01</td><td style="padding:2px 10px; text-align:right;">$d02</td><td style="padding:2px 10px; text-align:right;">$drt0</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Mod/Lib Republican</td><td style="padding:2px 10px; text-align:right;">$d10</td><td style="padding:2px 10px; text-align:right;">$d11</td><td style="padding:2px 10px; text-align:right;">$d12</td><td style="padding:2px 10px; text-align:right;">$drt1</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Mod/Cons Democrat</td><td style="padding:2px 10px; text-align:right;">$d20</td><td style="padding:2px 10px; text-align:right;">$d21</td><td style="padding:2px 10px; text-align:right;">$d22</td><td style="padding:2px 10px; text-align:right;">$drt2</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Liberal Democrat</td><td style="padding:2px 10px; text-align:right;">$d30</td><td style="padding:2px 10px; text-align:right;">$d31</td><td style="padding:2px 10px; text-align:right;">$d32</td><td style="padding:2px 10px; text-align:right;">$drt3</td></tr>
+<tr style="border-top:1px solid #000;"><td></td><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">$dct0</td><td style="padding:2px 10px; text-align:right;">$dct1</td><td style="padding:2px 10px; text-align:right;">$dct2</td><td style="padding:2px 10px; text-align:right;">1.00</td></tr>
+</table>
+
+<p>(a) Are believing that the earth is warming and being a liberal Democrat mutually exclusive?<br/>[AB0]</p>
+
+<p>(b) What is the probability that a randomly chosen respondent believes the earth is warming or is a liberal Democrat? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) What is the probability that a randomly chosen respondent believes the earth is warming given that he is a liberal Democrat? Round to four decimal places.<br/>[AB2]</p>
+
+<p>(d) What is the probability that a randomly chosen respondent believes the earth is warming given that he is a conservative Republican? Round to four decimal places.<br/>[AB3]</p>
+
+<p>(e) Does it appear that whether or not a respondent believes the earth is warming is independent of their party and ideology?<br/>[AB4]</p>
+
+<p>(f) What is the probability that a randomly chosen respondent is a moderate/liberal Republican given that he does not believe that the earth is warming? Round to four decimal places.<br/>[AB5]</p>
+
+<p><small>Source: Pew Research Center, Majority of Republicans No Longer See Evidence of Global Warming, data collected on October 27, 2010. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) No, $d30 of respondents fall into this combination.</p>
+
+<p>(b) $dct0 + $drt3 &minus; $d30 = $db.</p>
+
+<p>(c) $d30 / $drt3 &asymp; $dc.</p>
+
+<p>(d) $d00 / $drt0 &asymp; $ddd.</p>
+
+<p>(e) No, otherwise the answers to (c) and (d) would be about the same.</p>
+
+<p>(f) $d11 / $dct1 &asymp; $df.</p>

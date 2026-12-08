@@ -1,0 +1,87 @@
+MyOpenMath question: Exercise 2.16, Distributions and appropriate statistics, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Twelve drop-downs, equally weighted: for each item, its shape, the best
+  measure of center, and the best measure of variability. The three
+  kinds of drop-down each share one list ($shape, $center, $spread).
+- The book asks students to explain; the Detailed Solution does.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.16 (OpenIntro Statistics 4e): Distributions and appropriate statistics, Part II
+$anstypes = "choices,choices,choices,choices,choices,choices,choices,choices,choices,choices,choices,choices"
+
+$shape = array("Symmetric","Right skewed","Left skewed")
+$center = array("Mean","Median")
+$spread = array("Standard deviation","IQR")
+
+for ($i=0..11) {
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$questions[0] = $shape
+$questions[1] = $center
+$questions[2] = $spread
+$questions[3] = $shape
+$questions[4] = $center
+$questions[5] = $spread
+$questions[6] = $shape
+$questions[7] = $center
+$questions[8] = $spread
+$questions[9] = $shape
+$questions[10] = $center
+$questions[11] = $spread
+$answer[0] = 1   // (a) shape
+$answer[1] = 1   // (a) center
+$answer[2] = 1   // (a) spread
+$answer[3] = 0   // (b) shape
+$answer[4] = 0   // (b) center
+$answer[5] = 0   // (b) spread
+$answer[6] = 1   // (c) shape
+$answer[7] = 1   // (c) center
+$answer[8] = 1   // (c) spread
+$answer[9] = 1   // (d) shape
+$answer[10] = 1   // (d) center
+$answer[11] = 1   // (d) spread
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>For each of the following, state whether you expect the distribution to be symmetric, right skewed, or left skewed. Also specify whether the mean or median would best represent a typical observation in the data, and whether the variability of observations would be best represented using the standard deviation or IQR.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Shape</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Center</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Variability</th></tr>
+<tr><td style="padding:2px 10px;">(a) Housing prices in a country where 25% of the houses cost below &#36;350,000, 50% of the houses cost below &#36;450,000, 75% of the houses cost below &#36;1,000,000 and there are a meaningful number of houses that cost more than &#36;6,000,000.</td><td style="padding:2px 10px;">[AB0]</td><td style="padding:2px 10px;">[AB1]</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">(b) Housing prices in a country where 25% of the houses cost below &#36;300,000, 50% of the houses cost below &#36;600,000, 75% of the houses cost below &#36;900,000 and very few houses that cost more than &#36;1,200,000.</td><td style="padding:2px 10px;">[AB3]</td><td style="padding:2px 10px;">[AB4]</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">(c) Number of alcoholic drinks consumed by college students in a given week. Assume that most of these students don&rsquo;t drink since they are under 21 years old, and only a few drink excessively.</td><td style="padding:2px 10px;">[AB6]</td><td style="padding:2px 10px;">[AB7]</td><td style="padding:2px 10px;">[AB8]</td></tr>
+<tr><td style="padding:2px 10px;">(d) Annual salaries of the employees at a Fortune 500 company where only a few high level executives earn much higher salaries than all the other employees.</td><td style="padding:2px 10px;">[AB9]</td><td style="padding:2px 10px;">[AB10]</td><td style="padding:2px 10px;">[AB11]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The distribution is right skewed with potential outliers on the positive end, therefore the median and the IQR are preferable measures of center and spread.</p>
+
+<p>(b) The distribution is somewhat symmetric and has few, if any, extreme observations, therefore the mean and the standard deviation are preferable measures of center and spread.</p>
+
+<p>(c) The distribution would be right skewed. There would be some students who did not consume any alcohol, but this is the minimum since students cannot consume fewer than 0 drinks. There would be a few students who consume many more drinks than their peers, giving the distribution a long right tail. Due to the skew, the median and IQR would be preferable measures of center and spread.</p>
+
+<p>(d) The distribution would be right skewed. Most employees would make something on the order of the median salary, but we would anticipate upper management makes much more. The distribution would have a long right tail, and the median and the IQR would be preferable measures of center or spread.</p>

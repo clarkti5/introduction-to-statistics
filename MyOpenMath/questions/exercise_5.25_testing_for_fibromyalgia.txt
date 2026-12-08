@@ -1,0 +1,59 @@
+MyOpenMath question: Exercise 5.25, Testing for Fibromyalgia
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three multiple-choice parts, equally weighted, with the reasoning built
+  into the choices.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.25 (OpenIntro Statistics 4e): Testing for Fibromyalgia
+$anstypes = "choices,choices,choices"
+
+// (a)
+$questions[0] = array("H<sub>0</sub>: Anti-depressants do not affect the symptoms of Fibromyalgia. H<sub>A</sub>: Anti-depressants do affect the symptoms of Fibromyalgia (either helping or harming).","H<sub>0</sub>: Anti-depressants help the symptoms of Fibromyalgia. H<sub>A</sub>: Anti-depressants do not affect the symptoms.","H<sub>0</sub>: Diana&rsquo;s symptoms got better. H<sub>A</sub>: Diana&rsquo;s symptoms did not get better.","H<sub>0</sub>: Anti-depressants affect the symptoms. H<sub>A</sub>: Anti-depressants do not affect the symptoms.")
+$answer[0] = 0
+// (b) Type 1
+$questions[1] = array("Concluding that anti-depressants either help or worsen Fibromyalgia symptoms when they actually do neither.","Concluding that anti-depressants do not affect Fibromyalgia symptoms when they actually do.","Concluding that anti-depressants help when they actually do help.","Taking anti-depressants when you do not have Fibromyalgia.")
+$answer[1] = 0
+// (c) Type 2
+$questions[2] = array("Concluding that anti-depressants do not affect Fibromyalgia symptoms when they actually do.","Concluding that anti-depressants either help or worsen Fibromyalgia symptoms when they actually do neither.","Concluding that anti-depressants do not affect the symptoms when they actually do not.","Stopping the medication too early.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A patient named Diana was diagnosed with Fibromyalgia, a long-term syndrome of body pain, and was prescribed anti-depressants. Being the skeptic that she is, Diana didn&rsquo;t initially believe that anti-depressants would help her symptoms. However after a couple months of being on the medication she decides that the anti-depressants are working, because she feels like her symptoms are in fact getting better.</p>
+
+<p>(a) Write the hypotheses in words for Diana&rsquo;s skeptical position when she started taking the anti-depressants.<br/>[AB0]</p>
+
+<p>(b) What is a Type 1 Error in this context?<br/>[AB1]</p>
+
+<p>(c) What is a Type 2 Error in this context?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `H_0`: Anti-depressants do not affect the symptoms of Fibromyalgia. `H_A`: Anti-depressants do affect the symptoms of Fibromyalgia (either helping or harming).</p>
+
+<p>(b) Concluding that anti-depressants either help or worsen Fibromyalgia symptoms when they actually do neither.</p>
+
+<p>(c) Concluding that anti-depressants do not affect Fibromyalgia symptoms when they actually do.</p>

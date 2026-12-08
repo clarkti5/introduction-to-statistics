@@ -1,0 +1,95 @@
+MyOpenMath question: Exercise 1.25, Haters are gonna hate, study confirms
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven multiple-choice parts, equally weighted, (a) through (g).
+  Parts (b) and (c) use the same four options, shuffled separately.
+- Where the book asks students to explain, the reason is built into the
+  options. The wrong answers were written for this question, not taken
+  from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.25 (OpenIntro Statistics 4e): Haters are gonna hate, study confirms
+$anstypes = "choices,choices,choices,choices,choices,choices,choices"
+
+// (a) cases
+$questions[0] = array("The 200 randomly sampled men and women","The subjects participants were asked about (camping, health care, and so on)","The six fake reviews","The microwave oven")
+$answer[0] = 0
+
+$opts = array("Attitude toward the (fictional) microwave oven","Dispositional attitude (how participants felt about the various unrelated subjects)","Whether a review was positive or negative","Whether the participant is a man or a woman")
+
+// (b) response, (c) explanatory
+$questions[1] = $opts
+$answer[1] = 0
+$questions[2] = $opts
+$answer[2] = 1
+
+// (d) random sampling
+$questions[3] = array("Yes","No")
+$answer[3] = 0
+$noshuffle[3] = "all"
+
+// (e)
+$questions[4] = array("Observational study, since there is no random assignment to treatments","Experiment, since the participants were shown information about a new product","Experiment, since the participants were randomly sampled","Observational study, since the microwave oven does not exist")
+$answer[4] = 0
+
+// (f)
+$questions[5] = array("No, since the study is observational","Yes, since the participants were randomly sampled","Yes, since the reviews were the same for every participant","No, since the sample is too small")
+$answer[5] = 0
+
+// (g)
+$questions[6] = array("Yes, since the sample is random","No, since the study is observational","No, since the microwave oven does not exist","Yes, since the participants were randomly assigned to groups")
+$answer[6] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A study published in the <em>Journal of Personality and Social Psychology</em> asked a group of 200 randomly sampled men and women to evaluate how they felt about various subjects, such as camping, health care, architecture, taxidermy, crossword puzzles, and Japan in order to measure their attitude towards mostly independent stimuli. Then, they presented the participants with information about a new product: a microwave oven. This microwave oven does not exist, but the participants didn&rsquo;t know this, and were given three positive and three negative fake reviews. People who reacted positively to the subjects on the dispositional attitude measurement also tended to react positively to the microwave oven, and those who reacted negatively tended to react negatively to it. Researchers concluded that &ldquo;some people tend to like things, whereas others tend to dislike things, and a more thorough understanding of this tendency will lead to a more thorough understanding of the psychology of attitudes.&rdquo;</p>
+
+<p>(a) What are the cases?<br/>[AB0]</p>
+
+<p>(b) What is the response variable in this study?<br/>[AB1]</p>
+
+<p>(c) What is the explanatory variable in this study?<br/>[AB2]</p>
+
+<p>(d) Does the study employ random sampling?<br/>[AB3]</p>
+
+<p>(e) Is this an observational study or an experiment? Choose the answer with the correct reasoning.<br/>[AB4]</p>
+
+<p>(f) Can we establish a causal link between the explanatory and response variables?<br/>[AB5]</p>
+
+<p>(g) Can the results of the study be generalized to the population at large?<br/>[AB6]</p>
+
+<p><small>Source: Hepler, Justin, and Dolores Albarrac&iacute;n. 2013. <em>Journal of Personality and Social Psychology</em> 104 (6): 1060. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The cases are 200 randomly sampled men and women.</p>
+
+<p>(b) The response variable is attitude towards a fictional microwave oven.</p>
+
+<p>(c) The explanatory variable is dispositional attitude.</p>
+
+<p>(d) Yes, the cases are sampled randomly.</p>
+
+<p>(e) This is an observational study since there is no random assignment to treatments.</p>
+
+<p>(f) No, we cannot establish a causal link between the explanatory and response variables since the study is observational.</p>
+
+<p>(g) Yes, the results of the study can be generalized to the population at large since the sample is random.</p>

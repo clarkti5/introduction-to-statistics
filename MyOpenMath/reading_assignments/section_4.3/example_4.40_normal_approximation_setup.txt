@@ -1,0 +1,53 @@
+MyOpenMath question: Reading 4.3, Example 4.40, Setting up the normal approximation
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: np and n(1 - p) (exact), the mean (exact),
+  and the SD (two decimal places, within 0.01).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.3: Example 4.40, Setting up the normal approximation (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 60
+$answer[1] = 340
+$answer[2] = 60
+$answer[3] = sqrt(400*0.15*0.85)
+$abstolerance[3] = 0.01
+$showanswer[3] = "sqrt(400 &times; 0.15 &times; 0.85) &asymp; 7.14"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Approximately 15% of the US population smokes cigarettes. A local government believed their community had a lower smoker rate and commissioned a survey of 400 randomly selected individuals. The survey found that only 42 of the 400 participants smoke cigarettes.</p><p>The binomial distribution can be approximated by a normal distribution with mean `mu = np` and standard deviation `sigma = sqrt(np(1-p))` when both `np` and `n(1 - p)` are at least 10. We want to use this to estimate the probability of observing 42 or fewer smokers in a sample of 400, if the true proportion of smokers is `p = 0.15`.</p>
+
+<p>`np` = [AB0] &nbsp; `n(1 - p)` = [AB1]</p>
+
+<p>Mean of the normal approximation: [AB2]</p>
+<p>Standard deviation (two decimal places): [AB3]</p>
+
+<p><small>Example 4.40, OpenIntro Statistics Section 4.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We verify that both `np` and `n(1 - p)` are at least 10: `np = 400 xx 0.15 = 60` and `n(1 - p) = 400 xx 0.85 = 340`. With these conditions checked, we may use the normal approximation in place of the binomial distribution using the mean and standard deviation from the binomial model: `mu = np = 60` and `sigma = sqrt(np(1-p)) ~~ 7.14`.</p>

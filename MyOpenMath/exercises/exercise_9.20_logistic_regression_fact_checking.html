@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 9.20: Logistic regression fact checking</title>
+<meta name="exercise-number" content="9.20">
+<meta name="exercise-title" content="Logistic regression fact checking">
+<meta name="exercise-label" content="log_regr_facts">
+<meta name="chapter" content="9">
+<meta name="section" content="Chapter 9 exercises">
+<meta name="has-solution" content="false">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="false" data-label="log_regr_facts" data-number="9.20">
+<p><span class="eoce-num">9.20</span> <strong class="eoce-title">Logistic regression fact checking.</strong> Determine which of the following statements are true and false. For each statement that is false, explain why it is false.</p>
+<ol class="parts" type="a">
+<li><p>Suppose we consider the first two observations based on a logistic regression model, where the first variable in observation 1 takes a value of <span class="math inline">\(x_1 = 6\)</span> and observation 2 has <span class="math inline">\(x_1 = 4\)</span>. Suppose we realized we made an error for these two observations, and the first observation was actually <span class="math inline">\(x_1 = 7\)</span> (instead of 6) and the second observation actually had <span class="math inline">\(x_1 = 5\)</span> (instead of 4). Then the predicted probability from the logistic regression model would increase the same amount for each observation after we correct these variables.</p></li>
+<li><p>When using a logistic regression model, it is impossible for the model to predict a probability that is negative or a probability that is greater than 1.</p></li>
+<li><p>Because logistic regression predicts probabilities of outcomes, observations used to build a logistic regression model need not be independent.</p></li>
+<li><p>When fitting logistic regression, we typically complete model selection using adjusted <span class="math inline">\(R^2\)</span>.</p></li>
+</ol>
+</div>
+
+<p class="meta">Exercise 9.20, from <a href="../../ch_regr_mult_and_log/HTML/9-6-chapter-exercises.html#log_regr_facts">Chapter 9 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

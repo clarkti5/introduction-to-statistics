@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 2.26: Heart transplants</title>
+<meta name="exercise-number" content="2.26">
+<meta name="exercise-title" content="Heart transplants">
+<meta name="exercise-label" content="randomization_heart_transplants">
+<meta name="chapter" content="2">
+<meta name="section" content="2.3 Case study: malaria vaccine">
+<meta name="has-solution" content="false">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="false" data-label="randomization_heart_transplants" data-number="2.26">
+<p><span class="eoce-num">2.26</span> <strong class="eoce-title">Heart transplants.</strong> The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan. Each patient entering the program was designated an official heart transplant candidate, meaning that he was gravely ill and would most likely benefit from a new heart. Some patients got a transplant and some did not. The variable <code>transplant</code> indicates which group the patients were in; patients in the treatment group got a transplant and those in the control group did not. Of the 34 patients in the control group, 30 died. Of the 69 people in the treatment group, 45 died. Another variable called <code>survived</code> was used to indicate whether or not the patient was alive at the end of the study.</p>
+<div class="center">
+<p><img alt='A mosaic plot for variables "experiment group" (primary split) and "survived". The first tall rectangle for the "control" experiment group is about half the width of the second tall rectangle for "treatment". When looking at the secondary split for the control group, the "alive" outcome represents about 10% of the height and "dead" represents about 90% of the height. When looking at the secondary split for the treatment group, the "alive" outcome represents about 35% of the height and "dead" represents about 65% of the height.' class="oi-figure" src="figures/randomization_heart_transplants_mosaic.svg" style="width:48%"/> <img alt='A side-by-side box plot is shown for the variable "Survival Time (days)" for two box plots labeled "control" and "survived". The axis for survival time spans 0 to about 1800. The box for the control group spans about 0 to 50 with the median line at about 20, and the whiskers extend down to 0 and up to about 125. There are five observations shown beyond the upper whisker at locations of about 150, 250, 300, 400, and 1400. The box for the treatment spans about 100 to 650 with the median line about 250, and the whiskers extend down to 0 and up to about 1400. There are a few points beyond the upper whiskers at about 1550, 1575, and 1800.' class="oi-figure" src="figures/randomization_heart_transplants_box.svg" style="width:48%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>Based on the mosaic plot, is survival independent of whether or not the patient got a transplant? Explain your reasoning.</p></li>
+<li><p>What do the box plots below suggest about the efficacy (effectiveness) of the heart transplant treatment.</p></li>
+<li><p>What proportion of patients in the treatment group and what proportion of patients in the control group died?</p></li>
+<li><p>One approach for investigating whether or not the treatment is effective is to use a randomization technique.</p>
+<ol class="subparts" type="i">
+<li><p>What are the claims being tested?</p></li>
+<li><p>The paragraph below describes the set up for such approach, if we were to do it without using statistical software. Fill in the blanks with a number or phrase, whichever is appropriate.</p>
+<blockquote>
+<p>We write <em>alive</em> on ________ cards representing patients who were alive at the end of the study, and <em>dead</em> on ________ cards representing patients who were not. Then, we shuffle these cards and split them into two groups: one group of size ________ representing treatment, and another group of size ________ representing control. We calculate the difference between the proportion of <em>dead</em> cards in the treatment and control groups (treatment - control) and record this value. We repeat this 100 times to build a distribution centered at ________. Lastly, we calculate the fraction of simulations where the simulated differences in proportions are ________. If this fraction is low, we conclude that it is unlikely to have observed such an outcome by chance and that the null hypothesis should be rejected in favor of the alternative.</p>
+</blockquote></li>
+<li><p>What do the simulation results shown below suggest about the effectiveness of the transplant program?</p></li>
+</ol></li>
+</ol>
+<div class="center">
+<p><img alt='A stacked dot plot is shown for what appears to be about 100 points on the variable "Simulated Differences in Proportions", which spans values of -0.25 to 0.25. There are 11 stacks of points, which are located at the following locations and in the following approximate quantities: 2 points at -0.23, 1 point at -0.19, 8 at -0.14, 15 points at -0.10, 18 points at -0.05, 20 points at -0.01, 12 points at 0.04, 10 points at 0.08, 6 points at 0.12, 4 points at 0.17, and 3 points at 0.21.' class="oi-figure" src="figures/randomization_heart_transplants_rando.png" style="width:60%"/></p>
+</div>
+</div>
+<p class="source"><span class="source-label">Source:</span> Turnbull, B., B. Brown, and M. Hu. 1974. <em>Journal of the American
+Statistical Association</em> 69: 74–80.</p>
+<p class="meta">Exercise 2.26, from <a href="../../ch_summarizing_data/HTML/2-3-case-study-malaria-vaccine.html#randomization_heart_transplants">2.3 Case study: malaria vaccine</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

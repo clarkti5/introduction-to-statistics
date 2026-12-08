@@ -1,0 +1,138 @@
+MyOpenMath question: Exercise 8.21, Tourism spending
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload tourism_spending.png (it is in this folder),
+   set its variable name to:   ts
+   and its description to:
+   Three plots for yearly Turkish tourism data. Left: spending (0 to about 17 billion dollars) against number of tourists (0 to about 27 million) with a least squares line; the points follow the line closely. Middle: residuals against number of tourists; the residuals form a V shape on the far left, rise to about 1 billion dollars in the middle, then fall to about -1.5 billion on the right. Right: a histogram of the residuals, roughly bell-shaped and centered at 0.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 12 parts: (a) direction, form and strength drop-downs (key: positive,
+  linear, strong; the manual says "very strong"); (b) explanatory and
+  response drop-downs; (c) multiple choice; (d) four condition verdicts
+  and an overall verdict.
+- Describing a relationship: direction, form and strength drop-downs
+  (strength: weak / weak-to-moderate / moderate / moderate-to-strong /
+  strong), keyed to the solutions manual's description.
+- Conditions: each of the four conditions for least squares (linearity,
+  independence, nearly normal residuals, constant variability) is a
+  multiple-choice part with three verdicts in a fixed order (met / not met
+  or questionable / cannot check, so must assume), each with a reason. The
+  book asks students to check these visually without reporting them; the
+  key follows the scatterplot.
+- The manual discusses linearity (the residual plot is nonlinear) and the
+  sequential (yearly) data. The verdicts for nearly normal residuals (met:
+  the histogram is roughly bell-shaped) and constant variability (not met
+  or questionable: the residuals spread out for more tourists) are read
+  from the plots.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.21 (OpenIntro Statistics 4e): Tourism spending
+$anstypes = "choices,choices,choices,choices,choices,choices,choices,choices,choices,choices,choices"
+
+$dirs = array("positive","negative","no clear direction")
+$forms = array("linear","curved (nonlinear)")
+$strs = array("weak","weak-to-moderate","moderate","moderate-to-strong","strong")
+// direction
+$questions[0] = $dirs
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// form
+$questions[1] = $forms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// strength
+$questions[2] = $strs
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 4
+$vars = array("number of tourists (in thousands)","spending (in millions of US dollars)")
+// explanatory
+$questions[3] = $vars
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// response
+$questions[4] = $vars
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// c
+$questions[5] = array("To predict spending for a given number of tourists, for example to forecast tourism revenue or decide how much to spend on advertising abroad.","To prove that more tourists cause more spending.","To predict the number of tourists in a year from the year&rsquo;s date.","To find the average number of tourists per year.")
+$answer[5] = 0
+// linearity
+$questions[6] = array("Met: the scatterplot shows a straight-line trend.","Not met or questionable: the residual plot shows a curved pattern (the residuals dip, rise above 0, then fall below 0), even though the scatterplot looks linear.","Cannot check, so we must assume it: we have no residual plot.")
+$answer[6] = 1
+$noshuffle[6] = "all"
+// independence
+$questions[7] = array("Met: the data come from a random sample of years.","Not met or questionable: the data are observed sequentially, year by year, so neighboring years may be related.","Cannot check, so we must assume it: we have no information about how the data were collected.")
+$answer[7] = 1
+$noshuffle[7] = "all"
+// nearly normal residuals
+$questions[8] = array("Met: the histogram of residuals is roughly bell-shaped and centered at 0.","Not met or questionable: there are a few large residuals, so the residuals cannot be nearly normal.","Cannot check, so we must assume it: we would need a normal probability plot.")
+$answer[8] = 0
+$noshuffle[8] = "all"
+// constant variability
+$questions[9] = array("Met: the residuals have about the same spread across all numbers of tourists.","Not met or questionable: the residuals spread out more for larger numbers of tourists.","Cannot check, so we must assume it: we would need a histogram of the residuals.")
+$answer[9] = 1
+$noshuffle[9] = "all"
+$questions[10] = array("No. The residual plot shows a nonlinear pattern, so a simple linear model is inadequate (and the yearly data may also have structure over time).","Yes. The scatterplot looks linear and the correlation is very strong, so the model is appropriate.","Yes. The histogram of residuals is bell-shaped, which is all that is needed.","No, because spending is measured in millions of dollars.")
+$answer[10] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Association of Turkish Travel Agencies reports the number of foreign tourists visiting Turkey and tourist spending by year. Three plots are provided: a scatterplot showing the relationship between these two variables along with the least squares fit, a residuals plot, and a histogram of residuals.</p>
+
+<p style="text-align:center;">$ts</p>
+
+<p>(a) Describe the relationship between number of tourists and spending.</p>
+<p>Direction: [AB0] &nbsp; Form: [AB1] &nbsp; Strength: [AB2]</p>
+
+<p>(b) What are the explanatory and response variables?</p>
+<p>Explanatory: [AB3] &nbsp; Response: [AB4]</p>
+
+<p>(c) Why might we want to fit a regression line to these data?<br/>[AB5]</p>
+
+<p>(d) Do the data meet the conditions required for fitting a least squares line? Use the scatterplot, the residual plot and the histogram.</p>
+<p>For each condition for fitting a least squares line, choose the best assessment.</p>
+
+<p>Linearity:<br/>[AB6]</p>
+
+<p>Independent observations:<br/>[AB7]</p>
+
+<p>Nearly normal residuals:<br/>[AB8]</p>
+
+<p>Constant variability:<br/>[AB9]</p>
+
+<p>Overall, is a simple linear model appropriate for these data?<br/>[AB10]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) There is a positive, very strong, linear association between the number of tourists and spending.</p>
+
+<p>(b) Explanatory: number of tourists (in thousands). Response: spending (in millions of US dollars).</p>
+
+<p>(c) We can predict spending for a given number of tourists using a regression line. This may be useful information for determining how much the country may want to spend in advertising abroad, or to forecast expected revenues from tourism.</p>
+
+<p>(d) Even though the relationship appears linear in the scatterplot, the residual plot actually shows a nonlinear relationship. This is not a contradiction: residual plots can show divergences from linearity that can be difficult to see in a scatterplot. A simple linear model is inadequate for modeling these data. It is also important to consider that these data are observed sequentially, which means there may be a hidden structure not evident in the current plots but that is important to consider. (The histogram of residuals is roughly bell-shaped, and the residuals spread out more for larger numbers of tourists.)</p>

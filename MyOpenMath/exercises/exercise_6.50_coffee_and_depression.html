@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 6.50: Coffee and Depression</title>
+<meta name="exercise-number" content="6.50">
+<meta name="exercise-title" content="Coffee and Depression">
+<meta name="exercise-label" content="coffee_depression_chisq_indep">
+<meta name="chapter" content="6">
+<meta name="section" content="Chapter 6 exercises">
+<meta name="has-solution" content="false">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="false" data-label="coffee_depression_chisq_indep" data-number="6.50">
+<p><span class="eoce-num">6.50</span> <strong class="eoce-title">Coffee and Depression.</strong> Researchers conducted a study investigating the relationship between caffeinated coffee consumption and risk of depression in women. They collected data on 50,739 women free of depression symptoms at the start of the study in the year 1996, and these women were followed through 2006. The researchers used questionnaires to collect data on caffeinated coffee consumption, asked each individual about physician- diagnosed depression, and also asked about the use of antidepressants. The table below shows the distribution of incidences of depression by amount of caffeinated coffee consumption.</p>
+<blockquote>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td colspan="5" style="text-align: center;"><em>Caffeinated coffee consumption</em></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"><span class="math inline">\(\le\)</span> 1</td>
+<td style="text-align: right;">2-6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2-3</td>
+<td style="text-align: right;"><span class="math inline">\(\ge\)</span> 4</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">cup/week</td>
+<td style="text-align: right;">cups/week</td>
+<td style="text-align: right;">cup/day</td>
+<td style="text-align: right;">cups/day</td>
+<td style="text-align: right;">cups/day</td>
+<td style="text-align: right;">Total</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Clinical</em></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: right;">670</td>
+<td style="text-align: right;"><strong><span style="color: #569bbd">373</span></strong></td>
+<td style="text-align: right;">905</td>
+<td style="text-align: right;">564</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">2,607</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>depression</em></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: right;">11,545</td>
+<td style="text-align: right;">6,244</td>
+<td style="text-align: right;">16,329</td>
+<td style="text-align: right;">11,726</td>
+<td style="text-align: right;">2,288</td>
+<td style="text-align: right;">48,132</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">12,215</td>
+<td style="text-align: right;">6,617</td>
+<td style="text-align: right;">17,234</td>
+<td style="text-align: right;">12,290</td>
+<td style="text-align: right;">2,383</td>
+<td style="text-align: right;">50,739</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</blockquote>
+<ol class="parts" type="a">
+<li><p>What type of test is appropriate for evaluating if there is an association between coffee intake and depression?</p></li>
+<li><p>Write the hypotheses for the test you identified in part (a).</p></li>
+<li><p>Calculate the overall proportion of women who do and do not suffer from depression.</p></li>
+<li><p>Identify the expected count for the highlighted cell, and calculate the contribution of this cell to the test statistic, i.e. <span class="math inline">\((Observed-Expected)^2/Expected\)</span>.</p></li>
+<li><p>The test statistic is <span class="math inline">\(\chi^2=20.93\)</span>. What is the p-value?</p></li>
+<li><p>What is the conclusion of the hypothesis test?</p></li>
+<li><p>One of the authors of this study was quoted on the NYTimes as saying it was “too early to recommend that women load up on extra coffee" based on just this study. Do you agree with this statement? Explain your reasoning.</p></li>
+</ol>
+</div>
+<p class="source"><span class="source-label">Source:</span> Lucas, M., F. Mirzaei, A. Pan, O. I. Okereke, W. C. Willett, E. J.
+O’Reilly, K. Koenen, and A. Ascherio. 2011. <em>Archives of Internal
+Medicine</em> 171 (17): 1571. O’Connor, A. 2011. <em>New York Times</em>.</p>
+<p class="meta">Exercise 6.50, from <a href="../../ch_inference_for_props/HTML/6-5-chapter-exercises.html#coffee_depression_chisq_indep">Chapter 6 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

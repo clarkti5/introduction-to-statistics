@@ -1,0 +1,242 @@
+MyOpenMath question: Exercise 7.30, Fuel efficiency of manual and automatic cars, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload fuel_eff_hway_box.png (it is in this folder),
+   set its variable name to:   hwy
+   and its description to:
+   Side-by-side box plots of highway MPG. Automatic: box from about 20 to 26, median about 23, whiskers from about 14 to 34. Manual: box from about 26 to 32, median about 29, whiskers from about 17 to 38.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Fifteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: the parameter (multiple choice) and the point estimate
+      (symbol drop-down with numbered groups, then its value);
+    Check: independence and normality (multiple choice);
+    Calculate: df, t*, SE, ME and the bounds (bounds and ME accepted
+      within 0.01, so a t-table value of t* is accepted);
+    Conclude: "We are __% confident that [drop-down] is between __ and
+      __." (drop-down not shuffled: the population difference first).
+- Two-sample symbols use numbered groups with Unicode subscripts (p₁ − p₂,
+  p̂₁ − p̂₂, μ₁ − μ₂, x̄₁ − x̄₂); the Question Text says which group is 1
+  and which is 2.
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- Degrees of freedom for two-sample t follow the book: df = min(n1 - 1,
+  n2 - 1). The Detailed Solution notes that software often uses a
+  different df, so its t* and p-value may differ slightly.
+- Nothing is randomized: the exercise has a figure of the data.
+- As in the solutions manual, group 1 is automatic and group 2 is manual,
+  so the interval is negative. With the book's numbers the key gives
+  t* = 2.4851 (df = 25) and (-8.5109, -1.4091); the manual uses 2.49 and
+  gets (-8.52, -1.4). Both are accepted (bounds within 0.01).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.30 (OpenIntro Statistics 4e): Fuel efficiency of manual and automatic cars, Part II
+$anstypes = "choices,choices,number,choices,choices,number,number,number,number,number,number,number,choices,number,number"
+
+loadlibrary("stats")
+$x1 = 22.92
+$s1 = 5.29
+$n1 = 26
+$x2 = 27.88
+$s2 = 5.01
+$n2 = 26
+$conf = 98
+$df1 = $n1 - 1
+$df2 = $n2 - 1
+$df = $df1
+if ($df2 < $df) {
+  $df = $df2
+}
+$d = $x1 - $x2
+$se = sqrt($s1^2/$n1 + $s2^2/$n2)
+$ts = abs(invtcdf(1 - (1 - $conf/100)/2,$df,8))
+$me = $ts*$se
+$lo = $d - $me
+$hi = $d + $me
+$dd = prettyreal($d,4,"")
+$dse = prettyreal($se,4,"")
+$dts = prettyreal($ts,4,"")
+$dme = prettyreal($me,4,"")
+$dlo = prettyreal($lo,4,"")
+$dhi = prettyreal($hi,4,"")
+
+// Prepare
+// parameter
+$questions[0] = array("μ₁ − μ₂, the difference between the average highway mileage of all automatic cars and all manual cars","x̄₁ − x̄₂, the difference between the average highway mileage of all automatic cars and all manual cars","μ₁ − μ₂, the difference between the average highway mileage of the 26 sampled automatic cars and the 26 sampled manual cars","μ_diff, the mean of the paired differences in mileage for each car")
+$answer[0] = 0
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+// point estimate symbol: x-bar1 - x-bar2
+$questions[1] = $sy
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 3
+// point estimate
+$answer[2] = $d
+$abstolerance[2] = 0.001
+$showanswer[2] = "`$x1 - $x2 = $dd`"
+
+// Check
+// independence
+$questions[3] = array("The cars are random samples of each type, and the two samples are independent of each other, so the observations are independent.","The cars are paired, since there are 26 of each type.","The sample sizes are at least 10, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[3] = 0
+// normality
+$questions[4] = array("Yes. Each sample has 26 cars (fewer than 30), but the box plots show no clear outliers, so the t procedure is reasonable.","No. The sample sizes are less than 30, so we cannot use a t procedure at all.","Yes, because the combined sample size is at least 30.","Yes, because the population standard deviations are known.")
+$answer[4] = 0
+
+// Calculate
+// df (book rule)
+$answer[5] = $df
+$showanswer[5] = "min($n1 - 1, $n2 - 1) = $df"
+// t*
+$answer[6] = $ts
+$abstolerance[6] = 0.01
+$showanswer[6] = "$dts"
+// SE
+$answer[7] = $se
+$abstolerance[7] = 0.001
+$showanswer[7] = "`sqrt($s1^2/$n1 + $s2^2/$n2) ~~ $dse`"
+// ME
+$answer[8] = $me
+$abstolerance[8] = 0.01
+$showanswer[8] = "`$dts xx $dse ~~ $dme`"
+// lower
+$answer[9] = $lo
+$abstolerance[9] = 0.01
+$showanswer[9] = "$dlo"
+// upper
+$answer[10] = $hi
+$abstolerance[10] = 0.01
+$showanswer[10] = "$dhi"
+
+// Conclude
+$subj = array("the difference in average highway mileage (automatic minus manual) for all cars","the difference in average highway mileage for the 52 sampled cars","the difference in sample means in a new random sample")
+// confidence level
+$answer[11] = $conf
+// what the interval is about
+$questions[12] = $subj
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = 0
+// lower
+$answer[13] = $lo
+$abstolerance[13] = 0.01
+$showanswer[13] = "$dlo"
+// upper
+$answer[14] = $hi
+$abstolerance[14] = 0.01
+$showanswer[14] = "$dhi"
+
+$t3df = $df
+$t3v = abs($ts)
+$t3m = $t3v
+if ($t3m > 4.3) {
+  $t3m = 4.3
+}
+$t3pts = ""
+for ($i=0..90) {
+  $t3x = -4.5 + 9*$i/90
+  $t3y = 0.4*(1 + $t3x*$t3x/$t3df)^(-($t3df + 1)/2)
+  if ($i > 0) {
+    $t3pts .= ","
+  }
+  $t3pts .= "[" . round($t3x,4) . "," . round($t3y,5) . "]"
+}
+$t3sm = "[" . (-$t3m) . ",0]"
+for ($i=0..40) {
+  $t3x = (-$t3m) + ($t3m - ((-$t3m)))*$i/40
+  $t3y = 0.4*(1 + $t3x*$t3x/$t3df)^(-($t3df + 1)/2)
+  $t3sm .= ",[" . round($t3x,4) . "," . round($t3y,5) . "]"
+}
+$t3sm .= ",[" . $t3m . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t3sm . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t3pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t3m) . ',0],[' . (-$t3m) . ',0.46]);text([' . (-$t3m) . ',0.46],"-' . "" . $dts . '","above");'
+$scurve .= 'line([' . $t3m . ',0],[' . $t3m . ',0.46]);text([' . $t3m . ',0.46],"' . "" . $dts . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t3df degrees of freedom, the middle area between -t* and t* shaded")
+$mlo = prettyreal(-$hi,2,"")
+$mhi = prettyreal(-$lo,2,"")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The table provides summary statistics on highway fuel economy of the same 52 cars from Exercise 7.28 (random samples of cars with manual and automatic transmissions).</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="2" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Hwy MPG</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Automatic</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Manual</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Mean</td><td style="padding:2px 10px; text-align:right;">22.92</td><td style="padding:2px 10px; text-align:right;">27.88</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">SD</td><td style="padding:2px 10px; text-align:right;">5.29</td><td style="padding:2px 10px; text-align:right;">5.01</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">n</td><td style="padding:2px 10px; text-align:right;">26</td><td style="padding:2px 10px; text-align:right;">26</td></tr>
+</table>
+<p style="text-align:center;">$hwy</p>
+
+<p>Use these statistics to calculate a 98% confidence interval for the difference between average highway mileage of manual and automatic cars, and interpret this interval in the context of the data. Let group 1 be automatic cars and group 2 be manual cars. Round to four decimal places.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>What parameter is being estimated?<br/>[AB0]</p>
+
+<p>Point estimate: [AB1] = [AB2]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB3]</p>
+
+<p>Is the normality condition met?<br/>[AB4]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom (use the smaller of `n_1 - 1` and `n_2 - 1`): `df` = [AB5]</p>
+
+<p>Critical value: `t^**` = [AB6]</p>
+
+<p>Standard error: `SE` = [AB7]</p>
+
+<p>Margin of error: `ME` = [AB8]</p>
+
+<p>Confidence interval: ( [AB9] , [AB10] )</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Complete the interpretation of the confidence interval:</p>
+<p>We are [AB11]% confident that [AB12] is between [AB13] and [AB14].</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p><strong>Prepare.</strong> The parameter is `mu_1 - mu_2`, the difference in average highway mileage (automatic minus manual) for all cars. The point estimate is `bar(x)_1 - bar(x)_2 = $x1 - $x2 = $dd`.</p>
+
+<p><strong>Check.</strong> The cars are random samples of each type, and the two samples are independent of each other, so the observations are independent. Normality: the samples are smaller than 30, but the box plots show no clear outliers.</p>
+
+<p><strong>Calculate.</strong> `df = min($n1 - 1, $n2 - 1) = $df`, so for $conf% confidence `t^** = $dts`.</p>
+<p style="text-align:center;">$scurve</p>
+<p>`SE = sqrt(s_1^2/n_1 + s_2^2/n_2) = sqrt($s1^2/$n1 + $s2^2/$n2) ~~ $dse`, and `ME = t^** xx SE = $dts xx $dse ~~ $dme`.</p>
+<p>`(bar(x)_1 - bar(x)_2) +- ME = $dd +- $dme`, so the interval is ($dlo, $dhi).</p>
+
+<p><strong>Conclude.</strong> We are $conf% confident that the difference in average highway mileage (automatic minus manual) for all cars is between $dlo and $dhi. That is, on the highway, cars with manual transmissions get on average $mlo to $mhi MPG more than cars with automatic transmissions.</p>
+
+<p><small>Note: following the book, df = min(n<sub>1</sub> &minus; 1, n<sub>2</sub> &minus; 1). Software (such as GeoGebra or R) often uses a different, usually larger, df for two-sample t procedures, so its t* and p-value may differ slightly from these.</small></p>

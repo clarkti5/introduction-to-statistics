@@ -1,0 +1,51 @@
+MyOpenMath question: Reading 3.2, Guided Practice 3.46, The parking garage: no event, given full
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the probability (within 0.0001) and why
+  the complement works (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Guided Practice 3.46, The parking garage: no event, given full (OpenIntro Statistics 4e)
+$anstypes = "number,choices"
+
+loadlibrary("stats")
+$answer[0] = 0.09
+$abstolerance[0] = 0.0001
+$showanswer[0] = "1 - 0.56 - 0.35 = 0.09"
+$questions[1] = array("All three probabilities are conditioned on the same information (the lot is full), and the three events cover every possibility.","The three events are independent.","The lot is always full.","P(A_3) = 0.45 is not needed because it is a marginal probability.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>In Guided Practice 3.43 and 3.45 you found that if the parking lot is full, the probability there is a sporting event is 0.56 and the probability there is an academic event is 0.35. The only other possibility is that there is no event.</p>
+
+<p>Compute `P(text(no event) | text(the lot is full))`: [AB0]</p>
+
+<p>Why can we use the complement here?<br/>[AB1]</p>
+
+<p><small>Guided Practice 3.46, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Each probability is conditioned on the same information that the garage is full, so the complement may be used: `1.00 - 0.56 - 0.35 = 0.09`.</p>

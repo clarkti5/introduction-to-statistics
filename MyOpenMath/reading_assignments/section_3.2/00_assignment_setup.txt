@@ -1,0 +1,54 @@
+MyOpenMath Reading Assignment: Section 3.2, Conditional probability
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 3.26          Photo classifier: P(pred_fashion | fashion)
+  2. Example 3.27          Photo classifier: P(fashion | pred_not)
+  3. Guided Practice 3.28  Is it a probability distribution?
+  4. Guided Practice 3.29  Conditional notation; P from the table
+  5. Guided Practice 3.30  Complement of a conditional
+  6. Guided Practice 3.31  Smallpox: P(died | not inoculated)
+  7. Guided Practice 3.32  Smallpox: P(died | inoculated)
+  8. Guided Practice 3.33  Smallpox: observational; confounders
+  9. Example 3.34          General Multiplication Rule
+ 10. Guided Practice 3.35  Smallpox: inoculated and lived
+ 11. Guided Practice 3.36  Smallpox: inoculated and died
+ 12. Guided Practice 3.37  Is inoculation effective?
+ 13. Guided Practice 3.38  Two dice: conditional and independence
+ 14. Guided Practice 3.39  Roulette: the gambler's fallacy
+ 15. Example 3.40          Midterm/final tree (fill-in)
+ 16. Guided Practice 3.41  Tree diagrams and passing (fill-in tree)
+ 17. Example 3.42          Mammogram tree; Bayes (fill-in)
+ 18. Guided Practice 3.43  Parking garage tree, 3 branches (fill-in)
+ 19. Example 3.44          Parking garage with Bayes' Theorem
+ 20. Guided Practice 3.45  Academic event, given full
+ 21. Guided Practice 3.46  No event, given full
+
+This is a heavy section (21 items), so here is a suggested CORE assignment
+of 14 items; the other 7 work as extra reading/practice.
+
+  CORE:  Example 3.26, Example 3.27, GP 3.29, GP 3.31, GP 3.32,
+         GP 3.33, Example 3.34, GP 3.38, GP 3.39, Example 3.40,
+         GP 3.41, Example 3.42, GP 3.43, Example 3.44
+  EXTRA: GP 3.28, GP 3.30, GP 3.35, GP 3.36, GP 3.37, GP 3.45, GP 3.46
+
+No image files are needed: tables are HTML, and the four tree diagrams
+are fill-in trees (as in Exercises 3.19-3.21) with the drawn tree in
+the Detailed Solution.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 3.2 HTML page is hosted; locally it
+is ch_probability/HTML/3-2-conditional-probability.html)
+---------------------------------------------------------------------
+<p><strong>Reading 3.2: Conditional probability.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 3.2</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

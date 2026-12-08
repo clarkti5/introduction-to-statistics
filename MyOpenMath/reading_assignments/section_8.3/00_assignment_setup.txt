@@ -1,0 +1,27 @@
+MyOpenMath Reading Assignment: Section 8.3, Types of outliers in linear regression
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 8.17          Six outlier plots: little or strong influence?
+  2. Reading Check 8.3     Leverage, influence, removing outliers
+
+The section has one Example and no Guided Practices, so a Reading
+Check was written from its text. Both questions use outlierPlots.png.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 8.3 HTML page is hosted; locally it
+is ch_regr_simple_linear/HTML/8-3-types-of-outliers-in-linear-regression.html)
+---------------------------------------------------------------------
+<p><strong>Reading 8.3: Types of outliers in linear regression.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 8.3</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

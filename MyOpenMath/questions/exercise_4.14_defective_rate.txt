@@ -1,0 +1,123 @@
+MyOpenMath question: Exercise 4.14, Defective rate
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven parts, equally weighted: (a) and (b) probabilities rounded to
+  four decimal places; (c) and (d) the mean and standard deviation of
+  the geometric distribution, rounded to two decimal places; (e)
+  multiple choice with the reasoning built in.
+- The numbers are randomized (first machine 1-4% defective, second
+  machine 5-8%, the k-th transistor in (a) with k from 5 to 15, a batch
+  of 50, 100, 150 or 200 in (b)). Set $usebook = 1 for the book's
+  numbers (2%, 5%, 10th, 100).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.14 (OpenIntro Statistics 4e): Defective rate
+$anstypes = "number,number,number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $p1 = 2
+  $p2 = 5
+  $k = 10
+  $n = 100
+} else {
+  $p1 = rand(1,4)
+  $p2 = rand(5,8)
+  $k = rand(5,15)
+  $n = randfrom(array(50,100,150,200))
+}
+$q1 = $p1/100
+$q2 = $p2/100
+$r1 = 1 - $q1
+$r2 = 1 - $q2
+$k1 = $k - 1
+$pa = $r1^$k1*$q1
+$pb = $r1^$n
+$m1 = 1/$q1
+$s1 = sqrt($r1)/$q1
+$m2 = 1/$q2
+$s2 = sqrt($r2)/$q2
+$dpa = prettyreal($pa,4,"")
+$dpb = prettyreal($pb,4,"")
+$dm1 = prettyreal($m1,2,"")
+$ds1 = prettyreal($s1,2,"")
+$dm2 = prettyreal($m2,2,"")
+$ds2 = prettyreal($s2,2,"")
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`$r1^$k1 xx $q1 ~~ $dpa`"
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "`$r1^$n ~~ $dpb`"
+// (c) mean
+$answer[2] = $m1
+$reqdecimals[2] = 2
+$showanswer[2] = "$dm1"
+// (c) SD
+$answer[3] = $s1
+$reqdecimals[3] = 2
+$showanswer[3] = "$ds1"
+// (d) mean
+$answer[4] = $m2
+$reqdecimals[4] = 2
+$showanswer[4] = "$dm2"
+// (d) SD
+$answer[5] = $s2
+$reqdecimals[5] = 2
+$showanswer[5] = "$ds2"
+// (e)
+$questions[6] = array("As the probability of the event increases, both the mean and the standard deviation of the wait time until success decrease.","As the probability of the event increases, both the mean and the standard deviation of the wait time increase.","As the probability increases, the mean decreases but the standard deviation increases.","The probability of the event does not affect the wait time.")
+$answer[6] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A machine that produces a special type of transistor (a component of computers) has a $p1% defective rate. The production is considered a random process where each transistor is independent of the others.</p>
+
+<p>(a) What is the probability that the `$k^(th)` transistor produced is the first with a defect? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) What is the probability that the machine produces no defective transistors in a batch of $n? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) On average, how many transistors would you expect to be produced before the first with a defect? What is the standard deviation? Round to two decimal places.</p>
+<p>Mean = [AB2] &nbsp;&nbsp; Standard deviation = [AB3]</p>
+
+<p>(d) Another machine that also produces transistors has a $p2% defective rate where each transistor is produced independent of the others. On average how many transistors would you expect to be produced with this machine before the first with a defect? What is the standard deviation? Round to two decimal places.</p>
+<p>Mean = [AB4] &nbsp;&nbsp; Standard deviation = [AB5]</p>
+
+<p>(e) Based on your answers to parts (c) and (d), how does increasing the probability of an event affect the mean and standard deviation of the wait time until success?<br/>[AB6]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Since we are asked for the probability of a certain number of trials until the first success we use a geometric distribution with p = $q1. Let X be the trial at which the first success (defective transistor) occurs. Then P(X = $k) = `$r1^$k1 xx $q1 ~~` $dpa.</p>
+
+<p>(b) P(no defective transistors in $n) = `$r1^$n ~~` $dpb.</p>
+
+<p>(c) `mu = 1/p = 1/$q1 ~~ $dm1`, `sigma = sqrt((1 - p)/p^2) = sqrt($r1/$q1^2) ~~ $ds1`.</p>
+
+<p>(d) `mu = 1/$q2 ~~ $dm2`, `sigma = sqrt($r2/$q2^2) ~~ $ds2`.</p>
+
+<p>(e) As p gets larger, i.e. the event occurs more often, the expected number of trials before a success and the standard deviation decrease.</p>

@@ -1,0 +1,57 @@
+MyOpenMath question: Reading 6.2, Guided Practice 6.21, Why the squared standard errors add
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, both multiple choice (the book's answer
+  is an explanation, so it is auto-graded this way): what SE² measures
+  (drop-down), and why SE² for p̂₁ − p̂₂ is a sum (multiple choice).
+- Prerequisite: Section 3.4 (variance of a sum or difference of random
+  variables). With three tries, the second part has five choices.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Guided Practice 6.21, Why the squared standard errors add (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("variance","mean","standard deviation","margin of error")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("For independent random variables X and Y, the variance of X − Y is the variance of X plus the variance of Y: variances add even when the variables are subtracted.","Because the two sample sizes are added together in the formula.","Because p̂₁ − p̂₂ is always positive.","The variance of X − Y is the variance of X minus the variance of Y, but the result is squared, so the minus sign disappears.","Because the standard errors of the two groups are always equal.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p><em>Prerequisite: Section 3.4.</em> The standard error of the difference of two sample proportions can be rewritten in a different way:</p>
+<p style="text-align:center;">`SE_(hat(p)_1 - hat(p)_2)^2 = SE_(hat(p)_1)^2 + SE_(hat(p)_2)^2`</p>
+<p>Explain where this formula comes from using the formula for the variability of the sum of two random variables.</p>
+
+<p>The standard error squared represents the [AB0] of the estimate.</p>
+
+<p>Why do the squared standard errors add, even though we are subtracting the proportions?<br/>[AB1]</p>
+
+<p><small>Guided Practice 6.21, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The standard error squared represents the variance of the estimate. If `X` and `Y` are two independent random variables with variances `sigma_x^2` and `sigma_y^2`, then the variance of `X - Y` is `sigma_x^2 + sigma_y^2`. Likewise, the variance corresponding to `hat(p)_1 - hat(p)_2` is `sigma_(hat(p)_1)^2 + sigma_(hat(p)_2)^2`. Because `sigma_(hat(p)_1)^2` and `sigma_(hat(p)_2)^2` are just another way of writing `SE_(hat(p)_1)^2` and `SE_(hat(p)_2)^2`, the variance associated with `hat(p)_1 - hat(p)_2` may be written as `SE_(hat(p)_1)^2 + SE_(hat(p)_2)^2`.</p>

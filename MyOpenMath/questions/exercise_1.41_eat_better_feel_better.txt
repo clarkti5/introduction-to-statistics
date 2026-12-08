@@ -1,0 +1,85 @@
+MyOpenMath question: Exercise 1.41, Eat better, feel better?
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Six multiple-choice parts, equally weighted: (a) type of study,
+  (b) explanatory and response variables (same four options, $v,
+  shuffled separately), (c) generalizing, (d) causation, (e) revising
+  the newspaper's statement.
+- Where the book asks students to comment, the reason is built into the
+  options. The wrong answers were written for this question, not taken
+  from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.41 (OpenIntro Statistics 4e): Eat better, feel better?
+$anstypes = "choices,choices,choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("Randomized controlled experiment","Observational study","Survey based on a random sample","Experiment without a control group")
+$answer[0] = 0
+
+$v = array("Treatment group (diet-as-usual, text reminders plus voucher, or two additional daily servings)","Psychological well-being","Whether the participant is a student at the University of Otago","Number of servings of fruits and vegetables the participant usually eats")
+// (b) explanatory, response
+$questions[1] = $v
+$answer[1] = 0
+$questions[2] = $v
+$answer[2] = 1
+
+// (c)
+$questions[3] = array("No, because the participants were volunteers","Yes, because participants were randomly assigned to groups","Yes, because the participants were young adults","No, because the study lasted only 14 days")
+$answer[3] = 0
+
+// (d)
+$questions[4] = array("Yes, because it was an experiment","No, because the participants were volunteers","No, because it was an observational study","Yes, because the participants took a nightly survey")
+$answer[4] = 0
+
+// (e)
+$questions[5] = array("Replace &ldquo;proof&rdquo; with &ldquo;evidence&rdquo;: The results of this study provide evidence that giving young adults fresh fruits and vegetables to eat can have psychological benefits, even over a brief period of time.","Replace &ldquo;young adults&rdquo; with &ldquo;everyone&rdquo;: The results of this study provide proof that giving everyone fresh fruits and vegetables to eat can have psychological benefits.","Replace &ldquo;can have&rdquo; with &ldquo;always has&rdquo;: The results of this study provide proof that giving young adults fresh fruits and vegetables to eat always has psychological benefits.","No revision is needed; the statement is already supported by the study.")
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In a public health study on the effects of consumption of fruits and vegetables on psychological well-being in young adults, participants were randomly assigned to three groups: (1) diet-as-usual, (2) an ecological momentary intervention involving text message reminders to increase their fruits and vegetable consumption plus a voucher to purchase them, or (3) a fruit and vegetable intervention in which participants were given two additional daily servings of fresh fruits and vegetables to consume on top of their normal diet. Participants were asked to take a nightly survey on their smartphones. Participants were student volunteers at the University of Otago, New Zealand. At the end of the 14-day study, only participants in the third group showed improvements to their psychological well-being across the 14-days relative to the other groups.</p>
+
+<p>(a) What type of study is this?<br/>[AB0]</p>
+
+<p>(b) What is the explanatory variable?<br/>[AB1]</p>
+
+<p>What is the response variable?<br/>[AB2]</p>
+
+<p>(c) Can the results of the study be generalized to the population?<br/>[AB3]</p>
+
+<p>(d) Can the results of the study be used to establish causal relationships?<br/>[AB4]</p>
+
+<p>(e) A newspaper article reporting on the study states, &ldquo;The results of this study provide proof that giving young adults fresh fruits and vegetables to eat can have psychological benefits, even over a brief period of time.&rdquo; Which revision of this statement can be supported by the study?<br/>[AB5]</p>
+
+<p><small>Source: Conner, Tamlin S, Kate L Brookie, Anitra C Carr, Louise A Mainvil, and Margreet CM Vissers. 2017. &ldquo;Let Them Eat Fruit! The Effect of Fruit and Vegetable Consumption on Psychological Well-Being in Young Adults: A Randomized Controlled Trial.&rdquo; <em>PloS One</em> 12 (2): e0171206. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The study is a randomized controlled experiment.</p>
+
+<p>(b) The explanatory variable is treatment group (categorical, with 3 levels), and the response variable is psychological well-being.</p>
+
+<p>(c) The results of the study cannot be generalized to the population as the participants were volunteers.</p>
+
+<p>(d) The results of the study can be used to establish causal relationships since it was an experiment.</p>
+
+<p>(e) The statement should say, &ldquo;The results of this study provide evidence that giving young adults fresh fruit and vegetables to eat can have psychological benefits, even over a brief period of time.&rdquo;</p>

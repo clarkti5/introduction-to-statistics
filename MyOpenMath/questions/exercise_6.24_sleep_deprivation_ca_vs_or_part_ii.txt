@@ -1,0 +1,331 @@
+MyOpenMath question: Exercise 6.24, Sleep deprivation, CA vs. OR, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Twenty parts, equally weighted, in the Prepare-Check-Calculate-Conclude
+  steps:
+    Prepare: H0 and HA (for each: a drop-down for the difference of
+      parameters, a relation drop-down, = or ≠, and the null value, 0),
+      then the point estimate (the same drop-down, then its value);
+    Check: the pooled proportion, then the successes and failures for
+      each group (labeled only "successes" and "failures," so students
+      must know to use the pooled proportion; two decimal places,
+      accepted within 0.01), whether all four are at least 10, and
+      independence;
+    Calculate: the standard error (pooled), Z (two decimal places), and
+      the two-sided p-value;
+    Conclude: the decision and the conclusion in context (not shuffled;
+      the direction follows the sign of the point estimate).
+- Two-sample symbols use numbered groups with Unicode subscripts (p₁ − p₂,
+  p̂₁ − p̂₂, μ₁ − μ₂, x̄₁ − x̄₂); the Question Text says which group is 1
+  and which is 2.
+- Proportions and the standard error are rounded to four decimal places
+  (accepted within 0.0001); Z within 0.01; the p-value within 0.002.
+- The samples are randomized as in Exercise 6.22, so some versions reject H0 and some do not; the book's numbers do not. Set $usebook = 1 for the book's numbers.
+- The exercise does not give a significance level; the Question Text uses
+  0.05, as the solutions manual does. With the book's numbers the key
+  gives Z = -1.68 and p = 0.0927 (the manual has 0.093).
+  The wrong answers were written for this question, not taken from
+  the book.- An extra part at the end (the book's (b)): the type of error that could
+  have been made, following the student's decision (not shuffled).
+  Twenty-one parts in all.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.24 (OpenIntro Statistics 4e): Sleep deprivation, CA vs. OR, Part II
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,number,number,number,number,number,choices,choices,number,number,number,choices,choices,choices"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $pca = 8
+  $por = 8.8
+  $n1 = 11545
+  $n2 = 4691
+} else {
+  $pca = rand(70,90)/10
+  $por = rand(80,100)/10
+  $n1 = rand(10000,13000)
+  $n2 = rand(4000,5500)
+}
+$x1 = $n1*$pca/100
+$x2 = $n2*$por/100
+$sn1c = prettyint($n1)
+$sn2c = prettyint($n2)
+$alpha = 0.05
+$p1 = $x1/$n1
+$p2 = $x2/$n2
+$diff = $p1 - $p2
+$pp = ($x1 + $x2)/($n1 + $n2)
+$xt = $x1 + $x2
+$nt = $n1 + $n2
+$e11 = $n1*$pp
+$e12 = $n1*(1-$pp)
+$e21 = $n2*$pp
+$e22 = $n2*(1-$pp)
+$se = sqrt($pp*(1-$pp)*(1/$n1 + 1/$n2))
+$z = $diff/$se
+$pv = 2*(1 - normalcdf(abs($z),10))
+$dp1 = prettyreal($p1,4,"")
+$dp2 = prettyreal($p2,4,"")
+$ddiff = prettyreal($diff,4,"")
+$dpp = prettyreal($pp,4,"")
+$dse = prettyreal($se,4,"")
+$dz = prettyreal($z,2,"")
+$dpv = prettyreal($pv,4,"")
+$sxt = round($xt,2)
+$de11 = prettyreal($e11,2,"")
+$de12 = prettyreal($e12,2,"")
+$de21 = prettyreal($e21,2,"")
+$de22 = prettyreal($e22,2,"")
+$sn1 = prettyint($n1)
+$sn2 = prettyint($n2)
+$az = abs($z)
+$zm = $az
+if ($zm > 3.5) {
+  $zm = 3.5
+}
+if ($zm < -3.5) {
+  $zm = -3.5
+}
+$nzm = -$zm
+$daz = prettyreal($az,2,"")
+if ($pv < $alpha) {
+  $reject = 0
+  if ($diff < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+  $dec = "Since the p-value is less than `alpha = $alpha`, we reject `H_0`."
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Since the p-value is greater than `alpha = $alpha`, we do not reject `H_0`."
+}
+if ($concl == 0) {
+  $dir = "The data do not provide strong evidence that the rate of sleep deprivation is different for the two states."
+}
+if ($concl == 1) {
+  $dir = "The data provide strong evidence that the rates are different; since the sample proportion is higher in California, Californians are more likely to be sleep deprived."
+}
+if ($concl == 2) {
+  $dir = "The data provide strong evidence that the rates are different; since the sample proportion is lower in California, Californians are less likely to be sleep deprived."
+}
+
+// Prepare
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$rels = array("=","≠")
+// H0 symbol
+$questions[0] = $sy
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = 0
+// HA symbol
+$questions[3] = $sy
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = 0
+// point estimate symbol: p-hat difference
+$questions[6] = $sy
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+// point estimate
+$answer[7] = $diff
+$abstolerance[7] = 0.0001
+$showanswer[7] = "`$dp1 - $dp2 ~~ $ddiff`"
+
+// Check (uses the pooled proportion)
+// pooled proportion
+$answer[8] = $pp
+$abstolerance[8] = 0.0001
+$showanswer[8] = "`$sxt/$nt ~~ $dpp`"
+// group 1 successes
+$answer[9] = $e11
+$abstolerance[9] = 0.01
+$showanswer[9] = "$n1 &times; $dpp &asymp; $de11"
+// group 1 failures
+$answer[10] = $e12
+$abstolerance[10] = 0.01
+$showanswer[10] = "$n1 &times; (1 - $dpp) &asymp; $de12"
+// group 2 successes
+$answer[11] = $e21
+$abstolerance[11] = 0.01
+$showanswer[11] = "$n2 &times; $dpp &asymp; $de21"
+// group 2 failures
+$answer[12] = $e22
+$abstolerance[12] = 0.01
+$showanswer[12] = "$n2 &times; (1 - $dpp) &asymp; $de22"
+$sf4 = array("Yes, all four are at least 10","No, at least one is less than 10")
+// success-failure
+$questions[13] = $sf4
+$displayformat[13] = "select"
+$noshuffle[13] = "all"
+$answer[13] = 0
+// independence
+$questions[14] = array("Both samples are random (each less than 10% of its state), and the two samples are independent of each other, so the observations are independent.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[14] = 0
+
+// Calculate
+// SE (pooled)
+$answer[15] = $se
+$abstolerance[15] = 0.0001
+$showanswer[15] = "$dse"
+// Z
+$answer[16] = $z
+$abstolerance[16] = 0.01
+$showanswer[16] = "`$ddiff/$dse ~~ $dz`"
+// p-value
+$answer[17] = $pv
+$abstolerance[17] = 0.002
+$showanswer[17] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+// decision
+$questions[18] = $decide
+$displayformat[18] = "select"
+$noshuffle[18] = "all"
+$answer[18] = $reject
+$questions[19] = array("The data do not provide strong evidence that the rate of sleep deprivation is different for the two states.","The data provide strong evidence that the rates are different; since the sample proportion is higher in California, Californians are more likely to be sleep deprived.","The data provide strong evidence that the rates are different; since the sample proportion is lower in California, Californians are less likely to be sleep deprived.","The data prove that the two states have exactly the same rate of sleep deprivation.")
+$answer[19] = $concl
+$noshuffle[19] = "all"
+
+$scurve = 'initPicture(-3.7,3.7,-0.117,0.71);'
+$sa12 = -9
+if ($sa12 < -3.5) {
+  $sa12 = -3.5
+}
+$sb12 = $nzm
+if ($sb12 > 3.5) {
+  $sb12 = 3.5
+}
+$sh12 = "[" . $sa12 . ",0]"
+for ($i=0..40) {
+  $sx12 = $sa12 + ($sb12 - $sa12)*$i/40
+  $sh12 .= ",[" . round($sx12,4) . "," . round(0.398942*exp(-$sx12*$sx12/2),4) . "]"
+}
+$sh12 .= ",[" . $sb12 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh12 . ']);'
+$sa12 = $zm
+if ($sa12 < -3.5) {
+  $sa12 = -3.5
+}
+$sb12 = 9
+if ($sb12 > 3.5) {
+  $sb12 = 3.5
+}
+$sh12 = "[" . $sa12 . ",0]"
+for ($i=0..40) {
+  $sx12 = $sa12 + ($sb12 - $sa12)*$i/40
+  $sh12 .= ",[" . round($sx12,4) . "," . round(0.398942*exp(-$sx12*$sx12/2),4) . "]"
+}
+$sh12 .= ",[" . $sb12 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh12 . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$scurve .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$scurve .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$scurve .= 'line([' . ($nzm) . ',0],[' . ($nzm) . ',0.45]);text([' . ($nzm) . ',0.45],"' . "-" . $daz . '","above");'
+$scurve .= 'line([' . ($zm) . ',0],[' . ($zm) . ',0.52]);text([' . ($zm) . ',0.52],"' . "" . $daz . '","above");'
+$scurve = showasciisvg($scurve,420,170,"Standard normal curve with both tails beyond -$daz and $daz shaded (the p-value)")
+if ($reject == 0) {
+  $et = 0
+} else {
+  $et = 1
+}
+$questions[20] = array("A Type 1 Error: we rejected H<sub>0</sub>, but it might be true.","A Type 2 Error: we did not reject H<sub>0</sub>, but it might be false.","No error is possible, since the samples are random.","A Type 1 Error: we did not reject H<sub>0</sub>, but it might be false.")
+$answer[20] = $et
+$noshuffle[20] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 6.22 provides data on sleep deprivation rates of Californians and Oregonians. The proportion of California residents who reported insufficient rest or sleep during each of the preceding 30 days is $pca%, while this proportion is $por% for Oregon residents. These data are based on simple random samples of $sn1c California and $sn2c Oregon residents. Conduct a hypothesis test to determine if these data provide strong evidence the rate of sleep deprivation is different for the two states. Let group 1 be California residents and group 2 be Oregon residents. Use a significance level of `alpha = 0.05`. Round to four decimal places, except the test statistic and the success and failure counts (two decimal places).</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Pooled proportion: `hat(p)_(pool)` = [AB8]</p>
+
+<p>Success-failure condition:</p>
+
+<p>Group 1 (California residents), successes: [AB9]</p>
+
+<p>Group 1 (California residents), failures: [AB10]</p>
+
+<p>Group 2 (Oregon residents), successes: [AB11]</p>
+
+<p>Group 2 (Oregon residents), failures: [AB12]</p>
+
+<p>Is the success-failure condition met? [AB13]</p>
+
+<p>Is the independence condition met?<br/>[AB14]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Standard error: `SE` = [AB15]</p>
+
+<p>Test statistic: `Z` = [AB16] (round to two decimal places)</p>
+
+<p>p-value: [AB17]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB18]</p>
+
+<p>Which conclusion is correct?<br/>[AB19]</p>
+
+<p>It is possible the conclusion of the test is incorrect. If this is the case, what type of error was made?<br/>[AB20]</p>
+
+<p><small>Source: CDC, Perceived Insufficient Rest or Sleep Among Adults &mdash; United States, 2008. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p><strong>Prepare.</strong> With group 1 = California residents and group 2 = Oregon residents: `H_0: p_1 - p_2 = 0` (that is, `p_1 = p_2`), `H_A: p_1 - p_2 != 0`. The point estimate is `hat(p)_1 - hat(p)_2 = $dp1 - $dp2 ~~ $ddiff`.</p>
+
+<p><strong>Check.</strong> Both samples are random (each less than 10% of its state), and the two samples are independent of each other, so the observations are independent. For a test, the success-failure condition uses the pooled proportion, `hat(p)_(pool) = $sxt/$nt ~~ $dpp`: group 1 has $de11 and $de12, and group 2 has $de21 and $de22. All are at least 10.</p>
+
+<p><strong>Calculate.</strong> `SE = sqrt(hat(p)_(pool)(1 - hat(p)_(pool))(1/n_1 + 1/n_2)) = sqrt($dpp(1 - $dpp)(1/$n1 + 1/$n2)) ~~ $dse`. `Z = ($ddiff - 0)/$dse ~~ $dz`, so the p-value is $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec $dir</p>
+
+<p>(b) If we rejected `H_0`, the possible error is a Type 1 Error (rejecting a true null hypothesis); if we did not reject `H_0`, it is a Type 2 Error (failing to reject a false null hypothesis). With the book&rsquo;s numbers we do not reject, so it would be a Type 2 Error.</p>

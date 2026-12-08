@@ -1,0 +1,86 @@
+MyOpenMath question: Exercise 4.38, Speeding on the I-5, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: (a) a probability rounded to four
+  decimal places; (b) the mean and standard deviation, rounded to two
+  decimal places.
+- The probability of speeding comes from the normal model (software
+  value 0.7068; the manual's table value is 0.7054), so (a) is accepted
+  within 0.001 and (b) within 0.02.
+- The number of cars in (a) is randomized (3-8); the distribution stays
+  as in the book, since the exercise refers back to Exercise 4.36. Set
+  $usebook = 1 for the book's 5 cars.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.38 (OpenIntro Statistics 4e): Speeding on the I-5, Part II
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $n = 5
+} else {
+  $n = rand(3,8)
+}
+$z = (70 - 72.6)/4.78
+$p = 1 - normalcdf($z,8)
+$q = 1 - $p
+$pa = $q^$n
+$mu = 1/$p
+$sd = sqrt($q)/$p
+$dp = prettyreal($p,4,"")
+$dq = prettyreal($q,4,"")
+$dpa = prettyreal($pa,4,"")
+$dmu = prettyreal($mu,2,"")
+$dsd = prettyreal($sd,2,"")
+$dz = prettyreal($z,2,"")
+// (a)
+$answer[0] = $pa
+$abstolerance[0] = 0.001
+$showanswer[0] = "`$dq^$n ~~ $dpa`"
+// (b) mean
+$answer[1] = $mu
+$abstolerance[1] = 0.02
+$showanswer[1] = "$dmu"
+// (b) SD
+$answer[2] = $sd
+$abstolerance[2] = 0.02
+$showanswer[2] = "$dsd"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 4.36 states that the distribution of speeds of cars traveling on the Interstate 5 Freeway (I-5) in California is nearly normal with a mean of 72.6 miles/hour and a standard deviation of 4.78 miles/hour. The speed limit on this stretch of the I-5 is 70 miles/hour.</p>
+
+<p>(a) A highway patrol officer is hidden on the side of the freeway. What is the probability that $n cars pass and none are speeding? Assume that the speeds of the cars are independent of each other. Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) On average, how many cars would the highway patrol officer expect to watch until the first car that is speeding? What is the standard deviation of the number of cars he would expect to watch? Round to two decimal places.</p>
+<p>Mean = [AB1] &nbsp;&nbsp; Standard deviation = [AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The probability a car is speeding is P(X &gt; 70) = P(Z &gt; $dz) = $dp. The cars are independent, so P(no cars are speeding) = `(1 - $dp)^$n = $dq^$n ~~` $dpa.</p>
+
+<p>(b) Geometric with p = $dp: `mu = 1/p = 1/$dp ~~ $dmu`, `sigma = sqrt((1 - p)/p^2) = sqrt($dq/$dp^2) ~~ $dsd`.</p>
+
+<p><small>Normal probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

@@ -1,0 +1,29 @@
+MyOpenMath Reading Assignment: Section 3.5, Continuous distributions
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 3.71          Changing the number of bins
+  2. Example 3.72          Proportion between 180 and 185 cm
+  3. Guided Practice 3.73  Three adults between 180 and 185 cm
+  4. Example 3.74          Exactly 180 cm?
+  5. Guided Practice 3.75  A height rounded to 180 cm
+
+Images: fdicHistograms.png (Example 3.71) and usHeightsHist180185.png
+(Example 3.72), both in this folder.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 3.5 HTML page is hosted; locally it
+is ch_probability/HTML/3-5-continuous-distributions.html)
+---------------------------------------------------------------------
+<p><strong>Reading 3.5: Continuous distributions.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 3.5</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

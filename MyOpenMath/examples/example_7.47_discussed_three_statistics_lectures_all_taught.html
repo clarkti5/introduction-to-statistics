@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 7.47</title>
+<meta name="example-number" content="7.47">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="7">
+<meta name="section" content="7.5 Comparing many means with ANOVA">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 7.47</h1>
+<div class="prompt"><p>Example <a class="xref" href="../../ch_inference_for_means/HTML/7-5-comparing-many-means-with-anova.html#firstExampleForThreeStatisticsClassesAndANOVA">7.40</a> discussed three statistics lectures, all taught during the same semester. Figure <a class="xref" href="#summaryStatisticsForClassTestData">7.27</a> shows summary statistics for these three courses, and a side-by-side box plot of the data is shown in Figure <a class="xref" href="#classDataSBSBoxPlot">7.28</a>. We would like to conduct an ANOVA for these data. Do you see any deviations from the three conditions for ANOVA?</p></div>
+<h2>Solution</h2>
+<div class="solution"><p>In this case (like many others) it is difficult to check independence in a rigorous way. Instead, the best we can do is use common sense to consider reasons the assumption of independence may not hold. For instance, the independence assumption may not be reasonable if there is a star teaching assistant that only half of the students may access; such a scenario would divide a class into two subgroups. No such situations were evident for these particular data, and we believe that independence is acceptable.</p>
+<p>The distributions in the side-by-side box plot appear to be roughly symmetric and show no noticeable outliers.</p>
+<p>The box plots show approximately equal variability, which can be verified in Figure <a class="xref" href="#summaryStatisticsForClassTestData">7.27</a>, supporting the constant variance assumption.</p></div>
+<h2>Referenced figures</h2>
+<figure id="summaryStatisticsForClassTestData">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Class <span class="math inline">\(i\)</span></th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n_i\)</span></td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\bar{x}_i\)</span></td>
+<td style="text-align: right;">75.1</td>
+<td style="text-align: right;">72.0</td>
+<td style="text-align: right;">78.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(s_i\)</span></td>
+<td style="text-align: right;">13.9</td>
+<td style="text-align: right;">13.8</td>
+<td style="text-align: right;">13.1</td>
+</tr>
+</tbody>
+</table></div>
+<figcaption><span class="fig-num">Figure 7.27.</span> Summary statistics for the first midterm scores in three different lectures of the same course.</figcaption>
+</figure>
+<figure id="classDataSBSBoxPlot">
+<p><img alt="Side-by-side box plot for the first midterm scores in three different lectures of the same course. Lecture A has a box from about 65 to 85, a median of 73, and whiskers that extend down to 45 and up to 100. Lecture B has a box from about 62 to 82, a median of 72, and whiskers that extend down to 40 and up to 100. Lecture A has a box from about 73 to 88, a median of 82, and whiskers that extend down to 45 and up to 100." class="oi-figure" src="figures/classDataSBSBoxPlot.svg" style="width:72%"/></p>
+<figcaption><span class="fig-num">Figure 7.28.</span> Side-by-side box plot for the first midterm scores in three different lectures of the same course.</figcaption>
+</figure>
+<p class="meta">Example 7.47, from <a href="../../ch_inference_for_means/HTML/7-5-comparing-many-means-with-anova.html">7.5 Comparing many means with ANOVA</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

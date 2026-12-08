@@ -1,0 +1,58 @@
+MyOpenMath question: Exercise 1.18, Cats on YouTube
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four drop-downs, equally weighted, all sharing one list of options
+  ($ovsp in the Common Control): observation, variable, sample statistic,
+  population parameter.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.18 (OpenIntro Statistics 4e): Cats on YouTube
+$anstypes = "choices,choices,choices,choices"
+
+$ovsp = array("Observation","Variable","Sample statistic","Population parameter")
+for ($i=0..3) {
+  $questions[$i] = $ovsp
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 3   // population parameter (proportion)
+$answer[1] = 2   // sample statistic (proportion)
+$answer[2] = 0   // observation
+$answer[3] = 1   // variable
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose you want to estimate the percentage of videos on YouTube that are cat videos. It is impossible for you to watch all videos on YouTube so you use a random video picker to select 1000 videos for you. You find that 2% of these videos are cat videos. Determine which of the following is an observation, a variable, a sample statistic (value calculated based on the observed sample), or a population parameter.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Item</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">(a) Percentage of all videos on YouTube that are cat videos.</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">(b) 2%.</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">(c) A video in your sample.</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">(d) Whether or not a video is a cat video.</td><td style="padding:2px 10px;">[AB3]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Population parameter (proportion). (b) Sample statistic (proportion). (c) Observation. (d) Variable.</p>

@@ -1,0 +1,77 @@
+MyOpenMath question: Exercise 2.15, Distributions and appropriate statistics, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Nine drop-downs, equally weighted: for each item, its shape, the best
+  measure of center, and the best measure of variability. The three
+  kinds of drop-down each share one list ($shape, $center, $spread).
+- The book asks students to explain; the Detailed Solution does.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.15 (OpenIntro Statistics 4e): Distributions and appropriate statistics, Part I
+$anstypes = "choices,choices,choices,choices,choices,choices,choices,choices,choices"
+
+$shape = array("Symmetric","Right skewed","Left skewed")
+$center = array("Mean","Median")
+$spread = array("Standard deviation","IQR")
+
+for ($i=0..8) {
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$questions[0] = $shape
+$questions[1] = $center
+$questions[2] = $spread
+$questions[3] = $shape
+$questions[4] = $center
+$questions[5] = $spread
+$questions[6] = $shape
+$questions[7] = $center
+$questions[8] = $spread
+$answer[0] = 1   // (a) shape
+$answer[1] = 1   // (a) center
+$answer[2] = 1   // (a) spread
+$answer[3] = 1   // (b) shape
+$answer[4] = 1   // (b) center
+$answer[5] = 1   // (b) spread
+$answer[6] = 0   // (c) shape
+$answer[7] = 0   // (c) center
+$answer[8] = 0   // (c) spread
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>For each of the following, state whether you expect the distribution to be symmetric, right skewed, or left skewed. Also specify whether the mean or median would best represent a typical observation in the data, and whether the variability of observations would be best represented using the standard deviation or IQR.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Shape</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Center</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Variability</th></tr>
+<tr><td style="padding:2px 10px;">(a) Number of pets per household.</td><td style="padding:2px 10px;">[AB0]</td><td style="padding:2px 10px;">[AB1]</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">(b) Distance to work, i.e. number of miles between work and home.</td><td style="padding:2px 10px;">[AB3]</td><td style="padding:2px 10px;">[AB4]</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">(c) Heights of adult males.</td><td style="padding:2px 10px;">[AB6]</td><td style="padding:2px 10px;">[AB7]</td><td style="padding:2px 10px;">[AB8]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The distribution of number of pets per household is likely right skewed as there is a natural boundary at 0 and only a few people have many pets. Therefore the center would be best described by the median, and variability would be best described by the IQR.</p>
+
+<p>(b) The distribution of distance to work is likely right skewed as there is a natural boundary at 0 and only a few people live a very long distance from work. Therefore the center would be best described by the median, and variability would be best described by the IQR.</p>
+
+<p>(c) The distribution of heights of males is likely symmetric. Therefore the center would be best described by the mean, and variability would be best described by the standard deviation.</p>

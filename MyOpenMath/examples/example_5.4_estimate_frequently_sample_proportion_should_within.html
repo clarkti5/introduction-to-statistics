@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 5.4</title>
+<meta name="example-number" content="5.4">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="5">
+<meta name="section" content="5.1 Point estimates and sampling variability">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 5.4</h1>
+<div class="prompt"><p>Estimate how frequently the sample proportion <span class="math inline">\(\hat{p}\)</span> should be within 0.02 (2%) of the population value, <span class="math inline">\(p = 0.88{}\)</span>. Based on Examples <a class="xref" href="../../ch_foundations_for_inf/HTML/5-1-point-estimates-and-sampling-variability.html#sample_p88_n1000_confirm_normal">5.2</a> and <a class="xref" href="../../ch_foundations_for_inf/HTML/5-1-point-estimates-and-sampling-variability.html#sample_p88_n1000_mean_se">5.3</a>, we know that the distribution is approximately <span class="math inline">\(N(\mu_{\hat{p}} = 0.88{}, SE_{\hat{p}} = 0.010{})\)</span>.</p></div>
+<h2>Solution</h2>
+<div class="solution"><p><span class="anchor" id="sampling_10k_prop_887p-prop_from_867_to_907"></span> After so much practice in Section <a class="xref" href="../../ch_distributions/HTML/4-1-normal-distribution.html#normalDist">4.1</a>, this normal distribution example will hopefully feel familiar! We would like to understand the fraction of <span class="math inline">\(\hat{p}\)</span>’s between 0.86 and 0.90:</p>
+<div class="center">
+<p><img alt="A normal distribution centered at 0.88 with a standard deviation of 0.01 is shown, where the region between 0.86 and 0.90 has been shaded." class="oi-figure" src="figures/p-hat_from_86_and_90.svg" style="width:35%"/></p>
+</div>
+<p>With <span class="math inline">\(\mu_{\hat{p}} = 0.88{}\)</span> and <span class="math inline">\(SE_{\hat{p}} = 0.010{}\)</span>, we can compute the Z-score for both the left and right cutoffs: <span class="math display">\[\begin{aligned}
+Z_{0.86}
+  &amp;= \frac{0.86 - 0.88{}}{0.010{}}
+  = -2
+&amp;Z_{0.90}
+  &amp;= \frac{0.90 - 0.88{}}{0.010{}}
+  = 2
+\end{aligned}\]</span> We can use either statistical software, a graphing calculator, or a table to find the areas to the tails, and in any case we will find that they are each 0.0228. The total tail areas are <span class="math inline">\(2 \times 0.0228 = 0.0456\)</span>, which leaves the shaded area of 0.9544. That is, about 95.44% of the sampling distribution in Figure <a class="xref" href="#sampling_10k_prop_88p">5.2</a> is within <span class="math inline">\(\pm0.02\)</span> of the population proportion, <span class="math inline">\(p = 0.88{}\)</span>.</p></div>
+<h2>Referenced figures</h2>
+<figure id="sampling_10k_prop_88p">
+<p><img alt="A histogram is shown for 10,000 sample proportions where each sample is taken from a population where the population proportion is 0.88 and the sample size is $n = 1000$. The distribution is bell-shaped (appears nearly normal), is centered at 0.88 and has a standard deviation of about 0.01." class="oi-figure" src="figures/sampling_10k_prop_88p.svg" style="width:80%"/></p>
+<figcaption><span class="fig-num">Figure 5.2.</span> A histogram of 10,000 sample proportions, where each sample is taken from a population where the population proportion is 0.88 and the sample size is <span class="math inline">\(n = 1000{}\)</span>.</figcaption>
+</figure>
+<p class="meta">Example 5.4, from <a href="../../ch_foundations_for_inf/HTML/5-1-point-estimates-and-sampling-variability.html">5.1 Point estimates and sampling variability</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

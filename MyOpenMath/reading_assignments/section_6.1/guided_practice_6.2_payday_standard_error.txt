@@ -1,0 +1,44 @@
+MyOpenMath question: Reading 6.1, Guided Practice 6.2, Payday loans: standard error
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (within 0.0001; key 0.0159, which the book rounds to 0.016).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.1: Guided Practice 6.2, Payday loans: standard error (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = sqrt(0.7*0.3/826)
+$abstolerance[0] = 0.0001
+$showanswer[0] = "0.0159"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A simple random sample of 826 payday loan borrowers was surveyed to better understand their interests around regulation and costs. 70% of the responses supported new regulations on payday lenders.</p><p>Estimate the standard error of `hat(p) = 0.70`. Because `p` is unknown and the standard error is for a confidence interval, use `hat(p)` in place of `p` in `SE = sqrt((p(1-p))/n)`. Round to four decimal places. [AB0]</p>
+
+<p><small>Guided Practice 6.2, OpenIntro Statistics Section 6.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`SE = sqrt((p(1-p))/n) ~~ sqrt((0.70(1 - 0.70))/826) ~~ 0.0159`.</p>

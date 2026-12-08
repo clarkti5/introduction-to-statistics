@@ -1,0 +1,49 @@
+MyOpenMath Reading Assignment: Section 6.3, Testing for goodness of fit using chi-square
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 6.22          Expected White and Black jurors
+  2. Guided Practice 6.23  Expected Hispanic and other jurors
+  3. Guided Practice 6.24  Chi-square shape and df
+  4. Example 6.25          Tail area: df 3, 6.25
+  5. Example 6.26          Tail area: df 2, 4.3
+  6. Example 6.27          Tail area: df 5, 5.1
+  7. Guided Practice 6.28  Tail area: df 7, 11.7
+  8. Guided Practice 6.29  Tail area: df 4, 10
+  9. Guided Practice 6.30  Tail area: df 3, 9.21
+ 10. Example 6.31          Jurors: categories and df
+ 11. Example 6.32          Jurors: p-value
+ 12. Example 6.33          S&P500: can we tell by looking?
+ 13. Guided Practice 6.34  S&P500: X² with contributions
+ 14. Guided Practice 6.35  S&P500: df
+ 15. Example 6.36          S&P500: p-value
+ 16. Example 6.37          Why independence matters
+
+This section has 16 items, but six are quick chi-square tail areas
+(6.25-6.30). Suggested CORE assignment of 11:
+
+  CORE:  Example 6.22, GP 6.23, GP 6.24, Example 6.25, GP 6.29,
+         Example 6.31, Example 6.32, GP 6.34, GP 6.35, Example 6.36,
+         Example 6.37
+  EXTRA: Example 6.26, Example 6.27, GP 6.28, GP 6.30, Example 6.33
+
+Chi-square areas use software (the book also mentions its table). Image:
+chiSquareDistributionWithInceasingDF.png (GP 6.24), in this folder.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 6.3 HTML page is hosted; locally it
+is ch_inference_for_props/HTML/6-3-testing-for-goodness-of-fit-using-chi-square.html)
+---------------------------------------------------------------------
+<p><strong>Reading 6.3: Testing for goodness of fit using chi-square.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 6.3</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

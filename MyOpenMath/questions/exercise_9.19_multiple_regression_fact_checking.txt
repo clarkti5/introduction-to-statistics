@@ -1,0 +1,66 @@
+MyOpenMath question: Exercise 9.19, Multiple regression fact checking
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 multiple-choice parts, each a true/false statement with the reasoning
+  built into the choices.
+- Nothing is randomized: there are no numbers to vary.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.19 (OpenIntro Statistics 4e): Multiple regression fact checking
+$anstypes = "choices,choices,choices,choices"
+
+// a
+$questions[0] = array("False. Collinear predictors are correlated, so including or removing one can substantially change the point estimate (and standard error) of another.","True. Each coefficient is estimated separately, so removing one variable never changes another.","True, but only if the variables are numerical.","False. Removing a variable always makes the other coefficients larger.")
+$answer[0] = 0
+// b
+$questions[1] = array("True. With all other predictors the same, increasing `x_1` by 1 increases the prediction by `b_1 = 2.5`.","False. The difference depends on the other predictors&rsquo; coefficients.","False. The predictions differ by 2.5 &times; 8.2 = 20.5.","False. In multiple regression the coefficients cannot be interpreted.")
+$answer[1] = 0
+// c
+$questions[2] = array("False. This would only be the case if the data were from an experiment and `x_1` was one of the variables set by the researchers; multiple regression offers no guarantee of a causal relationship.","True. The coefficient tells us exactly how `y` changes when we change `x_1`.","True, as long as the p-value for `x_1` is small.","False. `y_1` would increase by 5.7 only if `x_1` were also increased by 5.7.")
+$answer[2] = 0
+// d
+$questions[3] = array("False. As for a single mean, with `n ge 30` we only need to look for particularly extreme outliers, and there are none, so the model can be used.","True. Any skew in the residuals means the model cannot be used.","True. With 472 observations, the residuals must be exactly normal.","False. The residuals never need to be checked in multiple regression.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine which of the following statements are true and false.</p>
+
+<p>(a) If predictors are collinear, then removing one variable will have no influence on the point estimate of another variable&rsquo;s coefficient.<br/>[AB0]</p>
+
+<p>(b) Suppose a numerical variable `x` has a coefficient of `b_1 = 2.5` in the multiple regression model. Suppose also that the first observation has `x_1 = 7.2`, the second observation has a value of `x_1 = 8.2`, and these two observations have the same values for all other predictors. Then the predicted value of the second observation will be 2.5 higher than the prediction of the first observation based on the multiple regression model.<br/>[AB1]</p>
+
+<p>(c) If a regression model&rsquo;s first variable has a coefficient of `b_1 = 5.7`, then if we are able to influence the data so that an observation will have its `x_1` be 1 larger than it would otherwise, the value `y_1` for this observation would increase by 5.7.<br/>[AB2]</p>
+
+<p>(d) Suppose we fit a multiple regression model based on a data set of 472 observations. We also notice that the distribution of the residuals includes some skew but does not include any particularly extreme outliers. Because the residuals are not nearly normal, we should not use this model and require more advanced methods to model these data.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) False. When predictors are collinear, it means they are correlated, and the inclusion of one variable can have a substantial influence on the point estimate (and standard error) of another.</p>
+
+<p>(b) True.</p>
+
+<p>(c) False. This would only be the case if the data was from an experiment and `x_1` was one of the variables set by the researchers. (Multiple regression can be useful for forming hypotheses about causal relationships, but it offers zero guarantees.)</p>
+
+<p>(d) False. We should check normality like we would for inference for a single mean: we look for particularly extreme outliers if `n ge 30` or for clear outliers if `n lt 30`.</p>

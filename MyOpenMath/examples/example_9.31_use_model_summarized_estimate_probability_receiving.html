@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 9.31</title>
+<meta name="example-number" content="9.31">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="9">
+<meta name="section" content="9.5 Introduction to logistic regression">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 9.31</h1>
+<div class="prompt"><p>Use the model summarized in Figure <a class="xref" href="#resumeLogisticReducedModel">9.24</a> to estimate the probability of receiving a callback for a job in Chicago where the candidate lists 14 years experience, no honors, no military experience, includes an email address, and has a first name that implies they are a White male.</p></div>
+<h2>Solution</h2>
+<div class="solution"><p><span class="anchor" id="exampleForResumeAndWhiteQuantified"></span>We can start by writing out the equation using the coefficients from the model, then we can add in the corresponding values of each variable for this individual: <span class="math display">\[\begin{aligned}
+  &amp;log_e \left(\frac{p}{1 - p}\right) \\
+    &amp;\quad= - 2.7162
+        - 0.4364 \times \texttt{job\_city}_{\texttt{Chicago}}
+        + 0.0206 \times \texttt{years\_experience}
+        + 0.7634 \times \texttt{honors} \\
+      &amp;\quad\qquad
+          - 0.3443 \times \texttt{military}
+          + 0.2221 \times \texttt{email}
+          + 0.4429 \times \texttt{race}_{\texttt{white}}
+          - 0.1959 \times \texttt{sex}_{\texttt{male}} \\
+    &amp;\quad= - 2.7162
+        - 0.4364 \times 1
+        + 0.0206 \times 14
+        + 0.7634 \times 0 \\
+      &amp;\quad\qquad
+          - 0.3443 \times 0
+          + 0.2221 \times 1
+          + 0.4429 \times 1
+          - 0.1959 \times 1 \\
+    &amp;\quad= - 2.3955
+  
+\end{aligned}\]</span> We can now back-solve for <span class="math inline">\(p\)</span>: the chance such an individual will receive a callback is about 8.35%.</p></div>
+<h2>Referenced figures</h2>
+<figure id="resumeLogisticReducedModel">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">z value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>z<span class="math inline">\(|\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">-2.7162</td>
+<td style="text-align: right;">0.1551</td>
+<td style="text-align: right;">-17.51</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">job_city: <em>Chicago</em></td>
+<td style="text-align: right;">-0.4364</td>
+<td style="text-align: right;">0.1141</td>
+<td style="text-align: right;">-3.83</td>
+<td style="text-align: right;">0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">years_experience</td>
+<td style="text-align: right;">0.0206</td>
+<td style="text-align: right;">0.0102</td>
+<td style="text-align: right;">2.02</td>
+<td style="text-align: right;">0.0430</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">honors</td>
+<td style="text-align: right;">0.7634</td>
+<td style="text-align: right;">0.1852</td>
+<td style="text-align: right;">4.12</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">military</td>
+<td style="text-align: right;">-0.3443</td>
+<td style="text-align: right;">0.2157</td>
+<td style="text-align: right;">-1.60</td>
+<td style="text-align: right;">0.1105</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">email_address</td>
+<td style="text-align: right;">0.2221</td>
+<td style="text-align: right;">0.1130</td>
+<td style="text-align: right;">1.97</td>
+<td style="text-align: right;">0.0494</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">race: <em>white</em></td>
+<td style="text-align: right;">0.4429</td>
+<td style="text-align: right;">0.1080</td>
+<td style="text-align: right;">4.10</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sex: <em>male</em></td>
+<td style="text-align: right;">-0.1959</td>
+<td style="text-align: right;">0.1352</td>
+<td style="text-align: right;">-1.45</td>
+<td style="text-align: right;">0.1473</td>
+</tr>
+</tbody>
+</table></div>
+<figcaption><span class="fig-num">Figure 9.24.</span> Summary table for the logistic regression model for the resume callback example, where variable selection has been performed using AIC.</figcaption>
+</figure>
+<p class="meta">Example 9.31, from <a href="../../ch_regr_mult_and_log/HTML/9-5-introduction-to-logistic-regression.html">9.5 Introduction to logistic regression</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

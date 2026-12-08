@@ -1,0 +1,132 @@
+MyOpenMath question: Exercise 2.26, Heart transplants
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload these 3 images (they are in this folder),
+   each with the variable name and description shown:
+   - heartmosaic.png
+     variable name:   hmosaic
+     description:
+     A mosaic plot with columns control (narrower) and treatment, and rows alive and dead. In the control column the alive band is a thin strip at the top (about 12%); in the treatment column the alive band is about a third of the column.
+   - heartbox.png
+     variable name:   hbox
+     description:
+     Side-by-side box plots of survival time in days. Control: box very close to 0 (up to about 50 days), whisker to about 100, outliers at about 150 to 420 and one at about 1,400. Treatment: box from about 70 to 630 days, median about 210, upper whisker to about 1,400, outliers near 1,570 to 1,800.
+   - heartrando.png
+     variable name:   hrando
+     description:
+     A dot plot of 100 simulated differences in proportions, from about -0.25 to 0.25, centered near 0. Two dots are at about -0.23, at the far left.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Twelve parts, equally weighted: (a) and (b) multiple choice,
+  (c) two proportions rounded to three decimal places, (d)(i) multiple
+  choice, (d)(ii) six fill-in blanks (five numbers and one drop-down),
+  (d)(iii) multiple choice. Three images are needed.
+- Where the book asks students to explain, the reasoning is built into
+  the options.
+  The wrong answers were written for this question, not taken from
+  the book.
+- In (d)(ii) the fifth blank (the center) is graded as 0, and the last
+  blank is a drop-down whose answer is "-0.23 or lower", as in the
+  solutions manual.
+- Nothing is randomized: the numbers come from the real study and match
+  the figures.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.26 (OpenIntro Statistics 4e): Heart transplants
+$anstypes = "choices,choices,number,number,choices,number,number,number,number,number,choices,choices"
+
+// (a)
+$questions[0] = array("No. The proportion of patients alive at the end of the study is higher in the treatment group than in the control group, so survival is not independent of whether the patient got a transplant.","Yes. Both groups include patients who survived and patients who died.","Yes. Most patients in both groups died.","No. The treatment group is about twice as large as the control group.")
+$answer[0] = 0
+
+// (b)
+$questions[1] = array("The transplant appears effective: survival times in both groups are right skewed, but the median survival time is much higher for the treatment group, and very few control patients lived beyond a year.","The transplant appears ineffective: the control group has an outlier who survived longer than most treatment patients.","The transplant appears harmful: survival times are more variable in the treatment group.","The box plots show no difference between the two groups.")
+$answer[1] = 0
+
+// (c) proportion who died: treatment, control
+$answer[2] = 45/69
+$reqdecimals[2] = 3
+$showanswer[2] = "`45/69 ~~ 0.652`"
+$answer[3] = 30/34
+$reqdecimals[3] = 3
+$showanswer[3] = "`30/34 ~~ 0.882`"
+
+// (d)(i)
+$questions[4] = array("`H_0`: transplant group and outcome are independent; the difference in survival rates is due to chance (the transplant is not effective). `H_A`: they are not independent; the difference is not due to chance and the transplant is effective.","`H_0`: the transplant is effective. `H_A`: the transplant is not effective.","`H_0`: the proportion who died is 0.652 in the treatment group. `H_A`: the proportion who died is 0.882 in the control group.","`H_0`: the treatment and control groups are the same size. `H_A`: the groups are different sizes.")
+$answer[4] = 0
+
+// (d)(ii) blanks: alive cards, dead cards, treatment size, control size, center
+$answer[5] = 28
+$answer[6] = 75
+$answer[7] = 69
+$answer[8] = 34
+$answer[9] = 0
+
+// (d)(ii) last blank
+$questions[10] = array("-0.23 or lower","-0.23 or higher","0.23 or higher","between -0.23 and 0.23")
+$answer[10] = 0
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+
+// (d)(iii)
+$questions[11] = array("Only 2 of the 100 simulations gave a difference of -0.23 or lower. Since this is unlikely under independence, we reject independence: there is convincing evidence that the transplant program is effective.","Most simulated differences are near 0, so the observed difference of -0.23 is consistent with chance; the transplant program does not appear effective.","The simulations prove that every patient would live longer with a transplant.","The simulated differences range from about -0.25 to 0.25, so no conclusion can be drawn.")
+$answer[11] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan. Each patient entering the program was designated an official heart transplant candidate, meaning that he was gravely ill and would most likely benefit from a new heart. Some patients got a transplant and some did not. The variable <em>transplant</em> indicates which group the patients were in; patients in the treatment group got a transplant and those in the control group did not. Of the 34 patients in the control group, 30 died. Of the 69 people in the treatment group, 45 died. Another variable called <em>survived</em> was used to indicate whether or not the patient was alive at the end of the study.</p>
+
+<p style="text-align:center;">$hmosaic</p>
+<p style="text-align:center;">$hbox</p>
+
+<p>(a) Based on the mosaic plot, is survival independent of whether or not the patient got a transplant?<br/>[AB0]</p>
+
+<p>(b) What do the box plots above suggest about the efficacy (effectiveness) of the heart transplant treatment?<br/>[AB1]</p>
+
+<p>(c) What proportion of patients in the treatment group died? Round to three decimal places.<br/>[AB2]</p>
+
+<p>What proportion of patients in the control group died? Round to three decimal places.<br/>[AB3]</p>
+
+<p>(d) One approach for investigating whether or not the treatment is effective is to use a randomization technique.</p>
+
+<p>(i) What are the claims being tested?<br/>[AB4]</p>
+
+<p>(ii) The paragraph below describes the set up for such approach, if we were to do it without using statistical software. Fill in the blanks with a number or phrase, whichever is appropriate.</p>
+<p style="margin-left:1.5em;">We write <em>alive</em> on [AB5] cards representing patients who were alive at the end of the study, and <em>dead</em> on [AB6] cards representing patients who were not. Then, we shuffle these cards and split them into two groups: one group of size [AB7] representing treatment, and another group of size [AB8] representing control. We calculate the difference between the proportion of <em>dead</em> cards in the treatment and control groups (treatment &minus; control) and record this value. We repeat this 100 times to build a distribution centered at [AB9]. Lastly, we calculate the fraction of simulations where the simulated differences in proportions are [AB10]. If this fraction is low, we conclude that it is unlikely to have observed such an outcome by chance and that the null hypothesis should be rejected in favor of the alternative.</p>
+
+<p>(iii) What do the simulation results shown below suggest about the effectiveness of the transplant program?</p>
+
+<p style="text-align:center;">$hrando</p>
+
+<p>[AB11]</p>
+
+<p><small>Source: Turnbull, B., B. Brown, and M. Hu. 1974. <em>Journal of the American Statistical Association</em> 69: 74&ndash;80. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Proportion of patients who are alive at the end of the study is higher in the treatment group than in the control group. These data suggest that survival is not independent of whether or not the patient got a transplant.</p>
+
+<p>(b) The shape of the distribution of survival times in both groups is right skewed with one very clear outlier for the control group and other possible outliers in both groups on the high end. The median survival time for the control group is much lower than the median survival time for the treatment group; patients who got a transplant typically lived longer. Tying this together with the much lower variability in the control group, evident by a much smaller IQR than the treatment group (about 50 days versus 500 days), and we can see that patients who did not get a heart transplant tended to consistently die quite early relative to those who did have a transplant. Overall, very few patients without transplants made it beyond a year while nearly half of the transplant patients survived at least one year.</p>
+
+<p>(c) Proportion of patients in the treatment group that died: `45/69 ~~ 0.652`. Proportion of patients in the control group that died: `30/34 ~~ 0.882`.</p>
+
+<p>(d) (i) `H_0`: The variables group and outcome are independent. They have no relationship, and the difference in survival rates between the control and treatment groups was due to chance. In other words, heart transplant is not effective. `H_A`: The variables group and outcome are not independent. The difference in survival rates between the control and treatment groups was not due to chance and the heart transplant is effective.</p>
+
+<p>(ii) 28, 75, 69, 34, 0, -0.23 or lower.</p>
+
+<p>(iii) Under the independence model, only 2 out of 100 times (2%) did we get a difference of -0.23 or lower between the proportions of patients that died in the treatment and control groups. Since this is a low probability, we can reject the claim of independence in favor of the alternate model. There is convincing evidence to suggest that the transplant program is effective.</p>

@@ -1,0 +1,73 @@
+MyOpenMath question: Exercise 8.2, Trends in the residuals
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload trends_in_residuals.png (it is in this folder),
+   set its variable name to:   tr
+   and its description to:
+   Two residual plots, (a) and (b), each with a dashed line at 0. In (a) the residuals are tightly packed around 0 on the left and spread out more and more toward the right. In (b) the residuals start well below 0 at the far left, rise sharply to 0, then stay near or slightly above 0 with a slight downward drift on the right.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 parts: for each residual plot, the important feature (multiple
+  choice) and whether a linear model is appropriate (drop-down).
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.2 (OpenIntro Statistics 4e): Trends in the residuals
+$anstypes = "choices,choices,choices,choices"
+
+$linapp = array("Yes, a linear model would be appropriate","No, a linear model would not be appropriate")
+// a
+$questions[0] = array("A fan shape: the variability of the residuals around 0 increases as `x` increases.","A curved pattern: the residuals start below 0, rise, and then level off.","The residuals are randomly scattered around 0 with constant variability.","A fan shape: the variability of the residuals decreases as `x` increases.")
+$answer[0] = 0
+// (a) linear model appropriate?
+$questions[1] = $linapp
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 1
+// b
+$questions[2] = array("A curved pattern: the residuals rise sharply from below 0 on the left, then level off and drift slightly downward.","A fan shape: the variability of the residuals around 0 increases as `x` increases.","The residuals are randomly scattered around 0 with constant variability.","All of the residuals are above 0.")
+$answer[2] = 0
+// (b) linear model appropriate?
+$questions[3] = $linapp
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Shown below are two plots of residuals remaining after fitting a linear model to two different sets of data. Describe important features and determine if a linear model would be appropriate for these data.</p>
+
+<p style="text-align:center;">$tr</p>
+
+<p>(a) Plot (a): which feature is most important?<br/>[AB0]</p>
+
+<p>Would a linear model be appropriate? [AB1]</p>
+
+<p>(b) Plot (b): which feature is most important?<br/>[AB2]</p>
+
+<p>Would a linear model be appropriate? [AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) There is a fan shape in the residual plot. Variability around the regression line increases as `x` increases. Since there is a trend in the residual plot, a linear model using the methods we have described would not be appropriate for these data.</p>
+
+<p>(b) There is an apparent curvature in the residual plot. A linear model would not be appropriate for these data.</p>

@@ -1,0 +1,295 @@
+MyOpenMath question: Exercise 8.33, Husbands and wives, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload husbands_wives_height.png (it is in this folder),
+   set its variable name to:   hh
+   and its description to:
+   Scatterplot of wife's height (55 to 70 inches) against husband's height (60 to 75 inches) for 170 British couples: a loose cloud with a weak upward trend and no extreme outliers.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 33 parts: (a) the slope test with four condition verdicts and df (168);
+  (b) the equation; (c) the slope and intercept sentences and whether the
+  intercept is meaningful; (d) R = sqrt(0.09) = 0.3 (positive slope;
+  tolerance 0.002); (e) the prediction at 69 inches and its reliability;
+  (f) extrapolation.
+- Slope test in Prepare-Check-Calculate-Conclude form: hypotheses (symbol /
+  relation / value drop-downs and boxes, with β₁ among b₁, β₀, b₀, ρ, R;
+  two-sided, following the course convention), T and the p-value read from
+  the output, the decision and the conclusion (fixed order, with the
+  direction keyed to the sign of the slope).
+- Interpretations are fill-in sentences (as for confidence intervals), so
+  no answer choice reveals a number from another part: the slope sentence
+  has drop-downs for the units of each variable and a box for the slope;
+  the intercept sentence has drop-downs for the two variables and a box for
+  the intercept, followed by a multiple-choice part on whether the
+  intercept is meaningful; the R² sentence has a box for the percent and
+  drop-downs for the two variables. The percent accepts answers within 0.5
+  (so a whole-number percent counts).
+- Conditions: each of the four conditions for least squares (linearity,
+  independence, nearly normal residuals, constant variability) is a
+  multiple-choice part with three verdicts in a fixed order (met / not met
+  or questionable / cannot check, so must assume), each with a reason. The
+  book asks students to check these visually without reporting them; the
+  key follows the scatterplot.
+- Discrepancies: the manual uses a one-sided alternative (β₁ > 0); following
+  the course convention the test is two-sided (the manual notes the
+  two-sided p-value is also approximately 0). The manual's prediction
+  63.2612 is an arithmetic slip: 43.5755 + 0.2863 × 69 = 63.3302 (the
+  textbook's short answer gives 63.33).
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.33 (OpenIntro Statistics 4e): Husbands and wives, Part II
+$anstypes = "choices,choices,number,choices,choices,number,choices,choices,choices,choices,number,number,number,choices,choices,choices,number,number,choices,choices,number,choices,choices,choices,choices,number,choices,number,number,choices,choices"
+
+$t = 4.17
+$pv = 0
+$u1 = array("inch of husband's height","inch of wife's height")
+$u2 = array("inches of husband's height","inches of wife's height")
+$syb = array("β₁","b₁","β₀","b₀","ρ","R")
+$rels = array("=","≠")
+// H0 symbol beta1
+$questions[0] = $syb
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = 0
+// HA symbol
+$questions[3] = $syb
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = 0
+// linearity
+$questions[6] = array("Met: the scatterplot shows a weak linear trend with no curvature.","Not met or questionable: the points bend away from a straight line.","Cannot check, so we must assume it: we have no plot of the data.")
+$answer[6] = 0
+$noshuffle[6] = "all"
+// independence
+$questions[7] = array("Met: the couples are a random sample, and 170 is less than 10% of all married couples in Britain.","Not met or questionable: husbands and wives are paired, so the observations are not independent.","Cannot check, so we must assume it: we do not know how the couples were chosen.")
+$answer[7] = 0
+$noshuffle[7] = "all"
+// nearly normal residuals
+$questions[8] = array("Met: the points scatter evenly around the trend with no extreme outliers.","Not met or questionable: the heights are skewed, so the residuals cannot be normal.","Cannot check, so we must assume it: we would need a histogram of the residuals.")
+$answer[8] = 0
+$noshuffle[8] = "all"
+// constant variability
+$questions[9] = array("Met: the vertical spread is about the same across husbands&rsquo; heights.","Not met or questionable: there are fewer short husbands, so the variability cannot be constant.","Cannot check, so we must assume it: we would need a residual plot.")
+$answer[9] = 0
+$noshuffle[9] = "all"
+// df
+$answer[10] = 168
+// T
+$answer[11] = 4.17
+$abstolerance[11] = 0.005
+$showanswer[11] = "4.17"
+// p-value
+$answer[12] = 0
+$abstolerance[12] = 0.0001
+$showanswer[12] = "0.0000"
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < 0.05) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = 0.05`, we reject `H_0`."
+  if ($t < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+$questions[14] = array("The data do not provide convincing evidence that husbands&rsquo; and wives&rsquo; heights are associated.","The data provide convincing evidence that husbands&rsquo; and wives&rsquo; heights are positively associated (taller men tend to marry taller women): the true slope is greater than 0.","The data provide convincing evidence that husbands&rsquo; and wives&rsquo; heights are negatively associated: the true slope is less than 0.","The data prove that the sample slope is exactly the true slope.")
+$answer[14] = $concl
+$noshuffle[14] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide convincing evidence that husbands&rsquo; and wives&rsquo; heights are associated."
+}
+if ($concl == 1) {
+  $dir = "The data provide convincing evidence that husbands&rsquo; and wives&rsquo; heights are positively associated (taller men tend to marry taller women): the true slope is greater than 0."
+}
+if ($concl == 2) {
+  $dir = "The data provide convincing evidence that husbands&rsquo; and wives&rsquo; heights are negatively associated: the true slope is less than 0."
+}
+// decision
+$questions[13] = $decide
+$displayformat[13] = "select"
+$noshuffle[13] = "all"
+$answer[13] = $reject
+$vars = array("wife's height (in)","husband's height (in)")
+// response
+$questions[15] = $vars
+$displayformat[15] = "select"
+$noshuffle[15] = "all"
+$answer[15] = 0
+// intercept b0
+$answer[16] = 43.5755
+$abstolerance[16] = 5e-05
+$showanswer[16] = "43.5755"
+// slope b1
+$answer[17] = 0.2863
+$abstolerance[17] = 5e-05
+$showanswer[17] = "0.2863"
+// explanatory
+$questions[18] = $vars
+$displayformat[18] = "select"
+$noshuffle[18] = "all"
+$answer[18] = 1
+$incdec = array("an increase of","a decrease of")
+$sdir = 0
+if (0.2863 < 0) {
+  $sdir = 1
+}
+// slope sentence: explanatory unit
+$questions[19] = $u1
+$displayformat[19] = "select"
+$noshuffle[19] = "all"
+$answer[19] = 0
+// slope sentence: increase or decrease
+$questions[22] = $incdec
+$displayformat[22] = "select"
+$noshuffle[22] = "all"
+$answer[22] = $sdir
+// slope sentence: value (absolute)
+$answer[20] = abs(0.2863)
+$abstolerance[20] = 5e-05
+$showanswer[20] = "0.2863"
+// slope sentence: response unit
+$questions[21] = $u2
+$displayformat[21] = "select"
+$noshuffle[21] = "all"
+$answer[21] = 1
+// intercept sentence: explanatory
+$questions[23] = $vars
+$displayformat[23] = "select"
+$noshuffle[23] = "all"
+$answer[23] = 1
+// intercept sentence: response
+$questions[24] = $vars
+$displayformat[24] = "select"
+$noshuffle[24] = "all"
+$answer[24] = 0
+// intercept sentence: value
+$answer[25] = 43.5755
+$abstolerance[25] = 5e-05
+$showanswer[25] = "43.5755"
+// is the intercept meaningful?
+$questions[26] = array("No. Men who are 0 inches tall do not exist (and this is far outside the data), so the intercept only adjusts the height of the line.","Yes. It is the average height of the wives in the study.","Yes. It is how much taller wives get for each inch of husband&rsquo;s height.","No, because the intercept is positive.")
+$answer[26] = 0
+// d
+$answer[27] = sqrt(0.09)
+$abstolerance[27] = 0.002
+$showanswer[27] = "0.3000"
+// e
+$answer[28] = 43.5755 + 0.2863*69
+$abstolerance[28] = 0.01
+$showanswer[28] = "63.3302"
+$questions[29] = array("Not very reliable: R² = 0.09 is low, so husband&rsquo;s height explains little of the variability in wife&rsquo;s height.","Very reliable: the p-value for the slope is approximately 0.","Very reliable: 69 inches is within the range of the data.","Not reliable at all, because the intercept is not meaningful.")
+$answer[29] = 0
+// f
+$questions[30] = array("No. Husbands in the data are about 60 to 75 inches tall, so predicting at 79 inches would be extrapolation.","Yes. The slope is significant, so the model works for any height.","Yes, because the relationship is positive.","No, because R² is low.")
+$answer[30] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The scatterplot below summarizes husbands&rsquo; and wives&rsquo; heights in a random sample of 170 married couples in Britain, where both partners&rsquo; ages are below 65 years. Summary output of the least squares fit for predicting wife&rsquo;s height from husband&rsquo;s height is also provided in the table.</p>
+
+<p style="text-align:center;">$hh</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">43.5755</td><td style="padding:2px 10px; text-align:right;">4.6842</td><td style="padding:2px 10px; text-align:right;">9.30</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">height_husband</td><td style="padding:2px 10px; text-align:right;">0.2863</td><td style="padding:2px 10px; text-align:right;">0.0686</td><td style="padding:2px 10px; text-align:right;">4.17</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+</table>
+
+<p>(a) Is there strong evidence that taller men marry taller women? Use `alpha = 0.05` and a two-sided test.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>For each condition for fitting a least squares line, choose the best assessment.</p>
+
+<p>Linearity:<br/>[AB6]</p>
+
+<p>Independent observations:<br/>[AB7]</p>
+
+<p>Nearly normal residuals:<br/>[AB8]</p>
+
+<p>Constant variability:<br/>[AB9]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+<p>Degrees of freedom: df = [AB10]</p>
+<p>Read the test statistic and p-value for the slope from the output: `T` = [AB11] &nbsp; p-value = [AB12]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+<p>Decision: [AB13]</p>
+<p>Which conclusion is correct?<br/>[AB14]</p>
+
+<p>(b) Write the equation of the regression line for predicting wife&rsquo;s height from husband&rsquo;s height.</p>
+<p>predicted [AB15] = [AB16] + [AB17] &times; [AB18]</p>
+
+<p>(c) Interpret the slope and intercept in the context of the application by completing the sentences.</p>
+<p>For each additional [AB19], the model predicts [AB22] [AB20] [AB21], on average.</p>
+
+<p>When [AB23] is 0, the model predicts [AB24] to be [AB25].</p>
+
+<p>Is the intercept meaningful in this context?<br/>[AB26]</p>
+
+<p>(d) Given that `R^2 = 0.09`, what is the correlation of heights in this data set? Round to four decimal places.<br/>[AB27]</p>
+
+<p>(e) You meet a married man from Britain who is 5&rsquo;9&rdquo; (69 inches). What would you predict his wife&rsquo;s height to be (in inches)?<br/>[AB28]</p>
+
+<p>How reliable is this prediction?<br/>[AB29]</p>
+
+<p>(f) You meet another married man from Britain who is 6&rsquo;7&rdquo; (79 inches). Would it be wise to use the same linear model to predict his wife&rsquo;s height?<br/>[AB30]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) <strong>Prepare.</strong> `H_0`: `beta_1 = 0` (the true slope coefficient of the husband&rsquo;s height is zero). `H_A`: `beta_1 != 0`.</p>
+<p><strong>Check.</strong> Linearity: the trend is weak but linear. Independence: the couples are a random sample, and 170 is less than 10% of all couples. Nearly normal residuals: no extreme outliers. Constant variability: the spread looks about the same across husbands&rsquo; heights.</p>
+<p><strong>Calculate.</strong> The test statistic is `T = 4.17` (with `df = 170 - 2 = 168`), and the p-value is approximately 0.</p>
+<p><strong>Conclude.</strong> With such a low p-value, we reject `H_0` and conclude the data provide convincing evidence that wives&rsquo; and husbands&rsquo; heights are positively correlated and the true slope parameter is greater than 0.</p>
+
+<p>(b) `hat(text{height})_W = 43.5755 + 0.2863 * text{height}_H`</p>
+
+<p>(c) Slope: for each additional inch of husband&rsquo;s height, the model predicts an increase of 0.2863 inches of wife&rsquo;s height, on average. Intercept: men who are 0 inches tall are expected to have wives who are on average 43.5755 inches tall. The intercept here is meaningless, and it serves only to adjust the height of the line.</p>
+
+<p>(d) The slope is positive, so `R` must also be positive: `R = sqrt(0.09) = 0.30`.</p>
+
+<p>(e) `hat(text{height})_W = 43.5755 + 0.2863 * 69 = 63.3302` inches. Since `R^2` is low, the prediction based on this regression model is not very reliable.</p>
+
+<p>(f) No, we shouldn&rsquo;t use the same model to predict the height of the wife of a man who is 79 inches tall. The scatterplot shows that husbands in this data set are approximately 60 to 75 inches tall, and the regression model may not be reasonable outside of this range.</p>

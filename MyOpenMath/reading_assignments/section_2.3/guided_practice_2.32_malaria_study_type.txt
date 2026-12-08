@@ -1,0 +1,58 @@
+MyOpenMath question: Reading 2.3, Guided Practice 2.32, Malaria vaccine: observational study or experiment?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the study type (drop-down) and what can
+  be inferred (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.3: Guided Practice 2.32, Malaria vaccine: observational study or experiment? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("an experiment","an observational study")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("The results can be used to evaluate a causal relationship between the vaccine and infection.","The results can only show an association, not causation.","Nothing can be inferred because the sample is small.","The results apply to all diseases, not just malaria.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>In a study of a new malaria vaccine called PfSPZ, volunteer patients were randomized into one of two experiment groups: 14 patients received an experimental vaccine and 6 patients received a placebo vaccine. Nineteen weeks later, all 20 patients were exposed to a drug-sensitive malaria parasite strain.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">treatment</th><th style="padding:0.2em 0.7em;">infection</th><th style="padding:0.2em 0.7em;">no infection</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">vaccine</td><td style="padding:0.2em 0.7em; text-align:center;">5</td><td style="padding:0.2em 0.7em; text-align:center;">9</td><td style="padding:0.2em 0.7em; text-align:center;">14</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">placebo</td><td style="padding:0.2em 0.7em; text-align:center;">6</td><td style="padding:0.2em 0.7em; text-align:center;">0</td><td style="padding:0.2em 0.7em; text-align:center;">6</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">11</td><td style="padding:0.2em 0.7em; text-align:center;">9</td><td style="padding:0.2em 0.7em; text-align:center;">20</td></tr>
+</table>
+
+<p>Is this an observational study or an experiment? [AB0]</p>
+
+<p>What does the study type imply about what can be inferred?<br/>[AB1]</p>
+
+<p><small>Guided Practice 2.32, OpenIntro Statistics Section 2.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The study is an experiment, as patients were randomly assigned an experiment group. Since this is an experiment, the results can be used to evaluate a causal relationship between the malaria vaccine and whether patients showed signs of an infection.</p>

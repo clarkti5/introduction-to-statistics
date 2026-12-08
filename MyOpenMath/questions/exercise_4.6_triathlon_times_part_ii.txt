@@ -1,0 +1,170 @@
+MyOpenMath question: Exercise 4.6, Triathlon times, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted. Each of the book's two questions is
+  split into the Z-score (rounded to two decimal places, accepted
+  within 0.01) and the cutoff time (rounded to the nearest second,
+  accepted within 5 seconds).
+- The Detailed Solution has normal curves drawn from the student's own
+  numbers with showasciisvg (the region shaded, the cutoff marked, and
+  the axis labeled in the variable's own units), as in the solutions
+  manual.
+- Probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator. Each answer is accepted within a small
+  tolerance (stated below), so a student who uses a normal table or
+  rounds Z first is not marked wrong.
+- The percents are randomized (fastest 3-15% of men, slowest 5-20% of
+  women); the distributions stay as in the book, since the exercise
+  refers back to Exercise 4.4. Set $usebook = 1 for the book's 5% and
+  10%.
+- With the book's numbers the key gives 3354 and 6295 seconds; the
+  solutions manual's 3351 and 6294 come from table Z-scores (-1.65 and
+  1.28).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.6 (OpenIntro Statistics 4e): Triathlon times, Part II
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $f = 5
+  $s = 10
+} else {
+  $f = rand(3,15)
+  $s = rand(5,20)
+}
+$sp = 100 - $s
+$za = invnormalcdf($f/100,6)
+$xa = 4313 + $za*583
+$zb = invnormalcdf($sp/100,6)
+$xb = 5261 + $zb*807
+$dza = prettyreal($za,2,"")
+$dzb = prettyreal($zb,2,"")
+$dza4 = prettyreal($za,4,"")
+$dzb4 = prettyreal($zb,4,"")
+$dxa = round($xa,0)
+$dxb = round($xb,0)
+$mina = round($xa/60,1)
+$minb = round($xb/60,1)
+$mt0 = round(4313 + (-2)*583,0)
+$mt1 = round(4313 + (-1)*583,0)
+$mt2 = round(4313 + (0)*583,0)
+$mt3 = round(4313 + (1)*583,0)
+$mt4 = round(4313 + (2)*583,0)
+$wt0 = round(5261 + (-2)*807,0)
+$wt1 = round(5261 + (-1)*807,0)
+$wt2 = round(5261 + (0)*807,0)
+$wt3 = round(5261 + (1)*807,0)
+$wt4 = round(5261 + (2)*807,0)
+
+// (a) Z
+$answer[0] = $za
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dza"
+// (a) cutoff (seconds)
+$answer[1] = $xa
+$abstolerance[1] = 5
+$showanswer[1] = "$dxa"
+// (b) Z
+$answer[2] = $zb
+$abstolerance[2] = 0.01
+$showanswer[2] = "$dzb"
+// (b) cutoff (seconds)
+$answer[3] = $xb
+$abstolerance[3] = 5
+$showanswer[3] = "$dxb"
+
+// figures for the Detailed Solution
+$sa = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa21 = -9
+if ($sa21 < -3.5) {
+  $sa21 = -3.5
+}
+$sb21 = $za
+if ($sb21 > 3.5) {
+  $sb21 = 3.5
+}
+$sh21 = "[" . $sa21 . ",0]"
+for ($i=0..40) {
+  $sx21 = $sa21 + ($sb21 - $sa21)*$i/40
+  $sh21 .= ",[" . round($sx21,4) . "," . round(0.398942*exp(-$sx21*$sx21/2),4) . "]"
+}
+$sh21 .= ",[" . $sb21 . ",0]"
+$sa .= 'stroke="none";fill="lightblue";path([' . $sh21 . ']);'
+$sa .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sa .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sa .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $mt0 . '","below");'
+$sa .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $mt1 . '","below");'
+$sa .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $mt2 . '","below");'
+$sa .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $mt3 . '","below");'
+$sa .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $mt4 . '","below");'
+$sa .= 'line([' . ($za) . ',0],[' . ($za) . ',0.45]);text([' . ($za) . ',0.45],"' . "" . $dxa . '","above");'
+$sa = showasciisvg($sa,420,170,"Men 30-34, N(4313, 583), shaded below $dxa seconds (fastest $f%)")
+$sb = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa22 = $zb
+if ($sa22 < -3.5) {
+  $sa22 = -3.5
+}
+$sb22 = 9
+if ($sb22 > 3.5) {
+  $sb22 = 3.5
+}
+$sh22 = "[" . $sa22 . ",0]"
+for ($i=0..40) {
+  $sx22 = $sa22 + ($sb22 - $sa22)*$i/40
+  $sh22 .= ",[" . round($sx22,4) . "," . round(0.398942*exp(-$sx22*$sx22/2),4) . "]"
+}
+$sh22 .= ",[" . $sb22 . ",0]"
+$sb .= 'stroke="none";fill="lightblue";path([' . $sh22 . ']);'
+$sb .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sb .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sb .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $wt0 . '","below");'
+$sb .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $wt1 . '","below");'
+$sb .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $wt2 . '","below");'
+$sb .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $wt3 . '","below");'
+$sb .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $wt4 . '","below");'
+$sb .= 'line([' . ($zb) . ',0],[' . ($zb) . ',0.45]);text([' . ($zb) . ',0.45],"' . "" . $dxb . '","above");'
+$sb = showasciisvg($sb,420,170,"Women 25-29, N(5261, 807), shaded above $dxb seconds (slowest $s%)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In Exercise 4.4 we saw two distributions for triathlon times: `N(mu = 4313, sigma = 583)` for <em>Men, Ages 30 - 34</em> and `N(mu = 5261, sigma = 807)` for the <em>Women, Ages 25 - 29</em> group. Times are listed in seconds. Use this information to compute each of the following. Round Z-scores to two decimal places. Round times to the nearest second.</p>
+
+<p>(a) The cutoff time for the fastest $f% of athletes in the men&rsquo;s group, i.e. those who took the shortest $f% of time to finish.</p>
+<p>Z = [AB0] &nbsp;&nbsp; Cutoff = [AB1] seconds</p>
+
+<p>(b) The cutoff time for the slowest $s% of athletes in the women&rsquo;s group.</p>
+<p>Z = [AB2] &nbsp;&nbsp; Cutoff = [AB3] seconds</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The fastest $f% are in the `$f^(th)` percentile of the distribution. The Z-score corresponding to the `$f^(th)` percentile of the normal distribution is $dza4. Then `Z = (x - 4313)/583`, so x = $dza4 &times; 583 + 4313 &asymp; $dxa seconds. The fastest $f% of males in this age group finished in less than about $mina minutes.</p>
+<p style="text-align:center;">$sa</p>
+
+<p>(b) The slowest $s% are above the `$sp^(th)` percentile of the distribution. The Z-score corresponding to the `$sp^(th)` percentile is $dzb4. Then y = $dzb4 &times; 807 + 5261 &asymp; $dxb seconds. The slowest $s% of females in this age group took about $minb minutes or longer to finish.</p>
+<p style="text-align:center;">$sb</p>
+
+<p><small>Probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

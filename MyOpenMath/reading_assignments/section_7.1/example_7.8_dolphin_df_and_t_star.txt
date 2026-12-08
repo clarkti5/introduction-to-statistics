@@ -1,0 +1,52 @@
+MyOpenMath question: Reading 7.1, Example 7.8, Dolphin mercury: df and t*
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: df (exact) and t* (within 0.01).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.1: Example 7.8, Dolphin mercury: df and t* (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = 18
+$answer[1] = 2.1009
+$abstolerance[1] = 0.01
+$showanswer[1] = "2.1009"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A sample of 19 Risso&rsquo;s dolphins from the Taiji area in Japan was used to study the mercury content of dolphin muscle (in micrograms of mercury per wet gram of muscle, `mu`g/wet g). The observations are a simple random sample.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">`n`</th><th style="padding:0.2em 0.7em;">`bar(x)`</th><th style="padding:0.2em 0.7em;">`s`</th><th style="padding:0.2em 0.7em;">minimum</th><th style="padding:0.2em 0.7em;">maximum</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">19</td><td style="padding:0.2em 0.7em; text-align:center;">4.4</td><td style="padding:0.2em 0.7em; text-align:center;">2.3</td><td style="padding:0.2em 0.7em; text-align:center;">1.7</td><td style="padding:0.2em 0.7em; text-align:center;">9.2</td></tr>
+</table><p>Use software (such as GeoGebra&rsquo;s probability calculator) for areas and cutoffs of the `t`-distribution.</p><p>When `n = 19`, what is the appropriate degrees of freedom? Find `t^**_(df)` for this degrees of freedom and a confidence level of 95%.</p>
+
+<p>`df` = [AB0]</p>
+<p>`t^**` (four decimal places) = [AB1]</p>
+
+<p><small>Example 7.8, OpenIntro Statistics Section 7.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The degrees of freedom is easy to calculate: `df = n - 1 = 18`. Using statistical software, we find the cutoff where the upper tail is equal to 2.5%: `t^**_(18) ~~ 2.10`. The area below &minus;2.10 will also be equal to 2.5%. That is, 95% of the `t`-distribution with `df = 18` lies within 2.10 units of 0.</p>

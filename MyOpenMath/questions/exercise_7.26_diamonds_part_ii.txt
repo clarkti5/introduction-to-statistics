@@ -1,0 +1,235 @@
+MyOpenMath question: Exercise 7.26, Diamonds, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Fifteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: the parameter (multiple choice) and the point estimate
+      (symbol drop-down with numbered groups, then its value);
+    Check: independence and normality (multiple choice);
+    Calculate: df, t*, SE, ME and the bounds (bounds and ME accepted
+      within 0.01, so a t-table value of t* is accepted);
+    Conclude: "We are __% confident that [drop-down] is between __ and
+      __." (drop-down not shuffled: the population difference first).
+- Two-sample symbols use numbered groups with Unicode subscripts (p₁ − p₂,
+  p̂₁ − p̂₂, μ₁ − μ₂, x̄₁ − x̄₂); the Question Text says which group is 1
+  and which is 2.
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- Degrees of freedom for two-sample t follow the book: df = min(n1 - 1,
+  n2 - 1). The Detailed Solution notes that software often uses a
+  different df, so its t* and p-value may differ slightly.
+- Nothing is randomized: the exercise uses the data from Exercise 7.24.
+- With the book's numbers the key gives t* = 2.0739 and (-21.3460,
+  -3.2540) (the manual: 2.07 and (-21.33, -3.27), accepted).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.26 (OpenIntro Statistics 4e): Diamonds, Part II
+$anstypes = "choices,choices,number,choices,choices,number,number,number,number,number,number,number,choices,number,number"
+
+loadlibrary("stats")
+$x1 = 44.51
+$s1 = 13.32
+$n1 = 23
+$x2 = 56.81
+$s2 = 16.13
+$n2 = 23
+$conf = 95
+$df1 = $n1 - 1
+$df2 = $n2 - 1
+$df = $df1
+if ($df2 < $df) {
+  $df = $df2
+}
+$d = $x1 - $x2
+$se = sqrt($s1^2/$n1 + $s2^2/$n2)
+$ts = abs(invtcdf(1 - (1 - $conf/100)/2,$df,8))
+$me = $ts*$se
+$lo = $d - $me
+$hi = $d + $me
+$dd = prettyreal($d,4,"")
+$dse = prettyreal($se,4,"")
+$dts = prettyreal($ts,4,"")
+$dme = prettyreal($me,4,"")
+$dlo = prettyreal($lo,4,"")
+$dhi = prettyreal($hi,4,"")
+
+// Prepare
+// parameter
+$questions[0] = array("μ₁ − μ₂, the difference between the average standardized prices of all 0.99 carat and all 1 carat diamonds","x̄₁ − x̄₂, the difference between the average standardized prices of all 0.99 carat and all 1 carat diamonds","μ₁ − μ₂, the difference between the average standardized prices of the 46 sampled diamonds","μ_diff, the mean of the paired differences")
+$answer[0] = 0
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+// point estimate symbol: x-bar1 - x-bar2
+$questions[1] = $sy
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 3
+// point estimate
+$answer[2] = $d
+$abstolerance[2] = 0.001
+$showanswer[2] = "`$x1 - $x2 = $dd`"
+
+// Check
+// independence
+$questions[3] = array("We are told to assume the conditions for inference are satisfied. (The two samples are random and independent of each other.)","The sample size is at least 10, so the observations are independent.","The sample is large, so independence holds automatically.","The diamonds are paired by weight.")
+$answer[3] = 0
+// normality
+$questions[4] = array("We are told to assume the conditions for inference are satisfied. (Each sample has 23 diamonds.)","No. The sample size is less than 30, so a t procedure can never be used.","Yes, because the sample mean is close to the null value.","Yes, because the standard deviation is small.")
+$answer[4] = 0
+
+// Calculate
+// df (book rule)
+$answer[5] = $df
+$showanswer[5] = "min($n1 - 1, $n2 - 1) = $df"
+// t*
+$answer[6] = $ts
+$abstolerance[6] = 0.01
+$showanswer[6] = "$dts"
+// SE
+$answer[7] = $se
+$abstolerance[7] = 0.001
+$showanswer[7] = "`sqrt($s1^2/$n1 + $s2^2/$n2) ~~ $dse`"
+// ME
+$answer[8] = $me
+$abstolerance[8] = 0.01
+$showanswer[8] = "`$dts xx $dse ~~ $dme`"
+// lower
+$answer[9] = $lo
+$abstolerance[9] = 0.01
+$showanswer[9] = "$dlo"
+// upper
+$answer[10] = $hi
+$abstolerance[10] = 0.01
+$showanswer[10] = "$dhi"
+
+// Conclude
+$subj = array("the difference in average standardized price (0.99 carat minus 1 carat) for all diamonds","the difference in average standardized price for the 46 sampled diamonds","the difference in sample means in a new random sample")
+// confidence level
+$answer[11] = $conf
+// what the interval is about
+$questions[12] = $subj
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = 0
+// lower
+$answer[13] = $lo
+$abstolerance[13] = 0.01
+$showanswer[13] = "$dlo"
+// upper
+$answer[14] = $hi
+$abstolerance[14] = 0.01
+$showanswer[14] = "$dhi"
+
+$t10df = $df
+$t10v = abs($ts)
+$t10m = $t10v
+if ($t10m > 4.3) {
+  $t10m = 4.3
+}
+$t10pts = ""
+for ($i=0..90) {
+  $t10x = -4.5 + 9*$i/90
+  $t10y = 0.4*(1 + $t10x*$t10x/$t10df)^(-($t10df + 1)/2)
+  if ($i > 0) {
+    $t10pts .= ","
+  }
+  $t10pts .= "[" . round($t10x,4) . "," . round($t10y,5) . "]"
+}
+$t10sm = "[" . (-$t10m) . ",0]"
+for ($i=0..40) {
+  $t10x = (-$t10m) + ($t10m - ((-$t10m)))*$i/40
+  $t10y = 0.4*(1 + $t10x*$t10x/$t10df)^(-($t10df + 1)/2)
+  $t10sm .= ",[" . round($t10x,4) . "," . round($t10y,5) . "]"
+}
+$t10sm .= ",[" . $t10m . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t10sm . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t10pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t10m) . ',0],[' . (-$t10m) . ',0.46]);text([' . (-$t10m) . ',0.46],"-' . "" . $dts . '","above");'
+$scurve .= 'line([' . $t10m . ',0],[' . $t10m . ',0.46]);text([' . $t10m . ',0.46],"' . "" . $dts . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t10df degrees of freedom, the middle area between -t* and t* shaded")
+$mlo = prettyreal(-$hi,2,"")
+$mhi = prettyreal(-$lo,2,"")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In Exercise 7.24, we discussed diamond prices (standardized by weight) for diamonds with weights 0.99 carats and 1 carat. See the table for summary statistics, and then construct a 95% confidence interval for the average difference between the standardized prices of 0.99 and 1 carat diamonds. You may assume the conditions for inference are met.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">0.99 carats</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">1 carat</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Mean</td><td style="padding:2px 10px; text-align:right;">&#36;44.51</td><td style="padding:2px 10px; text-align:right;">&#36;56.81</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">SD</td><td style="padding:2px 10px; text-align:right;">&#36;13.32</td><td style="padding:2px 10px; text-align:right;">&#36;16.13</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">n</td><td style="padding:2px 10px; text-align:right;">23</td><td style="padding:2px 10px; text-align:right;">23</td></tr>
+</table>
+
+<p> Let group 1 be 0.99 carat diamonds and group 2 be 1 carat diamonds. Round to four decimal places.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>What parameter is being estimated?<br/>[AB0]</p>
+
+<p>Point estimate: [AB1] = [AB2]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB3]</p>
+
+<p>Is the normality condition met?<br/>[AB4]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom (use the smaller of `n_1 - 1` and `n_2 - 1`): `df` = [AB5]</p>
+
+<p>Critical value: `t^**` = [AB6]</p>
+
+<p>Standard error: `SE` = [AB7]</p>
+
+<p>Margin of error: `ME` = [AB8]</p>
+
+<p>Confidence interval: ( [AB9] , [AB10] )</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Complete the interpretation of the confidence interval:</p>
+<p>We are [AB11]% confident that [AB12] is between [AB13] and [AB14].</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p><strong>Prepare.</strong> The parameter is `mu_1 - mu_2`, the difference in average standardized price (0.99 carat minus 1 carat) for all diamonds. The point estimate is `bar(x)_1 - bar(x)_2 = $x1 - $x2 = $dd`.</p>
+
+<p><strong>Check.</strong> We are told to assume the conditions for inference are satisfied. (The two samples are random and independent of each other.) We are told to assume the conditions for inference are satisfied. (Each sample has 23 diamonds.)</p>
+
+<p><strong>Calculate.</strong> `df = min($n1 - 1, $n2 - 1) = $df`, so for $conf% confidence `t^** = $dts`.</p>
+<p style="text-align:center;">$scurve</p>
+<p>`SE = sqrt(s_1^2/n_1 + s_2^2/n_2) = sqrt($s1^2/$n1 + $s2^2/$n2) ~~ $dse`, and `ME = t^** xx SE = $dts xx $dse ~~ $dme`.</p>
+<p>`(bar(x)_1 - bar(x)_2) +- ME = $dd +- $dme`, so the interval is ($dlo, $dhi).</p>
+
+<p><strong>Conclude.</strong> We are $conf% confident that the difference in average standardized price (0.99 carat minus 1 carat) for all diamonds is between $dlo and $dhi. That is, the average standardized price of a 0.99 carat diamond is &#36;$mlo to &#36;$mhi lower than the average standardized price of a 1 carat diamond.</p>
+
+<p><small>Note: following the book, df = min(n<sub>1</sub> &minus; 1, n<sub>2</sub> &minus; 1). Software (such as GeoGebra or R) often uses a different, usually larger, df for two-sample t procedures, so its t* and p-value may differ slightly from these.</small></p>

@@ -1,0 +1,109 @@
+MyOpenMath question: Exercise 7.8, Heights of adults
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload adult_heights_hist.png (it is in this folder),
+   set its variable name to:   heights
+   and its description to:
+   Histogram of heights in centimeters, from about 145 to 200 with bins of width 5, roughly symmetric and centered near 170.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Ten parts: (a) the mean and median, (b) the SD and IQR (exact), (c) the
+  two Z-scores (two decimal places, within 0.01) and whether either is
+  unusual (multiple choice), (d) multiple choice, (e) the measure of
+  variability (multiple choice) and the standard error (four decimal
+  places, within 0.001).
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.8 (OpenIntro Statistics 4e): Heights of adults
+$anstypes = "number,number,number,number,number,number,choices,choices,choices,number"
+
+$se = 9.4/sqrt(507)
+$dse = prettyreal($se,4,"")
+$z1 = (180 - 171.1)/9.4
+$z2 = (155 - 171.1)/9.4
+$dz1 = prettyreal($z1,2,"")
+$dz2 = prettyreal($z2,2,"")
+$answer[0] = 171.1
+$answer[1] = 170.3
+$answer[2] = 9.4
+$answer[3] = 14
+$abstolerance[3] = 0.001
+$showanswer[3] = "177.8 - 163.8 = 14"
+$answer[4] = $z1
+$abstolerance[4] = 0.01
+$showanswer[4] = "`(180 - 171.1)/9.4 ~~ $dz1`"
+$answer[5] = $z2
+$abstolerance[5] = 0.01
+$showanswer[5] = "`(155 - 171.1)/9.4 ~~ $dz2`"
+// (c)
+$questions[6] = array("Neither is unusual: both are within two standard deviations of the mean.","Both are unusual: they are far from the mean of 171.1.","Only the 155 cm person is unusual, since 155 is below Q1.","Only the 180 cm person is unusual, since 180 is above Q3.")
+$answer[6] = 0
+// (d)
+$questions[7] = array("No. Point estimates vary from one random sample to another, so a new sample would give a somewhat different mean and standard deviation.","Yes. The same population always gives the same sample statistics.","Yes, because the sample is large (507 people).","No, because the first sample was not random.")
+$answer[7] = 0
+// (e) measure
+$questions[8] = array("The standard error of the mean, `SE = s/sqrt(n)`.","The standard deviation of the heights, s.","The IQR of the heights.","The range of the heights.")
+$answer[8] = 0
+// (e) SE
+$answer[9] = $se
+$abstolerance[9] = 0.001
+$showanswer[9] = "`9.4/sqrt(507) ~~ $dse`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Researchers studying anthropometry collected body girth measurements and skeletal diameter measurements, as well as age, weight, height and gender, for 507 physically active individuals. The histogram below shows the sample distribution of heights in centimeters.</p>
+
+<p style="text-align:center;">$heights</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Min</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Q1</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Median</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Mean</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">SD</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Q3</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Max</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;"></td><td style="padding:2px 10px; text-align:right;">147.2</td><td style="padding:2px 10px; text-align:right;">163.8</td><td style="padding:2px 10px; text-align:right;">170.3</td><td style="padding:2px 10px; text-align:right;">171.1</td><td style="padding:2px 10px; text-align:right;">9.4</td><td style="padding:2px 10px; text-align:right;">177.8</td><td style="padding:2px 10px; text-align:right;">198.1</td></tr>
+</table>
+
+<p>(a) What is the point estimate for the average height of active individuals? [AB0] &nbsp; What about the median? [AB1]</p>
+
+<p>(b) What is the point estimate for the standard deviation of the heights of active individuals? [AB2] &nbsp; What about the IQR? [AB3]</p>
+
+<p>(c) Is a person who is 1m 80cm (180 cm) tall considered unusually tall? And is a person who is 1m 55cm (155 cm) considered unusually short? Find each Z-score (two decimal places).</p>
+
+<p>Z-score for 180 cm: [AB4] &nbsp; Z-score for 155 cm: [AB5]</p>
+
+<p>[AB6]</p>
+
+<p>(d) The researchers take another random sample of physically active individuals. Would you expect the mean and the standard deviation of this new sample to be the ones given above?<br/>[AB7]</p>
+
+<p>(e) The sample means obtained are point estimates for the mean height of all active individuals, if the sample of individuals is equivalent to a simple random sample. What measure do we use to quantify the variability of such an estimate?<br/>[AB8]</p>
+
+<p>Compute this quantity using the data from the original sample under the condition that the data are a simple random sample (four decimal places): [AB9]</p>
+
+<p><small>Source: Heinz, G., et al. 2003. Exploring relationships in body dimensions. Journal of Statistics Education 11 (2). Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Use the sample mean to estimate the population mean: 171.1. Likewise, use the sample median to estimate the population median: 170.3.</p>
+
+<p>(b) Use the sample standard deviation (9.4) and sample IQR (177.8 &minus; 163.8 = 14).</p>
+
+<p>(c) `Z = (180 - 171.1)/9.4 ~~ $dz1` and `Z = (155 - 171.1)/9.4 ~~ $dz2`. Neither of these observations is more than two standard deviations away from the mean, so neither would be considered unusual.</p>
+
+<p>(d) No, sample point estimates only estimate the population parameter, and they vary from one sample to another. Therefore we cannot expect to get the same mean and standard deviation with each random sample.</p>
+
+<p>(e) We use the standard error of the mean to measure the variability in means of random samples of the same size taken from a population. Based on this sample, `SE_(bar(x)) = 9.4/sqrt(507) ~~ $dse`.</p>

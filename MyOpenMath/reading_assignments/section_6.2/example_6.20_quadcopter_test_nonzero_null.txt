@@ -1,0 +1,151 @@
+MyOpenMath question: Reading 6.2, Example 6.20, Quadcopter blades: test with a nonzero null value
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Eight parts, equally weighted: the point estimate (symbol drop-down,
+  value), which proportions go in the SE (multiple choice: the key
+  teaching point, since the null value is not 0), the SE, Z, the
+  two-sided p-value, the decision, and the conclusion (not shuffled;
+  the direction follows the sign of the point estimate minus 0.03).
+- SE within 0.0001, Z within 0.01 (key 2.53; the book's 2.54 is
+  accepted), p-value within 0.002 (key 0.0113; book 0.012).
+- The Detailed Solution's curve is drawn on the Z scale (centered at 0)
+  with the same code as the Chapter 6 exercises.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Example 6.20, Quadcopter blades: test with a nonzero null value (OpenIntro Statistics 4e)
+$anstypes = "choices,number,choices,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$questions[0] = $sy
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+$p1 = 958/1000
+$p2 = 899/1000
+$diff = $p1 - $p2
+$se = sqrt($p1*(1-$p1)/1000 + $p2*(1-$p2)/1000)
+$z = ($diff - 0.03)/$se
+$pv = 2*(1 - normalcdf(abs($z),10))
+$dse = prettyreal($se,4,"")
+$dz = prettyreal($z,2,"")
+$dpv = prettyreal($pv,4,"")
+$az = abs($z)
+$zm = $az
+if ($zm > 3.5) {
+  $zm = 3.5
+}
+$nzm = -$zm
+$daz = prettyreal($az,2,"")
+$answer[1] = $diff
+$abstolerance[1] = 0.0001
+$showanswer[1] = "`0.958 - 0.899 = 0.059`"
+$questions[2] = array("The two sample proportions, because the null value is 0.03, not 0.","The pooled proportion, because this is a hypothesis test.","The pooled proportion, because both samples have 1000 blades.","The null value, 0.03, in place of each proportion.")
+$answer[2] = 0
+$answer[3] = $se
+$abstolerance[3] = 0.0001
+$showanswer[3] = "$dse"
+$answer[4] = $z
+$abstolerance[4] = 0.01
+$showanswer[4] = "`(0.059 - 0.03)/$dse ~~ $dz`"
+$answer[5] = $pv
+$abstolerance[5] = 0.002
+$showanswer[5] = "$dpv"
+$questions[6] = array("Reject H₀","Do not reject H₀")
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 0
+$questions[7] = array("The data do not provide strong evidence that the difference in pass rates is different from 3 percentage points.","The data provide strong evidence that the difference is not 3 percentage points; since the point estimate is above 0.03, the higher-quality blades pass inspection more than 3 percentage points more often, exceeding the company's claim.","The data provide strong evidence that the difference is not 3 percentage points; since the point estimate is above 0.03, the higher-quality blades pass inspection less than 3 percentage points more often, falling short of the company's claim.","The data prove that the higher-quality blades pass inspection exactly 3 percentage points more often.")
+$answer[7] = 1
+$noshuffle[7] = "all"
+
+$scurve = 'initPicture(-3.7,3.7,-0.117,0.71);'
+$sa12 = -9
+if ($sa12 < -3.5) {
+  $sa12 = -3.5
+}
+$sb12 = $nzm
+if ($sb12 > 3.5) {
+  $sb12 = 3.5
+}
+$sh12 = "[" . $sa12 . ",0]"
+for ($i=0..40) {
+  $sx12 = $sa12 + ($sb12 - $sa12)*$i/40
+  $sh12 .= ",[" . round($sx12,4) . "," . round(0.398942*exp(-$sx12*$sx12/2),4) . "]"
+}
+$sh12 .= ",[" . $sb12 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh12 . ']);'
+$sa12 = $zm
+if ($sa12 < -3.5) {
+  $sa12 = -3.5
+}
+$sb12 = 9
+if ($sb12 > 3.5) {
+  $sb12 = 3.5
+}
+$sh12 = "[" . $sa12 . ",0]"
+for ($i=0..40) {
+  $sx12 = $sa12 + ($sb12 - $sa12)*$i/40
+  $sh12 .= ",[" . round($sx12,4) . "," . round(0.398942*exp(-$sx12*$sx12/2),4) . "]"
+}
+$sh12 .= ",[" . $sb12 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh12 . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$scurve .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$scurve .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$scurve .= 'line([' . ($nzm) . ',0],[' . ($nzm) . ',0.45]);text([' . ($nzm) . ',0.45],"' . "-" . $daz . '","above");'
+$scurve .= 'line([' . ($zm) . ',0],[' . ($zm) . ',0.52]);text([' . ($zm) . ',0.52],"' . "" . $daz . '","above");'
+$scurve = showasciisvg($scurve,420,170,"Standard normal curve with both tails beyond -$daz and $daz shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A quadcopter company is considering a new manufacturer for rotor blades, which claims its higher-quality blades pass inspection 3% more often than the current supplier&rsquo;s (Guided Practice 6.19), so we test `H_0: p_1 - p_2 = 0.03` against `H_A: p_1 - p_2 != 0.03`, with group 1 = the higher-quality blades and group 2 = the current blades.</p>
+<p>The quality control engineer collects a sample of blades, examining 1000 blades from each company, and she finds that 899 blades pass inspection from the current supplier and 958 pass inspection from the prospective supplier. Using these data, evaluate the hypotheses with a significance level of 5%. We assume the blades are independent, and the success-failure condition holds for each sample. Round to four decimal places, except the test statistic (two).</p>
+
+<p>Point estimate: [AB0] = [AB1]</p>
+
+<p>Which proportions should be used in the standard error?<br/>[AB2]</p>
+
+<p>Standard error: `SE` = [AB3]</p>
+
+<p>Test statistic: `Z` = [AB4]</p>
+
+<p>p-value: [AB5]</p>
+
+<p>Decision: [AB6]</p>
+
+<p>Which conclusion is correct?<br/>[AB7]</p>
+
+<p><small>Example 6.20, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>First, we check the conditions. The sample is not necessarily random, so to proceed we must assume the blades are all independent; for this sample we will suppose this assumption is reasonable, but the engineer would be more knowledgeable as to whether this assumption is appropriate. The success-failure condition also holds for each sample. Thus, the difference in sample proportions, `0.958 - 0.899 = 0.059`, can be said to come from a nearly normal distribution.</p>
+<p>The standard error is computed using the two sample proportions, since we do not use a pooled proportion for this context:</p>
+<p>`SE = sqrt((0.958(1 - 0.958))/1000 + (0.899(1 - 0.899))/1000) ~~ $dse`</p>
+<p>In this hypothesis test, because the null is that `p_1 - p_2 = 0.03`, the sample proportions were used for the standard error calculation rather than a pooled proportion.</p>
+<p>Next, we compute the test statistic and use it to find the p-value:</p>
+<p>`Z = (text(point estimate) - text(null value))/(SE) = (0.059 - 0.03)/$dse ~~ $dz`</p>
+<p style="text-align:center;">$scurve</p>
+<p>Using software, the right tail area is about 0.006, and we double it to get the p-value, $dpv. We reject the null hypothesis because $dpv is less than 0.05. Since we observed a larger-than-3% increase in blades that pass inspection, we have statistically significant evidence that the higher-quality blades pass inspection <em>more than</em> 3% as often as the currently used blades, exceeding the company&rsquo;s claims.</p>

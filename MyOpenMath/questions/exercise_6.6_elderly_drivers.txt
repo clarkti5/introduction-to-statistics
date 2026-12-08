@@ -1,0 +1,111 @@
+MyOpenMath question: Exercise 6.6, Elderly drivers
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven parts, equally weighted: (a) the independence condition (multiple
+  choice), z*, the standard error and the margin of error (four decimal
+  places; z* within 0.01, SE within 0.0001, ME within 0.001), and
+  whether it agrees with the reported 3% (multiple choice); (b) whether
+  the poll gives evidence that more than the claimed percent think so
+  (multiple choice, based on the interval).
+- The poll is randomized (60-70% agreeing, 900-1,200 adults; the claim in
+  (b) is 4 points above the poll's percent, so the answer is always
+  "no"). Set $usebook = 1 for the book's numbers (66%, 1,018, 70%).
+- The solutions manual's (b) compares the interval with 67% ("two
+  thirds") instead of the 70% in the exercise; the key uses 70%.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.6 (OpenIntro Statistics 4e): Elderly drivers
+$anstypes = "choices,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $pp = 66
+  $n = 1018
+} else {
+  $pp = rand(60,70)
+  $n = rand(900,1200)
+}
+$ph = $pp/100
+$claim = $pp + 4
+$zs = invnormalcdf(0.975,8)
+$se = sqrt($ph*(1-$ph)/$n)
+$me = $zs*$se
+$lo = $ph - $me
+$hi = $ph + $me
+$cl = $claim/100
+$sn = prettyint($n)
+$dzs = prettyreal($zs,4,"")
+$dse = prettyreal($se,4,"")
+$dme = prettyreal($me,4,"")
+$dlo = prettyreal($lo,4,"")
+$dhi = prettyreal($hi,4,"")
+$pme = prettyreal(100*$me,1,"")
+// independence
+$questions[0] = array("The adults are a random sample (fewer than 10% of US adults), so the observations are independent.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[0] = 0
+// z*
+$answer[1] = $zs
+$abstolerance[1] = 0.01
+$showanswer[1] = "$dzs"
+// SE
+$answer[2] = $se
+$abstolerance[2] = 0.0001
+$showanswer[2] = "`sqrt($ph(1 - $ph)/$n) ~~ $dse`"
+// ME
+$answer[3] = $me
+$abstolerance[3] = 0.001
+$showanswer[3] = "`$dzs xx $dse ~~ $dme`"
+// (a) agrees?
+$questions[4] = array("Yes. The margin of error is about $pme%, which rounds to the reported 3%.","No. The margin of error is much larger than 3%.","No. The margin of error should be 66% of 3%.","It cannot be checked without the raw data.")
+$answer[4] = 0
+// (b)
+$questions[5] = array("No. The 95% confidence interval ($dlo, $dhi) lies entirely below $cl, so the data do not provide evidence that more than $claim% think so.","Yes. The interval includes values close to $cl.","Yes. $pp% of the sample agreed, which is close to $claim%.","No, because the sample proportion is less than 50%.")
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Marist Poll published a report stating that $pp% of adults nationally think licensed drivers should be required to retake their road test once they reach 65 years of age. It was also reported that interviews were conducted on $sn American adults, and that the margin of error was 3% using a 95% confidence level. Round to four decimal places.</p>
+
+<p>(a) Verify the margin of error reported by The Marist Poll.</p>
+
+<p>Is the independence condition met?<br/>[AB0]</p>
+
+<p>Critical value: `z^**` = [AB1]</p>
+
+<p>Standard error: `SE` = [AB2]</p>
+
+<p>Margin of error: `ME` = [AB3]</p>
+
+<p>Does this agree with the reported margin of error?<br/>[AB4]</p>
+
+<p>(b) Based on a 95% confidence interval, does the poll provide convincing evidence that more than $claim% of the population think that licensed drivers should be required to retake their road test once they turn 65?<br/>[AB5]</p>
+
+<p><small>Source: Marist Poll, Road Rules: Re-Testing Drivers at Age 65?, March 4, 2011. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) With a random sample from less than 10% of the population, independence is satisfied. The success-failure condition is also satisfied. Hence, `ME = z^** sqrt((hat(p)(1 - hat(p)))/n) = $dzs xx sqrt(($ph xx (1 - $ph))/$n) ~~ $dme`, about $pme%, which agrees with the reported 3%.</p>
+
+<p>(b) A 95% confidence interval is `$ph +- $dme ->` ($dlo, $dhi). Since $cl is not in the interval (it lies above it), the data do not provide evidence that more than $claim% of the population think that drivers over the age of 65 should retake their road test.</p>

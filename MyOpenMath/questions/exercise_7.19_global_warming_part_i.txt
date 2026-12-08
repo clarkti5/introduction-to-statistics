@@ -1,0 +1,299 @@
+MyOpenMath question: Exercise 7.19, Global warming, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload global_warming_v2_1_diffs.png (it is in this folder),
+   set its variable name to:   gw
+   and its description to:
+   Histogram of the differences in number of days, from -70 to 60 in bins of 10, with a prominent peak around 0 and most data between -40 and 40; one observation between -70 and -60 and a few between 40 and 60.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Sixteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: H0 and HA (symbol drop-down: mu_diff, x-bar_diff, and the two-sample symbols as distractors; relation;
+      value) and the point estimate (symbol, then value);
+    Check: independence and normality (multiple choice with the
+      reasoning built in);
+    Calculate: df, SE, T and the two-sided p-value;
+    Conclude: the decision and the conclusion (not shuffled).
+- The paired symbols are written "μ_diff" and "x̄_diff" (Unicode has no
+  subscript d).
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- As in the book's solutions, the test is two-sided; when H0 is rejected,
+  the sign of the point estimate gives the one-sided conclusion. The
+  conclusion choices follow the student's numbers: the decision can be
+  "reject" or "do not reject" depending on the random draw, and the
+  direction follows the sample proportion.
+- Nothing is randomized: the exercise has a figure of the data.
+- With the book's numbers the key gives T = 2.37 and p = 0.0189 (the
+  manual: 2.36 and 0.019).
+  The wrong answers were written for this question, not taken from
+  the book.- Extra parts: (a) paired or independent (before the test), (f) the
+  type of error and (g) whether an interval would include 0 (after it;
+  both follow the student's decision). Nineteen parts in all.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.19 (OpenIntro Statistics 4e): Global warming, Part I
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,choices,choices,number,number,number,number,choices,choices,choices,choices,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$n = 197
+$xb = 2.9
+$s = 17.2
+$mu0 = 0
+$alpha = 0.05
+$df = $n - 1
+$se = $s/sqrt($n)
+$dxb = prettyreal($xb,4,"")
+$dse = prettyreal($se,4,"")
+$t = ($xb - $mu0)/$se
+$tat = abs($t)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv = 2*$tup
+$dt = prettyreal($t,2,"")
+$dpv = prettyreal($pv,4,"")
+
+// Prepare
+$syp = array("μ_diff","x̄_diff","μ₁ − μ₂","x̄₁ − x̄₂")
+$rels = array("=","≠")
+// H0 symbol
+$questions[0] = $syp
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = $mu0
+// HA symbol
+$questions[3] = $syp
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = $mu0
+// point estimate symbol
+$questions[6] = $syp
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+// point estimate
+$answer[7] = $xb
+$abstolerance[7] = 0.001
+$showanswer[7] = "$dxb"
+
+// Check
+// independence
+$questions[8] = array("The locations were randomly sampled, so the differences for different locations are independent.","The 1948 and 2018 observations are independent of each other, so the condition is met.","The sample size is at least 10, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[8] = 0
+// normality
+$questions[9] = array("Yes. n = 197 is at least 30, so we only look for particularly extreme outliers: the observation far to the left is a clear outlier, but not a particularly extreme one.","No. There is an outlier, so the t procedure cannot be used.","Yes, because the mean difference is positive.","We cannot check it without the raw data.")
+$answer[9] = 0
+
+// Calculate
+// df
+$answer[10] = $df
+$showanswer[10] = "$n - 1 = $df"
+// SE
+$answer[11] = $se
+$abstolerance[11] = 0.001
+$showanswer[11] = "`$s/sqrt($n) ~~ $dse`"
+// T
+$answer[12] = $t
+$abstolerance[12] = 0.01
+$showanswer[12] = "`($dxb - $mu0)/$dse ~~ $dt`"
+// p-value
+$answer[13] = $pv
+$abstolerance[13] = 0.002
+$showanswer[13] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < $alpha) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = $alpha`, we reject `H_0`."
+  if ($t < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = $alpha`, we do not reject `H_0`."
+}
+$questions[15] = array("The data do not provide strong evidence of a difference in the average number of days exceeding 90&deg;F between 1948 and 2018.","The data provide strong evidence of a difference; since the mean difference (2018 &minus; 1948) is positive, NOAA stations observed more 90&deg;F days in 2018 than in 1948.","The data provide strong evidence of a difference; since the mean difference (2018 &minus; 1948) is negative, NOAA stations observed fewer 90&deg;F days in 2018 than in 1948.","The data prove that global warming caused more hot days in 2018.")
+$answer[15] = $concl
+$noshuffle[15] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide strong evidence of a difference in the average number of days exceeding 90&deg;F between 1948 and 2018."
+}
+if ($concl == 1) {
+  $dir = "The data provide strong evidence of a difference; since the mean difference (2018 &minus; 1948) is positive, NOAA stations observed more 90&deg;F days in 2018 than in 1948."
+}
+if ($concl == 2) {
+  $dir = "The data provide strong evidence of a difference; since the mean difference (2018 &minus; 1948) is negative, NOAA stations observed fewer 90&deg;F days in 2018 than in 1948."
+}
+// decision
+$questions[14] = $decide
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = $reject
+
+$t4df = $df
+$t4v = abs($t)
+$t4m = $t4v
+if ($t4m > 4.3) {
+  $t4m = 4.3
+}
+$t4pts = ""
+for ($i=0..90) {
+  $t4x = -4.5 + 9*$i/90
+  $t4y = 0.4*(1 + $t4x*$t4x/$t4df)^(-($t4df + 1)/2)
+  if ($i > 0) {
+    $t4pts .= ","
+  }
+  $t4pts .= "[" . round($t4x,4) . "," . round($t4y,5) . "]"
+}
+$t4sl = "[" . -4.5 . ",0]"
+for ($i=0..40) {
+  $t4x = -4.5 + ((-$t4m) - (-4.5))*$i/40
+  $t4y = 0.4*(1 + $t4x*$t4x/$t4df)^(-($t4df + 1)/2)
+  $t4sl .= ",[" . round($t4x,4) . "," . round($t4y,5) . "]"
+}
+$t4sl .= ",[" . (-$t4m) . ",0]"
+$t4sr = "[" . $t4m . ",0]"
+for ($i=0..40) {
+  $t4x = $t4m + (4.5 - ($t4m))*$i/40
+  $t4y = 0.4*(1 + $t4x*$t4x/$t4df)^(-($t4df + 1)/2)
+  $t4sr .= ",[" . round($t4x,4) . "," . round($t4y,5) . "]"
+}
+$t4sr .= ",[" . 4.5 . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t4sl . ']);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t4sr . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t4pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t4m) . ',0],[' . (-$t4m) . ',0.46]);text([' . (-$t4m) . ',0.46],"-' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve .= 'line([' . $t4m . ',0],[' . $t4m . ',0.46]);text([' . $t4m . ',0.46],"' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t4df degrees of freedom, both tails beyond the test statistic shaded (the p-value)")
+// (a)
+$questions[16] = array("They are paired: each 1948 observation has exactly one corresponding 2018 observation from the same location.","They are independent: they come from different years.","They are independent: the locations were randomly sampled.","They are paired, because the two years have the same number of days.")
+$answer[16] = 0
+if ($reject == 0) {
+  $et = 0
+  $etx = "Type 1 Error, since we rejected `H_0`: we may have rejected a true null hypothesis."
+} else {
+  $et = 1
+  $etx = "Type 2 Error, since we did not reject `H_0`: we may have failed to reject a false null hypothesis."
+}
+$questions[17] = array("A Type 1 Error: we rejected H<sub>0</sub>, but it might be true.","A Type 2 Error: we did not reject H<sub>0</sub>, but it might be false.","No error is possible, since the test was done correctly.","A Type 1 Error: we did not reject H<sub>0</sub>, but it might be false.")
+$answer[17] = $et
+$noshuffle[17] = "all"
+if ($reject == 0) {
+  $ci0 = 0
+} else {
+  $ci0 = 1
+}
+$questions[18] = array("No. We rejected H<sub>0</sub>, which had a null value of 0, so a matching confidence interval would not include 0.","Yes. We did not reject H<sub>0</sub>, so a matching confidence interval would include 0.","Yes. Intervals for a difference always include 0.","No. Confidence intervals never include the null value.")
+$answer[18] = $ci0
+$noshuffle[18] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Let&rsquo;s consider a limited set of climate data, examining temperature differences in 1948 vs 2018. We sampled 197 locations from the National Oceanic and Atmospheric Administration&rsquo;s (NOAA) historical data, where the data was available for both years of interest. We want to know: were there more days with temperatures exceeding 90&deg;F in 2018 or in 1948? The difference in number of days exceeding 90&deg;F (number of days in 2018 &minus; number of days in 1948) was calculated for each of the 197 locations. The average of these differences was 2.9 days with a standard deviation of 17.2 days. We are interested in determining whether these data provide strong evidence that there were more days in 2018 that exceeded 90&deg;F from NOAA&rsquo;s weather stations. A histogram of the differences is shown below.</p>
+
+<p style="text-align:center;">$gw</p>
+
+<p>(b)&ndash;(e) Let diff = 2018 &minus; 1948, and conduct the test. Use a significance level of `alpha = 0.05`. Round to four decimal places, except the test statistic (two decimal places).</p>
+
+<p>(a) Is there a relationship between the observations collected in 1948 and 2018? Or are the observations in the two groups independent?<br/>[AB16]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB8]</p>
+
+<p>Is the normality condition met?<br/>[AB9]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: `df` = [AB10]</p>
+
+<p>Standard error: `SE` = [AB11]</p>
+
+<p>Test statistic: `T` = [AB12] (round to two decimal places)</p>
+
+<p>p-value: [AB13]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB14]</p>
+
+<p>Which conclusion is correct?<br/>[AB15]</p>
+
+<p>(f) What type of error might we have made?<br/>[AB17]</p>
+
+<p>(g) Based on the results of this hypothesis test, would you expect a confidence interval for the average difference between the number of days exceeding 90&deg;F from 1948 and 2018 to include 0?<br/>[AB18]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) For each observation in one data set, there is exactly one specially corresponding observation in the other data set for the same geographic location. The data are paired.</p>
+
+<p><strong>Prepare.</strong> Let diff = days in 2018 &minus; days in 1948. `H_0: mu_(diff) = $mu0`, `H_A: mu_(diff) != $mu0`. The point estimate is `bar(x)_(diff) = $dxb`.</p>
+
+<p><strong>Check.</strong> Independence: locations were randomly sampled, so independence is reasonable. Normality: the sample size is at least 30, so we&rsquo;re just looking for particularly extreme outliers: none are present (the observation off left in the histogram would be considered a clear outlier, but not a particularly extreme one). Therefore, the conditions are satisfied.</p>
+
+<p><strong>Calculate.</strong> `SE = s_(diff)/sqrt(n) = $s/sqrt($n) ~~ $dse`. `T = (bar(x)_(diff) - $mu0)/(SE) = ($dxb - $mu0)/$dse ~~ $dt` with `df = $n - 1 = $df`, so the p-value is $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec $dir</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>
+
+<p>(f) $etx Here this would mean that NOAA stations did not actually observe more 90&deg;F days in 2018, but the sample we took just so happened to make it appear that this was the case.</p>
+
+<p>(g) No, since we rejected `H_0`, which had a null value of 0.</p>

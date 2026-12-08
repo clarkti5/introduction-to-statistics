@@ -1,0 +1,115 @@
+MyOpenMath question: Exercise 5.16, Identify hypotheses, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Fourteen parts, equally weighted.
+- For each situation: the hypotheses in words (multiple choice, with the
+  null and alternative together in each option), then in symbols (a
+  symbol drop-down: p, p-hat, mu, x-bar; a relation drop-down: = or ≠;
+  and a box for the null value, for each of H0 and HA). As in the
+  book's solutions, the alternative is two-sided.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.16 (OpenIntro Statistics 4e): Identify hypotheses, Part II
+$anstypes = "choices,choices,choices,number,choices,choices,number,choices,choices,choices,number,choices,choices,number"
+
+$syms = array("p","p̂","μ","x̄")
+$rels = array("=","≠")
+// (a) words
+$questions[0] = array("H<sub>0</sub>: The current average calorie intake of diners at this restaurant is 1100 calories. H<sub>A</sub>: It is different from 1100 calories.","H<sub>0</sub>: The average calorie intake of the sampled diners is 1100 calories. H<sub>A</sub>: It is different from 1100 calories.","H<sub>0</sub>: Displaying calorie counts lowered the average calorie intake. H<sub>A</sub>: It did not.","H<sub>0</sub>: The proportion of diners who eat 1100 calories is 0.5. H<sub>A</sub>: It is not 0.5.")
+$answer[0] = 0
+// (a) H0 symbol
+$questions[1] = $syms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 2
+// H0 relation: =
+$questions[2] = $rels
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+// H0 value
+$answer[3] = 1100
+// (a) HA symbol
+$questions[4] = $syms
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 2
+// HA relation: not equal
+$questions[5] = $rels
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 1
+// HA value
+$answer[6] = 1100
+// (b) words
+$questions[7] = array("H<sub>0</sub>: The fraction of Wisconsin adults who consumed alcohol in the last year is 0.7. H<sub>A</sub>: It is different from 0.7.","H<sub>0</sub>: The fraction of the 852 sampled residents who consumed alcohol is 0.7. H<sub>A</sub>: It is different from 0.7.","H<sub>0</sub>: The fraction of Wisconsin adults who consumed alcohol is different from 0.7. H<sub>A</sub>: It is 0.7.","H<sub>0</sub>: The average number of drinks per Wisconsin adult is 0.7. H<sub>A</sub>: It is not 0.7.")
+$answer[7] = 0
+// (b) H0 symbol
+$questions[8] = $syms
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 0
+// H0 relation: =
+$questions[9] = $rels
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = 0
+// H0 value
+$answer[10] = 0.7
+// (b) HA symbol
+$questions[11] = $syms
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = 0
+// HA relation: not equal
+$questions[12] = $rels
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = 1
+// HA value
+$answer[13] = 0.7
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Write the null and alternative hypotheses in words and using symbols for each of the following situations.</p>
+
+<p>(a) Since 2008, chain restaurants in California have been required to display calorie counts of each menu item. Prior to menus displaying calorie counts, the average calorie intake of diners at a restaurant was 1100 calories. After calorie counts started to be displayed on menus, a nutritionist collected data on the number of calories consumed at this restaurant from a random sample of diners. Do these data provide convincing evidence of a difference in the average calorie intake of a diners at this restaurant?</p>
+<p>In words:<br/>[AB0]</p>
+<p>In symbols:</p>
+<p>`H_0`: [AB1] [AB2] [AB3]</p>
+<p>`H_A`: [AB4] [AB5] [AB6]</p>
+
+<p>(b) The state of Wisconsin would like to understand the fraction of its adult residents that consumed alcohol in the last year, specifically if the rate is different from the national rate of 70%. To help them answer this question, they conduct a random sample of 852 residents and ask them about their alcohol consumption.</p>
+<p>In words:<br/>[AB7]</p>
+<p>In symbols:</p>
+<p>`H_0`: [AB8] [AB9] [AB10]</p>
+<p>`H_A`: [AB11] [AB12] [AB13]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) `H_0: mu = 1100` (The current average calorie intake is 1100 calories.) `H_A: mu != 1100` (The current average calorie intake is different than 1100 calories.)</p>
+
+<p>(b) `H_0: p = 0.7` (The fraction of Wisconsin adults who consume alcohol is 0.7.) `H_A: p != 0.7` (The fraction of Wisconsin adults who consume alcohol is different from 0.7.)</p>

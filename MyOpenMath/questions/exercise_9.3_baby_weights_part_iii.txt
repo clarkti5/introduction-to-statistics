@@ -1,0 +1,197 @@
+MyOpenMath question: Exercise 9.3, Baby weights, Part III
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 20 parts: (a) the equation; (b) the gestation and age sentences
+  ("holding the other variables constant", with increase/decrease
+  drop-downs; age is a decrease of 0.01); (c) multiple choice
+  (collinearity); (d) the residual for the first observation (-0.58);
+  (e) R² = 0.2504 and adjusted R² = 0.2468 (k = 6 predictors).
+- Multiple-regression equation: a drop-down for the response, then a box for
+  the intercept and for each coefficient, with the predictor names printed.
+- Interpretations are fill-in sentences (as for confidence intervals), so
+  no answer choice reveals a number from another part: the slope sentence
+  has drop-downs for the units of each variable and a box for the slope;
+  the intercept sentence has drop-downs for the two variables and a box for
+  the intercept, followed by a multiple-choice part on whether the
+  intercept is meaningful; the R² sentence has a box for the percent and
+  drop-downs for the two variables. The percent accepts answers within 0.5
+  (so a whole-number percent counts).
+- Nothing is randomized: the residual part uses a real observation, and the
+  output is reused in later exercises.
+- Tolerances: coefficients 0.005, residual 0.01, R² and adjusted R² 0.0005.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.3 (OpenIntro Statistics 4e): Baby weights, Part III
+$anstypes = "choices,number,number,number,number,number,number,number,choices,number,choices,choices,choices,number,choices,choices,choices,number,number,number"
+
+$u1 = array("day of gestation","year of mother's age","ounce of birth weight")
+$u2 = array("days of gestation","years of mother's age","ounces of birth weight")
+$resp = array("birth weight (ounces)","gestation (days)","mother's weight (pounds)")
+// response
+$questions[0] = $resp
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// intercept
+$answer[1] = -80.41
+$abstolerance[1] = 0.005
+$showanswer[1] = "-80.41"
+// gestation
+$answer[2] = 0.44
+$abstolerance[2] = 0.005
+$showanswer[2] = "0.44"
+// parity
+$answer[3] = -3.33
+$abstolerance[3] = 0.005
+$showanswer[3] = "-3.33"
+// age
+$answer[4] = -0.01
+$abstolerance[4] = 0.005
+$showanswer[4] = "-0.01"
+// height
+$answer[5] = 1.15
+$abstolerance[5] = 0.005
+$showanswer[5] = "1.15"
+// weight
+$answer[6] = 0.05
+$abstolerance[6] = 0.005
+$showanswer[6] = "0.05"
+// smoke
+$answer[7] = -8.40
+$abstolerance[7] = 0.005
+$showanswer[7] = "-8.40"
+$incdec = array("an increase of","a decrease of")
+$sdir = 0
+if (0.44 < 0) {
+  $sdir = 1
+}
+// slope sentence: explanatory unit
+$questions[8] = $u1
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 0
+// slope sentence: increase or decrease
+$questions[11] = $incdec
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = $sdir
+// slope sentence: value (absolute)
+$answer[9] = abs(0.44)
+$abstolerance[9] = 0.005
+$showanswer[9] = "0.44"
+// slope sentence: response unit
+$questions[10] = $u2
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = 2
+$incdec = array("an increase of","a decrease of")
+$sdir = 0
+if (-0.01 < 0) {
+  $sdir = 1
+}
+// slope sentence: explanatory unit
+$questions[12] = $u1
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = 1
+// slope sentence: increase or decrease
+$questions[15] = $incdec
+$displayformat[15] = "select"
+$noshuffle[15] = "all"
+$answer[15] = $sdir
+// slope sentence: value (absolute)
+$answer[13] = abs(-0.01)
+$abstolerance[13] = 0.005
+$showanswer[13] = "0.01"
+// slope sentence: response unit
+$questions[14] = $u2
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = 2
+// c
+$questions[16] = array("Parity might be correlated with one of the other variables in the model, which introduces collinearity and changes its estimated coefficient.","The two models were fit to different babies.","One of the two models must contain a calculation error.","Coefficients always change sign when more variables are added.")
+$answer[16] = 0
+// d
+$answer[17] = 120 - (-80.41 + 0.44*284 - 3.33*0 - 0.01*27 + 1.15*62 + 0.05*100 - 8.40*0)
+$abstolerance[17] = 0.01
+$showanswer[17] = "-0.58"
+// e
+$answer[18] = 1 - 249.28/332.57
+$abstolerance[18] = 0.0005
+$showanswer[18] = "0.2504"
+$answer[19] = 1 - (249.28/(1236 - 6 - 1))/(332.57/(1236 - 1))
+$abstolerance[19] = 0.0005
+$showanswer[19] = "0.2468"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>We considered the variables smoke and parity, one at a time, in modeling birth weights of babies in Baby weights, Parts I and II. A more realistic approach to modeling infant weights is to consider all possibly related variables at once. Other variables of interest include length of pregnancy in days (gestation), mother's age in years (age), mother's height in inches (height), and mother's pregnancy weight in pounds (weight). Below are three observations from this data set.</p>
+
+<table class="gridded"><thead><tr><th></th><th>bwt</th><th>gestation</th><th>parity</th><th>age</th><th>height</th><th>weight</th><th>smoke</th></tr></thead>
+<tbody><tr><td>1</td><td>120</td><td>284</td><td>0</td><td>27</td><td>62</td><td>100</td><td>0</td></tr>
+<tr><td>2</td><td>113</td><td>282</td><td>0</td><td>33</td><td>64</td><td>135</td><td>0</td></tr>
+<tr><td>&vellip;</td><td>&vellip;</td><td>&vellip;</td><td>&vellip;</td><td>&vellip;</td><td>&vellip;</td><td>&vellip;</td><td>&vellip;</td></tr>
+<tr><td>1236</td><td>117</td><td>297</td><td>0</td><td>38</td><td>65</td><td>129</td><td>0</td></tr></tbody></table>
+
+<p>The summary table below shows the results of a regression model for predicting the average birth weight of babies based on all of the variables included in the data set.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">-80.41</td><td style="padding:2px 10px; text-align:right;">14.35</td><td style="padding:2px 10px; text-align:right;">-5.60</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">gestation</td><td style="padding:2px 10px; text-align:right;">0.44</td><td style="padding:2px 10px; text-align:right;">0.03</td><td style="padding:2px 10px; text-align:right;">15.26</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">parity</td><td style="padding:2px 10px; text-align:right;">-3.33</td><td style="padding:2px 10px; text-align:right;">1.13</td><td style="padding:2px 10px; text-align:right;">-2.95</td><td style="padding:2px 10px; text-align:right;">0.0033</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">age</td><td style="padding:2px 10px; text-align:right;">-0.01</td><td style="padding:2px 10px; text-align:right;">0.09</td><td style="padding:2px 10px; text-align:right;">-0.10</td><td style="padding:2px 10px; text-align:right;">0.9170</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">height</td><td style="padding:2px 10px; text-align:right;">1.15</td><td style="padding:2px 10px; text-align:right;">0.21</td><td style="padding:2px 10px; text-align:right;">5.63</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">weight</td><td style="padding:2px 10px; text-align:right;">0.05</td><td style="padding:2px 10px; text-align:right;">0.03</td><td style="padding:2px 10px; text-align:right;">1.99</td><td style="padding:2px 10px; text-align:right;">0.0471</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">smoke</td><td style="padding:2px 10px; text-align:right;">-8.40</td><td style="padding:2px 10px; text-align:right;">0.95</td><td style="padding:2px 10px; text-align:right;">-8.81</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+</table>
+
+<p>(a) Write the equation of the regression model that includes all of the variables.</p>
+<p>predicted [AB0] = [AB1] + [AB2] &times; gestation + [AB3] &times; parity + [AB4] &times; age + [AB5] &times; height + [AB6] &times; weight + [AB7] &times; smoke</p>
+
+<p>(b) Interpret the slopes of gestation and age in this context by completing the sentences.</p>
+<p>For each additional [AB8], the model predicts [AB11] [AB9] [AB10], on average, holding the other variables constant.</p>
+
+<p>For each additional [AB12], the model predicts [AB15] [AB13] [AB14], on average, holding the other variables constant.</p>
+
+<p>(c) The coefficient for parity is different than in the linear model shown in Baby weights, Part II (&minus;1.93). Why might there be a difference?<br/>[AB16]</p>
+
+<p>(d) Calculate the residual for the first observation in the data set. Round to two decimal places.<br/>[AB17]</p>
+
+<p>(e) The variance of the residuals is 249.28, and the variance of the birth weights of all babies in the data set is 332.57. Note that there are 1,236 observations in the data set. Calculate `R^2`. Round to four decimal places.<br/>[AB18]</p>
+
+<p>Calculate the adjusted `R^2`. Round to four decimal places.<br/>[AB19]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `hat(text{bwt}) = -80.41 + 0.44 * text{gestation} - 3.33 * text{parity} - 0.01 * text{age} + 1.15 * text{height} + 0.05 * text{weight} - 8.40 * text{smoke}`</p>
+
+<p>(b) Gestation: the model predicts a 0.44 ounce increase in the birth weight of the baby for each additional day in length of pregnancy, all else held constant. Age: the model predicts a 0.01 ounce decrease in the birth weight of the baby for each additional year in mother&rsquo;s age, all else held constant.</p>
+
+<p>(c) Parity might be correlated with one of the other variables in the model, which introduces collinearity and complicates model estimation.</p>
+
+<p>(d) `hat(text{bwt}) = -80.41 + 0.44(284) - 3.33(0) - 0.01(27) + 1.15(62) + 0.05(100) - 8.40(0) = 120.58`, so `e = 120 - 120.58 = -0.58`.</p>
+
+<p>(e) `R^2 = 1 - (text{Var}(e_i))/(text{Var}(y_i)) = 1 - 249.28/332.57 = 0.2504`.</p>
+<p>`R_(adj)^2 = 1 - (text{Var}(e_i)//(n - k - 1))/(text{Var}(y_i)//(n - 1)) = 1 - (249.28//(1236 - 6 - 1))/(332.57//(1236 - 1)) = 0.2468`.</p>

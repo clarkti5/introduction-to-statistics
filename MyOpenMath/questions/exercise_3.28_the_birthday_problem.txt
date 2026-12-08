@@ -1,0 +1,73 @@
+MyOpenMath question: Exercise 3.28, The birthday problem
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Two probabilities, equally weighted, rounded to four decimal places.
+- The number of people is randomized (3, 4 or 5); part (a) does not
+  depend on it. Set $usebook = 1 for the book's 3 people.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.28 (OpenIntro Statistics 4e): The birthday problem
+$anstypes = "number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $k = 3
+} else {
+  $k = rand(3,5)
+}
+$none = (364/365)*(363/365)
+$prod = "(365/365)(364/365)(363/365)"
+if ($k >= 4) {
+  $none = $none*(362/365)
+  $prod = $prod . "(362/365)"
+}
+if ($k >= 5) {
+  $none = $none*(361/365)
+  $prod = $prod . "(361/365)"
+}
+$pb = 1 - $none
+$dnone = prettyreal($none,4,"")
+$dpb = prettyreal($pb,4,"")
+// (a)
+$answer[0] = 1/365
+$reqdecimals[0] = 4
+$showanswer[0] = "`1/365 ~~ 0.0027`"
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "1 &minus; $prod &asymp; $dpb"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose we pick $k people at random. For each of the following questions, ignore the special case where someone might be born on February 29th, and assume that births are evenly distributed throughout the year. Round to four decimal places.</p>
+
+<p>(a) What is the probability that the first two people share a birthday?<br/>[AB0]</p>
+
+<p>(b) What is the probability that at least two people share a birthday?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Whatever the first person&rsquo;s birthday, the second person matches it with probability 1/365: P(first two people share a birthday) = `1/365 ~~` 0.0027.</p>
+
+<p>(b) P(at least one pair of people share a birthday) = 1 &minus; P(none of the $k people share a birthday) = 1 &minus; $prod = 1 &minus; $dnone = $dpb.</p>

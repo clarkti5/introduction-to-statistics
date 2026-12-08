@@ -1,0 +1,137 @@
+MyOpenMath question: Exercise 4.23, Eye color, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven parts, equally weighted: (a)-(e) probabilities rounded to four
+  decimal places; (f) the Z-score (rounded to two decimal places,
+  accepted within 0.01) and multiple choice with the reasoning built in.
+- Binomial, geometric, negative binomial and Poisson probabilities are
+  exact, rounded to four decimal places (strict, as in Chapter 3).
+- The number of children (5-8), the count in (c) (2 or 3), the child in
+  (e) (3rd-6th) and the number of brown-eyed children in (f) (more than
+  2 standard deviations below the mean, so (f) is always "unusual") are
+  randomized; the eye-color probabilities stay as in the book. Set
+  $usebook = 1 for the book's numbers (6 children, 2, 4th, 2).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.23 (OpenIntro Statistics 4e): Eye color, Part II
+$anstypes = "number,number,number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $n = 6
+  $k = 2
+  $j = 4
+} else {
+  $n = rand(5,8)
+  $k = rand(2,3)
+  $j = rand(3,6)
+}
+$mu = $n*0.75
+$sd = sqrt($n*0.75*0.25)
+if ($usebook == 1) {
+  $b = 2
+} else {
+  $b = floor($mu - 2.1*$sd)
+}
+$pa = 0.125*0.875
+$pb = 2*0.125*0.875
+$pc = nCr($n,$k)*(0.125)^($k)*(1-(0.125))^(($n)-($k))
+$pd = 1 - 0.875^$n
+$j1 = $j - 1
+$pe = 0.875^$j1*0.125
+$nk = $n - $k
+$z = ($b - $mu)/$sd
+$dpa = prettyreal($pa,4,"")
+$dpb = prettyreal($pb,4,"")
+$dpc = prettyreal($pc,4,"")
+$dpd = prettyreal($pd,4,"")
+$dpe = prettyreal($pe,4,"")
+$dmu = prettyreal($mu,2,"")
+$dsd = prettyreal($sd,2,"")
+$dz = prettyreal($z,2,"")
+if ($j == 3) {
+  $ord = "3rd"
+} else {
+  $ord = $j . "th"
+}
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`0.125 xx 0.875 ~~ $dpa`"
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "`2 xx 0.125 xx 0.875 ~~ $dpb`"
+// (c)
+$answer[2] = $pc
+$reqdecimals[2] = 4
+$showanswer[2] = "`(($n),($k)) 0.125^$k 0.875^$nk ~~ $dpc`"
+// (d)
+$answer[3] = $pd
+$reqdecimals[3] = 4
+$showanswer[3] = "`1 - 0.875^$n ~~ $dpd`"
+// (e)
+$answer[4] = $pe
+$reqdecimals[4] = 4
+$showanswer[4] = "`0.875^$j1 xx 0.125 ~~ $dpe`"
+// (f) Z
+$answer[5] = $z
+$abstolerance[5] = 0.01
+$showanswer[5] = "`($b - $dmu)/$dsd ~~ $dz`"
+// (f)
+$questions[6] = array("Yes. With n = $n and p = 0.75, $b is more than 2 standard deviations below the mean (Z = $dz), so it would be considered unusual.","No. $b is less than 2 standard deviations from the mean, so it is not unusual.","No. Brown eyes are the most likely color, so any number of brown-eyed children is usual.","Yes. Any outcome other than the mean is unusual.")
+$answer[6] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 4.13 introduces a husband and wife with brown eyes who have 0.75 probability of having children with brown eyes, 0.125 probability of having children with blue eyes, and 0.125 probability of having children with green eyes. Round to four decimal places.</p>
+
+<p>(a) What is the probability that their first child will have green eyes and the second will not?<br/>[AB0]</p>
+
+<p>(b) What is the probability that exactly one of their two children will have green eyes?<br/>[AB1]</p>
+
+<p>(c) If they have $n children, what is the probability that exactly $k will have green eyes?<br/>[AB2]</p>
+
+<p>(d) If they have $n children, what is the probability that at least one will have green eyes?<br/>[AB3]</p>
+
+<p>(e) What is the probability that the first green eyed child will be the $ord child?<br/>[AB4]</p>
+
+<p>(f) Would it be considered unusual if only $b out of their $n children had brown eyes? First find the Z-score of $b. Round Z-scores to two decimal places.</p>
+<p>Z = [AB5]</p>
+<p>[AB6]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) P(green, then not green) = `0.125 xx 0.875 ~~` $dpa.</p>
+
+<p>(b) Binomial with n = 2: `((2),(1)) 0.125 xx 0.875 ~~` $dpb.</p>
+
+<p>(c) Binomial: `(($n),($k)) 0.125^$k 0.875^$nk ~~` $dpc.</p>
+
+<p>(d) `1 - 0.875^$n ~~` $dpd.</p>
+
+<p>(e) Geometric: `0.875^$j1 xx 0.125 ~~` $dpe.</p>
+
+<p>(f) Using a binomial distribution with n = $n and p = 0.75, we see that `mu = $dmu`, `sigma ~~ $dsd`, and `Z = ($b - $dmu)/$dsd ~~ $dz`. Since this is not within 2 standard deviations, it may be considered unusual.</p>

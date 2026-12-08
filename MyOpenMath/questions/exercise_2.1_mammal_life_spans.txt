@@ -1,0 +1,70 @@
+MyOpenMath question: Exercise 2.1, Mammal life spans
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload mammallifespans.png (it is in this folder),
+   set its variable name to:   mammals
+   and its description to:
+   A scatterplot of life span in years (vertical axis, 0 to 100) against gestation in days (horizontal axis, 0 to about 650) for mammals. Most points are clustered at gestations under 200 days and life spans under 30 years; life span tends to increase with gestation, with a few points at long gestations (around 400 to 650 days) and life spans of 25 to 70 years, and one point at about 270 days and 100 years.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three multiple-choice parts, equally weighted. Where the book asks
+  students to explain, the reason is built into the options.
+  The wrong answers were written for this question, not taken from
+  the book.
+- The scatterplot is a corrected copy: in the converted SVG the points
+  were missing (see the note at the end of my message).
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.1 (OpenIntro Statistics 4e): Mammal life spans
+$anstypes = "choices,choices,choices"
+
+// (a)
+$questions[0] = array("Positive: mammals with longer gestation periods tend to live longer as well","Negative: mammals with longer gestation periods tend to have shorter life spans","There is no apparent association")
+$answer[0] = 0
+$noshuffle[0] = "all"
+
+// (b)
+$questions[1] = array("It would still be positive","It would be negative","There would be no association")
+$answer[1] = 0
+$noshuffle[1] = "all"
+
+// (c)
+$questions[2] = array("No. The two variables are associated (see part (a)), so they are not independent.","Yes. Gestation is measured in days and life span in years, so the variables are unrelated.","Yes. Some mammals with short gestation periods live a long time.","No. A longer gestation period causes a longer life span.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Data were collected on life spans (in years) and gestation lengths (in days) for 62 mammals. A scatterplot of life span versus length of gestation is shown below.</p>
+
+<p style="text-align:center;">$mammals</p>
+
+<p>(a) What type of an association is apparent between life span and length of gestation?<br/>[AB0]</p>
+
+<p>(b) What type of an association would you expect to see if the axes of the plot were reversed, i.e. if we plotted length of gestation versus life span?<br/>[AB1]</p>
+
+<p>(c) Are life span and length of gestation independent? Choose the answer with the correct reasoning.<br/>[AB2]</p>
+
+<p><small>Source: Allison, T., and D. V. Cicchetti. 1975. <em>Arch. Hydrobiol</em> 75: 442. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The association is positive: mammals with longer gestation periods tend to live longer as well.</p>
+
+<p>(b) Association would still be positive.</p>
+
+<p>(c) No, they are not independent. See part (a).</p>

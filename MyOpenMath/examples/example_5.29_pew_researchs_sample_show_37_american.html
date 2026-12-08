@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 5.29</title>
+<meta name="example-number" content="5.29">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="5">
+<meta name="section" content="5.3 Hypothesis testing for a proportion">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 5.29</h1>
+<div class="prompt"><p>Pew Research’s sample show that 37% of American adults support increased usage of coal. We now wonder, does 37% represent a real difference from the null hypothesis of 50%? What would the sampling distribution of <span class="math inline">\(\hat{p}\)</span> look like if the null hypothesis were true?</p></div>
+<h2>Solution</h2>
+<div class="solution"><p>If the null hypothesis were true, the population proportion would be the null value, 0.5. We previously learned that the sampling distribution of <span class="math inline">\(\hat{p}\)</span> will be normal when two conditions are met:</p>
+<dl>
+<dt>Independence.</dt>
+<dd>
+<p>The poll was based on a simple random sample, so independence is satisfied.</p>
+</dd>
+<dt>Success-failure.</dt>
+<dd>
+<p>Based on the poll’s sample size of <span class="math inline">\(n = 1000{}\)</span>, the success-failure condition is met, since <span class="math display">\[\begin{aligned}
+        np ~ \stackrel{H_0}{=}
+            ~ 1000{} \times 0.5{}
+            = 500
+        \qquad\qquad
+        n (1 - p) ~ \stackrel{H_0}{=}
+            ~ 1000{} \times
+                (1 - 0.5{})
+            = 500
+        
+\end{aligned}\]</span> are both at least 10. Note that the success-failure condition was checked using the null value, <span class="math inline">\(p_0 = 0.5\)</span>; this is the first procedural difference from confidence intervals.</p>
+</dd>
+</dl>
+<p>If the null hypothesis were true, the sampling distribution indicates that a sample proportion based on <span class="math inline">\(n = 1000{}\)</span> observations would be normally distributed. Next, we can compute the standard error, where we will again use the null value <span class="math inline">\(p_0 = 0.5\)</span> in the calculation: <span class="math display">\[\begin{aligned}
+  SE_{\hat{p}}
+    = \sqrt{\frac{p (1 - p)}{n}}
+    \quad \stackrel{H_0}{=} \quad
+        \sqrt{\frac{0.5{} \times
+            (1 - 0.5{})}{1000{}}}
+    = 0.016{}
+  
+\end{aligned}\]</span> This marks the other procedural difference from confidence intervals: since the sampling distribution is determined under the null proportion, the null value <span class="math inline">\(p_0\)</span> was used for the proportion in the calculation rather than <span class="math inline">\(\hat{p}\)</span>.</p>
+<p>Ultimately, if the null hypothesis were true, then the sample proportion should follow a normal distribution with mean 0.5 and a standard error of 0.016. This distribution is shown in Figure <a class="xref" href="#normal_dist_mean_500_se_016">5.9</a>.</p></div>
+<h2>Referenced figures</h2>
+<figure id="normal_dist_mean_500_se_016">
+<p><img alt='A normal distribution centered at 0.5 with a standard deviation of 0.016 is shown. Additionally, an annotation is located at 0.37 that states, "Observed p-hat equals 0.37".' class="oi-figure" src="figures/normal_dist_mean_500_se_016.svg" style="width:70%"/></p>
+<figcaption><span class="fig-num">Figure 5.9.</span> If the null hypothesis were true, this normal distribution describes the distribution of <span class="math inline">\(\hat{p}\)</span>.</figcaption>
+</figure>
+<p class="meta">Example 5.29, from <a href="../../ch_foundations_for_inf/HTML/5-3-hypothesis-testing-for-a-proportion.html">5.3 Hypothesis testing for a proportion</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

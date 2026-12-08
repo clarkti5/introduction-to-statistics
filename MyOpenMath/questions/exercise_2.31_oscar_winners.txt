@@ -1,0 +1,76 @@
+MyOpenMath question: Exercise 2.31, Oscar winners
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload oscars.png (it is in this folder),
+   set its variable name to:   oscars
+   and its description to:
+   Two histograms of age in years, with bins of width 10 from 15 to 85. Best actress: counts about 9 (15-25), 50 (25-35), 19 (35-45), 5 (45-55), 7 (55-65), 1 (65-75), 1 (75-85). Best actor: counts about 0 (15-25), 14 (25-35), 45 (35-45), 22 (45-55), 10 (55-65), 0 (65-75), 1 (75-85).
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted: shape, center,
+  variability, unusual observations. The book asks for one open
+  comparison; the four parts cover the points in the book's answer.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.31 (OpenIntro Statistics 4e): Oscar winners
+$anstypes = "choices,choices,choices,choices"
+
+// shape
+$questions[0] = array("Both are right skewed, the best actress distribution more so","Both are left skewed","Both are symmetric","Best actress is right skewed and best actor is left skewed")
+$answer[0] = 0
+
+// center
+$questions[1] = array("Best actress winners are typically younger: the median is around 30 for actresses and around 40 for actors","Best actor winners are typically younger: the median is around 30 for actors and around 40 for actresses","The two groups have about the same typical age","Best actress winners are typically older, since their standard deviation is larger")
+$answer[1] = 0
+
+// variability
+$questions[2] = array("The ages of best actress winners are more variable (SD 11.9 vs. 8.83 years)","The ages of best actor winners are more variable (SD 8.83 vs. 11.9 years)","The two distributions are equally variable, since both have n = 92","Variability cannot be compared because the means differ")
+$answer[2] = 0
+
+// outliers
+$questions[3] = array("There are potential outliers on the higher end of both distributions","There are potential outliers on the lower end of both distributions","Only the best actor distribution has potential outliers","Neither distribution has any potential outliers")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The first Oscar awards for best actor and best actress were given out in 1929. The histograms below show the age distribution for all of the best actor and best actress winners from 1929 to 2018. Summary statistics for these distributions are also provided. Compare the distributions of ages of best actor and actress winners.</p>
+
+<p style="text-align:center;">$oscars</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr style="border-bottom:1px solid #000;"><th></th><th style="padding:2px 10px; text-align:right;">Best Actress</th><th style="padding:2px 10px; text-align:right;">Best Actor</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Mean</td><td style="padding:2px 10px; text-align:right;">36.2</td><td style="padding:2px 10px; text-align:right;">43.8</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">SD</td><td style="padding:2px 10px; text-align:right;">11.9</td><td style="padding:2px 10px; text-align:right;">8.83</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">n</td><td style="padding:2px 10px; text-align:right;">92</td><td style="padding:2px 10px; text-align:right;">92</td></tr>
+</table>
+
+<p>(a) How do the shapes of the two distributions compare?<br/>[AB0]</p>
+
+<p>(b) How do the typical ages compare?<br/>[AB1]</p>
+
+<p>(c) How does the variability compare?<br/>[AB2]</p>
+
+<p>(d) Which statement about unusual observations is correct?<br/>[AB3]</p>
+
+<p><small>Source: Oscar winners from 1929 &ndash; 2012, data up to 2009 from the Journal of Statistics Education data archive and more current data from wikipedia.org. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The distribution of ages of best actress winners are right skewed with a median around 30 years. The distribution of ages of best actor winners is also right skewed, though less so, with a median around 40 years. The difference between the peaks of these distributions suggest that best actress winners are typically younger than best actor winners. The ages of best actress winners are more variable than the ages of best actor winners. There are potential outliers on the higher end of both of the distributions.</p>

@@ -1,0 +1,287 @@
+MyOpenMath question: Exercise 5.22, Getting enough sleep
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Seventeen parts, equally weighted, in the book's Prepare-Check-Calculate-
+  Conclude steps:
+    Prepare: H0 and HA (symbol, relation and null value for each) and
+      the point estimate (a symbol drop-down, then its value);
+    Check: the successes and failures for the success-failure condition
+      (labeled only "Successes" and "Failures," so students must know to
+      use n p0 and n(1 - p0)), whether both are at least 10, and
+      independence;
+    Calculate: the standard error (using p0), Z, and the two-sided
+      p-value;
+    Conclude: the decision (drop-down) and the conclusion in context
+      (multiple choice, not shuffled).
+- Hypotheses: for each of H0 and HA, a symbol drop-down (p, p-hat, mu,
+  x-bar; shown with Unicode p̂ and x̄), a relation drop-down (= or ≠;
+  the course uses two-sided tests) and a box for the null value. Each is
+  its own part, so choosing p-hat instead of p costs only that part.
+- Calculations use software values, rounded to four decimal places, with
+  tolerances: the standard error within 0.0001 and the p-value within
+  0.002. Test statistics (Z here; later T, chi-square and F) are rounded
+  to two decimal places and accepted within 0.01.
+- As in the book's solutions, the test is two-sided; when H0 is rejected,
+  the sign of the point estimate gives the one-sided conclusion. The
+  conclusion choices follow the student's numbers: the decision can be
+  "reject" or "do not reject" depending on the random draw, and the
+  direction follows the sample proportion.
+- The sample is randomized (300-500 students, 60-80% not getting enough sleep, so H0 is always rejected, as in the book). Set $usebook = 1 for the book's numbers (400, 289).
+- The solutions manual checks the success-failure condition with the
+  observed counts (289 and 111); the key uses the null value, n p0 =
+  n(1 - p0) = 200, as in the course. Both are well above 10.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.22 (OpenIntro Statistics 4e): Getting enough sleep
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,number,number,choices,choices,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $n = 400
+  $x = 289
+} else {
+  $n = 10*rand(30,50)
+  $x = round($n*rand(600,800)/1000,0)
+}
+$sx = prettyint($x)
+$p0 = 0.5
+$alpha = 0.01
+$ph = $x/$n
+$e1 = $n*$p0
+$e2 = $n*(1-$p0)
+$se = sqrt($p0*(1-$p0)/$n)
+$z = ($ph - $p0)/$se
+$pv = 2*(1 - normalcdf(abs($z),10))
+$tail = $pv/2
+$dph = prettyreal($ph,4,"")
+$dse = prettyreal($se,4,"")
+$dz = prettyreal($z,2,"")
+$dpv = prettyreal($pv,4,"")
+$dtail = prettyreal($tail,4,"")
+$dpv8 = prettyreal($pv,8,"")
+$sn = prettyint($n)
+$se1 = round($e1,2)
+$se2 = round($e2,2)
+$az = abs($z)
+$zm = $az
+if ($zm > 3.5) {
+  $zm = 3.5
+}
+if ($zm < -3.5) {
+  $zm = -3.5
+}
+$nzm = -$zm
+$daz = prettyreal($az,2,"")
+if ($pv < $alpha) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = $alpha`, we reject the null hypothesis."
+  if ($ph < $p0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = $alpha`, we do not reject the null hypothesis."
+}
+
+// Prepare
+$syms = array("p","p̂","μ","x̄")
+$rels = array("=","≠")
+// H0 symbol: p
+$questions[0] = $syms
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// H0 relation: =
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = $p0
+// HA symbol: p
+$questions[3] = $syms
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// HA relation: not equal
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = $p0
+// point estimate symbol: p-hat
+$questions[6] = $syms
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+// point estimate
+$answer[7] = $ph
+$reqdecimals[7] = 4
+$showanswer[7] = "`$x/$n ~~ $dph`"
+
+// Check (uses the null value)
+// n p0
+$answer[8] = $e1
+$showanswer[8] = "$n &times; $p0 = $se1"
+// n(1 - p0)
+$answer[9] = $e2
+$showanswer[9] = "$n &times; (1 - $p0) = $se2"
+$sfopts = array("Yes, both are at least 10","No, at least one is less than 10")
+// success-failure
+$questions[10] = $sfopts
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = 0
+// independence
+$questions[11] = array("The students are a random sample (and fewer than 10% of the students at a large university), so the observations are independent.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[11] = 0
+
+// Calculate
+// SE (uses p0)
+$answer[12] = $se
+$abstolerance[12] = 0.0001
+$showanswer[12] = "`sqrt($p0(1 - $p0)/$n) ~~ $dse`"
+// Z (two decimal places)
+$answer[13] = $z
+$abstolerance[13] = 0.01
+$showanswer[13] = "`($dph - $p0)/$dse ~~ $dz`"
+// p-value (two-sided)
+$answer[14] = $pv
+$abstolerance[14] = 0.002
+$showanswer[14] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+// decision (follows the student's numbers)
+$questions[15] = $decide
+$displayformat[15] = "select"
+$noshuffle[15] = "all"
+$answer[15] = $reject
+$questions[16] = array("The data do not provide convincing evidence that the proportion of students who do not get enough sleep differs from 50%.","The data provide convincing evidence that the proportion is not 50%; since the sample proportion is above 50%, a majority of students at this university do not get enough sleep.","The data provide convincing evidence that the proportion is not 50%; since the sample proportion is below 50%, a minority of students at this university do not get enough sleep.","The data prove that exactly 50% of students at this university do not get enough sleep.")
+$answer[16] = $concl
+$noshuffle[16] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide convincing evidence that the proportion of students who do not get enough sleep differs from 50%."
+}
+if ($concl == 1) {
+  $dir = "The data provide convincing evidence that the proportion is not 50%; since the sample proportion is above 50%, a majority of students at this university do not get enough sleep."
+}
+if ($concl == 2) {
+  $dir = "The data provide convincing evidence that the proportion is not 50%; since the sample proportion is below 50%, a minority of students at this university do not get enough sleep."
+}
+
+$scurve = 'initPicture(-3.7,3.7,-0.117,0.71);'
+$sa1 = -9
+if ($sa1 < -3.5) {
+  $sa1 = -3.5
+}
+$sb1 = $nzm
+if ($sb1 > 3.5) {
+  $sb1 = 3.5
+}
+$sh1 = "[" . $sa1 . ",0]"
+for ($i=0..40) {
+  $sx1 = $sa1 + ($sb1 - $sa1)*$i/40
+  $sh1 .= ",[" . round($sx1,4) . "," . round(0.398942*exp(-$sx1*$sx1/2),4) . "]"
+}
+$sh1 .= ",[" . $sb1 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh1 . ']);'
+$sa1 = $zm
+if ($sa1 < -3.5) {
+  $sa1 = -3.5
+}
+$sb1 = 9
+if ($sb1 > 3.5) {
+  $sb1 = 3.5
+}
+$sh1 = "[" . $sa1 . ",0]"
+for ($i=0..40) {
+  $sx1 = $sa1 + ($sb1 - $sa1)*$i/40
+  $sh1 .= ",[" . round($sx1,4) . "," . round(0.398942*exp(-$sx1*$sx1/2),4) . "]"
+}
+$sh1 .= ",[" . $sb1 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh1 . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$scurve .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$scurve .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$scurve .= 'line([' . ($nzm) . ',0],[' . ($nzm) . ',0.45]);text([' . ($nzm) . ',0.45],"' . "-" . $daz . '","above");'
+$scurve .= 'line([' . ($zm) . ',0],[' . ($zm) . ',0.52]);text([' . ($zm) . ',0.52],"' . "" . $daz . '","above");'
+$scurve = showasciisvg($scurve,420,170,"Standard normal curve with both tails beyond -$daz and $daz shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>$sn students were randomly sampled from a large university, and $sx said they did not get enough sleep. Conduct a hypothesis test to check whether this represents a statistically significant difference from 50%. Use a significance level of `alpha = 0.01`. Round to four decimal places, except the test statistic (two decimal places).</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Success-failure condition:</p>
+<p>Successes: [AB8]</p>
+
+<p>Failures: [AB9]</p>
+
+<p>Is the success-failure condition met? [AB10]</p>
+
+<p>Is the independence condition met?<br/>[AB11]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Standard error: `SE` = [AB12]</p>
+
+<p>Test statistic: `Z` = [AB13] (round to two decimal places)</p>
+
+<p>p-value: [AB14]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB15]</p>
+
+<p>Which conclusion is correct?<br/>[AB16]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p><strong>Prepare.</strong> `H_0: p = $p0`, `H_A: p != $p0`, where p is the proportion of all students at the university who do not get enough sleep. We use a significance level of `alpha = $alpha`. The point estimate is `hat(p) = $x/$n ~~ $dph`.</p>
+
+<p><strong>Check.</strong> A simple random sample gets us independence. For a hypothesis test, the success-failure condition uses the null value `p_0 = $p0`, not `hat(p)`: `n p_0 = $n xx $p0 = $se1` and `n(1 - p_0) = $se2` are both at least 10.</p>
+
+<p><strong>Calculate.</strong> `SE = sqrt((p_0(1 - p_0))/n) = sqrt(($p0(1 - $p0))/$n) ~~ $dse`. `Z = (hat(p) - p_0)/(SE) = ($dph - $p0)/$dse ~~ $dz`, which has a one-tail area of about $dtail, so the p-value is twice this one-tail area: $dpv (more precisely $dpv8).</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec $dir</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>

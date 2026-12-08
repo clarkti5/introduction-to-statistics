@@ -1,0 +1,63 @@
+MyOpenMath question: Reading 5.3, Example 5.29, Coal: the null distribution of p̂
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: the success-failure counts under H0
+  (exact), which proportion is used (drop-down), and the mean and SE of
+  the null distribution (within 0.0001; SE key 0.0158, which the book
+  rounds to 0.016).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Example 5.29, Coal: the null distribution of p̂ (OpenIntro Statistics 4e)
+$anstypes = "number,number,choices,number,number"
+
+loadlibrary("stats")
+$answer[0] = 500
+$answer[1] = 500
+$questions[2] = array("the null value, p₀ = 0.5","the sample proportion, p̂ = 0.37")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+$answer[3] = 0.5
+$abstolerance[3] = 0.0001
+$answer[4] = sqrt(0.25/1000)
+$abstolerance[4] = 0.0001
+$showanswer[4] = "0.0158"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Pew Research asked a random sample of 1000 American adults whether they supported the increased usage of coal to produce energy; 37% did.</p><p>We test `H_0: p = 0.5` against `H_A: p != 0.5`. Does 37% represent a real difference from 50%? What would the sampling distribution of `hat(p)` look like if the null hypothesis were true? The poll was a simple random sample, so independence holds.</p>
+
+<p>Success-failure condition under `H_0`: `np` = [AB0], `n(1 - p)` = [AB1]</p>
+
+<p>For a hypothesis test, the success-failure condition and the standard error use [AB2].</p>
+
+<p>Mean of the null distribution: [AB3]</p>
+<p>Standard error (four decimal places): [AB4]</p>
+
+<p><small>Example 5.29, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p><strong>Independence.</strong> The poll was based on a simple random sample, so independence is satisfied. <strong>Success-failure.</strong> `np stackrel(H_0)(=) 1000 xx 0.5 = 500` and `n(1-p) stackrel(H_0)(=) 1000 xx (1 - 0.5) = 500` are both at least 10. Note that the success-failure condition was checked using the null value, `p_0 = 0.5`; this is the first procedural difference from confidence intervals.</p>
+<p>Next, we compute the standard error, again using the null value: `SE_(hat(p)) = sqrt((0.5 xx (1 - 0.5))/1000) ~~ 0.0158`. This marks the other procedural difference from confidence intervals. If the null hypothesis were true, the sample proportion should follow a normal distribution with mean 0.5 and a standard error of about 0.016.</p>

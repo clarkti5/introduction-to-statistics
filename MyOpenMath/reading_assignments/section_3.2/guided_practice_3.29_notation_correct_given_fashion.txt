@@ -1,0 +1,59 @@
+MyOpenMath question: Reading 3.2, Guided Practice 3.29, Conditional probability notation
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the notation (multiple choice) and the
+  probability from the probability table (within 0.0001, so 0.6374 from
+  the table and 0.6375 from the counts both count).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Guided Practice 3.29, Conditional probability notation (OpenIntro Statistics 4e)
+$anstypes = "choices,number"
+
+loadlibrary("stats")
+$questions[0] = array("P(mach_learn is pred_fashion | truth is fashion)","P(truth is fashion | mach_learn is pred_fashion)","P(mach_learn is pred_fashion and truth is fashion)","P(mach_learn is pred_fashion)")
+$answer[0] = 0
+$answer[1] = 0.6374
+$abstolerance[1] = 0.0001
+$showanswer[1] = "0.1081/0.1696 &asymp; 0.6374"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>photo_classify</code> data set has 1822 photos from a photo sharing website. Each photo gets two classifications: <code>mach_learn</code> is a machine learning (ML) system&rsquo;s prediction (<code>pred_fashion</code> or <code>pred_not</code>), and <code>truth</code> is whether the photo is actually about fashion (<code>fashion</code> or <code>not</code>).</p><table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">truth: fashion</th><th style="padding:0.2em 0.7em;">truth: not</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">mach_learn: pred_fashion</td><td style="padding:0.2em 0.7em; text-align:center;">0.1081</td><td style="padding:0.2em 0.7em; text-align:center;">0.0121</td><td style="padding:0.2em 0.7em; text-align:center;">0.1202</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">mach_learn: pred_not</td><td style="padding:0.2em 0.7em; text-align:center;">0.0615</td><td style="padding:0.2em 0.7em; text-align:center;">0.8183</td><td style="padding:0.2em 0.7em; text-align:center;">0.8798</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">0.1696</td><td style="padding:0.2em 0.7em; text-align:center;">0.8304</td><td style="padding:0.2em 0.7em; text-align:center;">1.00</td></tr>
+</table>
+<p>The conditional probability of `A` given `B` is `P(A|B) = (P(A text( and ) B))/(P(B))`.</p>
+
+<p>Write in conditional probability notation: &ldquo;The probability that the ML prediction was correct, if the photo was about fashion.&rdquo; (Here the condition is the photo&rsquo;s truth status.)<br/>[AB0]</p>
+
+<p>Use the table to find this probability (four decimal places): [AB1]</p>
+
+<p><small>Guided Practice 3.29, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) If the photo is about fashion and the ML algorithm prediction was correct, then the ML algorithm has a value of pred_fashion: `P(text(mach_learn is pred_fashion) | text(truth is fashion))`.</p>
+<p>(b) We first find `P(text(mach_learn is pred_fashion and truth is fashion)) = 0.1081` and `P(text(truth is fashion)) = 0.1696`. Then the ratio represents the conditional probability: `0.1081/0.1696 ~~ 0.6374`.</p>

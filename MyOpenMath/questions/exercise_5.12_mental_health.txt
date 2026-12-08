@@ -1,0 +1,69 @@
+MyOpenMath question: Exercise 5.12, Mental health
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted, with the reasoning built
+  in.
+- Nothing is randomized.
+- The solutions manual's (a) and (b) say "90%"; the exercise uses a 95%
+  interval, so the key says 95%.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.12 (OpenIntro Statistics 4e): Mental health
+$anstypes = "choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("We are 95% confident that US residents experience poor mental health an average of 3.40 to 4.24 days per month.","We are 95% confident that each US resident experiences poor mental health 3.40 to 4.24 days per month.","We are 95% confident that the 1,151 respondents averaged 3.40 to 4.24 bad mental health days.","There is a 95% probability that a randomly chosen US resident has 3.40 to 4.24 bad mental health days per month.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("About 95% of random samples of size 1,151 will yield a confidence interval that contains the true average number of bad mental health days that US residents experience per month.","There is a 95% chance that the true average is between 3.40 and 4.24 days.","95% of US residents have between 3.40 and 4.24 bad mental health days per month.","95% of random samples will have a sample mean between 3.40 and 4.24 days.")
+$answer[1] = 0
+// (c)
+$questions[2] = array("Wider: to be more sure they capture the actual mean, they require a wider interval, unless they collect more data.","Smaller: a higher confidence level gives a more precise interval.","The same, since the data have not changed.","Smaller, since a 99% interval uses a smaller critical value.")
+$answer[2] = 0
+// (d)
+$questions[3] = array("Larger: less data means less precision, so the standard error would be larger.","Smaller: fewer people means less variability.","About the same, since the population has not changed.","Smaller, since the standard error is proportional to the sample size.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The General Social Survey asked the question: &ldquo;For how many days during the past 30 days was your mental health, which includes stress, depression, and problems with emotions, not good?&rdquo; Based on responses from 1,151 US residents, the survey reported a 95% confidence interval of 3.40 to 4.24 days in 2010.</p>
+
+<p>(a) Interpret this interval in context of the data.<br/>[AB0]</p>
+
+<p>(b) What does &ldquo;95% confident&rdquo; mean? Choose the explanation in the context of the application.<br/>[AB1]</p>
+
+<p>(c) Suppose the researchers think a 99% confidence level would be more appropriate for this interval. Will this new interval be smaller or wider than the 95% confidence interval?<br/>[AB2]</p>
+
+<p>(d) If a new survey were to be done with 500 Americans, do you think the standard error of the estimate would be larger, smaller, or about the same?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) We are 95% confident that US residents experience poor mental health 3.40 to 4.24 days per month, on average.</p>
+
+<p>(b) 95% of random samples of size 1,151 will yield a confidence interval that contains the true average number of bad mental health days that US residents experience per month.</p>
+
+<p>(c) To be more sure they capture the actual mean, they require a wider interval, unless they collect more data.</p>
+
+<p>(d) Less data means less precision. The estimate will probably be less accurate with less data, so the standard error (and the interval) will be larger.</p>

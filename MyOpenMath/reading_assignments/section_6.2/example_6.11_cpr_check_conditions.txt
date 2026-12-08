@@ -1,0 +1,72 @@
+MyOpenMath question: Reading 6.2, Example 6.11, CPR study: checking conditions
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted (the book's Check step): independence
+  (multiple choice), the smallest of the four counts, whether the
+  success-failure condition holds, and whether a normal model is
+  reasonable.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Example 6.11, CPR study: checking conditions (OpenIntro Statistics 4e)
+$anstypes = "choices,number,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("The patients were randomly assigned to the two groups, so the observations are independent.","Each group has at least 30 patients, so the observations are independent.","Survival is a categorical variable, so the observations are independent.","The two groups have different sizes, so the observations are not independent.")
+$answer[0] = 0
+$answer[1] = 11
+$questions[2] = array("Yes, all four counts are at least 10","No, at least one count is less than 10")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+$questions[3] = array("Yes, the difference in sample proportions can be modeled with a normal distribution","No, a normal model is not reasonable for these data")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>We consider an experiment for patients who underwent cardiopulmonary resuscitation (CPR) for a heart attack and were subsequently admitted to a hospital. These patients were randomly divided into a treatment group, where they received a blood thinner, or the control group, where they did not receive a blood thinner. The outcome variable of interest was whether the patients survived for at least 24 hours.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th></th><th style="padding:0.2em 0.8em;">Survived</th><th style="padding:0.2em 0.8em;">Died</th><th style="padding:0.2em 0.8em;">Total</th></tr>
+<tr><td>Control</td><td style="text-align:center;">11</td><td style="text-align:center;">39</td><td style="text-align:center;">50</td></tr>
+<tr><td>Treatment</td><td style="text-align:center;">14</td><td style="text-align:center;">26</td><td style="text-align:center;">40</td></tr>
+<tr><td>Total</td><td style="text-align:center;">25</td><td style="text-align:center;">65</td><td style="text-align:center;">90</td></tr>
+</table>
+<p>Check whether we can model the difference in sample proportions using the normal distribution.</p>
+
+<p>Is the independence condition met?<br/>[AB0]</p>
+
+<p>Smallest of the four counts (survived and died in each group): [AB1]</p>
+
+<p>Is the success-failure condition met? [AB2]</p>
+
+<p>Can we use a normal model? [AB3]</p>
+
+<p><small>Example 6.11, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We first check for independence: since this is a randomized experiment, this condition is satisfied.</p>
+<p>Next, we check the success-failure condition for each group. We have at least 10 successes and 10 failures in each experiment arm (11, 14, 39, 26; the smallest is 11), so this condition is also satisfied.</p>
+<p>With both conditions satisfied, the difference in sample proportions can be reasonably modeled using a normal distribution for these data.</p>

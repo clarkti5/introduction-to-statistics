@@ -1,0 +1,79 @@
+MyOpenMath question: Exercise 1.11, US Airports
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload airports.png (it is in this folder),
+   set its variable name to:   airports
+   and its description to:
+   Four maps of the contiguous United States, each showing airports as dots. Columns: private use and public use. Rows: privately owned and publicly owned. Axes show latitude (20 to 50 degrees N) and longitude (130 to 60 degrees W).
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Six drop-downs, equally weighted. The book asks students to list the
+  variables and then classify them. Here the four variables are mixed
+  with two that are not in the plot (number of runways, elevation;
+  written for this question), and "Not used in this visualization" is
+  one of the options, so both steps are graded at once.
+- The variable-type parts are drop-down menus that all share one list
+  of options ($vt in the Common Control). As in the 4th edition, there
+  is a single "Categorical" option, with no ordinal/not-ordinal split,
+  even where the solutions manual makes that distinction. Each drop-down is its own part,
+  so students get partial credit for each one they classify correctly.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.11 (OpenIntro Statistics 4e): US Airports
+$anstypes = "choices,choices,choices,choices,choices,choices"
+
+// one drop-down per item
+$vt = array("Numerical, continuous","Numerical, discrete","Categorical","Not used in this visualization")
+for ($i=0..5) {
+  $questions[$i] = $vt
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 2   // categorical
+$answer[1] = 2   // categorical
+$answer[2] = 0   // continuous
+$answer[3] = 0   // continuous
+$answer[4] = 3   // not used
+$answer[5] = 3   // not used
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The visualization below shows the geographical distribution of airports in the contiguous United States and Washington, DC. This visualization was constructed based on a dataset where each observation is an airport.</p>
+
+<p style="text-align:center;">$airports</p>
+
+<p>For each item below, decide whether it is a variable used in creating this visualization. If it is, indicate whether it is numerical or categorical. If numerical, identify it as continuous or discrete. (Some of the items are not used in this visualization.)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Item</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">Airport ownership (public or private)</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">Airport usage (public or private)</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">Latitude</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">Longitude</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">Number of runways</td><td style="padding:2px 10px;">[AB4]</td></tr>
+<tr><td style="padding:2px 10px;">Elevation of the airport</td><td style="padding:2px 10px;">[AB5]</td></tr>
+</table>
+
+<p><small>Source: Federal Aviation Administration, www.faa.gov/airports/airport_safety/airportdata_5010. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The variables used in creating this visualization are airport ownership status (public/private), airport usage status (public/private), latitude, and longitude.</p>
+
+<p>Airport ownership status: categorical. Airport usage status: categorical. Latitude: numerical, continuous. Longitude: numerical, continuous.</p>
+
+<p>The number of runways and the elevation of the airport are not shown in this visualization.</p>

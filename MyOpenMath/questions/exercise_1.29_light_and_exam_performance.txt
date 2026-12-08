@@ -1,0 +1,81 @@
+MyOpenMath question: Exercise 1.29, Light and exam performance
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) the response variable, (b) the
+  explanatory variable and its levels, (c) the blocking variable and its
+  levels. The three variable questions share one list of options ($v),
+  shuffled separately; the two level questions are select-all from one
+  shared list ($lev), so students must keep the levels of the two
+  variables apart.
+- "Time spent studying" was written for this question and is not part
+  of the study.
+- Select-all parts give partial credit by default. Add
+  $scoremethod[2] = "allornothing" and $scoremethod[4] = "allornothing"
+  to the Common Control to remove it.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.29 (OpenIntro Statistics 4e): Light and exam performance
+$anstypes = "choices,choices,multans,choices,multans"
+
+$v = array("Exam performance","Light level","Sex","Time spent studying")
+$lev = array("Fluorescent overhead lighting","Yellow overhead lighting","No overhead lighting (only desk lamps)","Male","Female")
+
+// (a) response
+$questions[0] = $v
+$answer[0] = 0
+
+// (b) explanatory, and its levels
+$questions[1] = $v
+$answer[1] = 1
+$questions[2] = $lev
+$answers[2] = "0,1,2"
+$noshuffle[2] = "all"
+
+// (c) blocking, and its levels
+$questions[3] = $v
+$answer[3] = 2
+$questions[4] = $lev
+$answers[4] = "3,4"
+$noshuffle[4] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A study is designed to test the effect of light level on exam performance of students. The researcher believes that light levels might have different effects on males and females, so wants to make sure both are equally represented in each treatment. The treatments are fluorescent overhead lighting, yellow overhead lighting, no overhead lighting (only desk lamps).</p>
+
+<p>(a) What is the response variable?<br/>[AB0]</p>
+
+<p>(b) What is the explanatory variable?<br/>[AB1]</p>
+
+<p>What are its levels? Select all that apply.<br/>[AB2]</p>
+
+<p>(c) What is the blocking variable?<br/>[AB3]</p>
+
+<p>What are its levels? Select all that apply.<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Exam performance.</p>
+
+<p>(b) Light level: fluorescent overhead lighting, yellow overhead lighting, no overhead lighting (only desk lamps).</p>
+
+<p>(c) Sex: male, female.</p>

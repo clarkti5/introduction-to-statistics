@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided Practice 2.16</title>
+<meta name="guided-practice-number" content="2.16">
+<meta name="guided-practice-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="2">
+<meta name="section" content="2.1 Examining numerical data">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Guided Practice 2.16</h1>
+<div class="prompt"><p>Using Figure <a class="xref" href="#loan_int_rate_box_plot_layout">2.10</a>, estimate the following values for <code>interest_rate</code> in the <code>loan50</code> data set:<br/>
+(a) <span class="math inline">\(Q_1\)</span>, (b) <span class="math inline">\(Q_3\)</span>, and (c) IQR.</p></div>
+<h2>Answer</h2>
+<div class="solution"><p>These visual estimates will vary a little from one person to the next: <span class="math inline">\(Q_1=\)</span> 8%, <span class="math inline">\(Q_3=\)</span> 14%, <span class="math inline">\(\text{IQR} = Q_3 - Q_1 = 6\%\)</span>. (The true values: <span class="math inline">\(Q_1= 7.96{}\%\)</span>, <span class="math inline">\(Q_3 = 13.72{}\%\)</span>, <span class="math inline">\(\text{IQR} = 5.76{}\%\)</span>.)</p></div>
+<h2>Referenced figures</h2>
+<figure id="loan_int_rate_box_plot_layout">
+<p><img alt='What is shown in a a dot plot adjacent to what is called a "box plot". The data values are the same ones used in past dot plots, where the data shows greatest density from 5% to 11%, moderate density from 12% to 20%, and then a few more values at about 22%, 25%, and 26%. The box plot adjacent to the data shows a box that would encapsulate the middle 50% of the data, from about 8% to 13%. The median is also annotated with a line through the center of the box. From here, the data extend out with "whiskers" up to a distance up to $1.5 IQR$ below and above the box to capture as much data as possible. There are two observations that extend beyond this range at 25% and 26%.' class="oi-figure" src="figures/loan_int_rate_box_plot_layout.svg" style="width:86%"/></p>
+<figcaption><span class="fig-num">Figure 2.10.</span> A vertical dot plot, where points have been horizontally stacked, next to a labeled box plot for the interest rates of the 50 loans.</figcaption>
+</figure>
+<p class="meta">Guided Practice 2.16, from <a href="../../ch_summarizing_data/HTML/2-1-examining-numerical-data.html">2.1 Examining numerical data</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

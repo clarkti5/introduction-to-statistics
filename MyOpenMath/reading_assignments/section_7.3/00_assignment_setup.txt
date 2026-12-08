@@ -1,0 +1,36 @@
+MyOpenMath Reading Assignment: Section 7.3, Difference of two means
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 7.21          Stem cells: conditions
+  2. Example 7.22          Stem cells: 95% CI
+  3. Example 7.23          Birth weight: hypotheses
+  4. Guided Practice 7.24  Birth weight: estimate and SE
+  5. Example 7.25          Birth weight: the test
+  6. Guided Practice 7.26  How could we fail to reject?
+  7. Guided Practice 7.27  How to detect a difference
+  8. Guided Practice 7.28  Exam versions: hypotheses
+  9. Guided Practice 7.29  Exam versions: conditions
+ 10. Example 7.30          Exam versions: p-value
+
+All 10 items fit one reading assignment. Example 7.23, GP 7.24, and
+Example 7.25 make one Prepare-Check-Calculate-Conclude test, split the way
+the book splits it (as do GP 7.28, GP 7.29, and Example 7.30).
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 7.3 HTML page is hosted; locally it
+is ch_inference_for_means/HTML/7-3-difference-of-two-means.html)
+---------------------------------------------------------------------
+<p><strong>Reading 7.3: Difference of two means.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 7.3</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

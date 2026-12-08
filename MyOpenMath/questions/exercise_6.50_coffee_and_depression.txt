@@ -1,0 +1,341 @@
+MyOpenMath question: Exercise 6.50, Coffee and Depression
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Thirteen parts, equally weighted: (a) the type of test, (b) the
+  hypotheses, a Check step (independence, and whether all expected
+  counts are at least 5), (c) the two overall proportions (four decimal
+  places), (d) the expected count for the highlighted cell (two decimal
+  places, within 0.01) and its contribution (within 0.05), (e) the
+  degrees of freedom and the p-value for the given statistic, (f) the
+  decision and conclusion (not shuffled; one distractor makes a causal
+  claim), and (g) whether the author's caution is justified.
+- The Detailed Solution has a chi-square curve for the student's
+  degrees of freedom with the right tail beyond the statistic shaded,
+  drawn with showasciisvg; a statistic past the right edge is marked at
+  the edge, labeled "off the chart".
+- The table is randomized: each count moves by up to 10% from the book's
+  count, and the Question Text gives the chi-square statistic computed
+  from the student's table (always significant). Set $usebook = 1 for the
+  book's table.
+- With the book's numbers the key gives E = 339.99, a contribution of
+  3.21 (the manual rounds E to 340 and gets 3.20), X2 = 20.93 and
+  p = 0.0003 (the manual says p &lt; 0.001).
+- The independence choice says the condition is assumed, since the women
+  were not randomly sampled (the manual does not check it).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.50 (OpenIntro Statistics 4e): Coffee and Depression
+$anstypes = "choices,choices,choices,choices,number,number,number,number,number,number,choices,choices,choices"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $y1 = 670
+  $y2 = 373
+  $y3 = 905
+  $y4 = 564
+  $y5 = 95
+  $m1 = 11545
+  $m2 = 6244
+  $m3 = 16329
+  $m4 = 11726
+  $m5 = 2288
+} else {
+  $y1 = 670 + rand(-67,67)
+  $y2 = 373 + rand(-37,37)
+  $y3 = 905 + rand(-90,90)
+  $y4 = 564 + rand(-56,56)
+  $y5 = 95 + rand(-9,9)
+  $m1 = 11545 + rand(-1154,1154)
+  $m2 = 6244 + rand(-624,624)
+  $m3 = 16329 + rand(-1632,1632)
+  $m4 = 11726 + rand(-1172,1172)
+  $m5 = 2288 + rand(-228,228)
+}
+$k1 = $y1 + $m1
+$k2 = $y2 + $m2
+$k3 = $y3 + $m3
+$k4 = $y4 + $m4
+$k5 = $y5 + $m5
+$ry = $y1 + $y2 + $y3 + $y4 + $y5
+$rm = $m1 + $m2 + $m3 + $m4 + $m5
+$tt = $ry + $rm
+$ey1 = $ry*$k1/$tt
+$em1 = $rm*$k1/$tt
+$ey2 = $ry*$k2/$tt
+$em2 = $rm*$k2/$tt
+$ey3 = $ry*$k3/$tt
+$em3 = $rm*$k3/$tt
+$ey4 = $ry*$k4/$tt
+$em4 = $rm*$k4/$tt
+$ey5 = $ry*$k5/$tt
+$em5 = $rm*$k5/$tt
+$x2 = ($y1 - $ey1)^2/$ey1 + ($m1 - $em1)^2/$em1 + ($y2 - $ey2)^2/$ey2 + ($m2 - $em2)^2/$em2 + ($y3 - $ey3)^2/$ey3 + ($m3 - $em3)^2/$em3 + ($y4 - $ey4)^2/$ey4 + ($m4 - $em4)^2/$em4 + ($y5 - $ey5)^2/$ey5 + ($m5 - $em5)^2/$em5
+$dx2 = prettyreal($x2,2,"")
+$pv = 1 - chi2cdf($x2,4)
+$dpv = prettyreal($pv,4,"")
+$pd = $ry/$tt
+$pn = $rm/$tt
+$dpd = prettyreal($pd,4,"")
+$dpn = prettyreal($pn,4,"")
+$cc = ($y2 - $ey2)^2/$ey2
+$dey2 = prettyreal($ey2,2,"")
+$dcc = prettyreal($cc,2,"")
+$sry = prettyint($ry)
+$srm = prettyint($rm)
+$stt = prettyint($tt)
+$sk1 = prettyint($k1)
+$sk2 = prettyint($k2)
+$sk3 = prettyint($k3)
+$sk4 = prettyint($k4)
+$sk5 = prettyint($k5)
+$sm1 = prettyint($m1)
+$sm2 = prettyint($m2)
+$sm3 = prettyint($m3)
+$sm4 = prettyint($m4)
+$sm5 = prettyint($m5)
+if ($pv < 0.05) {
+  $reject = 0
+  $concl = 1
+  $dec = "Since the p-value is less than 0.05, we reject `H_0`. The data provide convincing evidence that caffeinated coffee consumption and depression in women are associated."
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Since the p-value is greater than 0.05, we do not reject `H_0`. The data do not provide convincing evidence of an association between caffeinated coffee consumption and depression in women."
+}
+$cnt5 = array("Yes, all expected counts are at least 5","No, at least one expected count is less than 5")
+$decide = array("Reject H₀","Do not reject H₀")
+// (a)
+$questions[0] = array("A chi-square test of independence, since there are two categorical variables (coffee consumption with five levels and depression with two) in a two-way table.","A chi-square goodness of fit test, since there is one categorical variable.","A two-proportion Z test, since depression is yes or no.","A confidence interval for one proportion.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("H<sub>0</sub>: Caffeinated coffee consumption and depression in women are independent. H<sub>A</sub>: Caffeinated coffee consumption and depression in women are associated.","H<sub>0</sub>: Coffee consumption and depression are associated. H<sub>A</sub>: They are independent.","H<sub>0</sub>: Drinking coffee does not cause depression. H<sub>A</sub>: Drinking coffee causes depression.","H<sub>0</sub>: Each level of coffee consumption is equally common. H<sub>A</sub>: It is not.")
+$answer[1] = 0
+// independence
+$questions[2] = array("The women were not randomly sampled or assigned, so we are not told the observations are independent; we must assume the women are independent of one another.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[2] = 0
+// expected counts at least 5
+$questions[3] = $cnt5
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// (c) depression
+$answer[4] = $pd
+$abstolerance[4] = 0.0001
+$showanswer[4] = "`$ry/$tt ~~ $dpd`"
+// (c) no depression
+$answer[5] = $pn
+$abstolerance[5] = 0.0001
+$showanswer[5] = "`$rm/$tt ~~ $dpn`"
+// (d) expected
+$answer[6] = $ey2
+$abstolerance[6] = 0.01
+$showanswer[6] = "`($ry xx $k2)/$tt ~~ $dey2`"
+// (d) contribution
+$answer[7] = $cc
+$abstolerance[7] = 0.05
+$showanswer[7] = "`($y2 - $dey2)^2/$dey2 ~~ $dcc`"
+// (e) df
+$answer[8] = 4
+$showanswer[8] = "(2 - 1)(5 - 1) = 4"
+// (e) p-value
+$answer[9] = $pv
+$abstolerance[9] = 0.002
+$showanswer[9] = "$dpv"
+// decision
+$questions[10] = $decide
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = $reject
+// (f)
+$questions[11] = array("The data do not provide convincing evidence of an association between caffeinated coffee consumption and depression in women.","The data provide convincing evidence that caffeinated coffee consumption and depression in women are associated.","The data provide convincing evidence that drinking more caffeinated coffee lowers the risk of depression in women.","The data prove that coffee consumption and depression are independent.")
+$answer[11] = $concl
+$noshuffle[11] = "all"
+// (g)
+$questions[12] = array("Yes. This is an observational study, so we cannot conclude that drinking more coffee leads to less depression; there may be lurking variables.","No. The p-value is tiny, so coffee clearly prevents depression.","No. With over 50,000 women, the study proves the effect.","Yes, because the result was not statistically significant.")
+$answer[12] = 0
+// chi-square curve with df = 4, right tail beyond the statistic shaded
+$c6df = 4
+$c6R = round($c6df + 5*sqrt(2*$c6df),0)
+$c6g = 1
+$c6h = $c6df/2
+if ($c6df == 1) {
+  $c6g = 1.7724539
+}
+if ($c6df == 3) {
+  $c6g = 0.8862269
+}
+if ($c6df == 4) {
+  $c6g = 1
+}
+if ($c6df == 5) {
+  $c6g = 1.3293404
+}
+if ($c6df == 6) {
+  $c6g = 2
+}
+if ($c6df == 7) {
+  $c6g = 3.3233510
+}
+if ($c6df == 8) {
+  $c6g = 6
+}
+if ($c6df == 9) {
+  $c6g = 11.6317284
+}
+if ($c6df == 10) {
+  $c6g = 24
+}
+if ($c6df == 11) {
+  $c6g = 52.3427778
+}
+if ($c6df == 12) {
+  $c6g = 120
+}
+$c6c = 1/(2^$c6h*$c6g)
+$c6y0 = 0
+if ($c6df == 2) {
+  $c6y0 = 0.5
+}
+if ($c6df == 1) {
+  $c6y0 = 0.6
+}
+$c6ymax = $c6y0
+$c6pts = "[0," . $c6y0 . "]"
+for ($i=1..80) {
+  $c6x = $c6R*$i/80
+  $c6y = $c6c*$c6x^($c6h - 1)*exp(-$c6x/2)
+  if ($c6y > 0.6) {
+    $c6y = 0.6
+  }
+  if ($c6y > $c6ymax) {
+    $c6ymax = $c6y
+  }
+  $c6pts .= ",[" . round($c6x,4) . "," . round($c6y,5) . "]"
+}
+$c6s = $x2
+$c6edge = 0
+if ($c6s > $c6R) {
+  $c6s = $c6R
+  $c6edge = 1
+}
+$c6sh = "[" . round($c6s,4) . ",0]"
+for ($i=0..40) {
+  $c6x = $c6s + ($c6R - $c6s)*$i/40
+  $c6y = $c6c*$c6x^($c6h - 1)*exp(-$c6x/2)
+  if ($c6y > 0.6) {
+    $c6y = 0.6
+  }
+  $c6sh .= ",[" . round($c6x,4) . "," . round($c6y,5) . "]"
+}
+$c6sh .= ",[" . $c6R . ",0]"
+$c6top = 1.3*$c6ymax
+$c6bot = -0.2*$c6ymax
+$c6mt = 1.12*$c6ymax
+$c6tk = -0.04*$c6ymax
+$c6lab = "χ² = " . $dx2
+if ($c6edge == 1) {
+  $c6lab = $c6lab . " (off the chart)"
+}
+$c6an = "above"
+if ($c6s > 0.6*$c6R) {
+  $c6an = "left"
+}
+$scurve = 'initPicture(' . (-0.03*$c6R) . ',' . (1.03*$c6R) . ',' . $c6bot . ',' . $c6top . ');'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $c6sh . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $c6pts . ']);strokewidth="1";line([0,0],[' . $c6R . ',0]);'
+$scurve .= 'line([0,0],[0,' . $c6tk . ']);text([0,' . $c6tk . '],"0","below");'
+$scurve .= 'line([' . $c6s . ',0],[' . $c6s . ',' . $c6mt . ']);text([' . $c6s . ',' . $c6mt . '],"' . $c6lab . '","' . $c6an . '");'
+$scurve = showasciisvg($scurve,420,170,"Chi-square curve with $c6df degrees of freedom; the right tail beyond the test statistic is shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Researchers conducted a study investigating the relationship between caffeinated coffee consumption and risk of depression in women. They collected data on $stt women free of depression symptoms at the start of the study in the year 1996, and these women were followed through 2006. The researchers used questionnaires to collect data on caffeinated coffee consumption, asked each individual about physician-diagnosed depression, and also asked about the use of antidepressants. The table below shows the distribution of incidences of depression by amount of caffeinated coffee consumption.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><td></td><th colspan="5" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Caffeinated coffee consumption</em></th><td></td></tr>
+<tr><th></th><th></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">&le; 1 cup/week</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">2-6 cups/week</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">1 cup/day</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">2-3 cups/day</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">&ge; 4 cups/day</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Total</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;" rowspan="2"><em>Clinical depression</em></td><td style="padding:2px 10px; text-align:left;">Yes</td><td style="padding:2px 10px; text-align:right;">$y1</td><td style="padding:2px 10px; text-align:right;"><span style="border:2px solid #1f6fb2; padding:0 3px;">$y2</span></td><td style="padding:2px 10px; text-align:right;">$y3</td><td style="padding:2px 10px; text-align:right;">$y4</td><td style="padding:2px 10px; text-align:right;">$y5</td><td style="padding:2px 10px; text-align:right;">$sry</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">No</td><td style="padding:2px 10px; text-align:right;">$sm1</td><td style="padding:2px 10px; text-align:right;">$sm2</td><td style="padding:2px 10px; text-align:right;">$sm3</td><td style="padding:2px 10px; text-align:right;">$sm4</td><td style="padding:2px 10px; text-align:right;">$sm5</td><td style="padding:2px 10px; text-align:right;">$srm</td></tr>
+<tr style="border-top:1px solid #000;"><td></td><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">$sk1</td><td style="padding:2px 10px; text-align:right;">$sk2</td><td style="padding:2px 10px; text-align:right;">$sk3</td><td style="padding:2px 10px; text-align:right;">$sk4</td><td style="padding:2px 10px; text-align:right;">$sk5</td><td style="padding:2px 10px; text-align:right;">$stt</td></tr>
+</table>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>(a) What type of test is appropriate for evaluating if there is an association between coffee intake and depression?<br/>[AB0]</p>
+
+<p>(b) Write the hypotheses for the test you identified in part (a).<br/>[AB1]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB2]</p>
+
+<p>Are all expected counts at least 5? (Hint: the smallest expected count is in the &ldquo;Yes&rdquo;, &ge; 4 cups/day cell.) [AB3]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>(c) Calculate the overall proportion of women who do and do not suffer from depression. Round to four decimal places.</p>
+
+<p>Depression: [AB4] &nbsp;&nbsp; No depression: [AB5]</p>
+
+<p>(d) Identify the expected count for the highlighted cell, and calculate the contribution of this cell to the test statistic, i.e. `((Observed - Expected)^2)/(Expected)`. Round to two decimal places.</p>
+
+<p>Expected count: [AB6] &nbsp;&nbsp; Contribution: [AB7]</p>
+
+<p>(e) The test statistic is `chi^2 = $dx2`. What is the p-value? Round to four decimal places.</p>
+
+<p>Degrees of freedom: `df` = [AB8]</p>
+
+<p>p-value: [AB9]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>(f) What is the conclusion of the hypothesis test? Use `alpha = 0.05`.</p>
+
+<p>Decision: [AB10]</p>
+
+<p>[AB11]</p>
+
+<p>(g) One of the authors of this study was quoted on the NYTimes as saying it was &ldquo;too early to recommend that women load up on extra coffee&rdquo; based on just this study. Do you agree with this statement?<br/>[AB12]</p>
+
+<p><small>Source: Lucas, M., et al. 2011. Coffee, caffeine, and risk of depression among women. Archives of Internal Medicine 171 (17): 1571. O&rsquo;Connor, A. 2011. Coffee Drinking Linked to Less Depression in Women. New York Times. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Chi-square test of independence.</p>
+
+<p>(b) `H_0`: Caffeinated coffee consumption and depression in women are independent. `H_A`: Caffeinated coffee consumption and depression in women are dependent (associated).</p>
+
+<p><strong>Check.</strong> The women were not a random sample, so we must assume they are independent of one another. The smallest expected count, `($ry xx $k5)/$tt`, is well above 5.</p>
+
+<p>(c) Depression: `$ry/$tt ~~ $dpd`. No depression: `$rm/$tt ~~ $dpn`.</p>
+
+<p>(d) `E = ($ry xx $k2)/$tt ~~ $dey2`, and `((O - E)^2)/E = ($y2 - $dey2)^2/$dey2 ~~ $dcc`.</p>
+
+<p>(e) `df = (R - 1) xx (C - 1) = 1 xx 4 = 4`, and the p-value is P(`chi_4^2 > $dx2`) &asymp; $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p>(f) $dec</p>
+
+<p>(g) Yes, this is an observational study. Based on this study we can&rsquo;t deduce that drinking more coffee leads to less depression. There may be other factors, lurking variables, that cause decreased depression in women who drink more coffee.</p>

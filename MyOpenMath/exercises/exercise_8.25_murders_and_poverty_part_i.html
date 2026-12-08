@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 8.25: Murders and poverty, Part I</title>
+<meta name="exercise-number" content="8.25">
+<meta name="exercise-title" content="Murders and poverty, Part I">
+<meta name="exercise-label" content="murders_poverty_reg">
+<meta name="chapter" content="8">
+<meta name="section" content="8.2 Least squares regression">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="murders_poverty_reg" data-number="8.25">
+<p><span class="eoce-num">8.25</span> <strong class="eoce-title">Murders and poverty, Part I.</strong> The following regression output is for predicting annual murders per million from percentage living in poverty in a random sample of 20 metropolitan areas.<br/>
+</p>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">-29.901</td>
+<td style="text-align: right;">7.789</td>
+<td style="text-align: right;">-3.839</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">poverty%</td>
+<td style="text-align: right;">2.559</td>
+<td style="text-align: right;">0.390</td>
+<td style="text-align: right;">6.562</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table></div>
+<p><br/>
+<span class="math inline">\(s = 5.512  R^2 = 70.52\%  R^2_{adj} = 68.89\%\)</span></p>
+<ol class="parts" type="a">
+<li><p>Write out the linear model.</p></li>
+<li><p>Interpret the intercept.</p></li>
+<li><p>Interpret the slope.</p></li>
+<li><p>Interpret <span class="math inline">\(R^2\)</span>.</p></li>
+<li><p>Calculate the correlation coefficient.</p></li>
+</ol>
+<p><span class="math inline">\(\:\)</span><br/>
+<img alt='A scatterplot is shown with 20 points. The horizontal axis is "Percent in Poverty" and has values ranging from 14% to 26%. The vertical axis is "Annual Murders per Million" with values ranging from about 5 to 40. There are 6 points with poverty below 18%, and the Murder Rate for these values ranges from 5 to 13, with one exception of a point at about 17% with a murder rate of about 25. There are 9 points with a poverty rate of 18% to 22%, and the murder rate for these points largely range from 14 to 25, with one exception of a point at about 21% poverty and a murder rate of 35. There are 5 points where poverty is larger than 22%, and these have murder rates ranging from 25 to 40.' class="oi-figure" src="figures/murders_poverty.svg" style="max-width:100%"/></p>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) <span class="math inline">\(\widehat{murder} = -29.901 + 2.559 \times poverty\%\)</span>. (b) Expected murder rate in metropolitan areas with no poverty is -29. 901 per million. This is obviously not a meaningful value, it just serves to adjust the height of the regression line. (c) For each additional percentage increase in poverty, we expect murders per million to be higher on average by 2.559. (d) Poverty level explains 70.52% of the variability in murder rates in metropolitan areas. (e) <span class="math inline">\(\sqrt{0.7052} = 0.8398\)</span>.</p></div>
+<p class="meta">Exercise 8.25, from <a href="../../ch_regr_simple_linear/HTML/8-2-least-squares-regression.html#murders_poverty_reg">8.2 Least squares regression</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

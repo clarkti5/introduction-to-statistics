@@ -1,0 +1,61 @@
+MyOpenMath question: Exercise 5.34, CLT for proportions
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted, with the reasoning built
+  into the choices.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.34 (OpenIntro Statistics 4e): CLT for proportions
+$anstypes = "choices,choices,choices,choices"
+
+// definition
+$questions[0] = array("The distribution of sample proportions from samples of the same size randomly sampled from the same population.","The distribution of the individual observations in one sample.","The distribution of the population.","The distribution of sample sizes.")
+$answer[0] = 0
+// shape
+$questions[1] = array("It goes from right skewed to more symmetric, resembling a normal distribution.","It goes from symmetric to right skewed.","It stays right skewed, since p = 0.1 is small.","It goes from left skewed to symmetric.")
+$answer[1] = 0
+// center
+$questions[2] = array("It stays at the true proportion, 0.1, provided the sampling is not biased.","It moves toward 0.5.","It increases with the sample size.","It moves toward 0.")
+$answer[2] = 0
+// spread
+$questions[3] = array("It gets smaller, since the standard error decreases as n increases.","It gets larger.","It stays the same.","It equals 0.1 for every sample size.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Define the term &ldquo;sampling distribution&rdquo; of the sample proportion, and describe how the shape, center, and spread of the sampling distribution change as the sample size increases when `p = 0.1`.</p>
+
+<p>Definition:<br/>[AB0]</p>
+
+<p>Shape, as n increases:<br/>[AB1]</p>
+
+<p>Center, as n increases:<br/>[AB2]</p>
+
+<p>Spread, as n increases:<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>The sampling distribution is the distribution of sample proportions from samples of the same size randomly sampled from the same population. As the sample size increases, the shape of the sampling distribution (when p = 0.1) will go from being right-skewed to being more symmetric and resembling the normal distribution. With larger sample sizes, the spread of the sampling distribution gets smaller. Regardless of the sample size, the center of the sampling distribution is equal to the true proportion, provided the sampling isn&rsquo;t biased.</p>

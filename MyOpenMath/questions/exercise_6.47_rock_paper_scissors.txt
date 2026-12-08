@@ -1,0 +1,359 @@
+MyOpenMath question: Exercise 6.47, Rock-paper-scissors
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 17 parts, equally weighted.
+- Parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: the hypotheses in words (multiple choice) and the null
+      proportion for each category (as decimals, accepted within 0.001);
+    Check: the expected counts (two decimal places, accepted within
+      0.01), whether all are at least 5 (drop-down), and independence
+      (multiple choice with the reasoning built in);
+    Calculate: each category's contribution (O - E)^2/E,
+      the degrees of freedom (exact), the chi-square
+      statistic, and the p-value;
+    Conclude: the decision (drop-down, following the student's numbers)
+      and the conclusion in context (multiple choice, not shuffled).
+- Rounding: expected counts to two decimal places (accepted within
+  0.01); contributions and the chi-square statistic to two decimal
+  places; the p-value to four decimal places (accepted within 0.002).
+  The statistic is accepted within 0.05, so a student who adds rounded
+  contributions (or uses rounded expected counts) is not marked wrong.
+  Degrees of freedom are exact. p-values come from MyOpenMath's stats
+  library: 1 - chi2cdf(X2, df).
+  Contributions are accepted within 0.05 for the same reason.
+- The Detailed Solution has a chi-square curve for the student's
+  degrees of freedom with the right tail beyond the statistic shaded,
+  drawn with showasciisvg; a statistic past the right edge is marked at
+  the edge, labeled "off the chart".
+- The counts are randomized (90-110 plays; rock 36-46%, paper 18-28%, the rest scissors), so some versions do not reject H0; the book's numbers do. Set $usebook = 1 for the book's numbers (43, 21, 35).
+- With the book's numbers the key gives X2 = 7.52 and p = 0.0233, as in the
+  solutions manual (0.023). The independence choice follows the manual:
+  we cannot validate it, so it is assumed.
+- Contributions are included, as for the goodness of fit tests in
+  Section 6.3.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.47 (OpenIntro Statistics 4e): Rock-paper-scissors
+$anstypes = "choices,number,number,number,number,number,number,choices,choices,number,number,number,number,number,number,choices,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $n = 99
+  $o1 = 43
+  $o2 = 21
+} else {
+  $n = rand(90,110)
+  $o1 = round($n*rand(36,46)/100,0)
+  $o2 = round($n*rand(18,28)/100,0)
+}
+$o3 = $n - $o1 - $o2
+loadlibrary("stats")
+$cnt5 = array("Yes, all expected counts are at least 5","No, at least one expected count is less than 5")
+$decide = array("Reject H₀","Do not reject H₀")
+$gn = $n
+$gq0 = 1/3
+$ge0 = $gn*$gq0
+$gc0 = ($o1 - $ge0)^2/$ge0
+$gde0 = prettyreal($ge0,2,"")
+$gdc0 = prettyreal($gc0,2,"")
+$gq1 = 1/3
+$ge1 = $gn*$gq1
+$gc1 = ($o2 - $ge1)^2/$ge1
+$gde1 = prettyreal($ge1,2,"")
+$gdc1 = prettyreal($gc1,2,"")
+$gq2 = 1/3
+$ge2 = $gn*$gq2
+$gc2 = ($o3 - $ge2)^2/$ge2
+$gde2 = prettyreal($ge2,2,"")
+$gdc2 = prettyreal($gc2,2,"")
+$gx2 = $gc0 + $gc1 + $gc2
+$gdx2 = prettyreal($gx2,2,"")
+$gpv = 1 - chi2cdf($gx2,2)
+$gdpv = prettyreal($gpv,4,"")
+$gemin = $ge0
+if ($ge1 < $gemin) {
+  $gemin = $ge1
+}
+if ($ge2 < $gemin) {
+  $gemin = $ge2
+}
+if ($gemin < 5) {
+  $gc5 = 1
+} else {
+  $gc5 = 0
+}
+if ($gpv < 0.05) {
+  $greject = 0
+  $gconcl = 1
+  $gdec = "Since the p-value is less than `alpha = 0.05`, we reject `H_0`."
+} else {
+  $greject = 1
+  $gconcl = 0
+  $gdec = "Since the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+if ($gconcl == 0) {
+  $gctext = "The data do not provide convincing evidence that some options are preferred over others."
+}
+if ($gconcl == 1) {
+  $gctext = "The data provide convincing evidence that players do not choose randomly: some options are preferred over others."
+}
+// hypotheses
+$questions[0] = array("H<sub>0</sub>: Each option is equally likely (players choose randomly). H<sub>A</sub>: Some options are preferred over others.","H<sub>0</sub>: Some options are preferred over others. H<sub>A</sub>: Each option is equally likely.","H<sub>0</sub>: Rock is played most often. H<sub>A</sub>: Rock is not played most often.","H<sub>0</sub>: The three sample counts are equal. H<sub>A</sub>: They are not equal.")
+$answer[0] = 0
+// null proportion: Rock
+$answer[1] = $gq0
+$abstolerance[1] = 0.001
+$showanswer[1] = "1/3 &asymp; 0.3333"
+// null proportion: Paper
+$answer[2] = $gq1
+$abstolerance[2] = 0.001
+$showanswer[2] = "1/3 &asymp; 0.3333"
+// null proportion: Scissors
+$answer[3] = $gq2
+$abstolerance[3] = 0.001
+$showanswer[3] = "1/3 &asymp; 0.3333"
+// expected: Rock
+$answer[4] = $ge0
+$abstolerance[4] = 0.01
+$showanswer[4] = "$gn &times; 1/3 &asymp; $gde0"
+// expected: Paper
+$answer[5] = $ge1
+$abstolerance[5] = 0.01
+$showanswer[5] = "$gn &times; 1/3 &asymp; $gde1"
+// expected: Scissors
+$answer[6] = $ge2
+$abstolerance[6] = 0.01
+$showanswer[6] = "$gn &times; 1/3 &asymp; $gde2"
+// expected counts at least 5
+$questions[7] = $cnt5
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = $gc5
+// independence
+$questions[8] = array("We cannot check this: whether the plays are independent of one another is part of what we are studying, so we must assume it.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[8] = 0
+// contribution: Rock
+$answer[9] = $gc0
+$abstolerance[9] = 0.05
+$showanswer[9] = "`($o1 -$gde0)^2/$gde0 ~~ $gdc0`"
+// contribution: Paper
+$answer[10] = $gc1
+$abstolerance[10] = 0.05
+$showanswer[10] = "`($o2 -$gde1)^2/$gde1 ~~ $gdc1`"
+// contribution: Scissors
+$answer[11] = $gc2
+$abstolerance[11] = 0.05
+$showanswer[11] = "`($o3 -$gde2)^2/$gde2 ~~ $gdc2`"
+// df
+$answer[12] = 2
+$showanswer[12] = "3 - 1 = 2"
+// chi-square
+$answer[13] = $gx2
+$abstolerance[13] = 0.05
+$showanswer[13] = "$gdx2"
+// p-value
+$answer[14] = $gpv
+$abstolerance[14] = 0.002
+$showanswer[14] = "$gdpv"
+// decision
+$questions[15] = $decide
+$displayformat[15] = "select"
+$noshuffle[15] = "all"
+$answer[15] = $greject
+// conclusion
+$questions[16] = array("The data do not provide convincing evidence that some options are preferred over others.","The data provide convincing evidence that players do not choose randomly: some options are preferred over others.","The data prove that players choose each option exactly one third of the time.","The data provide convincing evidence that rock is chosen exactly 43% of the time.")
+$answer[16] = $gconcl
+$noshuffle[16] = "all"
+// chi-square curve with df = 2, right tail beyond the statistic shaded
+$c5df = 2
+$c5R = round($c5df + 5*sqrt(2*$c5df),0)
+$c5g = 1
+$c5h = $c5df/2
+if ($c5df == 1) {
+  $c5g = 1.7724539
+}
+if ($c5df == 3) {
+  $c5g = 0.8862269
+}
+if ($c5df == 4) {
+  $c5g = 1
+}
+if ($c5df == 5) {
+  $c5g = 1.3293404
+}
+if ($c5df == 6) {
+  $c5g = 2
+}
+if ($c5df == 7) {
+  $c5g = 3.3233510
+}
+if ($c5df == 8) {
+  $c5g = 6
+}
+if ($c5df == 9) {
+  $c5g = 11.6317284
+}
+if ($c5df == 10) {
+  $c5g = 24
+}
+if ($c5df == 11) {
+  $c5g = 52.3427778
+}
+if ($c5df == 12) {
+  $c5g = 120
+}
+$c5c = 1/(2^$c5h*$c5g)
+$c5y0 = 0
+if ($c5df == 2) {
+  $c5y0 = 0.5
+}
+if ($c5df == 1) {
+  $c5y0 = 0.6
+}
+$c5ymax = $c5y0
+$c5pts = "[0," . $c5y0 . "]"
+for ($i=1..80) {
+  $c5x = $c5R*$i/80
+  $c5y = $c5c*$c5x^($c5h - 1)*exp(-$c5x/2)
+  if ($c5y > 0.6) {
+    $c5y = 0.6
+  }
+  if ($c5y > $c5ymax) {
+    $c5ymax = $c5y
+  }
+  $c5pts .= ",[" . round($c5x,4) . "," . round($c5y,5) . "]"
+}
+$c5s = $gx2
+$c5edge = 0
+if ($c5s > $c5R) {
+  $c5s = $c5R
+  $c5edge = 1
+}
+$c5sh = "[" . round($c5s,4) . ",0]"
+for ($i=0..40) {
+  $c5x = $c5s + ($c5R - $c5s)*$i/40
+  $c5y = $c5c*$c5x^($c5h - 1)*exp(-$c5x/2)
+  if ($c5y > 0.6) {
+    $c5y = 0.6
+  }
+  $c5sh .= ",[" . round($c5x,4) . "," . round($c5y,5) . "]"
+}
+$c5sh .= ",[" . $c5R . ",0]"
+$c5top = 1.3*$c5ymax
+$c5bot = -0.2*$c5ymax
+$c5mt = 1.12*$c5ymax
+$c5tk = -0.04*$c5ymax
+$c5lab = "χ² = " . $gdx2
+if ($c5edge == 1) {
+  $c5lab = $c5lab . " (off the chart)"
+}
+$c5an = "above"
+if ($c5s > 0.6*$c5R) {
+  $c5an = "left"
+}
+$gcurve = 'initPicture(' . (-0.03*$c5R) . ',' . (1.03*$c5R) . ',' . $c5bot . ',' . $c5top . ');'
+$gcurve .= 'stroke="none";fill="lightblue";path([' . $c5sh . ']);'
+$gcurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $c5pts . ']);strokewidth="1";line([0,0],[' . $c5R . ',0]);'
+$gcurve .= 'line([0,0],[0,' . $c5tk . ']);text([0,' . $c5tk . '],"0","below");'
+$gcurve .= 'line([' . $c5s . ',0],[' . $c5s . ',' . $c5mt . ']);text([' . $c5s . ',' . $c5mt . '],"' . $c5lab . '","' . $c5an . '");'
+$gcurve = showasciisvg($gcurve,420,170,"Chi-square curve with $c5df degrees of freedom; the right tail beyond the test statistic is shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Rock-paper-scissors is a hand game played by two or more people where players choose to sign either rock, paper, or scissors with their hands. For your statistics class project, you want to evaluate whether players choose between these three options randomly, or if certain options are favored above others. You ask two friends to play rock-paper-scissors and count the times each option is played. The following table summarizes the data:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Rock</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Paper</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Scissors</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Count</td><td style="padding:2px 10px; text-align:right;">$o1</td><td style="padding:2px 10px; text-align:right;">$o2</td><td style="padding:2px 10px; text-align:right;">$o3</td></tr>
+</table>
+
+<p>Use these data to evaluate whether players choose between these three options randomly, or if certain options are favored above others, using a significance level of `alpha = 0.05`. Give expected counts, contributions and the test statistic to two decimal places, and proportions and the p-value to four decimal places.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:<br/>[AB0]</p>
+
+<p>Null proportion for each category (as decimals):</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Option</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Rock</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Paper</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Scissors</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Proportion</td><td style="padding:2px 10px; text-align:right;">[AB1]</td><td style="padding:2px 10px; text-align:right;">[AB2]</td><td style="padding:2px 10px; text-align:right;">[AB3]</td></tr>
+</table>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Expected counts under `H_0`:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Option</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Rock</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Paper</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Scissors</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Expected</td><td style="padding:2px 10px; text-align:right;">[AB4]</td><td style="padding:2px 10px; text-align:right;">[AB5]</td><td style="padding:2px 10px; text-align:right;">[AB6]</td></tr>
+</table>
+
+<p>Are the expected counts large enough? [AB7]</p>
+
+<p>Is the independence condition met?<br/>[AB8]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Contribution of each category, `((O - E)^2)/E`:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Option</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Rock</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Paper</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Scissors</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Contribution</td><td style="padding:2px 10px; text-align:right;">[AB9]</td><td style="padding:2px 10px; text-align:right;">[AB10]</td><td style="padding:2px 10px; text-align:right;">[AB11]</td></tr>
+</table>
+
+<p>Degrees of freedom: `df` = [AB12]</p>
+
+<p>Test statistic: `X^2` = [AB13]</p>
+
+<p>p-value: [AB14]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB15]</p>
+
+<p>Which conclusion is correct?<br/>[AB16]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p><strong>Prepare.</strong> H<sub>0</sub>: Each option is equally likely (players choose randomly). H<sub>A</sub>: Some options are preferred over others. The null proportions are 1/3 &asymp; 0.3333, 1/3 &asymp; 0.3333, 1/3 &asymp; 0.3333.</p>
+
+<p><strong>Check.</strong> We cannot check this: whether the plays are independent of one another is part of what we are studying, so we must assume it. Sample size: the expected counts, `E = n xx p_0`, are</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Option</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Rock</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Paper</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Scissors</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Observed</td><td style="padding:2px 10px; text-align:right;">$o1</td><td style="padding:2px 10px; text-align:right;">$o2</td><td style="padding:2px 10px; text-align:right;">$o3</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Expected</td><td style="padding:2px 10px; text-align:right;">$gde0</td><td style="padding:2px 10px; text-align:right;">$gde1</td><td style="padding:2px 10px; text-align:right;">$gde2</td></tr>
+</table>
+<p>These are all at least 5.</p>
+
+<p><strong>Calculate.</strong></p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Option</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Rock</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Paper</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Scissors</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`((O - E)^2)/E`</td><td style="padding:2px 10px; text-align:right;">$gdc0</td><td style="padding:2px 10px; text-align:right;">$gdc1</td><td style="padding:2px 10px; text-align:right;">$gdc2</td></tr>
+</table>
+<p>`X^2 = sum ((O - E)^2)/E ~~ $gdx2`, `df = 3 - 1 = 2`, and the p-value is P(`chi_2^2 > $gdx2`) &asymp; $gdpv.</p>
+<p style="text-align:center;">$gcurve</p>
+
+<p><strong>Conclude.</strong> $gdec $gctext</p>

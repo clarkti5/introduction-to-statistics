@@ -1,0 +1,111 @@
+MyOpenMath question: Exercise 3.44, Scooping ice cream
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) and (b) expected values (exact,
+  whole numbers) and standard deviations (rounded to two decimal
+  places); (c) multiple choice with the reasoning built in.
+- The standard deviations (box 0.8, 1, 1.2 or 1.5 ounces; scoop 0.2,
+  0.25 or 0.3 ounces) and the number of scoops in (a) (2-5) are
+  randomized. Set $usebook = 1 for the book's numbers (1, 0.25, 3).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.44 (OpenIntro Statistics 4e): Scooping ice cream
+$anstypes = "number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $xs = 1
+  $ys = 0.25
+  $k = 3
+} else {
+  $xs = randfrom(array(0.8,1,1.2,1.5))
+  $ys = randfrom(array(0.2,0.25,0.3))
+  $k = rand(2,5)
+}
+$xv = $xs*$xs
+$yv = $ys*$ys
+$ea = 48 + 2*$k
+$va = $xv + $k*$yv
+$sda = sqrt($va)
+$vb = $xv + $yv
+$sdb = sqrt($vb)
+$dxv = prettyreal($xv,2,"")
+$dyv = prettyreal($yv,4,"")
+$dva = prettyreal($va,4,"")
+$dsda = prettyreal($sda,2,"")
+$dvb = prettyreal($vb,4,"")
+$dsdb = prettyreal($sdb,2,"")
+// (a) E
+$answer[0] = $ea
+$showanswer[0] = "$ea"
+// (a) SD
+$answer[1] = $sda
+$reqdecimals[1] = 2
+$showanswer[1] = "$dsda"
+// (b) E
+$answer[2] = 46
+$showanswer[2] = "46"
+// (b) SD
+$answer[3] = $sdb
+$reqdecimals[3] = 2
+$showanswer[3] = "$dsdb"
+// (c)
+$questions[4] = array("We do not know exactly how much ice cream is in the box, and then we scoop out an unknown amount. Both amounts add uncertainty, so we are even more unsure about how much is left: the variances add.","Scooping out ice cream removes some of the variability in the box, so the variance should go down; we add only because variances cannot be negative.","Because SD(X &minus; Y) = SD(X) &minus; SD(Y), and squaring turns the minus sign into a plus sign.","Because the amount scooped out is always about 2 ounces, so Y has no effect on the variability.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Ice cream usually comes in 1.5 quart boxes (48 fluid ounces), and ice cream scoops hold about 2 ounces. However, there is some variability in the amount of ice cream in a box as well as the amount of ice cream scooped out. We represent the amount of ice cream in the box as `X` and the amount scooped out as `Y`. Suppose these random variables have the following means, standard deviations, and variances:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">mean</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">SD</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">variance</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`X`</td><td style="padding:2px 10px; text-align:right;">48</td><td style="padding:2px 10px; text-align:right;">$xs</td><td style="padding:2px 10px; text-align:right;">$dxv</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`Y`</td><td style="padding:2px 10px; text-align:right;">2</td><td style="padding:2px 10px; text-align:right;">$ys</td><td style="padding:2px 10px; text-align:right;">$dyv</td></tr>
+</table>
+
+<p>(a) An entire box of ice cream, plus $k scoops from a second box is served at a party. How much ice cream do you expect to have been served at this party? What is the standard deviation of the amount of ice cream served? Round the standard deviation to two decimal places.</p>
+
+<p>Expected amount = [AB0] ounces</p>
+
+<p>Standard deviation = [AB1] ounces</p>
+
+<p>(b) How much ice cream would you expect to be left in the box after scooping out one scoop of ice cream? That is, find the expected value of `X - Y`. What is the standard deviation of the amount left in the box? Round the standard deviation to two decimal places.</p>
+
+<p>Expected amount = [AB2] ounces</p>
+
+<p>Standard deviation = [AB3] ounces</p>
+
+<p>(c) Using the context of this exercise, why do we add variances when we subtract one random variable from another?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) E(X + Y<sub>1</sub> + &hellip; + Y<sub>$k</sub>) = E(X) + $k &times; E(Y) = 48 + $k &times; 2 = $ea ounces.</p>
+
+<p>V(X + Y<sub>1</sub> + &hellip; + Y<sub>$k</sub>) = V(X) + $k &times; V(Y) = $dxv + $k &times; $dyv = $dva, so SD = `sqrt($dva) ~~` $dsda ounces.</p>
+
+<p>(b) E(X &minus; Y) = E(X) &minus; E(Y) = 48 &minus; 2 = 46 ounces. V(X &minus; Y) = V(X) + V(Y) = $dxv + $dyv = $dvb, so SD(X &minus; Y) = `sqrt($dvb) ~~` $dsdb ounces.</p>
+
+<p>(c) Initially we do not know exactly how much ice cream is in the box. Then we scoop out an unknown amount. We should now be even more unsure about the amount of ice cream that is left in the box.</p>

@@ -1,0 +1,51 @@
+MyOpenMath question: Reading 7.4, Example 7.35, A blood pressure trial: power with 100 per group
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: Z (accepts -0.19 through the book's -0.20)
+  and the power (accepts 0.4207, from Z = -0.20, through 0.4238).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.4: Example 7.35, A blood pressure trial: power with 100 per group (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = -0.195
+$abstolerance[0] = 0.0051
+$showanswer[0] = "(-3.332 - (-3))/1.70 ≈ -0.20"
+$answer[1] = 0.42225
+$abstolerance[1] = 0.00165
+$showanswer[1] = "about 0.42"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A pharmaceutical company has developed a new drug for lowering blood pressure and is preparing a clinical trial. They recruit people who are taking a particular standard blood pressure medication; people in the control group will continue to take their current medication. Previous studies suggest the standard deviation of patients&rsquo; systolic blood pressures will be about 12 mmHg, with a roughly symmetric distribution.</p><p>The <em>power</em> of a test is the probability of rejecting `H_0` when the alternative is true. For large samples, the difference in sample means is approximately normal, so we can use the normal distribution (with software) in place of the `t`-distribution.</p><p>Suppose we use 100 patients per group (`SE ~~ 1.70`; reject `H_0` if the difference is below &minus;3.332 or above 3.332), and the new drug actually reduces blood pressure by an additional 3 mmHg relative to the standard medication. Then `bar(x)_(trmt) - bar(x)_(ctrl)` is approximately normal with mean &minus;3 and standard deviation 1.70. What is the probability that we detect a drop, i.e. that the difference falls below &minus;3.332? Round Z to two decimal places and the probability to four.</p>
+
+<p>`Z` = [AB0]</p>
+<p>Power: [AB1]</p>
+
+<p><small>Example 7.35, OpenIntro Statistics Section 7.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Before we even do any calculations, notice that if `bar(x)_(trmt) - bar(x)_(ctrl) = -3` mmHg, there wouldn&rsquo;t even be sufficient evidence to reject `H_0`. That&rsquo;s not a good sign. We need the probability that `x &lt; -3.332` for a normal distribution with mean &minus;3 and standard deviation 1.7: `Z = (-3.332 - (-3))/1.7 ~~ -0.20 -> 0.42`. The power for the test is about 42% when `mu_(trmt) - mu_(ctrl) = -3` and each group has a sample size of 100.</p>

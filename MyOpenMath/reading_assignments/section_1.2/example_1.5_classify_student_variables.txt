@@ -1,0 +1,60 @@
+MyOpenMath question: Reading 1.2, Example 1.5, Classifying variables: siblings, height, previous statistics course
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted, all the same drop-down (continuous
+  numerical, discrete numerical, categorical; not shuffled).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 1.2: Example 1.5, Classifying variables: siblings, height, previous statistics course (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("continuous numerical","discrete numerical","categorical")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+$questions[1] = array("continuous numerical","discrete numerical","categorical")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("continuous numerical","discrete numerical","categorical")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 2
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Data were collected about students in a statistics course. Three variables were recorded for each student: number of siblings, student height, and whether the student had previously taken a statistics course. Classify each of the variables as continuous numerical, discrete numerical, or categorical.</p>
+
+<p>Number of siblings: [AB0]</p>
+
+<p>Student height: [AB1]</p>
+
+<p>Whether the student had previously taken a statistics course: [AB2]</p>
+
+<p><small>Example 1.5, OpenIntro Statistics Section 1.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The number of siblings and student height represent numerical variables. Because the number of siblings is a count, it is discrete. Height varies continuously, so it is a continuous numerical variable. The last variable classifies students into two categories &ndash; those who have and those who have not taken a statistics course &ndash; which makes this variable categorical.</p>

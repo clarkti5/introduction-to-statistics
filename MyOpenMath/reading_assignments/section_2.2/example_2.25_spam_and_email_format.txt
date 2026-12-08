@@ -1,0 +1,77 @@
+MyOpenMath question: Reading 2.2, Example 2.25, Spam and email format: row or column proportions?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: row or column proportions (drop-down),
+  the proportion of spam for each format (four decimal places, within
+  0.0001; the book gives 17.5% and 5.8%), and which format has more
+  spam (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.2: Example 2.25, Spam and email format: row or column proportions? (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,choices"
+
+loadlibrary("stats")
+$a = 209/1195
+$b = 158/2726
+$da = prettyreal($a,4,"")
+$db = prettyreal($b,4,"")
+$questions[0] = array("column proportions","row proportions")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$answer[1] = $a
+$abstolerance[1] = 0.0001
+$showanswer[1] = "`209/1195 ~~ $da`"
+$answer[2] = $b
+$abstolerance[2] = 0.0001
+$showanswer[2] = "`158/2726 ~~ $db`"
+$questions[3] = array("plain text emails","HTML emails")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Data scientists use statistics to filter spam from incoming email messages. One characteristic of an email is its format: whether or not it has any HTML content, such as bolded text. The table summarizes email format and spam status for 3,921 emails.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">text</th><th style="padding:0.2em 0.7em;">HTML</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">spam</td><td style="padding:0.2em 0.7em; text-align:center;">209</td><td style="padding:0.2em 0.7em; text-align:center;">158</td><td style="padding:0.2em 0.7em; text-align:center;">367</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">not spam</td><td style="padding:0.2em 0.7em; text-align:center;">986</td><td style="padding:0.2em 0.7em; text-align:center;">2568</td><td style="padding:0.2em 0.7em; text-align:center;">3554</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">1195</td><td style="padding:0.2em 0.7em; text-align:center;">2726</td><td style="padding:0.2em 0.7em; text-align:center;">3921</td></tr>
+</table>
+
+<p>Which would be more helpful to someone hoping to classify email as spam or regular email: row or column proportions? [AB0]</p>
+
+<p>Proportion of plain text emails that are spam (four decimal places): [AB1]</p>
+
+<p>Proportion of HTML emails that are spam (four decimal places): [AB2]</p>
+
+<p>Which format has a higher fraction of spam? [AB3]</p>
+
+<p><small>Example 2.25, OpenIntro Statistics Section 2.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>A data scientist would be interested in how the proportion of spam changes within each email format. This corresponds to column proportions: the proportion of spam in plain text emails and the proportion of spam in HTML emails.</p>
+<p>If we generate the column proportions, we can see that a higher fraction of plain text emails are spam (`209/1195 ~~ $da`, about 17.5%) than compared to HTML emails (`158/2726 ~~ $db`, about 5.8%). This information on its own is insufficient to classify an email as spam or not spam, as over 80% of plain text emails are not spam. Yet, when we carefully combine this information with many other characteristics, we stand a reasonable chance of being able to classify some emails as spam or not spam with confidence.</p>

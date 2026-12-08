@@ -1,0 +1,74 @@
+MyOpenMath question: Exercise 8.14, Body measurements, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload body_measurements_weight_hip_girth.png (it is in this folder),
+   set its variable name to:   hg
+   and its description to:
+   Scatterplot of weight (about 40 to 120 kg) against hip girth (about 80 to 130 cm) for 507 people, with a strong upward trend that fans out: hip girths under 90 cm go with weights of about 45 to 60 kg, and girths of 100 to 110 cm with weights of about 55 to 95 kg. A few points have hip girths above 115 cm.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 parts: (a) direction and strength drop-downs (key: positive, strong)
+  and a multiple-choice part on the fan shape (the manual notes a departure
+  from linearity in the form of a fan shape, so a linear/curved form
+  drop-down would not fit); (b) multiple choice.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.14 (OpenIntro Statistics 4e): Body measurements, Part II
+$anstypes = "choices,choices,choices,choices"
+
+$dirs = array("positive","negative","no clear direction")
+$strs = array("weak","weak-to-moderate","moderate","moderate-to-strong","strong")
+// direction
+$questions[0] = $dirs
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// strength
+$questions[1] = $strs
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 4
+$questions[2] = array("A fan shape: there is less variability in weight for people with smaller hip girths than for people with larger hip girths, a departure from a simple linear pattern.","A clear U-shaped curve.","The variability in weight is the same for all hip girths.","There is no relationship between hip girth and weight.")
+$answer[2] = 0
+// b
+$questions[3] = array("It would not change: changing the units does not change the form, direction, or strength of the relationship.","The relationship would become weaker, since the new units are larger.","The direction would reverse, since the units changed.","The relationship would become curved, since the conversion is not linear.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The scatterplot below shows the relationship between weight measured in kilograms and hip girth measured in centimeters for the 507 physically active individuals described in Body measurements, Part I.</p>
+
+<p style="text-align:center;">$hg</p>
+
+<p>(a) Describe the relationship between hip girth and weight.</p>
+<p>Direction: [AB0] &nbsp; Strength: [AB1]</p>
+
+<p>Which other feature of the plot is most notable?<br/>[AB2]</p>
+
+<p>(b) How would the relationship change if weight was measured in pounds while the units for hip girth remained in centimeters?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The relationship is strong and positive. However, there appears to be some departure from linearity as the scatterplot shows somewhat of a fan shape. There is less variability in weights for people with lower hip girth measurements than for people with larger hip girth measurements. One explanation for the fan shape might be that the data are composed of two groups of people (males and females) who are likely to have a different relationship between their weights and hip girths.</p>
+
+<p>(b) Changing the units, even if just for one of the variables, will not change the form, direction or strength of the relationship between the two variables.</p>

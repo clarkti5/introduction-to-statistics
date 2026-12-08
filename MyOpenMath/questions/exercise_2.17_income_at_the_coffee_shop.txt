@@ -1,0 +1,70 @@
+MyOpenMath question: Exercise 2.17, Income at the coffee shop
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload coffeeshopincome.png (it is in this folder),
+   set its variable name to:   coffee
+   and its description to:
+   Two histograms of yearly income. Histogram (1), from $60,000 to $70,000: counts rise from about 2 at $60,000 to a peak of about 8 near $65,000 to $66,000, then fall to about 1 at $70,000. Histogram (2), from $60,000 to $260,000: the same 40 incomes appear as a narrow cluster near $60,000 to $70,000, with two additional bars of height 1 at about $225,000 and $250,000.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%. The robustness reasoning
+  is built into the options.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.17 (OpenIntro Statistics 4e): Income at the coffee shop
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("The median. The mean is pulled up by the two extreme incomes and is higher than the income of 40 of the 42 people, while the median is robust to outliers.","The mean. It uses every observation, so it is the more robust measure.","The mean. It changed more when the two new people arrived, so it is more sensitive to typical incomes.","Either one. They are about the same for these 42 patrons.")
+$answer[0] = 0
+
+// (b)
+$questions[1] = array("The IQR. The standard deviation is greatly affected by the two high incomes, but the IQR is robust to these extreme observations.","The standard deviation. It uses every observation, so it is the more robust measure.","The standard deviation. Its large value shows that most incomes vary a lot.","Either one. They are about the same for these 42 patrons.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The first histogram below shows the distribution of the yearly incomes of 40 patrons at a college coffee shop. Suppose two new people walk into the coffee shop: one making &#36;225,000 and the other &#36;250,000. The second histogram shows the new income distribution. Summary statistics are also provided.</p>
+
+<p style="text-align:center;">$coffee</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr style="border-bottom:1px solid #000;"><th></th><th style="padding:2px 10px;">(1)</th><th style="padding:2px 10px;">(2)</th></tr>
+<tr><td style="padding:2px 10px;">n</td><td style="padding:2px 10px; text-align:right;">40</td><td style="padding:2px 10px; text-align:right;">42</td></tr>
+<tr><td style="padding:2px 10px;">Min.</td><td style="padding:2px 10px; text-align:right;">60,680</td><td style="padding:2px 10px; text-align:right;">60,680</td></tr>
+<tr><td style="padding:2px 10px;">1st Qu.</td><td style="padding:2px 10px; text-align:right;">63,620</td><td style="padding:2px 10px; text-align:right;">63,710</td></tr>
+<tr><td style="padding:2px 10px;">Median</td><td style="padding:2px 10px; text-align:right;">65,240</td><td style="padding:2px 10px; text-align:right;">65,350</td></tr>
+<tr><td style="padding:2px 10px;">Mean</td><td style="padding:2px 10px; text-align:right;">65,090</td><td style="padding:2px 10px; text-align:right;">73,300</td></tr>
+<tr><td style="padding:2px 10px;">3rd Qu.</td><td style="padding:2px 10px; text-align:right;">66,160</td><td style="padding:2px 10px; text-align:right;">66,540</td></tr>
+<tr><td style="padding:2px 10px;">Max.</td><td style="padding:2px 10px; text-align:right;">69,890</td><td style="padding:2px 10px; text-align:right;">250,000</td></tr>
+<tr><td style="padding:2px 10px;">SD</td><td style="padding:2px 10px; text-align:right;">2,122</td><td style="padding:2px 10px; text-align:right;">37,321</td></tr>
+</table>
+
+<p>(a) Would the mean or the median best represent what we might think of as a typical income for the 42 patrons at this coffee shop? What does this say about the robustness of the two measures?<br/>[AB0]</p>
+
+<p>(b) Would the standard deviation or the IQR best represent the amount of variability in the incomes of the 42 patrons at this coffee shop? What does this say about the robustness of the two measures?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The median is a much better measure of the typical amount earned by these 42 people. The mean is much higher than the income of 40 of the 42 people. This is because the mean is an arithmetic average and gets affected by the two extreme observations. The median does not get affected as much since it is robust to outliers.</p>
+
+<p>(b) The IQR is a much better measure of variability in the amounts earned by nearly all of the 42 people. The standard deviation gets affected greatly by the two high salaries, but the IQR is robust to these extreme observations.</p>

@@ -1,0 +1,55 @@
+MyOpenMath question: Exercise 9.21, Spam filtering, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 2 multiple-choice parts with the reasoning built in (lower AIC is better).
+- Nothing is randomized: the answer depends on the exact pattern in the tables.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.21 (OpenIntro Statistics 4e): Spam filtering, Part I
+$anstypes = "choices,choices"
+
+$questions[0] = array("exclaim_subj: dropping it gives the lowest AIC (1862.76), which is lower than the AIC with none dropped (1863.50).","to_multiple: dropping it gives the highest AIC.","cc: its AIC is closest to the AIC with none dropped.","None: dropping any variable increases the AIC.")
+$answer[0] = 0
+$questions[1] = array("None: removing any variable increases the AIC above that of the current model (1862.41).","inherit: dropping it gives the AIC closest to the current model&rsquo;s.","to_multiple: dropping it gives the highest AIC.","attach: it has the smallest AIC among the variables listed.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Spam filters are built on principles similar to those used in logistic regression. We fit a probability that each message is spam or not spam. We have several email variables for this problem: to_multiple, cc, attach, dollar, winner, inherit, password, format, re_subj, exclaim_subj, and sent_email. We won&rsquo;t describe what each variable means here for the sake of brevity, but each is either a numerical or indicator variable.</p>
+
+<p>(a) For variable selection, we fit the full model, which includes all variables, and then we also fit each model where we&rsquo;ve dropped exactly one of the variables. In each of these reduced models, the AIC value for the model is reported below.</p>
+<table class="gridded"><thead><tr><th>Variable Dropped</th><th>AIC</th></tr></thead><tbody><tr><td>None Dropped</td><td>1863.50</td></tr><tr><td>to_multiple</td><td>2023.50</td></tr><tr><td>cc</td><td>1863.18</td></tr><tr><td>attach</td><td>1871.89</td></tr><tr><td>dollar</td><td>1879.70</td></tr><tr><td>winner</td><td>1885.03</td></tr><tr><td>inherit</td><td>1865.55</td></tr><tr><td>password</td><td>1879.31</td></tr><tr><td>format</td><td>2008.85</td></tr><tr><td>re_subj</td><td>1904.60</td></tr><tr><td>exclaim_subj</td><td>1862.76</td></tr><tr><td>sent_email</td><td>1958.18</td></tr></tbody></table>
+
+<p>Based on these results, which variable, if any, should we drop as part of model selection?<br/>[AB0]</p>
+
+<p>(b) Consider the following model selection stage. Here again we&rsquo;ve computed the AIC for each leave-one-variable-out model.</p>
+<table class="gridded"><thead><tr><th>Variable Dropped</th><th>AIC</th></tr></thead><tbody><tr><td>None Dropped</td><td>1862.41</td></tr><tr><td>to_multiple</td><td>2019.55</td></tr><tr><td>attach</td><td>1871.17</td></tr><tr><td>dollar</td><td>1877.73</td></tr><tr><td>winner</td><td>1884.95</td></tr><tr><td>inherit</td><td>1864.52</td></tr><tr><td>password</td><td>1878.19</td></tr><tr><td>format</td><td>2007.45</td></tr><tr><td>re_subj</td><td>1902.94</td></tr><tr><td>sent_email</td><td>1957.56</td></tr></tbody></table>
+
+<p>Based on the results, which variable, if any, should we drop as part of model selection?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) exclaim_subj should be removed, since its removal reduces AIC the most (and the resulting model has lower AIC than the None Dropped model).</p>
+
+<p>(b) Removing any variable will increase AIC, so we should not remove any variables from this set.</p>

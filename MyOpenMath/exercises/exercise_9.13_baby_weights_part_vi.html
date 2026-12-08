@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 9.13: Baby weights, Part VI</title>
+<meta name="exercise-number" content="9.13">
+<meta name="exercise-title" content="Baby weights, Part VI">
+<meta name="exercise-label" content="baby_weights_conds">
+<meta name="chapter" content="9">
+<meta name="section" content="9.3 Checking model conditions using graphs">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="baby_weights_conds" data-number="9.13">
+<p><span class="eoce-num">9.13</span> <strong class="eoce-title">Baby weights, Part VI.</strong> Exercise <a class="xref" href="exercise_9.3_baby_weights_part_iii.html">9.3</a> presents a regression model for predicting the average birth weight of babies based on length of gestation, parity, height, weight, and smoking status of the mother. Determine if the model assumptions are met using the plots below. If not, describe how to proceed with the analysis.</p>
+<div class="center">
+<p><img alt="A histogram of residuals is shown, which has a bell-shaped distribution, is centered at 0, and has a standard deviation of about 12." class="oi-figure" src="figures/baby_weights_conds_normal_hist.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "fitted values". The residuals does not show any pattern for different fitted values.' class="oi-figure" src="figures/baby_weights_conds_abs_res_fitted.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "order of collection". The residuals does not show any pattern across the order of collection variable.' class="oi-figure" src="figures/baby_weights_conds_res_order.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "length of gestation". The residuals does not show any pattern for different lengths of gestation.' class="oi-figure" src="figures/baby_weights_conds_res_gestation.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "parity", which only takes values 0 and 1. The residuals does not show any apparent patterns across the values 0 and 1 of parity.' class="oi-figure" src="figures/baby_weights_conds_res_parity.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "height of mother". The residuals does not show any pattern for different values of "height of mother".' class="oi-figure" src="figures/baby_weights_conds_res_height.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "weight of mother". The residuals does not show any pattern for different values of "weight of mother".' class="oi-figure" src="figures/baby_weights_conds_res_weight.svg" style="width:40%"/> <img alt='A scatterplot of "residuals" (vertical axis) against "smoke", which only takes values 0 and 1. The residuals does not show any pattern for the 0 and 1 values of smoke.' class="oi-figure" src="figures/baby_weights_conds_res_smoke.svg" style="width:40%"/></p>
+</div>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>Nearly normal residuals: With so many observations in the data set, we look for particularly extreme outliers in the histogram and do not see any. variability of residuals: The scatterplot of the residuals versus the fitted values does not show any overall structure. However, values that have very low or very high fitted values appear to also have somewhat larger outliers. In addition, the residuals do appear to have constant variability between the two parity and smoking status groups, though these items are relatively minor.<br/>
+Independent residuals: The scatterplot of residuals versus the order of data collection shows a random scatter, suggesting that there is no apparent structures related to the order the data were collected.<br/>
+Linear relationships between the response variable and numerical explanatory variables: The residuals vs. height and weight of mother are randomly distributed around 0. The residuals vs. length of gestation plot also does not show any clear or strong remaining structures, with the possible exception of very short or long gestations. The rest of the residuals do appear to be randomly distributed around 0.<br/>
+All concerns raised here are relatively mild. There are some outliers, but there is so much data that the influence of such observations will be minor.</p></div>
+<p class="meta">Exercise 9.13, from <a href="../../ch_regr_mult_and_log/HTML/9-3-checking-model-conditions-using-graphs.html#baby_weights_conds">9.3 Checking model conditions using graphs</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

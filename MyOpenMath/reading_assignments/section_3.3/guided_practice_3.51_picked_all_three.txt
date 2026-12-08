@@ -1,0 +1,50 @@
+MyOpenMath question: Reading 3.3, Guided Practice 3.51, Picked for all three questions
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (calculated; (1/15)^3 = 0.000296, which is 0.0003 at four
+  decimal places).
+- "Calculated" boxes accept an exact fraction or expression, or a decimal
+  rounded to four places (within 0.00005).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.3: Guided Practice 3.51, Picked for all three questions (OpenIntro Statistics 4e)
+$anstypes = "calculated"
+
+loadlibrary("stats")
+$answer[0] = "(1/15)^3"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "(1/15)^3 &asymp; 0.0003 (0.000296)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Professors sometimes select a student at random to answer a question. Each student has an equal chance of being selected, and there are 15 people in your class (none are skipping).</p>
+<p>The professor picks without regard to who she already selected, so students can be picked more than once. What is the probability of being picked to answer all three questions? Enter each probability as a fraction (such as 1/15) or as a decimal rounded to four decimal places.</p>
+
+<p>[AB0]</p>
+
+<p><small>Guided Practice 3.51, OpenIntro Statistics Section 3.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`P(text(being picked to answer all three questions)) = (1/15)^3 ~~ 0.000296`, or 0.0003 to four decimal places.</p>

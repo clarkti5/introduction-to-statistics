@@ -1,0 +1,53 @@
+MyOpenMath question: Exercise 2.6, Sleeping in college
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two drop-downs, each worth 50%, sharing one list of options ($sp in
+  the Common Control): sample mean or claimed population mean.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.6 (OpenIntro Statistics 4e): Sleeping in college
+$anstypes = "choices,choices"
+
+$sp = array("Sample mean","Claimed population mean")
+for ($i=0..1) {
+  $questions[$i] = $sp
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 1   // population mean
+$answer[1] = 0   // sample mean
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A recent article in a college newspaper stated that college students get an average of 5.5 hrs of sleep each night. A student who was skeptical about this value decided to conduct a survey by randomly sampling 25 students. On average, the sampled students slept 6.25 hours per night. Identify which value represents the sample mean and which value represents the claimed population mean.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Value</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th></tr>
+<tr><td style="padding:2px 10px;">5.5 hours</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">6.25 hours</td><td style="padding:2px 10px;">[AB1]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>Population mean, `mu = 5.5`; sample mean, `bar x = 6.25`.</p>

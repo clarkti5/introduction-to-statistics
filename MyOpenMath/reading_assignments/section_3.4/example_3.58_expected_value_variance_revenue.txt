@@ -1,0 +1,81 @@
+MyOpenMath question: Reading 3.4, Example 3.58, Expected value, variance, and SD of revenue
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: E(X) within 0.01, Var(X) within 0.5
+  (key 3659.33; the book rounds to 3659.3), and SD within 0.01 ($60.49).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.4: Example 3.58, Expected value, variance, and SD of revenue (OpenIntro Statistics 4e)
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$mu = 0*0.20 + 137*0.55 + 170*0.25
+$v = (0-$mu)^2*0.20 + (137-$mu)^2*0.55 + (170-$mu)^2*0.25
+$sd = sqrt($v)
+$dv = prettyreal($v,2,"")
+$dsd = prettyreal($sd,2,"")
+$answer[0] = $mu
+$abstolerance[0] = 0.01
+$showanswer[0] = "117.85"
+$answer[1] = $v
+$abstolerance[1] = 0.5
+$showanswer[1] = "$dv"
+$answer[2] = $sd
+$abstolerance[2] = 0.01
+$showanswer[2] = "$dsd"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Two books are assigned for a statistics class: a textbook ($137) and its corresponding study guide ($33). The university bookstore determined 20% of enrolled students do not buy either book, 55% buy the textbook only, and 25% buy both books, and these percentages are relatively constant from one term to another.</p>
+<p>Let `X` be the revenue the bookstore receives from a single statistics student:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">`i`</th><th style="padding:0.2em 0.7em;">1</th><th style="padding:0.2em 0.7em;">2</th><th style="padding:0.2em 0.7em;">3</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`x_i`</td><td style="padding:0.2em 0.7em; text-align:center;">$0</td><td style="padding:0.2em 0.7em; text-align:center;">$137</td><td style="padding:0.2em 0.7em; text-align:center;">$170</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`P(X = x_i)`</td><td style="padding:0.2em 0.7em; text-align:center;">0.20</td><td style="padding:0.2em 0.7em; text-align:center;">0.55</td><td style="padding:0.2em 0.7em; text-align:center;">0.25</td></tr>
+</table><p>If `X` takes outcomes `x_1, ..., x_k` with probabilities `P(X = x_1), ..., P(X = x_k)`, then</p>
+<p style="text-align:center;">`mu = E(X) = sum_(i=1)^k x_i P(X = x_i)` &nbsp;&nbsp; and &nbsp;&nbsp; `sigma^2 = Var(X) = sum_(i=1)^k (x_i - mu)^2 P(X = x_i)`</p>
+<p>and the standard deviation is `sigma = sqrt(sigma^2)`.</p>
+<p>Round to two decimal places.</p>
+
+<p>Expected value, `mu = E(X)`: [AB0]</p>
+
+<p>Variance, `sigma^2`: [AB1]</p>
+
+<p>Standard deviation, `sigma`: [AB2]</p>
+
+<p><small>Example 3.58, OpenIntro Statistics Section 3.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>It is useful to construct a table that holds computations for each outcome separately, then add up the results.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">`i`</th><th style="padding:0.2em 0.7em;">1</th><th style="padding:0.2em 0.7em;">2</th><th style="padding:0.2em 0.7em;">3</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`x_i`</td><td style="padding:0.2em 0.7em; text-align:center;">$0</td><td style="padding:0.2em 0.7em; text-align:center;">$137</td><td style="padding:0.2em 0.7em; text-align:center;">$170</td><td style="padding:0.2em 0.7em; text-align:center;"></td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`P(X = x_i)`</td><td style="padding:0.2em 0.7em; text-align:center;">0.20</td><td style="padding:0.2em 0.7em; text-align:center;">0.55</td><td style="padding:0.2em 0.7em; text-align:center;">0.25</td><td style="padding:0.2em 0.7em; text-align:center;"></td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`x_i xx P(X = x_i)`</td><td style="padding:0.2em 0.7em; text-align:center;">0</td><td style="padding:0.2em 0.7em; text-align:center;">75.35</td><td style="padding:0.2em 0.7em; text-align:center;">42.50</td><td style="padding:0.2em 0.7em; text-align:center;">117.85</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`x_i - mu`</td><td style="padding:0.2em 0.7em; text-align:center;">&minus;117.85</td><td style="padding:0.2em 0.7em; text-align:center;">19.15</td><td style="padding:0.2em 0.7em; text-align:center;">52.15</td><td style="padding:0.2em 0.7em; text-align:center;"></td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`(x_i - mu)^2`</td><td style="padding:0.2em 0.7em; text-align:center;">13888.62</td><td style="padding:0.2em 0.7em; text-align:center;">366.72</td><td style="padding:0.2em 0.7em; text-align:center;">2719.62</td><td style="padding:0.2em 0.7em; text-align:center;"></td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`(x_i - mu)^2 xx P(X = x_i)`</td><td style="padding:0.2em 0.7em; text-align:center;">2777.7</td><td style="padding:0.2em 0.7em; text-align:center;">201.7</td><td style="padding:0.2em 0.7em; text-align:center;">679.9</td><td style="padding:0.2em 0.7em; text-align:center;">3659.3</td></tr>
+</table>
+<p>Thus, the expected value is `mu = 117.85`. The variance of `X` is `sigma^2 ~~ 3659.3`, which means the standard deviation is `sigma = sqrt(3659.3) ~~ $60.49`.</p>

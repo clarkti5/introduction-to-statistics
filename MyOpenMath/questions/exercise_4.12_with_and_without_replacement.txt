@@ -1,0 +1,98 @@
+MyOpenMath question: Exercise 4.12, With and without replacement
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: four probabilities rounded to four
+  decimal places, and (c) multiple choice with the reasoning built in.
+- The room (8-20 people, an even number) and the stadium (5,000, 10,000
+  or 20,000 people) are randomized. Set $usebook = 1 for the book's 10
+  and 10,000.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.12 (OpenIntro Statistics 4e): With and without replacement
+$anstypes = "number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $n = 10
+  $bigN = 10000
+} else {
+  $n = 2*rand(4,10)
+  $bigN = randfrom(array(5000,10000,20000))
+}
+$h = $n/2
+$h1 = $h - 1
+$n1 = $n - 1
+$H = $bigN/2
+$H1 = $H - 1
+$N1 = $bigN - 1
+$pa = $h*$h1/($n*$n1)
+$pb = $H*$H1/($bigN*$N1)
+$dpa = prettyreal($pa,4,"")
+$dpb = prettyreal($pb,4,"")
+$dpb6 = prettyreal($pb,6,"")
+$sN = prettyint($bigN)
+$sH = prettyint($H)
+$sH1 = prettyint($H1)
+$sN1 = prettyint($N1)
+// (a) with replacement
+$answer[0] = 0.25
+$reqdecimals[0] = 4
+$showanswer[0] = "`$h/$n xx $h/$n = 0.2500`"
+// (a) without replacement
+$answer[1] = $pa
+$reqdecimals[1] = 4
+$showanswer[1] = "`$h/$n xx $h1/$n1 ~~ $dpa`"
+// (b) with replacement
+$answer[2] = 0.25
+$reqdecimals[2] = 4
+$showanswer[2] = "0.2500"
+// (b) without replacement
+$answer[3] = $pb
+$reqdecimals[3] = 4
+$showanswer[3] = "$dpb"
+// (c)
+$questions[4] = array("Reasonable for a large population: removing one person barely changes the proportion of females left, so sampling without replacement is almost the same as with replacement. It is not reasonable for a small population like the room.","Never reasonable, since sampling without replacement always changes the probabilities a lot.","Always reasonable, since the probabilities in (a) are the same with and without replacement.","Reasonable only for the small room, since there are fewer people to choose from.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In the following situations assume that half of the specified population is male and the other half is female. Round to four decimal places.</p>
+
+<p>(a) Suppose you&rsquo;re sampling from a room with $n people. What is the probability of sampling two females in a row when sampling with replacement? What is the probability when sampling without replacement?</p>
+<p>With replacement: [AB0] &nbsp;&nbsp; Without replacement: [AB1]</p>
+
+<p>(b) Now suppose you&rsquo;re sampling from a stadium with $sN people. What is the probability of sampling two females in a row when sampling with replacement? What is the probability when sampling without replacement?</p>
+<p>With replacement: [AB2] &nbsp;&nbsp; Without replacement: [AB3]</p>
+
+<p>(c) We often treat individuals who are sampled from a large population as independent. Using your findings from parts (a) and (b), is this assumption reasonable?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) With replacement: P(F) &times; P(F) = `$h/$n xx $h/$n = 0.25`. Without replacement: P(F) &times; P(F) = `$h/$n xx $h1/$n1 ~~` $dpa.</p>
+
+<p>(b) With replacement: P(F) &times; P(F) = $sH/$sN &times; $sH/$sN = 0.25. Without replacement: P(F) &times; P(F) = $sH/$sN &times; $sH1/$sN1 &asymp; $dpb6, which is $dpb to four decimal places.</p>
+
+<p>(c) When the population size is small, the results of sampling with and without replacement are quite different. However when the population size is large, the two probabilities are almost identical because the fraction of females remaining in the population stays very nearly the same regardless of the first person sampled.</p>

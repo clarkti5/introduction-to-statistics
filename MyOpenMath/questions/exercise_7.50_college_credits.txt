@@ -1,0 +1,107 @@
+MyOpenMath question: Exercise 7.50, College credits
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload college_credits_hist.png (it is in this folder),
+   set its variable name to:   credits
+   and its description to:
+   Histogram of the number of credits, from 8 to 18, centered near 13 and roughly bell-shaped with no apparent outliers.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Ten parts: (a) the mean and median, (b) the SD and IQR (exact), (c) the
+  two Z-scores (two decimal places, within 0.01) and whether each load is
+  unusual (multiple choice), (d) multiple choice, (e) the measure of
+  variability (multiple choice) and the standard error (four decimal
+  places, within 0.001).
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.50 (OpenIntro Statistics 4e): College credits
+$anstypes = "number,number,number,number,number,number,choices,choices,choices,number"
+
+$z1 = (16 - 13.65)/1.91
+$z2 = (18 - 13.65)/1.91
+$dz1 = prettyreal($z1,2,"")
+$dz2 = prettyreal($z2,2,"")
+$answer[0] = 13.65
+$answer[1] = 14
+$answer[2] = 1.91
+$answer[3] = 2
+$abstolerance[3] = 0.001
+$showanswer[3] = "15 - 13 = 2"
+$answer[4] = $z1
+$abstolerance[4] = 0.01
+$showanswer[4] = "`(16 - 13.65)/1.91 ~~ $dz1`"
+$answer[5] = $z2
+$abstolerance[5] = 0.01
+$showanswer[5] = "`(18 - 13.65)/1.91 ~~ $dz2`"
+// (c)
+$questions[6] = array("16 credits is not unusually high, but 18 credits is, since it is more than two standard deviations above the mean.","Neither is unusual: both are within the range of the data.","Both are unusual, since both are above the median.","16 is unusual but 18 is not.")
+$answer[6] = 0
+// (d)
+$questions[7] = array("No. Sample point estimates vary from one random sample to another, so a slightly different mean is expected.","Yes. The same population should always give the same sample mean.","Yes, because 14.02 is above the median.","No, because the first sample was not random.")
+$answer[7] = 0
+// (e) measure
+$questions[8] = array("The standard error of the mean, `SE = s/sqrt(n)`.","The standard deviation of the credits, s.","The IQR.","The range.")
+$answer[8] = 0
+// (e) SE
+$answer[9] = 0.191
+$abstolerance[9] = 0.001
+$showanswer[9] = "`1.91/sqrt(100) = 0.1910`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A college counselor is interested in estimating how many credits a student typically enrolls in each semester. The counselor decides to randomly sample 100 students by using the registrar&rsquo;s database of students. The histogram below shows the distribution of the number of credits taken by these students. Sample statistics for this distribution are also provided.</p>
+
+<p style="text-align:center;">$credits</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Min</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Q1</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Median</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Mean</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">SD</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Q3</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Max</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;"></td><td style="padding:2px 10px; text-align:right;">8</td><td style="padding:2px 10px; text-align:right;">13</td><td style="padding:2px 10px; text-align:right;">14</td><td style="padding:2px 10px; text-align:right;">13.65</td><td style="padding:2px 10px; text-align:right;">1.91</td><td style="padding:2px 10px; text-align:right;">15</td><td style="padding:2px 10px; text-align:right;">18</td></tr>
+</table>
+
+<p>(a) What is the point estimate for the average number of credits taken per semester by students at this college? [AB0] &nbsp; What about the median? [AB1]</p>
+
+<p>(b) What is the point estimate for the standard deviation of the number of credits taken per semester by students at this college? [AB2] &nbsp; What about the IQR? [AB3]</p>
+
+<p>(c) Is a load of 16 credits unusually high for this college? What about 18 credits? Find each Z-score (two decimal places).</p>
+
+<p>Z-score for 16 credits: [AB4] &nbsp; Z-score for 18 credits: [AB5]</p>
+
+<p>[AB6]</p>
+
+<p>(d) The college counselor takes another random sample of 100 students and this time finds a sample mean of 14.02 units. Should she be surprised that this sample statistic is slightly different than the one from the original sample?<br/>[AB7]</p>
+
+<p>(e) The sample means given above are point estimates for the mean number of credits taken by all students at that college. What measures do we use to quantify the variability of this estimate?<br/>[AB8]</p>
+
+<p>Compute this quantity using the data from the original sample (four decimal places): [AB9]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Based on this sample, the point estimate for the average number of credits taken per semester by students at this college is 13.65. The point estimate for the median is 14.</p>
+
+<p>(b) The point estimate for the standard deviation is 1.91. The point estimate for the IQR is 15 &minus; 13 = 2.</p>
+
+<p>(c) `Z = (16 - 13.65)/1.91 ~~ $dz1` and `Z = (18 - 13.65)/1.91 ~~ $dz2`. 16 credits is not unusually high but 18 credits is, since it is more than two standard deviations away from the mean.</p>
+
+<p>(d) No, sample point estimates only approximate the population parameter, and they vary from one sample to another. Therefore we cannot expect to get the same mean with each random sample.</p>
+
+<p>(e) We use the standard error of the mean to measure the variability in means of random samples of the same size taken from a population. Based on this sample, `SE_(bar(x)) = 1.91/sqrt(100) = 0.191`.</p>

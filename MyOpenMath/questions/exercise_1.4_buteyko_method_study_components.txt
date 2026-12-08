@@ -1,0 +1,97 @@
+MyOpenMath question: Exercise 1.4, Buteyko method, study components
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Parts: (a) research question, (b) who the subjects are and how many,
+  (c) seven drop-downs classifying each item. Parts (a), (b) and the count
+  are worth twice as much as each drop-down ($answeights).
+- The four 0-10 scores accept either "Categorical" or
+  "Numerical, discrete", since the solutions manual says both are
+  reasonable.
+- Two items (height, blood type) were written for this question and are
+  not variables in the study.
+- The variable-type parts are drop-down menus that all share one list
+  of options ($vt in the Common Control). As in the 4th edition, there
+  is a single "Categorical" option, with no ordinal/not-ordinal split,
+  even where the solutions manual makes that distinction. Each drop-down is its own part,
+  so students get partial credit for each one they classify correctly.
+- Nothing is randomized: the numbers describe a real study.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.4 (OpenIntro Statistics 4e): Buteyko method, study components
+$anstypes = "choices,choices,number,choices,choices,choices,choices,choices,choices,choices"
+$answeights = array(2,2,2,1,1,1,1,1,1,1)
+
+// (a) research question
+$questions[0] = array("Do asthma patients who practice the Buteyko method experience improvement in their condition?","Who developed the Buteyko method, and when?","What percent of adults aged 18 to 69 rely on medication to treat asthma?","Is the Buteyko method more popular with younger patients than with older patients?")
+$answer[0] = 0
+
+// (b) subjects, and how many
+$questions[1] = array("Adult asthma patients, aged 18 to 69, who relied on medication for asthma treatment","Doctors who teach the Buteyko method","Children with asthma","Asthma medications")
+$answer[1] = 0
+$answer[2] = 600
+
+// (c) variable types, one drop-down per item.
+// The four 0-10 scores accept either "Categorical" or
+// "Numerical, discrete", as the solutions manual allows both.
+$vt = array("Numerical, continuous","Numerical, discrete","Categorical","Not a variable in this study")
+for ($i=3..9) {
+  $questions[$i] = $vt
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[3] = 2   // categorical
+$answer[4] = "2 or 1"   // categorical, or discrete numerical
+$answer[5] = "2 or 1"   // categorical, or discrete numerical
+$answer[6] = "2 or 1"   // categorical, or discrete numerical
+$answer[7] = "2 or 1"   // categorical, or discrete numerical
+$answer[8] = 3   // not in this study
+$answer[9] = 3   // not in this study
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Buteyko method is a shallow breathing technique developed by Konstantin Buteyko, a Russian doctor, in 1952. Anecdotal evidence suggests that the Buteyko method can reduce asthma symptoms and improve quality of life. In a scientific study to determine the effectiveness of this method, researchers recruited 600 asthma patients aged 18&ndash;69 who relied on medication for asthma treatment. These patients were randomly split into two research groups: one practiced the Buteyko method and the other did not. Patients were scored on quality of life, activity, asthma symptoms, and medication reduction on a scale from 0 to 10. On average, the participants in the Buteyko group experienced a significant reduction in asthma symptoms and an improvement in quality of life.</p>
+
+<p>(a) Identify the main research question of the study.<br/>[AB0]</p>
+
+<p>(b) Who are the subjects in this study?<br/>[AB1]</p>
+<p>How many subjects are included?<br/>[AB2]</p>
+
+<p>(c) For each item below, decide whether it is a variable in this study. If it is, identify it as numerical or categorical. If numerical, state whether it is continuous or discrete. (Some of the items are not variables in this study.)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Item</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">Whether or not the patient practiced the Buteyko method</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">Quality of life score (0 to 10)</td><td style="padding:2px 10px;">[AB4]</td></tr>
+<tr><td style="padding:2px 10px;">Activity score (0 to 10)</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">Asthma symptoms score (0 to 10)</td><td style="padding:2px 10px;">[AB6]</td></tr>
+<tr><td style="padding:2px 10px;">Medication reduction score (0 to 10)</td><td style="padding:2px 10px;">[AB7]</td></tr>
+<tr><td style="padding:2px 10px;">Patient's height</td><td style="padding:2px 10px;">[AB8]</td></tr>
+<tr><td style="padding:2px 10px;">Patient's blood type</td><td style="padding:2px 10px;">[AB9]</td></tr>
+</table>
+
+<p><small>Source: McGowan, J. 2003. &ldquo;Health Education: Does the Buteyko Institute Method make a difference?&rdquo; <em>Thorax</em> 58. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The research question is &ldquo;Do asthmatic patients who practice the Buteyko method experience improvement in their condition?&rdquo;</p>
+
+<p>(b) The cases are 600 adult patients aged 18&ndash;69 years diagnosed and currently treated for asthma.</p>
+
+<p>(c) The variables are whether or not the patient practiced the Buteyko method (categorical) and measures of quality of life, activity, asthma symptoms, and medication reduction of the patients (categorical). It may also be reasonable to treat the ratings on a scale of 0 to 10 as discrete numerical variables, so either answer is accepted for these four scores. The patient's height and blood type are not described as part of this study.</p>

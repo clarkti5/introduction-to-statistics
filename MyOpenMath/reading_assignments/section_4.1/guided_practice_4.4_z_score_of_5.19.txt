@@ -1,0 +1,54 @@
+MyOpenMath question: Reading 4.1, Guided Practice 4.4, A Z-score from N(3, 2)
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the Z-score (exactly 1.095; to two
+  decimal places, so 1.09 and 1.10 are both accepted, within 0.006) and
+  above or below the mean (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.1: Guided Practice 4.4, A Z-score from N(3, 2) (OpenIntro Statistics 4e)
+$anstypes = "number,choices"
+
+loadlibrary("stats")
+$answer[0] = 1.095
+$abstolerance[0] = 0.006
+$showanswer[0] = "(5.19 - 3)/2 = 1.095"
+$questions[1] = array("above the mean","below the mean")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <em>Z-score</em> of an observation `x` is the number of standard deviations it falls above or below the mean: `Z = (x - mu)/sigma`. Use software (such as GeoGebra&rsquo;s probability calculator) to find areas under the normal curve.</p><p>Let `X` represent a random variable from `N(mu = 3, sigma = 2)`, and suppose we observe `x = 5.19`.</p>
+
+<p>Find the Z-score of `x` (two decimal places): [AB0]</p>
+
+<p>The observation falls about that many standard deviations [AB1].</p>
+
+<p><small>Guided Practice 4.4, OpenIntro Statistics Section 4.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Its Z-score is given by `Z = (x - mu)/sigma = (5.19 - 3)/2 = 2.19/2 = 1.095`. (b) The observation `x` is 1.095 standard deviations above the mean. We know it must be above the mean since `Z` is positive.</p>

@@ -1,0 +1,42 @@
+MyOpenMath question: Exercise 2.18, Midrange
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice part. The reason is built into the options.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.18 (OpenIntro Statistics 4e): Midrange
+$anstypes = "choices"
+
+$questions[0] = array("No. The midrange is based only on the maximum and minimum, which are the values most affected by outliers and skew.","Yes. Like the median, it is found from the middle of the range of the data.","Yes. It averages two values, so extreme values cancel each other out.","No. It is affected by outliers only when the distribution is symmetric.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The midrange of a distribution is defined as the average of the maximum and the minimum of that distribution. Is this statistic robust to outliers and extreme skew?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>No, the outliers are likely the maximum and the minimum of the distribution so a statistic based on these values cannot be robust to outliers.</p>

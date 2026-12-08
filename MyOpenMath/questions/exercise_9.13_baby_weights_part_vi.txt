@@ -1,0 +1,85 @@
+MyOpenMath question: Exercise 9.13, Baby weights, Part VI
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload baby_weights_conds.png (it is in this folder),
+   set its variable name to:   bw
+   and its description to:
+   Eight diagnostic plots for the birth weight model. Row 1: a histogram of the residuals (about -60 to 60, bell-shaped and centered at 0); residuals against fitted values (about 80 to 160), a round cloud around 0 with a few larger residuals at the extremes; residuals against order of collection (0 to about 1,200), a random band around 0; residuals against length of gestation (about 150 to 350 days), a cloud around 0 with a few points at very short or long gestations. Row 2: residuals against parity (0 or 1) and against smoke (0 or 1), with similar spread in both groups; residuals against height of mother (about 53 to 72 inches) and against weight of mother (about 90 to 250 pounds), each a cloud around 0 with no pattern.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 parts: four condition verdicts (all met, as in the manual) and an
+  overall conclusion (multiple choice).
+- Conditions: each of the four conditions for least squares (linearity with
+  each numerical predictor, independence, nearly normal residuals, constant
+  variability) is a
+  multiple-choice part with three verdicts in a fixed order (met / not met
+  or questionable / cannot check, so must assume), each with a reason. The key
+  follows the manual.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.13 (OpenIntro Statistics 4e): Baby weights, Part VI
+$anstypes = "choices,choices,choices,choices,choices"
+
+// linearity
+$questions[0] = array("Met: the residuals against gestation, height and weight of the mother are scattered around 0 with no clear structure (with the possible exception of very short or long gestations).","Not met or questionable: the residuals against gestation show a strong curved pattern.","Cannot check, so we must assume it: we have no plots of the residuals against the predictors.")
+$answer[0] = 0
+$noshuffle[0] = "all"
+// independence
+$questions[1] = array("Met: the residuals against the order of data collection show a random scatter, with no structure related to the order.","Not met or questionable: the residuals against order of collection show a clear trend.","Cannot check, so we must assume it: we do not know how the data were collected.")
+$answer[1] = 0
+$noshuffle[1] = "all"
+// nearly normal residuals
+$questions[2] = array("Met: with so many observations, we only look for particularly extreme outliers in the histogram of residuals, and there are none.","Not met or questionable: the histogram has a few outliers, so the residuals cannot be nearly normal.","Cannot check, so we must assume it: we would need a normal probability plot.")
+$answer[2] = 0
+$noshuffle[2] = "all"
+// constant variability
+$questions[3] = array("Met: the residuals against the fitted values show no overall structure, and the parity and smoking groups have similar spread (very low or high fitted values have somewhat larger outliers, a minor concern).","Not met or questionable: the residuals fan out strongly as the fitted values increase.","Cannot check, so we must assume it: we would need a histogram of the residuals.")
+$answer[3] = 0
+$noshuffle[3] = "all"
+$questions[4] = array("The concerns are relatively mild: there are some outliers, but with so much data their influence will be minor, so the model can be used.","The conditions are badly violated, so we must use a different method.","We should remove all outliers before using the model.","We cannot tell, because the plots do not show the response variable.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A regression model for predicting the average birth weight of babies based on length of gestation, parity, height, weight, and smoking status of the mother was fit to data on 1,236 babies (Baby weights, Part III). Determine if the model assumptions are met using the plots below. If not, describe how to proceed with the analysis.</p>
+
+<p style="text-align:center;">$bw</p>
+
+<p>For each condition for fitting a least squares line, choose the best assessment.</p>
+
+<p>Linearity:<br/>[AB0]</p>
+
+<p>Independent observations:<br/>[AB1]</p>
+
+<p>Nearly normal residuals:<br/>[AB2]</p>
+
+<p>Constant variability:<br/>[AB3]</p>
+
+<p>Overall, what should we conclude?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>1. Nearly normal residuals: with so many observations in the data set, we look for particularly extreme outliers in the histogram and do not see any.</p>
+<p>2. Constant variability of residuals: the scatterplot of the residuals versus the fitted values does not show any overall structure. However, values that have very low or very high fitted values appear to also have somewhat larger outliers. In addition, the residuals do appear to have constant variability between the two parity and smoking status groups, though these items are relatively minor.</p>
+<p>3. Independent residuals: the scatterplot of residuals versus the order of data collection shows a random scatter, suggesting that there is no apparent structure related to the order the data were collected.</p>
+<p>4. Linear relationships between the response variable and numerical explanatory variables: the residuals vs. height and weight of mother are randomly distributed around 0. The residuals vs. length of gestation plot also does not show any clear or strong remaining structures, with the possible exception of very short or long gestations. The rest of the residuals do appear to be randomly distributed around 0.</p>
+<p>All concerns raised here are relatively mild. There are some outliers, but there is so much data that the influence of such observations will be minor.</p>

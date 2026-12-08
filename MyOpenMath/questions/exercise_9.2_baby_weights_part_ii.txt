@@ -1,0 +1,261 @@
+MyOpenMath question: Exercise 9.2, Baby weights, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 20 parts: (a) the equation; (b) the indicator sentence and the two
+  predicted birth weights; (c) the test for the slope: hypotheses, T and the
+  p-value read from the output, the decision and the conclusion.
+- Indicator-variable slope: a fill-in sentence with a drop-down for the group
+  coded 1, a box for the size of the difference (absolute value of the
+  coefficient), a more/less drop-down keyed to the sign, and a drop-down for
+  the group coded 0.
+- Slope test in Prepare-Check-Calculate-Conclude form: hypotheses (symbol /
+  relation / value drop-downs and boxes, with β₁ among b₁, β₀, b₀, ρ, R;
+  two-sided, following the course convention), T and the p-value read from
+  the output, the decision and the conclusion (fixed order, with the
+  direction keyed to the sign of the slope).
+- No Check step: the exercise gives only the regression output.
+- Randomized (output table only): the intercept (118.50-121.50), slope
+  (-1.50 to -2.40) and their SEs (0.55-0.65, 1.10-1.30) vary around the
+  book's values, with T and p recomputed (df = 1234, from the 1,236 babies in
+  Part III). The draw is restricted to |T| < 1.9 so the slope stays not
+  significant at the 5% level, as in the book. Set $usebook = 1 for the
+  book's output, which shows the book's own t values (199.94 and -1.62)
+  and p-value (0.1052).
+- Book numbers: predicted 118.14 ounces for first borns and 120.07 for
+  others; p = 0.1052.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.2 (OpenIntro Statistics 4e): Baby weights, Part II
+$anstypes = "choices,number,number,choices,choices,number,choices,choices,number,number,choices,choices,number,choices,choices,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$usebook = 0
+if ($usebook == 1) {
+  $b0 = 120.07
+  $se0 = 0.60
+  $b1 = -1.93
+  $se1 = 1.19
+} else {
+  {
+    $b0 = rand(11850,12150)/100
+    $se0 = rand(55,65)/100
+    $b1 = -rand(150,240)/100
+    $se1 = rand(110,130)/100
+  } where (abs($b1/$se1) < 1.9)
+}
+$df = 1234
+$t0 = $b0/$se0
+$t1 = $b1/$se1
+if ($usebook == 1) {
+  $t0 = 199.94
+  $t1 = -1.62
+}
+$tat = abs($t0)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv0 = 2*$tup
+$tat = abs($t1)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv1 = 2*$tup
+if ($usebook == 1) {
+  $pv1 = 0.1052
+}
+$dt0 = prettyreal($t0,2,"")
+$dt1 = prettyreal($t1,2,"")
+$dp0 = prettyreal($pv0,4,"")
+$dp1 = prettyreal($pv1,4,"")
+$ab1 = abs($b1)
+$yf = $b0 + $b1
+$vars = array("birth weight (ounces)","parity")
+// response
+$questions[0] = $vars
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// intercept b0
+$answer[1] = $b0
+$abstolerance[1] = 0.005
+$showanswer[1] = "$b0"
+// slope b1
+$answer[2] = $b1
+$abstolerance[2] = 0.005
+$showanswer[2] = "$b1"
+// explanatory
+$questions[3] = $vars
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+$grp = array("first-born babies","babies who are not first-born")
+$moreless = array("more","less")
+$mldir = 0
+if ($b1 < 0) {
+  $mldir = 1
+}
+// group with parity = 1
+$questions[4] = $grp
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// indicator sentence: value
+$answer[5] = abs($b1)
+$abstolerance[5] = 0.005
+$showanswer[5] = "$ab1"
+// more or less
+$questions[6] = $moreless
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = $mldir
+// group with parity = 0
+$questions[7] = $grp
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = 1
+$answer[8] = $b0 + $b1
+$abstolerance[8] = 0.005
+$showanswer[8] = "$yf"
+$answer[9] = $b0
+$abstolerance[9] = 0.005
+$showanswer[9] = "$b0"
+$syb = array("β₁","b₁","β₀","b₀","ρ","R")
+$rels = array("=","≠")
+// H0 symbol beta1
+$questions[10] = $syb
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = 0
+// H0 relation
+$questions[11] = $rels
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = 0
+// H0 value
+$answer[12] = 0
+// HA symbol
+$questions[13] = $syb
+$displayformat[13] = "select"
+$noshuffle[13] = "all"
+$answer[13] = 0
+// HA relation
+$questions[14] = $rels
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = 1
+// HA value
+$answer[15] = 0
+// T from the output
+$answer[16] = $t1
+$abstolerance[16] = 0.005
+$showanswer[16] = "$dt1"
+// p-value from the output
+$answer[17] = $pv1
+$abstolerance[17] = 0.0001
+$showanswer[17] = "$dp1"
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv1 < 0.05) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = 0.05`, we reject `H_0`."
+  if ($t1 < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+$questions[19] = array("The data do not provide convincing evidence that there is a relationship between average birth weight and parity.","The data provide convincing evidence that first borns weigh more on average: the true slope is greater than 0.","The data provide convincing evidence that first borns weigh less on average: the true slope is less than 0.","The data prove that the sample slope is exactly the true slope.")
+$answer[19] = $concl
+$noshuffle[19] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide convincing evidence that there is a relationship between average birth weight and parity."
+}
+if ($concl == 1) {
+  $dir = "The data provide convincing evidence that first borns weigh more on average: the true slope is greater than 0."
+}
+if ($concl == 2) {
+  $dir = "The data provide convincing evidence that first borns weigh less on average: the true slope is less than 0."
+}
+// decision
+$questions[18] = $decide
+$displayformat[18] = "select"
+$noshuffle[18] = "all"
+$answer[18] = $reject
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise "Baby weights, Part I" introduces a data set on birth weight of babies. Another variable we consider is parity, which is 1 if the child is the first born, and 0 otherwise. The summary table below shows the results of a linear regression model for predicting the average birth weight of babies, measured in ounces, from parity.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">$b0</td><td style="padding:2px 10px; text-align:right;">$se0</td><td style="padding:2px 10px; text-align:right;">$dt0</td><td style="padding:2px 10px; text-align:right;">$dp0</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">parity</td><td style="padding:2px 10px; text-align:right;">$b1</td><td style="padding:2px 10px; text-align:right;">$se1</td><td style="padding:2px 10px; text-align:right;">$dt1</td><td style="padding:2px 10px; text-align:right;">$dp1</td></tr>
+</table>
+
+<p>(a) Write the equation of the regression model.</p>
+<p>predicted [AB0] = [AB1] + [AB2] &times; [AB3]</p>
+
+<p>(b) Interpret the slope in this context by completing the sentence.</p>
+<p>On average, the model predicts that the birth weight for [AB4] (`parity = 1`) is [AB5] ounces [AB6] than for [AB7] (`parity = 0`).</p>
+
+<p>Calculate the predicted birth weight (in ounces) of first borns.<br/>[AB8]</p>
+
+<p>Calculate the predicted birth weight (in ounces) of babies who are not first born.<br/>[AB9]</p>
+
+<p>(c) Is there a statistically significant relationship between the average birth weight and parity? Use `alpha = 0.05`.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+<p>Hypotheses:</p>
+<p>`H_0`: [AB10] [AB11] [AB12]</p>
+<p>`H_A`: [AB13] [AB14] [AB15]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+<p>Read the test statistic and p-value for the slope from the output.</p>
+<p>`T` = [AB16] &nbsp; p-value = [AB17]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+<p>Decision: [AB18]</p>
+<p>Which conclusion is correct?<br/>[AB19]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) `hat(text{birth weight}) = $b0 + ($b1) * text{parity}`</p>
+
+<p>(b) The estimated birth weight of first borns is $ab1 ounces lower than for others. First born: `hat(text{birth weight}) = $b0 + ($b1)(1) = $yf` ounces. Not first born: `hat(text{birth weight}) = $b0 + ($b1)(0) = $b0` ounces.</p>
+
+<p>(c) <strong>Prepare.</strong> `H_0`: `beta_1 = 0` (the true coefficient for parity is zero). `H_A`: `beta_1 != 0`. The question asks whether any relationship exists between parity and birth weight, so we use a two-sided alternative.</p>
+<p><strong>Calculate.</strong> From the output, `T = $dt1`, and the p-value is $dp1.</p>
+<p><strong>Conclude.</strong> $dec $dir</p>

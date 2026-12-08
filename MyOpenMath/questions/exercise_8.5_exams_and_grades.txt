@@ -1,0 +1,58 @@
+MyOpenMath question: Exercise 8.5, Exams and grades
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload exam_grades.png (it is in this folder),
+   set its variable name to:   ex
+   and its description to:
+   Two scatterplots with regression lines, both with final exam scores (40 to 100) on the vertical axis. Left: Exam 1 scores (40 to 100) on the horizontal axis; the points are widely scattered around a shallow upward line. Right: Exam 2 scores on the horizontal axis; the points follow an upward line more closely.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 2 multiple-choice parts: (a) which exam has the stronger correlation,
+  with the reason built in; (b) a plausible explanation (the manual notes
+  answers may vary; the key is its suggestion).
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.5 (OpenIntro Statistics 4e): Exams and grades
+$anstypes = "choices,choices"
+
+// a
+$questions[0] = array("Exam 2, since there is less scatter around the line in the plot of final exam grade versus Exam 2.","Exam 1, since its line is steeper.","Exam 1, since its scores are higher on average.","Both are the same, since both lines slope upward.")
+$answer[0] = 0
+// b
+$questions[1] = array("Exam 2 is closer in time to the final, or the final may be cumulative and share more material with Exam 2.","Exam 2 has a wider range of scores, which always makes the correlation equal to 1.","Students who take Exam 2 are a different group of students from those who take Exam 1.","A later exam always has a stronger correlation with the final, by definition.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The two scatterplots below show the relationship between final and mid-semester exam grades recorded during several years for a Statistics course at a university.</p>
+
+<p style="text-align:center;">$ex</p>
+
+<p>(a) Based on these graphs, which of the two exams has the strongest correlation with the final exam grade?<br/>[AB0]</p>
+
+<p>(b) Which is a reasonable reason why the correlation between the exam you chose in part (a) and the final exam is higher?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Exam 2, since there is less of a scatter in the plot of final exam grade versus Exam 2. Notice that the relationship between Exam 1 and the Final Exam appears to be slightly nonlinear.</p>
+
+<p>(b) Exam 2 and the final are relatively close to each other chronologically, or Exam 2 may be cumulative so has greater similarities in material to the final exam. Answers may vary.</p>

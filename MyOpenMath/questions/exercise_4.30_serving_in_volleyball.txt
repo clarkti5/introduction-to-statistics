@@ -1,0 +1,84 @@
+MyOpenMath question: Exercise 4.30, Serving in volleyball
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: (a) and (b) probabilities rounded to
+  four decimal places; (c) multiple choice with the reasoning built in.
+- The numbers are randomized (serve 10-30%, the k-th successful serve on
+  the n-th try with k = 2-4 and n = 8-12). Set $usebook = 1 for the
+  book's numbers (15%, 3rd on the 10th).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.30 (OpenIntro Statistics 4e): Serving in volleyball
+$anstypes = "number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $pp = 15
+  $k = 3
+  $n = 10
+} else {
+  $pp = rand(10,30)
+  $k = rand(2,4)
+  $n = rand(8,12)
+}
+$p = $pp/100
+$q = round(1 - $p,2)
+$n1 = $n - 1
+$k1 = $k - 1
+$nk = $n - $k
+$pa = nCr($n1,$k1)*($p)^($k1)*(1-($p))^(($n1)-($k1))*$p
+$c = nCr($n1,$k1)
+$dpa = prettyreal($pa,4,"")
+$dp = prettyreal($p,4,"")
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`(($n1),($k1)) $p^$k $q^$nk ~~ $dpa`"
+// (b) just p
+$answer[1] = $p
+$reqdecimals[1] = 4
+$showanswer[1] = "$dp"
+// (c)
+$questions[2] = array("In (a) we found the probability of an entire sequence (the right number of successes in the first trials and a success on the last). In (b) the first trials have already happened, so we only need the probability of one trial, a success.","Part (b) uses the binomial distribution, and part (a) the geometric distribution.","Her serves are not independent, so the two answers must differ.","Part (a) has a calculation error; the answers should be the same.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A not-so-skilled volleyball player has a $pp% chance of making the serve, which involves hitting the ball so it passes over the net on a trajectory such that it will land in the opposing team&rsquo;s court. Suppose that her serves are independent of each other. Round to four decimal places.</p>
+
+<p>(a) What is the probability that on the `$n^(th)` try she will make her `$k^(th)` successful serve?<br/>[AB0]</p>
+
+<p>(b) Suppose she has made $k1 successful serves in $n1 attempts. What is the probability that her `$n^(th)` serve will be successful?<br/>[AB1]</p>
+
+<p>(c) Even though parts (a) and (b) discuss the same scenario, the probabilities you calculated should be different. Can you explain the reason for this discrepancy?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Negative binomial with n = $n, k = $k and p = $p: `P = (($n1),($k1)) $p^$k $q^$nk = $c xx $p^$k xx $q^$nk ~~` $dpa.</p>
+
+<p>(b) Her serves are independent, so the probability is just p = $p.</p>
+
+<p>(c) In part (a) we considered the probability of an entire sequence. In part (b) we only considered the probability of one component of that sequence.</p>

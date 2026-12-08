@@ -1,0 +1,55 @@
+MyOpenMath question: Exercise 1.26, Family size
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%: whether the estimate is
+  biased and in which direction, then why.
+- The book asks this as one open question. The wrong answers were
+  written for this question, not taken from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.26 (OpenIntro Statistics 4e): Family size
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("It will be a good measure of household size; the average will not be biased.","The average will be biased: it will tend to overestimate the true household size.","The average will be biased: it will tend to underestimate the true household size.")
+$answer[0] = 1
+$noshuffle[0] = "all"
+
+// (b)
+$questions[1] = array("Households without children cannot be sampled, and a household with more children is more likely to be sampled than one with fewer children.","Elementary school students are too young to know how many people live in their household.","Households with many children are less likely to be sampled, because their children are more likely to be absent from school.","The sample is random, so any error in the average is due to chance alone.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose we want to estimate household size, where a &ldquo;household&rdquo; is defined as people living together in the same dwelling, and sharing living accommodations. Suppose we select students at random at an elementary school and ask them what their family size is.</p>
+
+<p>(a) Will this be a good measure of household size, or will our average be biased? If it is biased, will it overestimate or underestimate the true value?<br/>[AB0]</p>
+
+<p>(b) Which of the following best explains your answer to part (a)?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Yes, the estimate will be biased, and it will tend to overestimate the true family size.</p>
+
+<p>(b) Notice that families without children cannot be sampled using the sampling strategy. Additionally, if a family has two children, it is twice as likely to be sampled than a family with one child since there are twice as many children included in the sample (on average).</p>

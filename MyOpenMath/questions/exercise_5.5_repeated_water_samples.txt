@@ -1,0 +1,90 @@
+MyOpenMath question: Exercise 5.5, Repeated water samples
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a), (b), (d) and (e) multiple choice with
+  the reasoning built in; (c) the standard error (four decimal places,
+  accepted within 0.0001).
+- The proportion the samples are centered at (6-12%), the sample size (600-1,000) and the smaller sample size in (e) (200-300) are randomized. Set $usebook = 1 for the book's numbers (8%, 800, 250).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.5 (OpenIntro Statistics 4e): Repeated water samples
+$anstypes = "choices,choices,number,choices,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $p = 0.08
+  $n = 800
+  $n2 = 250
+} else {
+  $p = rand(6,12)/100
+  $n = 50*rand(12,20)
+  $n2 = 50*rand(4,6)
+}
+$se = sqrt($p*(1-$p)/$n)
+$dse = prettyreal($se,4,"")
+$dp = prettyreal($p,2,"")
+$np = round($n*$p,1)
+// (a)
+$questions[0] = array("Sampling distribution (of the sample proportion)","Population distribution","Normal distribution of the data","Binomial distribution of the population")
+$answer[0] = 0
+// (b)
+$questions[1] = array("Symmetric: with p in this range, the success-failure condition is satisfied, so the sample proportions follow a nearly normal distribution.","Right skewed: with too few expected successes, the sample proportions pile up near 0 with a tail to the right.","Left skewed: most samples will have a sample proportion above p.","Uniform: every sample proportion is equally likely.")
+$answer[1] = 0
+// (c)
+$answer[2] = $se
+$abstolerance[2] = 0.0001
+$showanswer[2] = "`sqrt($dp(1 - $dp)/$n) ~~ $dse`"
+// (d)
+$questions[3] = array("The standard error (SE)","The standard deviation of the sample","The margin of error","The sample proportion")
+$answer[3] = 0
+// (e)
+$questions[4] = array("It will be more variable: the standard error is `sqrt(p(1-p)/n)`, so it shrinks as the number of observations per sample grows.","It will be less variable, since the number of samples is the same.","The variability will be the same, since there are still 1,000 samples.","The variability cannot be compared without knowing the true proportion.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A nonprofit wants to understand the fraction of households that have elevated levels of lead in their drinking water. They expect at least 5% of homes will have elevated levels of lead, but not more than about 30%. They randomly sample $n homes and work with the owners to retrieve water samples, and they compute the fraction of these homes with elevated lead levels. They repeat this 1,000 times and build a distribution of sample proportions. Round to four decimal places.</p>
+
+<p>(a) What is this distribution called?<br/>[AB0]</p>
+
+<p>(b) Would you expect the shape of this distribution to be symmetric, right skewed, or left skewed?<br/>[AB1]</p>
+
+<p>(c) If the proportions are distributed around $p, what is the variability of the distribution?<br/>[AB2]</p>
+
+<p>(d) What is the formal name of the value you computed in (c)?<br/>[AB3]</p>
+
+<p>(e) Suppose the sample size changes to $n2 observations per sample, and they again collect 1,000 samples. They build a new distribution of sample proportions. How will the variability of this new distribution compare to the variability of the distribution when each sample contained $n observations?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Sampling distribution.</p>
+
+<p>(b) If the population proportion is in the 5-30% range, the success-failure condition would be satisfied and the sampling distribution would be symmetric.</p>
+
+<p>(c) We use the formula for the standard error: `SE = sqrt((p(1 - p))/n) = sqrt(($p(1 - $p))/$n) ~~ $dse`.</p>
+
+<p>(d) Standard error.</p>
+
+<p>(e) The distribution will tend to be more variable when we have fewer observations per sample.</p>

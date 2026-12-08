@@ -1,0 +1,67 @@
+MyOpenMath question: Exercise 1.13, Air pollution and birth outcomes, scope of inference
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted: (a) the population of
+  interest, (a) the sample, (b) whether the results generalize, and
+  (b) whether they support a causal conclusion.
+- The book asks students to identify and comment. Here each is multiple
+  choice so it is graded automatically; the wrong answers were written
+  for this question, not taken from the book.
+- The book gives no separate source for this exercise; the citation is
+  the one for Exercise 1.3, which introduces the same study.
+- Nothing is randomized: the numbers describe a real study.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.13 (OpenIntro Statistics 4e): Air pollution and birth outcomes, scope of inference
+$anstypes = "choices,choices,choices,choices"
+
+// (a) population
+$questions[0] = array("All births","The 143,196 births in Southern California between 1989 and 1993","All air-quality-monitoring stations in Southern California","All preterm births in Southern California between 1989 and 1993")
+$answer[0] = 0
+
+// (a) sample
+$questions[1] = array("The 143,196 births in Southern California between 1989 and 1993","All births","The air-quality-monitoring stations in Southern California","The preterm births among the 143,196 births")
+$answer[1] = 0
+
+// (b) generalize
+$questions[2] = array("Yes, to births in Southern California, if the births in this time span can be considered representative of all births there","Yes, to all births everywhere, because the sample is very large","No, because the study is observational","No, because the births were not randomly assigned to levels of air pollution")
+$answer[2] = 0
+
+// (b) causal
+$questions[3] = array("No, because the study is observational","Yes, because the sample is very large","Yes, because air pollution was measured by monitoring stations rather than self-reported","No, because the sample was taken only in Southern California")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 1.3 introduces a study where researchers collected data to examine the relationship between air pollutants and preterm births in Southern California. During the study air pollution levels were measured by air quality monitoring stations. Length of gestation data were collected on 143,196 births between the years 1989 and 1993, and air pollution exposure during gestation was calculated for each birth.</p>
+
+<p>(a) What is the population of interest in this study?<br/>[AB0]</p>
+<p>What is the sample in this study?<br/>[AB1]</p>
+
+<p>(b) Can the results of the study be generalized to the population?<br/>[AB2]</p>
+<p>Can the findings of the study be used to establish causal relationships?<br/>[AB3]</p>
+
+<p><small>Source: Ritz, B., F. Yu, G. Chapa, and S. Fruin. 2000. <em>Epidemiology</em> 11 (5): 502&ndash;11. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The population of interest is all births. The sample consists of the 143,196 births between 1989 and 1993 in Southern California.</p>
+
+<p>(b) If births in this time span at the geography can be considered to be representative of all births, then the results are generalizable to the population of Southern California. However, since the study is observational the findings cannot be used to establish causal relationships.</p>

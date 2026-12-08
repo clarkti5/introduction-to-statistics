@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 1.10: Smoking habits of UK residents</title>
+<meta name="exercise-number" content="1.10">
+<meta name="exercise-title" content="Smoking habits of UK residents">
+<meta name="exercise-label" content="smoking_habits_UK_datamatrix">
+<meta name="chapter" content="1">
+<meta name="section" content="1.2 Data basics">
+<meta name="has-solution" content="false">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="false" data-label="smoking_habits_UK_datamatrix" data-number="1.10">
+<p><span class="eoce-num">1.10</span> <strong class="eoce-title">Smoking habits of UK residents.</strong> A survey was conducted to study the smoking habits of UK residents. Below is a data matrix displaying a portion of the data collected in this survey. Note that “£" stands for British Pounds Sterling, “cig" stands for cigarettes, and “N/A” refers to a missing component of the data.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">sex</th>
+<th style="text-align: center;">age</th>
+<th style="text-align: center;">marital</th>
+<th style="text-align: center;">grossIncome</th>
+<th style="text-align: center;">smoke</th>
+<th style="text-align: center;">amtWeekends</th>
+<th style="text-align: center;">amtWeekdays</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">Female</td>
+<td style="text-align: center;">42</td>
+<td style="text-align: center;">Single</td>
+<td style="text-align: center;">Under £2,600</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">12 cig/day</td>
+<td style="text-align: center;">12 cig/day</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: center;">Male</td>
+<td style="text-align: center;">44</td>
+<td style="text-align: center;">Single</td>
+<td style="text-align: center;">£10,400 to £15,600</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">N/A</td>
+<td style="text-align: center;">N/A</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: center;">Male</td>
+<td style="text-align: center;">53</td>
+<td style="text-align: center;">Married</td>
+<td style="text-align: center;">Above £36,400</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">6 cig/day</td>
+<td style="text-align: center;">6 cig/day</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1691</td>
+<td style="text-align: center;">Male</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">Single</td>
+<td style="text-align: center;">£2,600 to £5,200</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">8 cig/day</td>
+<td style="text-align: center;">8 cig/day</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What does each row of the data matrix represent?</p></li>
+<li><p>How many participants were included in the survey?</p></li>
+<li><p>Indicate whether each variable in the study is numerical or categorical. If numerical, identify as continuous or discrete. If categorical, indicate if the variable is ordinal.</p></li>
+</ol>
+</div>
+<p class="source"><span class="source-label">Source:</span> National STEM Centre, <a href="https://www.openintro.org/redirect.php?go=textbook-Stats4Schools_smoking">Large Datasets from stats4schools</a>.</p>
+<p class="meta">Exercise 1.10, from <a href="../../ch_intro_to_data/HTML/1-2-data-basics.html#smoking_habits_UK_datamatrix">1.2 Data basics</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 7.44: Child care hours</title>
+<meta name="exercise-number" content="7.44">
+<meta name="exercise-title" content="Child care hours">
+<meta name="exercise-label" content="child_care_hours">
+<meta name="chapter" content="7">
+<meta name="section" content="7.5 Comparing many means with ANOVA">
+<meta name="has-solution" content="false">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="false" data-label="child_care_hours" data-number="7.44">
+<p><span class="eoce-num">7.44</span> <strong class="eoce-title">Child care hours.</strong> The China Health and Nutrition Survey aims to examine the effects of the health, nutrition, and family planning policies and programs implemented by national and local governments. It, for example, collects information on number of hours Chinese parents spend taking care of their children under age 6. The side-by-side box plots below show the distribution of this variable by educational attainment of the parent. Also provided below is the ANOVA output for comparing average hours across educational attainment categories.</p>
+<div class="center">
+<p><img alt='Side-by-side box plot for "Child care hours" for five different levels of education. The "Primary school", "Lower middle school", "Upper middle school", and "College" have very similar box plots: a box from about 5 to 30, a median of 15, whiskers that extend down to 0 and up to about 60, and several points above the upper whisker. "Technical or vocational" has a box from about 5 to 50, a median of 20, whiskers that extend down to 0 and up to 90, with a handful of points above the upper whisker.' class="oi-figure" src="figures/child_care_hours.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">education</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4142.09</td>
+<td style="text-align: right;">1035.52</td>
+<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">0.2846</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">794</td>
+<td style="text-align: right;">653047.83</td>
+<td style="text-align: right;">822.48</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Write the hypotheses for testing for a difference between the average number of hours spent on child care across educational attainment levels.</p></li>
+<li><p>What is the conclusion of the hypothesis test?</p></li>
+</ol>
+</div>
+<p class="source"><span class="source-label">Source:</span> UNC Carolina Population Center, <a href="https://www.openintro.org/redirect.php?go=textbook-china_health_nut_survey_2006">China Health and Nutrition Survey, 2006</a>.</p>
+<p class="meta">Exercise 7.44, from <a href="../../ch_inference_for_means/HTML/7-5-comparing-many-means-with-anova.html#child_care_hours">7.5 Comparing many means with ANOVA</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

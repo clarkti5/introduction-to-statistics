@@ -1,0 +1,108 @@
+MyOpenMath question: Exercise 1.43, Stanford Open Policing
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Parts: (a)/(b) seven drop-downs, one per item, and (c) the response
+  and explanatory variables (same four options, $v, shuffled
+  separately). All parts are equally weighted.
+- The book asks students to list the variables and then classify them.
+  Here the five per-stop variables are mixed with two columns of the
+  summary table that are not recorded on each stop (number of stops per
+  year, percent searched), and "Not recorded for each stop" is one of
+  the options, so both steps are graded at once.
+- Graded as in the solutions manual: every per-stop variable is
+  categorical. NOTE: the book's own answer key for (a) classifies the
+  summary table's columns instead; the manual's answer matches the
+  question as asked and is used here.
+- The variable-type parts are drop-down menus that all share one list
+  of options ($vt in the Common Control). As in the 4th edition, there
+  is a single "Categorical" option, with no ordinal/not-ordinal split,
+  even where the solutions manual makes that distinction. Each drop-down is its own part,
+  so students get partial credit for each one they classify correctly.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.43 (OpenIntro Statistics 4e): Stanford Open Policing
+$anstypes = "choices,choices,choices,choices,choices,choices,choices,choices,choices"
+
+$vt = array("Numerical, continuous","Numerical, discrete","Categorical","Not recorded for each stop")
+// (a) and (b): one drop-down per item
+for ($i=0..6) {
+  $questions[$i] = $vt
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 2   // categorical
+$answer[1] = 2   // categorical
+$answer[2] = 2   // categorical
+$answer[3] = 2   // categorical
+$answer[4] = 2   // categorical
+$answer[5] = 3   // not per stop
+$answer[6] = 3   // not per stop
+
+$v = array("Whether the car was searched","Driver&rsquo;s race","County","Whether the driver was arrested")
+// (c) response, explanatory
+$questions[7] = $v
+$answer[7] = 0
+$questions[8] = $v
+$answer[8] = 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Stanford Open Policing project gathers, analyzes, and releases records from traffic stops by law enforcement agencies across the United States. Their goal is to help researchers, journalists, and policymakers investigate and improve interactions between police and the public. The following is an excerpt from a summary table created based off of the data collected as part of this project.</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto; text-align:right;">
+<tr><th style="padding:2px 8px;"></th><th style="padding:2px 8px;"></th><th style="padding:2px 8px;">Driver&rsquo;s</th><th style="padding:2px 8px;">No. of stops</th><th style="padding:2px 8px;">% of stopped</th><th style="padding:2px 8px;"></th></tr>
+<tr style="border-bottom:1px solid #000;"><th style="padding:2px 8px;">County</th><th style="padding:2px 8px;">State</th><th style="padding:2px 8px;">race</th><th style="padding:2px 8px;">per year</th><th style="padding:2px 8px;">cars searched</th><th style="padding:2px 8px;">drivers arrested</th></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Apaice County</td><td style="padding:2px 8px; text-align:left;">Arizona</td><td style="padding:2px 8px; text-align:left;">Black</td><td style="padding:2px 8px; text-align:right;">266</td><td style="padding:2px 8px; text-align:right;">0.08</td><td style="padding:2px 8px; text-align:right;">0.02</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Apaice County</td><td style="padding:2px 8px; text-align:left;">Arizona</td><td style="padding:2px 8px; text-align:left;">Hispanic</td><td style="padding:2px 8px; text-align:right;">1008</td><td style="padding:2px 8px; text-align:right;">0.05</td><td style="padding:2px 8px; text-align:right;">0.02</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Apaice County</td><td style="padding:2px 8px; text-align:left;">Arizona</td><td style="padding:2px 8px; text-align:left;">White</td><td style="padding:2px 8px; text-align:right;">6322</td><td style="padding:2px 8px; text-align:right;">0.02</td><td style="padding:2px 8px; text-align:right;">0.01</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Cochise County</td><td style="padding:2px 8px; text-align:left;">Arizona</td><td style="padding:2px 8px; text-align:left;">Black</td><td style="padding:2px 8px; text-align:right;">1169</td><td style="padding:2px 8px; text-align:right;">0.05</td><td style="padding:2px 8px; text-align:right;">0.01</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Cochise County</td><td style="padding:2px 8px; text-align:left;">Arizona</td><td style="padding:2px 8px; text-align:left;">Hispanic</td><td style="padding:2px 8px; text-align:right;">9453</td><td style="padding:2px 8px; text-align:right;">0.04</td><td style="padding:2px 8px; text-align:right;">0.01</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Cochise County</td><td style="padding:2px 8px; text-align:left;">Arizona</td><td style="padding:2px 8px; text-align:left;">White</td><td style="padding:2px 8px; text-align:right;">10826</td><td style="padding:2px 8px; text-align:right;">0.02</td><td style="padding:2px 8px; text-align:right;">0.01</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">&#8942;</td><td style="padding:2px 8px; text-align:left;">&#8942;</td><td style="padding:2px 8px; text-align:left;">&#8942;</td><td style="padding:2px 8px; text-align:right;">&#8942;</td><td style="padding:2px 8px; text-align:right;">&#8942;</td><td style="padding:2px 8px; text-align:right;">&#8942;</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Wood County</td><td style="padding:2px 8px; text-align:left;">Wisconsin</td><td style="padding:2px 8px; text-align:left;">Black</td><td style="padding:2px 8px; text-align:right;">16</td><td style="padding:2px 8px; text-align:right;">0.24</td><td style="padding:2px 8px; text-align:right;">0.10</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Wood County</td><td style="padding:2px 8px; text-align:left;">Wisconsin</td><td style="padding:2px 8px; text-align:left;">Hispanic</td><td style="padding:2px 8px; text-align:right;">27</td><td style="padding:2px 8px; text-align:right;">0.04</td><td style="padding:2px 8px; text-align:right;">0.03</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Wood County</td><td style="padding:2px 8px; text-align:left;">Wisconsin</td><td style="padding:2px 8px; text-align:left;">White</td><td style="padding:2px 8px; text-align:right;">1157</td><td style="padding:2px 8px; text-align:right;">0.03</td><td style="padding:2px 8px; text-align:right;">0.03</td></tr>
+</table>
+
+<p>(a) and (b) For each item below, decide whether it is a variable that was collected on each individual traffic stop in order to create the summary table above. If it is, state whether it is numerical or categorical. If numerical, state whether it is continuous or discrete. (Some of the items are not recorded for each stop.)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Item</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">County</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">State</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">Driver&rsquo;s race</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">Whether the car was searched</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">Whether the driver was arrested</td><td style="padding:2px 10px;">[AB4]</td></tr>
+<tr><td style="padding:2px 10px;">Number of stops per year</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">Percent of stopped cars searched</td><td style="padding:2px 10px;">[AB6]</td></tr>
+</table>
+
+<p>(c) Suppose we wanted to evaluate whether vehicle search rates are different for drivers of different races. In this analysis, which variable would be the response variable?<br/>[AB7]</p>
+<p>Which variable would be the explanatory variable?<br/>[AB8]</p>
+
+<p><small>Source: Pierson, Emma, Camelia Simoiu, Jan Overgoor, Sam Corbett-Davies, Vignesh Ramachandran, Cheryl Phillips, and Sharad Goel. 2017. arXiv Preprint arXiv:1706.05678. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) For each stop the following variables were collected: county, state, driver&rsquo;s race, whether the car was searched or not, whether the driver was arrested or not. The number of stops per year and the percent of stopped cars searched are summaries computed from these variables, not recorded on each stop.</p>
+
+<p>(b) None of the variables are numerical. They are all categorical.</p>
+
+<p>(c) The response variable would be whether the car was searched or not and the explanatory variable would be the race of the driver.</p>

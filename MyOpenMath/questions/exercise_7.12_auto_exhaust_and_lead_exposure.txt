@@ -1,0 +1,264 @@
+MyOpenMath question: Exercise 7.12, Auto exhaust and lead exposure
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Sixteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: H0 and HA (symbol drop-down: p, p-hat, mu, x-bar; relation;
+      value) and the point estimate (symbol, then value);
+    Check: independence and normality (multiple choice with the
+      reasoning built in);
+    Calculate: df, SE, T and the two-sided p-value;
+    Conclude: the decision and the conclusion (not shuffled).
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- As in the book's solutions, the test is two-sided; when H0 is rejected,
+  the sign of the point estimate gives the one-sided conclusion. The
+  conclusion choices follow the student's numbers: the decision can be
+  "reject" or "do not reject" depending on the random draw, and the
+  direction follows the sample proportion.
+- The sample is randomized (45-60 officers, mean 110-135, SD 30-45), so H0 is always rejected. Set $usebook = 1 for the book's numbers (52, 124.32, 37.74).
+- The book's (c) asks for a one-sided test ("higher"); as in the course,
+  the key uses a two-sided test and the direction of the data. With the
+  book's numbers T = 17.07 and p = 0.0000 (the manual: p < 0.001).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.12 (OpenIntro Statistics 4e): Auto exhaust and lead exposure
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,choices,choices,number,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$usebook = 0
+if ($usebook == 1) {
+  $n = 52
+  $xb = 124.32
+  $s = 37.74
+} else {
+  $n = rand(45,60)
+  $xb = rand(11000,13500)/100
+  $s = rand(3000,4500)/100
+}
+$mu0 = 35
+$alpha = 0.05
+$df = $n - 1
+$se = $s/sqrt($n)
+$dxb = prettyreal($xb,4,"")
+$dse = prettyreal($se,4,"")
+$t = ($xb - $mu0)/$se
+$tat = abs($t)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv = 2*$tup
+$dt = prettyreal($t,2,"")
+$dpv = prettyreal($pv,4,"")
+
+// Prepare
+$syms = array("p","p̂","μ","x̄")
+$rels = array("=","≠")
+// H0 symbol
+$questions[0] = $syms
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 2
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = $mu0
+// HA symbol
+$questions[3] = $syms
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 2
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = $mu0
+// point estimate symbol
+$questions[6] = $syms
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 3
+// point estimate
+$answer[7] = $xb
+$abstolerance[7] = 0.001
+$showanswer[7] = "$dxb"
+
+// Check
+// independence
+$questions[8] = array("We cannot check it: if we can assume these officers are a random sample (a big assumption), the observations are independent, so we must assume this to proceed.","Met: the officers were sampled, so they are independent.","The sample size is at least 10, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[8] = 0
+// normality
+$questions[9] = array("We cannot check it without a plot, but n = $n is at least 30, so the distribution would have to be extremely skewed to be a problem; this is less concerning than independence.","No. The sample size is less than 30, so a t procedure can never be used.","Yes, because the sample mean is close to the null value.","Yes, because the standard deviation is small.")
+$answer[9] = 0
+
+// Calculate
+// df
+$answer[10] = $df
+$showanswer[10] = "$n - 1 = $df"
+// SE
+$answer[11] = $se
+$abstolerance[11] = 0.001
+$showanswer[11] = "`$s/sqrt($n) ~~ $dse`"
+// T
+$answer[12] = $t
+$abstolerance[12] = 0.01
+$showanswer[12] = "`($dxb - $mu0)/$dse ~~ $dt`"
+// p-value
+$answer[13] = $pv
+$abstolerance[13] = 0.002
+$showanswer[13] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < $alpha) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = $alpha`, we reject `H_0`."
+  if ($t < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = $alpha`, we do not reject `H_0`."
+}
+$questions[15] = array("The data do not provide convincing evidence that the officers&rsquo; average lead concentration differs from 35 `mu`g/l.","The data provide very convincing evidence of a difference; since the sample mean is above 35, the officers have been exposed to a higher concentration of lead than people in the suburb.","The data provide very convincing evidence of a difference; since the sample mean is below 35, the officers have been exposed to a lower concentration of lead.","The data prove that car exhaust causes high lead levels in every officer.")
+$answer[15] = $concl
+$noshuffle[15] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide convincing evidence that the officers&rsquo; average lead concentration differs from 35 `mu`g/l."
+}
+if ($concl == 1) {
+  $dir = "The data provide very convincing evidence of a difference; since the sample mean is above 35, the officers have been exposed to a higher concentration of lead than people in the suburb."
+}
+if ($concl == 2) {
+  $dir = "The data provide very convincing evidence of a difference; since the sample mean is below 35, the officers have been exposed to a lower concentration of lead."
+}
+// decision
+$questions[14] = $decide
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = $reject
+
+$t3df = $df
+$t3v = abs($t)
+$t3m = $t3v
+if ($t3m > 4.3) {
+  $t3m = 4.3
+}
+$t3pts = ""
+for ($i=0..90) {
+  $t3x = -4.5 + 9*$i/90
+  $t3y = 0.4*(1 + $t3x*$t3x/$t3df)^(-($t3df + 1)/2)
+  if ($i > 0) {
+    $t3pts .= ","
+  }
+  $t3pts .= "[" . round($t3x,4) . "," . round($t3y,5) . "]"
+}
+$t3sl = "[" . -4.5 . ",0]"
+for ($i=0..40) {
+  $t3x = -4.5 + ((-$t3m) - (-4.5))*$i/40
+  $t3y = 0.4*(1 + $t3x*$t3x/$t3df)^(-($t3df + 1)/2)
+  $t3sl .= ",[" . round($t3x,4) . "," . round($t3y,5) . "]"
+}
+$t3sl .= ",[" . (-$t3m) . ",0]"
+$t3sr = "[" . $t3m . ",0]"
+for ($i=0..40) {
+  $t3x = $t3m + (4.5 - ($t3m))*$i/40
+  $t3y = 0.4*(1 + $t3x*$t3x/$t3df)^(-($t3df + 1)/2)
+  $t3sr .= ",[" . round($t3x,4) . "," . round($t3y,5) . "]"
+}
+$t3sr .= ",[" . 4.5 . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t3sl . ']);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t3sr . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t3pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t3m) . ',0],[' . (-$t3m) . ',0.46]);text([' . (-$t3m) . ',0.46],"-' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve .= 'line([' . $t3m . ',0],[' . $t3m . ',0.46]);text([' . $t3m . ',0.46],"' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t3df degrees of freedom, both tails beyond the test statistic shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Researchers interested in lead exposure due to car exhaust sampled the blood of $n police officers subjected to constant inhalation of automobile exhaust fumes while working traffic enforcement in a primarily urban environment. The blood samples of these officers had an average lead concentration of $xb `mu`g/l and a SD of $s `mu`g/l; a previous study of individuals from a nearby suburb, with no history of exposure, found an average blood level concentration of 35 `mu`g/l. Test whether the police officers appear to have been exposed to a different concentration of lead (and, if so, whether it is higher). Use a significance level of `alpha = 0.05`. Round to four decimal places, except the test statistic (two decimal places).</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB8]</p>
+
+<p>Is the normality condition met?<br/>[AB9]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: `df` = [AB10]</p>
+
+<p>Standard error: `SE` = [AB11]</p>
+
+<p>Test statistic: `T` = [AB12] (round to two decimal places)</p>
+
+<p>p-value: [AB13]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB14]</p>
+
+<p>Which conclusion is correct?<br/>[AB15]</p>
+
+<p><small>Source: Mortada, W. I., et al. 2000. Study of lead exposure from automobile exhaust as a risk for nephrotoxicity among traffic policemen. American Journal of Nephrology 21 (4): 274&ndash;279. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p><strong>Prepare.</strong> `H_0: mu = $mu0`, `H_A: mu != $mu0`. The point estimate is `bar(x) = $dxb`.</p>
+
+<p><strong>Check.</strong> We cannot check it: if we can assume these officers are a random sample (a big assumption), the observations are independent, so we must assume this to proceed. We cannot check it without a plot, but n = $n is at least 30, so the distribution would have to be extremely skewed to be a problem; this is less concerning than independence.</p>
+
+<p><strong>Calculate.</strong> `SE = s/sqrt(n) = $s/sqrt($n) ~~ $dse`. `T = (bar(x) - $mu0)/(SE) = ($dxb - $mu0)/$dse ~~ $dt` with `df = $n - 1 = $df`, so the p-value is $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec $dir</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>

@@ -1,0 +1,55 @@
+MyOpenMath question: Reading 2.1, Guided Practice 2.4, What x₁, x₂ and xᵢ represent
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: what x₁ is (multiple choice), the value
+  of x₂ (within 0.01), and what xᵢ means (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.1: Guided Practice 2.4, What x₁, x₂ and xᵢ represent (OpenIntro Statistics 4e)
+$anstypes = "choices,number,choices"
+
+loadlibrary("stats")
+$questions[0] = array("The interest rate of the first loan in the sample, 10.90%","The mean interest rate of the sample","The number of loans in the sample","The smallest interest rate in the sample")
+$answer[0] = 0
+$answer[1] = 9.92
+$abstolerance[1] = 0.01
+$questions[2] = array("The interest rate of the i-th loan in the data set","The i-th smallest interest rate","The mean of the first i interest rates","The number of loans with interest rate i%")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>loan50</code> data set has the interest rates of 50 loans; the first three are 10.90%, 9.92%, and 26.30%, and the last is 6.08%. The sample mean is</p>
+<p style="text-align:center;">`bar(x) = (x_1 + x_2 + cdots + x_n)/n = (10.90% + 9.92% + 26.30% + cdots + 6.08%)/50 = 11.57%`</p>
+
+<p>What does `x_1` correspond to?<br/>[AB0]</p>
+
+<p>What is the value of `x_2` (in percent)? [AB1]</p>
+
+<p>What might `x_i` represent in general?<br/>[AB2]</p>
+
+<p><small>Guided Practice 2.4, OpenIntro Statistics Section 2.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`x_1` corresponds to the interest rate for the first loan in the sample (10.90%), `x_2` to the second loan&rsquo;s interest rate (9.92%), and `x_i` corresponds to the interest rate for the `i^(th)` loan in the data set. For example, if `i = 4`, then we&rsquo;re examining `x_4`, which refers to the fourth observation in the data set.</p>

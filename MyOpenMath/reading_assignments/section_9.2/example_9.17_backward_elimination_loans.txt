@@ -1,0 +1,74 @@
+MyOpenMath question: Reading 9.2, Example 9.17, Backward elimination for the loans model
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three drop-downs, equally weighted: one per step of the procedure.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.2: Example 9.17, Backward elimination for the loans model (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices"
+
+loadlibrary("stats")
+$preds = array("income_ver","debt_to_income","credit_util","bankruptcy","term","issued","credit_checks")
+$questions[0] = $preds
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 5
+$questions[1] = array("Yes: 0.25854 is higher than the full model's 0.25843","No: it is lower than the full model's")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("No: none of these improve on the new baseline of 0.25854","Yes: drop term","Yes: drop bankruptcy")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The <code>loans</code> data set has 10,000 loans from the peer-to-peer lender Lending Club. The outcome is the loan&rsquo;s interest rate (in percent). The variable <code>income_ver</code> describes whether the borrower&rsquo;s income source and amount have been verified (levels <code>verified</code>, <code>source_only</code>, and <code>not</code>), and <code>bankruptcy</code> is 1 if the borrower has a past bankruptcy in their record and 0 if not.</p>
+<p>Under <em>backward elimination</em>, we start with the full model (`R_(adj)^2 = 0.25843`) and fit models that each drop one predictor, dropping the one whose removal gives the highest adjusted `R^2`, as long as that improves on the baseline. We repeat until no removal helps.</p>
+<p style="text-align:center;">Exclude &hellip;</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td style="padding:0.2em 0.7em; text-align:center;">income_ver</td><td style="padding:0.2em 0.7em; text-align:center;">debt_to_income</td><td style="padding:0.2em 0.7em; text-align:center;">credit_util</td><td style="padding:0.2em 0.7em; text-align:center;">bankruptcy</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.22380`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.25468`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.19063`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.25787`</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">term</td><td style="padding:0.2em 0.7em; text-align:center;">issued</td><td style="padding:0.2em 0.7em; text-align:center;">credit_checks</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.14581`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.25854`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.24689`</td></tr>
+</table>
+<p>Step 1. Which predictor&rsquo;s removal gives the highest adjusted `R^2`? [AB0]</p>
+<p>Should we drop it? [AB1]</p>
+<p style="text-align:center;">Exclude issued and &hellip;</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td style="padding:0.2em 0.7em; text-align:center;">income_ver</td><td style="padding:0.2em 0.7em; text-align:center;">debt_to_income</td><td style="padding:0.2em 0.7em; text-align:center;">credit_util</td><td style="padding:0.2em 0.7em; text-align:center;">bankruptcy</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.22395`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.25479`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.19074`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.25798`</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">term</td><td style="padding:0.2em 0.7em; text-align:center;">credit_checks</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.14592`</td><td style="padding:0.2em 0.7em; text-align:center;">`R_(adj)^2 = 0.24701`</td></tr>
+</table>
+<p>Step 2. Should we eliminate any additional predictors? [AB2]</p>
+
+<p><small>Example 9.17, OpenIntro Statistics Section 9.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Our baseline adjusted `R^2` from the full model is `R_(adj)^2 = 0.25843`, and we need to determine whether dropping a predictor will improve the adjusted `R^2`. The model without issued has the highest adjusted `R^2` of 0.25854, higher than the adjusted `R^2` for the full model. Because eliminating issued leads to a model with a higher adjusted `R^2`, we drop issued from the model.</p>
+<p>Since we eliminated a predictor from the model in the first step, we see whether we should eliminate any additional predictors. Our baseline adjusted `R^2` is now `R_(adj)^2 = 0.25854`. None of the models that also drop one of the remaining predictors lead to an improvement in adjusted `R^2`, so we do not eliminate any of the remaining predictors. That is, after backward elimination, we are left with the model that keeps all predictors except issued:</p>
+<p>`hat(rate) = 1.921 + 0.974 xx` income_ver<sub>source_only</sub> `+ 2.535 xx` income_ver<sub>verified</sub> `+ 0.021 xx` debt_to_income `+ 4.896 xx` credit_util `+ 0.387 xx` bankruptcy `+ 0.154 xx` term `+ 0.228 xx` credit_check</p>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 9.17: Possum classification, Part II</title>
+<meta name="exercise-number" content="9.17">
+<meta name="exercise-title" content="Possum classification, Part II">
+<meta name="exercise-label" content="possum_classification_predict">
+<meta name="chapter" content="9">
+<meta name="section" content="9.5 Introduction to logistic regression">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="possum_classification_predict" data-number="9.17">
+<p><span class="eoce-num">9.17</span> <strong class="eoce-title">Possum classification, Part II.</strong> A logistic regression model was proposed for classifying common brushtail possums into their two regions in Exercise <a class="xref" href="exercise_9.15_possum_classification_part_i.html">9.15</a>. The outcome variable took value 1 if the possum was from Victoria and 0 otherwise.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">SE</td>
+<td style="text-align: right;">Z</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>Z<span class="math inline">\(|\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">33.5095</td>
+<td style="text-align: right;">9.9053</td>
+<td style="text-align: right;">3.38</td>
+<td style="text-align: right;">0.0007</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">sex_male</td>
+<td style="text-align: right;">-1.4207</td>
+<td style="text-align: right;">0.6457</td>
+<td style="text-align: right;">-2.20</td>
+<td style="text-align: right;">0.0278</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">skull_width</td>
+<td style="text-align: right;">-0.2787</td>
+<td style="text-align: right;">0.1226</td>
+<td style="text-align: right;">-2.27</td>
+<td style="text-align: right;">0.0231</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">total_length</td>
+<td style="text-align: right;">0.5687</td>
+<td style="text-align: right;">0.1322</td>
+<td style="text-align: right;">4.30</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">tail_length</td>
+<td style="text-align: right;">-1.8057</td>
+<td style="text-align: right;">0.3599</td>
+<td style="text-align: right;">-5.02</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Write out the form of the model. Also identify which of the variables are positively associated when controlling for other variables.</p></li>
+<li><p>Suppose we see a brushtail possum at a zoo in the US, and a sign says the possum had been captured in the wild in Australia, but it doesn’t say which part of Australia. However, the sign does indicate that the possum is male, its skull is about 63 mm wide, its tail is 37 cm long, and its total length is 83 cm. What is the reduced model’s computed probability that this possum is from Victoria? How confident are you in the model’s accuracy of this probability calculation?</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) The logistic model relating <span class="math inline">\(\hat{p}_i\)</span> to the predictors may be written as <span class="math inline">\(\log\left( \frac{\hat{p}_i}{1 - \hat{p}_i} \right) 
+= 33.5095 - 1.4207\times sex\_male_i - 0.2787 \times skull\_width_i 
++ 0.5687 \times total\_length_i - 1.8057 \times tail\_length_i\)</span>. Only <code>total_length</code> has a positive association with a possum being from Victoria. (b) <span class="math inline">\(\hat{p} = 0.0062\)</span>. While the probability is very near zero, we have not run diagnostics on the model. We might also be a little skeptical that the model will remain accurate for a possum found in a US zoo. For example, perhaps the zoo selected a possum with specific characteristics but only looked in one region. On the other hand, it is encouraging that the possum was caught in the wild. (Answers regarding the reliability of the model probability will vary.)</p></div>
+<p class="meta">Exercise 9.17, from <a href="../../ch_regr_mult_and_log/HTML/9-5-introduction-to-logistic-regression.html#possum_classification_predict">9.5 Introduction to logistic regression</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

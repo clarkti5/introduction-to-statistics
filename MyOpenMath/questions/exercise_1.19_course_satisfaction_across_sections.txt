@@ -1,0 +1,55 @@
+MyOpenMath question: Exercise 1.19, Course satisfaction across sections
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%: (a) the type of study,
+  (b) a sampling strategy.
+- The book asks students to suggest a strategy. Here they choose the best
+  of four; the three wrong strategies were written for this question,
+  not taken from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.19 (OpenIntro Statistics 4e): Course satisfaction across sections
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("Observational study","Experiment")
+$answer[0] = 0
+$noshuffle[0] = "all"
+
+// (b)
+$questions[1] = array("Stratified sampling: randomly select a fixed number of students, say 10, from each lab section, for a total of 40 students","Cluster sampling: randomly select one lab section and survey all 40 students in it","Convenience sampling: survey the 40 students who sit closest to the front of the lecture hall","Voluntary response: post the survey online and let any student who wants to respond fill it out")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A large college class has 160 students. All 160 students attend the lectures together, but the students are divided into 4 groups, each of 40 students, for lab sections administered by different teaching assistants. The professor wants to conduct a survey about how satisfied the students are with the course, and he believes that the lab section a student is in might affect the student&rsquo;s overall satisfaction with the course.</p>
+
+<p>(a) What type of study is this?<br/>[AB0]</p>
+
+<p>(b) Which of the following is the best sampling strategy for carrying out this study?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) This is an observational study.</p>
+
+<p>(b) The professor suspects students in a given section may have similar feelings about a course. To ensure each section is reasonably represented, she may choose to randomly select a fixed number of students, say 10, from each section for a total sample size of 40 students. Since a random sample of fixed size was taken within each section in this scenario, this represents a stratified sampling.</p>

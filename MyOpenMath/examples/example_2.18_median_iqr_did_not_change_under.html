@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 2.18</title>
+<meta name="example-number" content="2.18">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="2">
+<meta name="section" content="2.1 Examining numerical data">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 2.18</h1>
+<div class="prompt"><p>The median and IQR did not change under the three scenarios in Figure <a class="xref" href="#robustOrNotTable">2.12</a>. Why might this be the case?</p></div>
+<h2>Solution</h2>
+<div class="solution"><p>The median and IQR are only sensitive to numbers near <span class="math inline">\(Q_1\)</span>, the median, and <span class="math inline">\(Q_3\)</span>. Since values in these regions are stable in the three data sets, the median and IQR estimates are also stable.</p></div>
+<h2>Referenced figures</h2>
+<figure id="robustOrNotTable">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"></th>
+<th colspan="2" style="text-align: center;"><strong>robust</strong></th>
+<th style="text-align: center;"></th>
+<th colspan="2" style="text-align: center;"><strong>not robust</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">scenario</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">median</td>
+<td style="text-align: center;">IQR</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(\bar{x}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">original <code>interest_rate</code> data</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">9.93%</td>
+<td style="text-align: center;">5.76%</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">11.57%</td>
+<td style="text-align: center;">5.05%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">move 26.3% <span class="math inline">\(\to\)</span> 15%</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">9.93%</td>
+<td style="text-align: center;">5.76%</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">11.34%</td>
+<td style="text-align: center;">4.61%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">move 26.3% <span class="math inline">\(\to\)</span> 35%</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">9.93%</td>
+<td style="text-align: center;">5.76%</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">11.74%</td>
+<td style="text-align: center;">5.68%</td>
+</tr>
+</tbody>
+</table></div>
+<figcaption><span class="fig-num">Figure 2.12.</span> A comparison of how the median, IQR, mean (<span class="math inline">\(\bar{x}\)</span>), and standard deviation (<span class="math inline">\(s\)</span>) change had an extreme observations from the <code>interest_rate</code> variable been different.</figcaption>
+</figure>
+<p class="meta">Example 2.18, from <a href="../../ch_summarizing_data/HTML/2-1-examining-numerical-data.html">2.1 Examining numerical data</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

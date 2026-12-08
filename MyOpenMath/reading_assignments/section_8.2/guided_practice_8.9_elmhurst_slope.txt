@@ -1,0 +1,50 @@
+MyOpenMath question: Reading 8.2, Guided Practice 8.9, The slope from summary statistics
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (four decimal places, within 0.0001).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.2: Guided Practice 8.9, The slope from summary statistics (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = -0.0431
+$abstolerance[0] = 0.0001
+$showanswer[0] = "(5,460/63,200)(-0.499) ≈ -0.0431"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The Elmhurst data: family income (`x`) and gift aid from the university (`y`) for a random sample of 50 freshman students at Elmhurst College.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">Family income (`x`)</th><th style="padding:0.2em 0.7em;">Gift aid (`y`)</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">mean</td><td style="padding:0.2em 0.7em; text-align:center;">`bar(x)` = &#36;101,780</td><td style="padding:0.2em 0.7em; text-align:center;">`bar(y)` = &#36;19,940</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">sd</td><td style="padding:0.2em 0.7em; text-align:center;">`s_x` = &#36;63,200</td><td style="padding:0.2em 0.7em; text-align:center;">`s_y` = &#36;5,460</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;"></td><td style="padding:0.2em 0.7em; text-align:center;">`R = -0.499`</td><td style="padding:0.2em 0.7em; text-align:center;"></td></tr>
+</table><p>The least squares slope is `b_1 = (s_y)/(s_x) R`. Using the summary statistics, compute the slope for the regression line of gift aid against family income. Round to four decimal places. `b_1` = [AB0]</p>
+
+<p><small>Guided Practice 8.9, OpenIntro Statistics Section 8.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`b_1 = (s_y)/(s_x) R = (5460)/(63200)(-0.499) = -0.0431`</p>

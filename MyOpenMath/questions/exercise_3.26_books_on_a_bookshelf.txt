@@ -1,0 +1,109 @@
+MyOpenMath question: Exercise 3.26, Books on a bookshelf
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: (a)-(c) probabilities rounded to four
+  decimal places, (d) multiple choice with the reasoning built in.
+- The table is randomized (fiction hardcover 10-16, fiction paperback
+  50-65, nonfiction hardcover 12-18, nonfiction paperback 5-11). Set
+  $usebook = 1 for the book's table (13, 59, 15, 8).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.26 (OpenIntro Statistics 4e): Books on a bookshelf
+$anstypes = "number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $fh = 13
+  $fp = 59
+  $nh = 15
+  $np = 8
+} else {
+  $fh = rand(10,16)
+  $fp = rand(50,65)
+  $nh = rand(12,18)
+  $np = rand(5,11)
+}
+$f = $fh + $fp
+$nf = $nh + $np
+$h = $fh + $nh
+$pp = $fp + $np
+$n = $f + $nf
+$n1 = $n - 1
+$h1 = $h - 1
+$pa = ($h/$n)*($fp/$n1)
+$pb1 = ($fh/$n)*($h1/$n1)
+$pb2 = ($fp/$n)*($h/$n1)
+$pb = $pb1 + $pb2
+$pc = ($f/$n)*($h/$n)
+$da = prettyreal($pa,4,"")
+$db1 = prettyreal($pb1,4,"")
+$db2 = prettyreal($pb2,4,"")
+$db = prettyreal($pb,4,"")
+$dc = prettyreal($pc,4,"")
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`$h/$n * $fp/$n1 ~~ $da`"
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "`$fh/$n * $h1/$n1 + $fp/$n * $h/$n1 ~~ $db`"
+// (c)
+$answer[2] = $pc
+$reqdecimals[2] = 4
+$showanswer[2] = "`$f/$n * $h/$n ~~ $dc`"
+// (d)
+$questions[3] = array("There are many books on the bookcase and only two are drawn, so removing the first book barely changes the probabilities for the second draw. Drawing without replacement is then almost the same as drawing with replacement.","Fiction and hardcover are independent, so the order of the draws does not matter.","Drawing with and without replacement always give the same probability.","The answers are close only because there are more paperbacks than hardcovers.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The table below shows the distribution of books on a bookcase based on whether they are nonfiction or fiction and hardcover or paperback.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">Hardcover</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">Paperback</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">Total</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Fiction</td><td style="padding:2px 10px; text-align:right;">$fh</td><td style="padding:2px 10px; text-align:right;">$fp</td><td style="padding:2px 10px; text-align:right;">$f</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Nonfiction</td><td style="padding:2px 10px; text-align:right;">$nh</td><td style="padding:2px 10px; text-align:right;">$np</td><td style="padding:2px 10px; text-align:right;">$nf</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">$h</td><td style="padding:2px 10px; text-align:right;">$pp</td><td style="padding:2px 10px; text-align:right;">$n</td></tr>
+</table>
+
+<p>(a) Find the probability of drawing a hardcover book first then a paperback fiction book second when drawing without replacement. Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) Determine the probability of drawing a fiction book first and then a hardcover book second, when drawing without replacement. Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) Calculate the probability of the scenario in part (b), except this time complete the calculations under the scenario where the first book is placed back on the bookcase before randomly drawing the second book. Round to four decimal places.<br/>[AB2]</p>
+
+<p>(d) The final answers to parts (b) and (c) are very similar. Why is this the case?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Drawing a hardcover first does not remove any paperback fiction books: P(1st hardcover, 2nd paperback fiction) = `$h/$n xx $fp/$n1 ~~` $da.</p>
+
+<p>(b) Break this into two disjoint statements (F = fiction, H = hardcover, P = paperback): P(1st F, 2nd H) = P(1st FH and 2nd H) + P(1st FP and 2nd H) = `$fh/$n xx $h1/$n1 + $fp/$n xx $h/$n1 ~~` $db1 + $db2 = $db.</p>
+
+<p>(c) With replacement, the first book does not change the bookcase: P(1st F, 2nd H) = `$f/$n xx $h/$n ~~` $dc.</p>
+
+<p>(d) There are so many books on the bookcase and we are only drawing two books, so the probability associated with the second book will be almost entirely unaffected by whatever book is drawn first. This makes the second draw under the &ldquo;without replacement&rdquo; setting almost independent of the first draw, meaning it is about equivalent to drawing with replacement.</p>

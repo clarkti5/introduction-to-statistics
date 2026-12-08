@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 9.23: Spam filtering, Part II</title>
+<meta name="exercise-number" content="9.23">
+<meta name="exercise-title" content="Spam filtering, Part II">
+<meta name="exercise-label" content="spam_filtering_predict">
+<meta name="chapter" content="9">
+<meta name="section" content="Chapter 9 exercises">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="spam_filtering_predict" data-number="9.23">
+<p><span class="eoce-num">9.23</span> <strong class="eoce-title">Spam filtering, Part II.</strong> In Exercise <a class="xref" href="exercise_9.21_spam_filtering_part_i.html">9.21</a>, we encountered a data set where we applied logistic regression to aid in spam classification for individual emails. In this exercise, we’ve taken a small set of these variables and fit a formal model with the following output:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">z value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>z<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">-0.8124</td>
+<td style="text-align: right;">0.0870</td>
+<td style="text-align: right;">-9.34</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">to_multiple</td>
+<td style="text-align: right;">-2.6351</td>
+<td style="text-align: right;">0.3036</td>
+<td style="text-align: right;">-8.68</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">winner</td>
+<td style="text-align: right;">1.6272</td>
+<td style="text-align: right;">0.3185</td>
+<td style="text-align: right;">5.11</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">format</td>
+<td style="text-align: right;">-1.5881</td>
+<td style="text-align: right;">0.1196</td>
+<td style="text-align: right;">-13.28</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">re_subj</td>
+<td style="text-align: right;">-3.0467</td>
+<td style="text-align: right;">0.3625</td>
+<td style="text-align: right;">-8.40</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Write down the model using the coefficients from the model fit.</p></li>
+<li><p>Suppose we have an observation where <span class="math inline">\(\texttt{to\_multiple} = 0\)</span>, <span class="math inline">\(\texttt{winner} = 1\)</span>, <span class="math inline">\(\texttt{format} = 0\)</span>, and <span class="math inline">\(\texttt{re\_subj} = 0\)</span>. What is the predicted probability that this message is spam?</p></li>
+<li><p>Put yourself in the shoes of a data scientist working on a spam filter. For a given message, how high must the probability a message is spam be before you think it would be reasonable to put it in a <em>spambox</em> (which the user is unlikely to check)? What tradeoffs might you consider? Any ideas about how you might make your spam-filtering system even better from the perspective of someone using your email service?</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) The equation is: <span class="math display">\[\begin{aligned}
+    \log\left(\frac{p_i}{1 - p_i}\right)
+      &amp;= -0.8124 \\
+        &amp;\quad- 2.6351 \times \texttt{to\_multiple} \\
+        &amp;\quad + 1.6272 \times \texttt{winner} \\
+        &amp;\quad- 1.5881 \times \texttt{format} \\
+        &amp;\quad - 3.0467 \times \texttt{re\_subj}
+    
+\end{aligned}\]</span> (b) First find <span class="math inline">\(\log\left(\frac{p}{1 - p}\right)\)</span>, then solve for <span class="math inline">\(p\)</span>: <span class="math display">\[\begin{aligned}
+    &amp;\log\left(\frac{p}{1 - p}\right) \\
+      &amp;\quad= -0.8124
+          - 2.6351 \times 0
+          + 1.6272 \times 1 \\
+        &amp;\qquad- 1.5881 \times 0
+          - 3.0467 \times 0 \\
+      &amp;\quad= 0.8148 \\
+    &amp;\frac{p}{1 - p} = e^{0.8148}
+      \quad\to\quad p = 0.693
+    
+\end{aligned}\]</span> (c) It should probably be pretty high, since it could be very disruptive to the person using the email service if they are missing emails that aren’t spam. Even only a 90% chance that a message is spam is probably enough to warrant keeping it in the inbox. Maybe a probability of 99% would be a reasonable cutoff. As for other ideas to make it even better, it may be worth building a second model that tries to classify the importance of an email message. If we have both the spam model and the importance model, we now have a better way to think about cost-benefit tradeoffs. For instance, perhaps we would be willing to have a lower probability-of-spam threshold for messages we were confident were not important, and perhaps we want an even higher probability threshold (e.g. 99.99%) for emails we are pretty sure are important.</p></div>
+<p class="meta">Exercise 9.23, from <a href="../../ch_regr_mult_and_log/HTML/9-6-chapter-exercises.html#spam_filtering_predict">Chapter 9 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

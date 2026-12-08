@@ -1,0 +1,67 @@
+MyOpenMath question: Exercise 3.29, College smokers
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: (a) a whole number (exact), (b) multiple
+  choice with the reasoning built in.
+- The smoking rate (8-20%), the sample size (100, 200, 300 or 500) and
+  the number of students at the gym (20-35) are randomized. Set
+  $usebook = 1 for the book's numbers (13%, 100, 27).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.29 (OpenIntro Statistics 4e): College smokers
+$anstypes = "number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $p = 13
+  $n = 100
+  $g = 27
+} else {
+  $p = rand(8,20)
+  $n = randfrom(array(100,200,300,500))
+  $g = rand(20,35)
+}
+$e = $p*$n/100
+$dp = prettyreal($p/100,2,"")
+// (a)
+$answer[0] = $e
+$showanswer[0] = "$n &times; $dp = $e"
+// (b)
+$questions[1] = array("No. These $g students are not a random sample of the university&rsquo;s students. For example, students waiting for the gym at 9 am on a Saturday may be less likely to smoke than students in general.","Yes. Multiply $g by $dp, since any group of students from the university has the same smoking rate.","No. A group of $g students is too small to have an expected value.","Yes. The expected value is the same for every group of students, $e smokers.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>At a university, $p% of students smoke.</p>
+
+<p>(a) Calculate the expected number of smokers in a random sample of $n students from this university.<br/>[AB0]</p>
+
+<p>(b) The university gym opens at 9 am on Saturday mornings. One Saturday morning at 8:55 am there are $g students outside the gym waiting for it to open. Should you use the same approach from part (a) to calculate the expected number of smokers among these $g students?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) $n &times; $dp = $e.</p>
+
+<p>(b) No, these $g students are not a random sample from the university&rsquo;s student population. For example, it might be argued that the proportion of smokers among students who go to the gym at 9 am on a Saturday morning would be lower than the proportion of smokers in the university as a whole.</p>

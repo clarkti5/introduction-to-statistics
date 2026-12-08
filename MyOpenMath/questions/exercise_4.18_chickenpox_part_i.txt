@@ -1,0 +1,100 @@
+MyOpenMath question: Exercise 4.18, Chickenpox, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) multiple choice with the reasoning
+  built in; (b)-(e) binomial probabilities rounded to four decimal places.
+- Binomial, geometric, negative binomial and Poisson probabilities are
+  exact, rounded to four decimal places (strict, as in Chapter 3).
+- The percent (85-95%) and the count in (b) (92-99 of 100) are randomized.
+  Set $usebook = 1 for the book's numbers (90%, 97).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.18 (OpenIntro Statistics 4e): Chickenpox, Part I
+$anstypes = "choices,number,number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $pp = 90
+  $k = 97
+} else {
+  $pp = rand(85,95)
+  $k = rand(92,99)
+}
+$p = $pp/100
+$q = 1 - $p
+$dq = prettyreal($q,2,"")
+$k2 = 100 - $k
+$pb = nCr(100,$k)*($p)^($k)*(1-($p))^((100)-($k))
+$pd = 1 - $q^10
+$pe = nCr(10,0)*($q)^(0)*(1-($q))^((10)-(0)) + nCr(10,1)*($q)^(1)*(1-($q))^((10)-(1)) + nCr(10,2)*($q)^(2)*(1-($q))^((10)-(2)) + nCr(10,3)*($q)^(3)*(1-($q))^((10)-(3))
+$dpb = prettyreal($pb,4,"")
+$dpd = prettyreal($pd,4,"")
+$dpe = prettyreal($pe,4,"")
+// (a)
+$questions[0] = array("Yes. The trials are independent (a random sample), the number of trials is fixed (n = 100), each trial has two outcomes (had chickenpox or not), and the probability of a success is the same for each trial (p = $p).","No. The probability of a success is not 0.5, so the binomial distribution cannot be used.","No. The people in the sample are not independent, since they are all the same age group.","Yes, but only because the sample size is at least 30.")
+$answer[0] = 0
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "`((100),($k)) ($p)^$k ($dq)^$k2 ~~ $dpb`"
+// (c)
+$answer[2] = $pb
+$reqdecimals[2] = 4
+$showanswer[2] = "$dpb (same as (b))"
+// (d) at least 1 of 10
+$answer[3] = $pd
+$reqdecimals[3] = 4
+$showanswer[3] = "`1 - $dq^10 ~~ $dpd`"
+// (e) at most 3 of 10 have not
+$answer[4] = $pe
+$reqdecimals[4] = 4
+$showanswer[4] = "$dpe"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Boston Children&rsquo;s Hospital estimates that $pp% of Americans have had chickenpox by the time they reach adulthood. Round to four decimal places.</p>
+
+<p>(a) Suppose we take a random sample of 100 American adults. Is the use of the binomial distribution appropriate for calculating the probability that exactly $k out of 100 randomly sampled American adults had chickenpox during childhood?<br/>[AB0]</p>
+
+<p>(b) Calculate the probability that exactly $k out of 100 randomly sampled American adults had chickenpox during childhood.<br/>[AB1]</p>
+
+<p>(c) What is the probability that exactly $k2 out of a new sample of 100 American adults have not had chickenpox in their childhood?<br/>[AB2]</p>
+
+<p>(d) What is the probability that at least 1 out of 10 randomly sampled American adults have had chickenpox?<br/>[AB3]</p>
+
+<p>(e) What is the probability that at most 3 out of 10 randomly sampled American adults have not had chickenpox?<br/>[AB4]</p>
+
+<p><small>Source: Boston Children&rsquo;s Hospital, Chickenpox summary page, referenced April 29, 2021. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The binomial conditions are met: 1. Independent trials: In a random sample, whether or not one adult has had chickenpox does not depend on whether or not another one has. 2. Fixed number of trials: n = 100. 3. Only two outcomes at each trial: Have or have not had chickenpox. 4. Probability of a success is the same for each trial: p = $p.</p>
+
+<p>(b) Let X be number of people who have had chickenpox in childhood, using a binomial distribution with n = 100 and p = $p: `P(X = $k) = ((100),($k)) ($p)^$k ($dq)^$k2 ~~` $dpb.</p>
+
+<p>(c) P($k out of 100 did have chickenpox) = P($k2 out of 100 did not have chickenpox in childhood) = $dpb.</p>
+
+<p>(d) P(X &ge; 1) = 1 &minus; P(X = 0) = `1 - $dq^10 ~~` $dpd.</p>
+
+<p>(e) With p = $dq for not having had chickenpox: P(X &le; 3) = P(X = 0) + P(X = 1) + P(X = 2) + P(X = 3) &asymp; $dpe.</p>

@@ -1,0 +1,106 @@
+MyOpenMath question: Exercise 8.38, Trees
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload trees.png (it is in this folder),
+   set its variable name to:   tr
+   and its description to:
+   Two scatterplots for 31 black cherry trees, both with volume (about 10 to 80 cubic feet) on the vertical axis. Left: volume against height (60 to 90 feet); a loose upward trend that spreads out for taller trees. Right: volume against diameter (8 to 22 inches); a tight upward trend that bends upward slightly, with one tree at about 21 inches and 77 cubic feet.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 8 parts: (a) direction, form and strength drop-downs (key: positive,
+  linear, weak-to-moderate, as in the manual) and a multiple-choice part on
+  the non-constant variance; (b) direction and strength drop-downs (key:
+  positive, strong; the manual says "very strong") and a multiple-choice part
+  on the slight curvature (so no linear/curved form drop-down); (c) multiple
+  choice.
+- Describing a relationship: direction, form and strength drop-downs
+  (strength: weak / weak-to-moderate / moderate / moderate-to-strong /
+  strong), keyed to the solutions manual's description.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.38 (OpenIntro Statistics 4e): Trees
+$anstypes = "choices,choices,choices,choices,choices,choices,choices,choices"
+
+$dirs = array("positive","negative","no clear direction")
+$forms = array("linear","curved (nonlinear)")
+$strs = array("weak","weak-to-moderate","moderate","moderate-to-strong","strong")
+// direction
+$questions[0] = $dirs
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// form
+$questions[1] = $forms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// strength
+$questions[2] = $strs
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 1
+$questions[3] = array("The volume of trees is more variable for taller trees (non-constant variance).","The relationship is strongly curved.","The variability in volume is the same at all heights.","There is no relationship between height and volume.")
+$answer[3] = 0
+$dirs = array("positive","negative","no clear direction")
+$strs = array("weak","weak-to-moderate","moderate","moderate-to-strong","strong")
+// direction
+$questions[4] = $dirs
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// strength
+$questions[5] = $strs
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 4
+$questions[6] = array("It is nearly linear but may include slight curvature.","It is a U shape.","There is no clear form, since the points are widely scattered.","It is perfectly linear, with every point on a line.")
+$answer[6] = 0
+// c
+$questions[7] = array("Diameter, since its relationship with volume is much stronger; but a model that accounts for the slight curvature may be even better.","Height, since taller trees have more timber.","Height, since its relationship with volume is linear while diameter&rsquo;s is curved.","Either one, since both relationships are positive.")
+$answer[7] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The scatterplots below show the relationship between height, diameter, and volume of timber in 31 felled black cherry trees. The diameter of the tree is measured 4.5 feet above the ground.</p>
+
+<p style="text-align:center;">$tr</p>
+
+<p>(a) Describe the relationship between volume and height of these trees.</p>
+<p>Direction: [AB0] &nbsp; Form: [AB1] &nbsp; Strength: [AB2]</p>
+
+<p>Which other feature of the volume-versus-height plot is notable?<br/>[AB3]</p>
+
+<p>(b) Describe the relationship between volume and diameter of these trees.</p>
+<p>Direction: [AB4] &nbsp; Strength: [AB5]</p>
+
+<p>Which statement about the form of the volume-versus-diameter relationship is best?<br/>[AB6]</p>
+
+<p>(c) Suppose you have height and diameter measurements for another black cherry tree. Which of these variables would be preferable to use to predict the volume of timber in this tree using a simple linear regression model?<br/>[AB7]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) There is a weak-to-moderate, positive, linear association between height and volume. There also appears to be some non-constant variance since the volume of trees is more variable for taller trees.</p>
+
+<p>(b) There is a very strong, positive association between diameter and volume. The relationship may include slight curvature.</p>
+
+<p>(c) Since the relationship is stronger between volume and diameter, using diameter would be preferred. However, as mentioned in part (b), the relationship between volume and diameter may not be linear, and so we may benefit from a model that properly accounts for nonlinearity.</p>

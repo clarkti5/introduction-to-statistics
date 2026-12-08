@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 5.37: Gender pay gap in medicine</title>
+<meta name="exercise-number" content="5.37">
+<meta name="exercise-title" content="Gender pay gap in medicine">
+<meta name="exercise-label" content="gender_pay_gap_medicine">
+<meta name="chapter" content="5">
+<meta name="section" content="Chapter 5 exercises">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="gender_pay_gap_medicine" data-number="5.37">
+<p><span class="eoce-num">5.37</span> <strong class="eoce-title">Gender pay gap in medicine.</strong> A study examined the average pay for men and women entering the workforce as doctors for 21 different positions.</p>
+<ol class="parts" type="a">
+<li><p><span class="anchor" id="gender_pay_gap_medicine_hypotheses"></span> If each gender was equally paid, then we would expect about half of those positions to have men paid more than women and women would be paid more than men in the other half of positions. Write appropriate hypotheses to test this scenario.</p></li>
+<li><p>Men were, on average, paid more in 19 of those 21 positions. Supposing these 21 positions represent a simple random sample, complete a hypothesis test using your hypotheses from part (<a class="xref" href="../../ch_foundations_for_inf/HTML/5-4-chapter-exercises.html#gender_pay_gap_medicine_hypotheses">a</a>).</p></li>
+</ol>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> AT, Lo Sasso, Richards MR, Chou CF, and Gerber SE. 2011. <em>Health
+Affairs</em> 30 (2).</p>
+<h2>Solution</h2>
+<div class="solution"><p>(a) In effect, we’re checking whether men are paid more than women (or vice-versa), and we’d expect these outcomes with either chance under the null hypothesis: <span class="math display">\[\begin{aligned}
+    &amp;H_0: p = 0.5
+    &amp;&amp;H_A: p \neq 0.5
+    
+\end{aligned}\]</span> We’ll use <span class="math inline">\(p\)</span> to represent the fraction of cases where men are paid more than women.<br/>
+(b) Below is the completion of the hypothesis test.</p>
+<ul>
+<li><p>There isn’t a good way to check independence here since the jobs are not a simple random sample. However, independence doesn’t seem unreasonable, since the individuals in each job are different from each other. The success-failure condition is met since we check it using the null proportion: <span class="math inline">\(p_0 n = (1 - p_0) n = 10.5\)</span> is greater than 10.</p></li>
+<li><p>We can compute the sample proportion, <span class="math inline">\(SE\)</span>, and test statistic: <span class="math display">\[\begin{aligned}
+    \hat{p} &amp;= 19 / 21 = 0.905 \\
+    SE &amp;= \sqrt{\frac{0.5 \times (1 - 0.5)}{21}} = 0.109 \\
+    Z &amp;= \frac{0.905 - 0.5}{0.109} = 3.72
+    
+\end{aligned}\]</span> The test statistic <span class="math inline">\(Z\)</span> corresponds to an upper tail area of about 0.0001, so the p-value is 2 times this value: 0.0002.</p></li>
+<li><p>Because the p-value is smaller than 0.05, we reject the notion that all these gender pay disparities are due to chance. Because we observe that men are paid more in a higher proportion of cases and we have rejected <span class="math inline">\(H_0\)</span>, we can conclude that men are being paid higher amounts in ways not explainable by chance alone.</p></li>
+</ul>
+<p>If you’re curious for more info around this topic, including a discussion about adjusting for additional factors that affect pay, please see the following video by Healthcare Triage: <a href="https://www.openintro.org/redirect.php?go=textbook-yt_healthcare_triage_gender_pay_gap">youtu.be/aVhgKSULNQA</a>.</p></div>
+<p class="meta">Exercise 5.37, from <a href="../../ch_foundations_for_inf/HTML/5-4-chapter-exercises.html#gender_pay_gap_medicine">Chapter 5 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

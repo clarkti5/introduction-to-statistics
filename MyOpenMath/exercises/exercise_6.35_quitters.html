@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 6.35: Quitters</title>
+<meta name="exercise-number" content="6.35">
+<meta name="exercise-title" content="Quitters">
+<meta name="exercise-label" content="quitters_chisq_independence">
+<meta name="chapter" content="6">
+<meta name="section" content="6.4 Testing for independence in two-way tables">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="quitters_chisq_independence" data-number="6.35">
+<p><span class="eoce-num">6.35</span> <strong class="eoce-title">Quitters.</strong> Does being part of a support group affect the ability of people to quit smoking? A county health department enrolled 300 smokers in a randomized experiment. 150 participants were assigned to a group that used a nicotine patch and met weekly with a support group; the other 150 received the patch and did not meet with a support group. At the end of the study, 40 of the participants in the patch plus support group had quit smoking while only 30 smokers had quit in the other group.</p>
+<ol class="parts" type="a">
+<li><p>Create a two-way table presenting the results of this study.</p></li>
+<li><p>Answer each of the following questions under the null hypothesis that being part of a support group does not affect the ability of people to quit smoking, and indicate whether the expected values are higher or lower than the observed values.</p>
+<ol class="subparts" type="i">
+<li><p>How many subjects in the “patch + support" group would you expect to quit?</p></li>
+<li><p>How many subjects in the “patch only" group would you expect to not quit?</p></li>
+</ol></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) Two-way table:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Quit</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Treatment</em></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Total</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Patch + support group</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: center;">110</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Only patch</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: left;">70</td>
+<td style="text-align: center;">230</td>
+<td style="text-align: center;">300</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>(b-i) <span class="math inline">\(E_{row_1, col_1} = \frac{(row~1~total)\times(col~1~total)}{table~total} = 35\)</span>. This is lower than the observed value.<br/>
+(b-ii) <span class="math inline">\(E_{row_2, col_2} = \frac{(row~2~total)\times(col~2~total)}{table~total} = 115\)</span>. This is lower than the observed value.</p></div>
+<p class="meta">Exercise 6.35, from <a href="../../ch_inference_for_props/HTML/6-4-testing-for-independence-in-two-way-tables.html#quitters_chisq_independence">6.4 Testing for independence in two-way tables</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

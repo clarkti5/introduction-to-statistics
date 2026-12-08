@@ -1,0 +1,75 @@
+MyOpenMath question: Reading 9.5, Example 9.30, Resume callbacks: was race a meaningful factor?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: whether race is statistically
+  significant (drop-down), which group had the higher callback rate
+  with everything else held constant (drop-down), and whether a causal
+  conclusion is justified (multiple choice; from the section's text
+  on the experimental design).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.5: Example 9.30, Resume callbacks: was race a meaningful factor? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Yes, the p-value is very small (less than 0.0001)","No, the p-value is larger than 0.05")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("Applicants whose first name implied they were White","Applicants whose first name implied they were Black","Neither; the callback rates were about the same")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("Yes: the names (and every other resume characteristic) were randomly assigned, so this experiment supports a causal conclusion.","No: a regression model can never support a causal conclusion.","No: the study only included jobs in two cities.","Yes: the sample size was large.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>In a study of job application callback rates, researchers sent fake resumes to job postings in Boston and Chicago. Every resume characteristic (years of experience, honors, military experience, email address, and so on) was randomly assigned, and each resume was randomly given a first name that would usually be interpreted as belonging to a Black or White, male or female applicant. The response is whether the employer called back.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th></th><th style="padding:0.2em 0.8em;">Estimate</th><th style="padding:0.2em 0.8em;">Std. Error</th><th style="padding:0.2em 0.8em;">z value</th><th style="padding:0.2em 0.8em;">Pr(&gt;|z|)</th></tr>
+<tr><td>(Intercept)</td><td style="text-align:right; padding:0.2em 0.8em;">-2.7162</td><td style="text-align:right; padding:0.2em 0.8em;">0.1551</td><td style="text-align:right; padding:0.2em 0.8em;">-17.51</td><td style="text-align:right; padding:0.2em 0.8em;">&lt;0.0001</td></tr>
+<tr><td>job_city: <em>Chicago</em></td><td style="text-align:right; padding:0.2em 0.8em;">-0.4364</td><td style="text-align:right; padding:0.2em 0.8em;">0.1141</td><td style="text-align:right; padding:0.2em 0.8em;">-3.83</td><td style="text-align:right; padding:0.2em 0.8em;">0.0001</td></tr>
+<tr><td>years_experience</td><td style="text-align:right; padding:0.2em 0.8em;">0.0206</td><td style="text-align:right; padding:0.2em 0.8em;">0.0102</td><td style="text-align:right; padding:0.2em 0.8em;">2.02</td><td style="text-align:right; padding:0.2em 0.8em;">0.0430</td></tr>
+<tr><td>honors</td><td style="text-align:right; padding:0.2em 0.8em;">0.7634</td><td style="text-align:right; padding:0.2em 0.8em;">0.1852</td><td style="text-align:right; padding:0.2em 0.8em;">4.12</td><td style="text-align:right; padding:0.2em 0.8em;">&lt;0.0001</td></tr>
+<tr><td>military</td><td style="text-align:right; padding:0.2em 0.8em;">-0.3443</td><td style="text-align:right; padding:0.2em 0.8em;">0.2157</td><td style="text-align:right; padding:0.2em 0.8em;">-1.60</td><td style="text-align:right; padding:0.2em 0.8em;">0.1105</td></tr>
+<tr><td>email_address</td><td style="text-align:right; padding:0.2em 0.8em;">0.2221</td><td style="text-align:right; padding:0.2em 0.8em;">0.1130</td><td style="text-align:right; padding:0.2em 0.8em;">1.97</td><td style="text-align:right; padding:0.2em 0.8em;">0.0494</td></tr>
+<tr><td>race: <em>white</em></td><td style="text-align:right; padding:0.2em 0.8em;">0.4429</td><td style="text-align:right; padding:0.2em 0.8em;">0.1080</td><td style="text-align:right; padding:0.2em 0.8em;">4.10</td><td style="text-align:right; padding:0.2em 0.8em;">&lt;0.0001</td></tr>
+<tr><td>sex: <em>male</em></td><td style="text-align:right; padding:0.2em 0.8em;">-0.1959</td><td style="text-align:right; padding:0.2em 0.8em;">0.1352</td><td style="text-align:right; padding:0.2em 0.8em;">-1.45</td><td style="text-align:right; padding:0.2em 0.8em;">0.1473</td></tr>
+</table>
+<p style="text-align:center;"><small>Logistic regression model for the callback data, after variable selection using AIC (Figure 9.24).</small></p>
+<p>The <code>race</code> variable had taken only two levels: black and white. Based on the model results, was race a meaningful factor for whether a prospective employer would call back? Use `alpha = 0.05`.</p>
+
+<p>Is race statistically significant? [AB0]</p>
+
+<p>Holding the other variables constant, which applicants had the higher callback rate? [AB1]</p>
+
+<p>Can we conclude that the perceived race of the applicant <em>caused</em> the difference in callback rates?<br/>[AB2]</p>
+
+<p><small>Example 9.30, OpenIntro Statistics Section 9.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We see that the p-value for this coefficient is very small (very nearly zero), which implies that race played a statistically significant role in whether a candidate received a callback. Additionally, we see that the coefficient shown corresponds to the level of white, and it is positive. This positive coefficient reflects a positive gain in callback rate for resumes where the candidate&rsquo;s first name implied they were White. The data provide very strong evidence of racism by prospective employers that favors resumes where the first name is typically interpreted to be White.</p>
+<p>All of the attributes listed on each resume were randomly assigned, so due to the experimental nature of this study, we can infer causation between these variables and the callback rate when the variable is statistically significant.</p>

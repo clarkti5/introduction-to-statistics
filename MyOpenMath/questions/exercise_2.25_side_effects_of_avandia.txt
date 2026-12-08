@@ -1,0 +1,124 @@
+MyOpenMath question: Exercise 2.25, Side effects of Avandia
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload avandia.png (it is in this folder),
+   set its variable name to:   avandia
+   and its description to:
+   A relative frequency histogram of simulated rosiglitazone cardiovascular events from 1,000 simulations, ranging from about 2,240 to 2,460 and centered near 2,360 to 2,370. The tallest bar, about 0.25, is near 2,360 to 2,380. No simulated count reaches 2,593.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Nine parts, equally weighted: (a) four true/false drop-downs
+  (shared list $tf), (b) a proportion rounded to three decimal places,
+  (c) an expected count rounded to the nearest whole number, (d) three
+  multiple-choice parts.
+- For the false statements the book asks why; the Detailed Solution
+  explains. Parts (d)(i)-(iii) are multiple choice with the reasoning
+  built in.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized: the numbers come from the real study and match
+  the simulation histogram.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.25 (OpenIntro Statistics 4e): Side effects of Avandia
+$anstypes = "choices,choices,choices,choices,number,number,choices,choices,choices"
+
+$tf = array("True","False")
+// (a) true or false
+for ($i=0..3) {
+  $questions[$i] = $tf
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 1   // (i) false
+$answer[1] = 0   // (ii) true
+$answer[2] = 1   // (iii) false
+$answer[3] = 0   // (iv) true
+
+// (b) proportion with cardiovascular problems
+$answer[4] = 7979/227571
+$reqdecimals[4] = 3
+$showanswer[4] = "`7979/227571 ~~ 0.035`"
+
+// (c) expected count under independence
+$answer[5] = 67593*7979/227571
+$reqdecimals[5] = 0
+$showanswer[5] = "`67593 xx 7979/227571 ~~ 2370`"
+
+// (d)(i)
+$questions[6] = array("`H_0`: treatment and cardiovascular problems are independent, and the difference in incidence rates is due to chance. `H_A`: they are not independent, and rosiglitazone is associated with an increased risk of cardiovascular problems.","`H_0`: rosiglitazone causes cardiovascular problems. `H_A`: pioglitazone causes cardiovascular problems.","`H_0`: the rate of cardiovascular problems is 3.5% in both groups. `H_A`: the rate is 3.8% in the rosiglitazone group.","`H_0`: the two treatment groups are the same size. `H_A`: the two treatment groups are different sizes.")
+$answer[6] = 0
+
+// (d)(ii)
+$questions[7] = array("More patients with cardiovascular problems in the rosiglitazone group","Fewer patients with cardiovascular problems in the rosiglitazone group")
+$answer[7] = 0
+$noshuffle[7] = "all"
+
+// (d)(iii)
+$questions[8] = array("All 1,000 simulations gave fewer than the 2,593 events actually observed, so the results are unlikely under independence. There is convincing evidence that rosiglitazone is associated with an increased risk of cardiovascular problems.","Most simulations gave about 2,370 events, so the observed 2,593 is consistent with independence; there is no evidence of a relationship.","The simulations prove that rosiglitazone causes cardiovascular problems.","Some simulations gave more than 2,400 events, so the observed result could easily be due to chance.")
+$answer[8] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Rosiglitazone is the active ingredient in the controversial type 2 diabetes medicine Avandia and has been linked to an increased risk of serious cardiovascular problems such as stroke, heart failure, and death. A common alternative treatment is pioglitazone, the active ingredient in a diabetes medicine called Actos. In a nationwide retrospective observational study of 227,571 Medicare beneficiaries aged 65 years or older, it was found that 2,593 of the 67,593 patients using rosiglitazone and 5,386 of the 159,978 using pioglitazone had serious cardiovascular problems. These data are summarized in the contingency table below.</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td></td><td></td><th colspan="2" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Cardiovascular problems</em></th><td></td></tr>
+<tr><td></td><td></td><th style="padding:2px 10px; text-align:right;">Yes</th><th style="padding:2px 10px; text-align:right;">No</th><th style="padding:2px 10px; text-align:right;">Total</th></tr>
+<tr style="border-top:1px solid #000;"><td rowspan="2" style="padding:2px 10px;"><em>Treatment</em></td><td style="padding:2px 10px; text-align:left;">Rosiglitazone</td><td style="padding:2px 10px; text-align:right;">2,593</td><td style="padding:2px 10px; text-align:right;">65,000</td><td style="padding:2px 10px; text-align:right;">67,593</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Pioglitazone</td><td style="padding:2px 10px; text-align:right;">5,386</td><td style="padding:2px 10px; text-align:right;">154,592</td><td style="padding:2px 10px; text-align:right;">159,978</td></tr>
+<tr style="border-top:1px solid #000;"><td></td><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">7,979</td><td style="padding:2px 10px; text-align:right;">219,592</td><td style="padding:2px 10px; text-align:right;">227,571</td></tr>
+</table>
+
+<p>(a) Determine if each of the following statements is true or false. Be careful: The reasoning may be wrong even if the statement&rsquo;s conclusion is correct. In such cases, the statement should be considered false.</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Statement</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th></tr>
+<tr><td style="padding:2px 10px;">(i) Since more patients on pioglitazone had cardiovascular problems (5,386 vs. 2,593), we can conclude that the rate of cardiovascular problems for those on a pioglitazone treatment is higher.</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">(ii) The data suggest that diabetic patients who are taking rosiglitazone are more likely to have cardiovascular problems since the rate of incidence was (2,593 / 67,593 = 0.038) 3.8% for patients on this treatment, while it was only (5,386 / 159,978 = 0.034) 3.4% for patients on pioglitazone.</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">(iii) The fact that the rate of incidence is higher for the rosiglitazone group proves that rosiglitazone causes serious cardiovascular problems.</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">(iv) Based on the information provided so far, we cannot tell if the difference between the rates of incidences is due to a relationship between the two variables or due to chance.</td><td style="padding:2px 10px;">[AB3]</td></tr>
+</table>
+
+<p>(b) What proportion of all patients had cardiovascular problems? Round to three decimal places.<br/>[AB4]</p>
+
+<p>(c) If the type of treatment and having cardiovascular problems were independent, about how many patients in the rosiglitazone group would we expect to have had cardiovascular problems? Round to the nearest whole number.<br/>[AB5]</p>
+
+<p>(d) We can investigate the relationship between outcome and treatment in this study using a randomization technique. While in reality we would carry out the simulations required for randomization using statistical software, suppose we actually simulate using index cards. In order to simulate from the independence model, which states that the outcomes were independent of the treatment, we write whether or not each patient had a cardiovascular problem on cards, shuffled all the cards together, then deal them into two groups of size 67,593 and 159,978. We repeat this simulation 1,000 times and each time record the number of people in the rosiglitazone group who had cardiovascular problems. Use the relative frequency histogram of these counts to answer (i)-(iii).</p>
+
+<p style="text-align:center;">$avandia</p>
+
+<p>(i) What are the claims being tested?<br/>[AB6]</p>
+
+<p>(ii) Compared to the number calculated in part (c), which would provide more support for the alternative hypothesis, more or fewer patients with cardiovascular problems in the rosiglitazone group?<br/>[AB7]</p>
+
+<p>(iii) What do the simulation results suggest about the relationship between taking rosiglitazone and having cardiovascular problems in diabetic patients?<br/>[AB8]</p>
+
+<p><small>Source: Graham, D. J., R. Ouellet-Hellstrom, T. E. MaCurdy, F. Ali, C. Sholley, C. Worrall, and J. A. Kelman. 2010. &ldquo;Risk of Acute Myocardial Infarction, Stroke, Heart Failure, and Death in Elderly Medicare Patients Treated with Rosiglitazone or Pioglitazone.&rdquo; <em>JAMA</em> 304 (4): 411. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) (i) False. Instead of comparing counts, we should compare percentages of people in each group who suffered cardiovascular problems. (ii) True. (iii) False. Association does not imply causation. We cannot infer a causal relationship based on an observational study. The difference from part (ii) is subtle. (iv) True.</p>
+
+<p>(b) Proportion of all patients who had cardiovascular problems: `7979/227571 ~~ 0.035`.</p>
+
+<p>(c) The expected number of heart attacks in the rosiglitazone group, if having cardiovascular problems and treatment were independent, can be calculated as the number of patients in that group multiplied by the overall cardiovascular problem rate in the study: `67593 xx 7979/227571 ~~ 2370`.</p>
+
+<p>(d) (i) `H_0`: The treatment and cardiovascular problems are independent. They have no relationship, and the difference in incidence rates between the rosiglitazone and pioglitazone groups is due to chance. `H_A`: The treatment and cardiovascular problems are not independent. The difference in the incidence rates between the rosiglitazone and pioglitazone groups is not due to chance and rosiglitazone is associated with an increased risk of serious cardiovascular problems.</p>
+
+<p>(ii) A higher number of patients with cardiovascular problems than expected under the assumption of independence would provide support for the alternative hypothesis as this would suggest that rosiglitazone increases the risk of such problems.</p>
+
+<p>(iii) In the actual study, we observed 2,593 cardiovascular events in the rosiglitazone group. In the 1,000 simulations under the independence model, we observed somewhat less than 2,593 in every single simulation, which suggests that the actual results did not come from the independence model. That is, the variables do not appear to be independent, and we reject the independence model in favor of the alternative. The study&rsquo;s results provide convincing evidence that rosiglitazone is associated with an increased risk of cardiovascular problems.</p>

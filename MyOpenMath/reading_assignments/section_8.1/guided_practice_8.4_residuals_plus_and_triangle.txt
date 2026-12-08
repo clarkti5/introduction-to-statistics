@@ -1,0 +1,63 @@
+MyOpenMath question: Reading 8.1, Guided Practice 8.4, Residuals for the + and triangle observations
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload scattHeadLTotalLLineResiduals.png (it is in this folder),
+   set its variable name to:   possum
+   and its description to:
+   Scatterplot of head length (mm, about 83 to 103) against total length (cm, about 75 to 97) for 104 possums, with an upward line. Three points are marked: an × near (77, 85.3) just below the line, a + near (85, 98.6) well above the line, and a triangle near (95.5, 94) below the line.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: each prediction and residual (within 0.01,
+  or the range from the book's rounded value to the exact value).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.1: Guided Practice 8.4, Residuals for the + and triangle observations (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 91.15
+$abstolerance[0] = 0.01
+$showanswer[0] = "41 + 0.59 × 85.0 = 91.15"
+$answer[1] = 7.45
+$abstolerance[1] = 0.01
+$showanswer[1] = "98.6 - 91.15 = 7.45"
+$answer[2] = 97.3225
+$abstolerance[2] = 0.0226
+$showanswer[2] = "41 + 0.59 × 95.5 = 97.345 (the book: 97.3)"
+$answer[3] = -3.3225
+$abstolerance[3] = 0.0226
+$showanswer[3] = "94.0 - 97.345 = -3.345 (the book: -3.3)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Researchers measured 104 brushtail possums. A line fit by eye to predict head length (`y`, mm) from total length (`x`, cm) is `hat(y) = 41 + 0.59x`.</p>
+<p style="text-align:center;">$possum</p>
+<p>Compute the residuals for the &ldquo;+&rdquo; observation `(85.0, 98.6)` and the &ldquo;&#9651;&rdquo; observation `(95.5, 94.0)` using `hat(y) = 41 + 0.59x`.</p>
+
+<p>&ldquo;+&rdquo;: `hat(y)_+` = [AB0], residual `e_+` = [AB1]</p>
+<p>&ldquo;&#9651;&rdquo;: `hat(y)_triangle` = [AB2], residual `e_triangle` = [AB3]</p>
+
+<p><small>Guided Practice 8.4, OpenIntro Statistics Section 8.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(+) First compute the predicted value based on the model: `hat(y)_+ = 41 + 0.59 xx 85.0 = 91.15`. Then the residual is given by `e_+ = y_+ - hat(y)_+ = 98.6 - 91.15 = 7.45`. This was close to the earlier estimate of 7.</p>
+<p>(&#9651;) `hat(y)_triangle = 41 + 0.59 x_triangle = 97.3`. `e_triangle = y_triangle - hat(y)_triangle = -3.3`, close to the estimate of &minus;4.</p>

@@ -1,0 +1,63 @@
+MyOpenMath question: Exercise 6.32, True or false, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 multiple-choice parts, equally weighted, each a true/false
+  statement with the reasoning built into the choices.
+- Nothing is randomized (the statements use the book's numbers).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.32 (OpenIntro Statistics 4e): True or false, Part II
+$anstypes = "choices,choices,choices,choices"
+
+$questions[0] = array("True. The mean of a chi-square distribution equals its degrees of freedom.","False. The mean is always 0.","False. The mean decreases as the degrees of freedom increases.","True, but only up to 10 degrees of freedom.")
+$answer[0] = 0
+$questions[1] = array("True. The p-value is P(`chi_5^2 > 10`) &asymp; 0.0752, which is greater than 0.05.","False. Any chi-square statistic above 5 leads to rejecting `H_0`.","False. The p-value is about 0.0376, less than 0.05.","True, because 10 is twice the degrees of freedom.")
+$answer[1] = 0
+$questions[2] = array("False. The chi-square distribution is right skewed and the p-value is P(`chi^2 > X^2`), so we only shade the right tail.","True. Like a two-sided Z test, both tails are shaded.","False. We only shade the left tail.","True. The p-value is double the right tail area.")
+$answer[2] = 0
+$questions[3] = array("False. The variability increases as the degrees of freedom increases.","True. More degrees of freedom make the distribution narrower.","True. The standard deviation is always 1.","False. The variability does not depend on the degrees of freedom.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine if the statements below are true or false, and choose the explanation for your reasoning. (For each false statement, the correct explanation gives a wording that makes it true.)</p>
+
+<p>(a) As the degrees of freedom increases, the mean of the chi-square distribution increases.<br/>[AB0]</p>
+
+<p>(b) If you found `chi^2 = 10` with `df = 5` you would fail to reject `H_0` at the 5% significance level.<br/>[AB1]</p>
+
+<p>(c) When finding the p-value of a chi-square test, we always shade the tail areas in both tails.<br/>[AB2]</p>
+
+<p>(d) As the degrees of freedom increases, the variability of the chi-square distribution decreases.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) True.</p>
+
+<p>(b) True. The p-value is P(`chi_5^2 > 10`) &asymp; 0.0752 &gt; 0.05.</p>
+
+<p>(c) False. The chi-square distribution is right skewed, and the p-value is defined as P(`chi^2 > X^2`), therefore we only shade the right tail.</p>
+
+<p>(d) False. The variability increases as the degrees of freedom increases.</p>

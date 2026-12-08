@@ -1,0 +1,65 @@
+MyOpenMath question: Reading 9.1, Example 9.8, How many predictors?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: k (exact) and the number of terms for a
+  p-level categorical predictor (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.1: Example 9.8, How many predictors? (OpenIntro Statistics 4e)
+$anstypes = "number,choices"
+
+loadlibrary("stats")
+$answer[0] = 9
+$questions[1] = array("p − 1","p","p + 1","1")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The <code>loans</code> data set has 10,000 loans from the peer-to-peer lender Lending Club. The outcome is the loan&rsquo;s interest rate (in percent). The variable <code>income_ver</code> describes whether the borrower&rsquo;s income source and amount have been verified (levels <code>verified</code>, <code>source_only</code>, and <code>not</code>), and <code>bankruptcy</code> is 1 if the borrower has a past bankruptcy in their record and 0 if not.</p>
+<p>The other predictors: <code>debt_to_income</code> (total debt as a percent of income), <code>credit_util</code> (the fraction of available credit in use), <code>term</code> (loan length in months), <code>issued</code> (month issued: Jan2018, Feb2018, or Mar2018), and <code>credit_checks</code> (credit checks in the last 12 months). Output for the multiple regression of interest rate on all of these predictors:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">Estimate</th><th style="padding:0.2em 0.7em;">Std. Error</th><th style="padding:0.2em 0.7em;">t value</th><th style="padding:0.2em 0.7em;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">(Intercept)</td><td style="padding:0.2em 0.7em; text-align:center;">1.9251</td><td style="padding:0.2em 0.7em; text-align:center;">0.2102</td><td style="padding:0.2em 0.7em; text-align:center;">9.16</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">income_ver: source_only</td><td style="padding:0.2em 0.7em; text-align:center;">0.9750</td><td style="padding:0.2em 0.7em; text-align:center;">0.0991</td><td style="padding:0.2em 0.7em; text-align:center;">9.83</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">income_ver: verified</td><td style="padding:0.2em 0.7em; text-align:center;">2.5374</td><td style="padding:0.2em 0.7em; text-align:center;">0.1172</td><td style="padding:0.2em 0.7em; text-align:center;">21.65</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">debt_to_income</td><td style="padding:0.2em 0.7em; text-align:center;">0.0211</td><td style="padding:0.2em 0.7em; text-align:center;">0.0029</td><td style="padding:0.2em 0.7em; text-align:center;">7.18</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">credit_util</td><td style="padding:0.2em 0.7em; text-align:center;">4.8959</td><td style="padding:0.2em 0.7em; text-align:center;">0.1619</td><td style="padding:0.2em 0.7em; text-align:center;">30.24</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">bankruptcy</td><td style="padding:0.2em 0.7em; text-align:center;">0.3864</td><td style="padding:0.2em 0.7em; text-align:center;">0.1324</td><td style="padding:0.2em 0.7em; text-align:center;">2.92</td><td style="padding:0.2em 0.7em; text-align:center;">0.0035</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">term</td><td style="padding:0.2em 0.7em; text-align:center;">0.1537</td><td style="padding:0.2em 0.7em; text-align:center;">0.0039</td><td style="padding:0.2em 0.7em; text-align:center;">38.96</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">issued: Jan2018</td><td style="padding:0.2em 0.7em; text-align:center;">0.0276</td><td style="padding:0.2em 0.7em; text-align:center;">0.1081</td><td style="padding:0.2em 0.7em; text-align:center;">0.26</td><td style="padding:0.2em 0.7em; text-align:center;">0.7981</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">issued: Mar2018</td><td style="padding:0.2em 0.7em; text-align:center;">-0.0397</td><td style="padding:0.2em 0.7em; text-align:center;">0.1065</td><td style="padding:0.2em 0.7em; text-align:center;">-0.37</td><td style="padding:0.2em 0.7em; text-align:center;">0.7093</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">credit_checks</td><td style="padding:0.2em 0.7em; text-align:center;">0.2282</td><td style="padding:0.2em 0.7em; text-align:center;">0.0182</td><td style="padding:0.2em 0.7em; text-align:center;">12.51</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+</table><p style="text-align:center;">`df = 9990`</p>
+<p>Writing out the regression model with these point estimates, how many predictor coefficients are in the model? `k` = [AB0]</p>
+<p>In general, a categorical predictor with `p` different levels is represented by [AB1] terms in a multiple regression model.</p>
+
+<p><small>Example 9.8, OpenIntro Statistics Section 9.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The fitted model for the interest rate is given by</p>
+<p>`hat(rate) = 1.925 + 0.975 xx` income_ver<sub>source_only</sub> `+ 2.537 xx` income_ver<sub>verified</sub> `+ 0.021 xx` debt_to_income `+ 4.896 xx` credit_util `+ 0.386 xx` bankruptcy `+ 0.154 xx` term `+ 0.028 xx` issued<sub>Jan2018</sub> `- 0.040 xx` issued<sub>Mar2018</sub> `+ 0.228 xx` credit_checks</p>
+<p>If we count up the number of predictor coefficients, we get the effective number of predictors in the model: `k = 9`. Notice that the issued categorical predictor counts as two, once for the two levels shown in the model. In general, a categorical predictor with `p` different levels will be represented by `p - 1` terms in a multiple regression model.</p>

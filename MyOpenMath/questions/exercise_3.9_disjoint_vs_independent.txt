@@ -1,0 +1,66 @@
+MyOpenMath question: Exercise 3.9, Disjoint vs. independent
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: (a) and (b) drop-downs sharing one list
+  ($dio), (c) multiple choice.
+- For (a) the book notes the answer depends on whether the class is
+  graded on a curve; the question states that it is not.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.9 (OpenIntro Statistics 4e): Disjoint vs. independent
+$anstypes = "choices,choices,choices"
+
+$dio = array("Disjoint","Independent","Neither")
+for ($i=0..1) {
+  $questions[$i] = $dio
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 1   // independent
+$answer[1] = 2   // neither
+
+// (c)
+$questions[2] = array("No. Independent events can occur at the same time; one occurring does not preclude the other.","Yes. If two events can occur at the same time, they must be dependent.","Yes. Only disjoint events can be independent.","No. Events that can occur at the same time are always disjoint.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In parts (a) and (b), identify whether the events are disjoint, independent, or neither (events cannot be both disjoint and independent). Assume the course is not graded on a curve.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Events</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th></tr>
+<tr><td style="padding:2px 10px;">(a) You and a randomly selected student from your class both earn A&rsquo;s in this course.</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">(b) You and your class study partner both earn A&rsquo;s in this course.</td><td style="padding:2px 10px;">[AB1]</td></tr>
+</table>
+
+<p>(c) If two events can occur at the same time, must they be dependent?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) If the class is not graded on a curve, they are independent. If graded on a curve, then neither independent nor disjoint &ndash; unless the instructor will only give one A, which is a situation we will ignore in parts (b) and (c).</p>
+
+<p>(b) They are probably not independent: if you study together, your study habits would be related, which suggests your course performances are also related.</p>
+
+<p>(c) No. See the answer to part (a) when the course is not graded on a curve. More generally: if two things are unrelated (independent), then one occurring does not preclude the other from occurring.</p>

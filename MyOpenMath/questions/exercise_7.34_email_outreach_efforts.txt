@@ -1,0 +1,97 @@
+MyOpenMath question: Exercise 7.34, Email outreach efforts
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts: the critical value for alpha = 0.05 (1.96) and the z value
+  that leaves 80% power (0.84 from a table), the standard error needed
+  (within 0.01), and the sample size per group (rounded up; anything
+  from the value with software z values to the value with the table
+  values is accepted).
+- The SD and the difference to detect are randomized. Set $usebook = 1
+  for the book's.
+- With the book's numbers the key gives 304 per interface, as in the
+  manual.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.34 (OpenIntro Statistics 4e): Email outreach efforts
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $sig = 2.2
+  $d = 0.5
+} else {
+  $sig = rand(18,26)/10
+  $d = rand(4,8)/10
+}
+$zp = invnormalcdf(80/100,8)
+$za = invnormalcdf(0.975,8)
+$tot = $zp + $za
+$se = $d/$tot
+$nsw = ceil(2*$sig^2/$se^2)
+$ntb = ceil(2*$sig^2/($d/(0.84 + 1.96))^2)
+$nlo = $nsw
+$nhi = $ntb
+if ($nhi < $nlo) {
+  $nlo = $ntb
+  $nhi = $nsw
+}
+$dzp = prettyreal($zp,4,"")
+$dza = prettyreal($za,4,"")
+$dtot = prettyreal($tot,4,"")
+$dse = prettyreal($se,4,"")
+// z for alpha = 0.05 (two-sided)
+$answer[0] = $za
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dza"
+// z for 80% power
+$answer[1] = $zp
+$abstolerance[1] = 0.01
+$showanswer[1] = "$dzp"
+// SE needed
+$answer[2] = $se
+$abstolerance[2] = 0.01
+$showanswer[2] = "`$d/$dtot ~~ $dse`"
+$answer[3] = ($nlo + $nhi)/2
+$abstolerance[3] = ($nhi - $nlo)/2 + 0.5
+$showanswer[3] = "$nsw (with software z values; $ntb with 0.84 and 1.96)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A medical research group is recruiting people to complete short surveys about their medical history. For example, one survey asks for information on a person&rsquo;s family history in regards to cancer. Another survey asks about what topics were discussed during the person&rsquo;s last visit to a hospital. So far, as people sign up, they complete an average of just 4 surveys, and the standard deviation of the number of surveys is about $sig. The research group wants to try a new interface that they think will encourage new enrollees to complete more surveys, where they will randomize each enrollee to either get the new interface or the current interface. How many new enrollees do they need for each interface to detect an effect size of $d surveys per enrollee, if the desired power level is 80%? Use `alpha = 0.05`. Round z values and the standard error to four decimal places.</p>
+
+<p>Critical value for a two-sided test at `alpha = 0.05`: [AB0]</p>
+
+<p>The z value that gives 80% power (the distance, in standard errors, from the rejection boundary to the alternative): [AB1]</p>
+
+<p>Standard error needed: [AB2]</p>
+
+<p>Sample size per group: [AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>We want the difference we care about, $d, to be `$dza xx SE + $dzp xx SE = $dtot xx SE`: the rejection boundary is `$dza` standard errors from 0, and for 80% power the alternative must be another `$dzp` standard errors beyond it. So `SE = $d/$dtot ~~ $dse`.</p>
+<p>`SE = sqrt($sig^2/n + $sig^2/n) = $dse -> n = (2 xx $sig^2)/$dse^2`, so we need at least $nsw per group (rounding up; $ntb with the table values 0.84 and 1.96).</p>

@@ -1,0 +1,45 @@
+MyOpenMath question: Exercise 9.10, Absenteeism, Part III
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 1 multiple-choice part with the reasoning built in.
+- Nothing is randomized: the answer depends on the exact pattern in the table.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.10 (OpenIntro Statistics 4e): Absenteeism, Part III
+$anstypes = "choices"
+
+$questions[0] = array("Ethnicity: its model has both the smallest p-value and the highest adjusted R².","Sex: its p-value is in the middle.","Learner status: it has the largest p-value.","None: no variable should be added.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise "Absenteeism, Part I" provides regression output for the full model, including all explanatory variables available in the data set, for predicting the number of days absent from school. In this exercise we consider a forward-selection algorithm and add variables to the model one-at-a-time. The table below shows the p-value and adjusted `R^2` of each model where we include only the corresponding predictor.</p>
+<table class="gridded"><thead><tr><th>variable</th><th>ethnicity</th><th>sex</th><th>learner status</th></tr></thead><tbody><tr><td>p-value</td><td>0.0007</td><td>0.3142</td><td>0.5870</td></tr><tr><td>`R_(adj)^2`</td><td>0.0714</td><td>0.0001</td><td>0</td></tr></tbody></table>
+
+<p>Based on this table, which variable should be added to the model first?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>Based on both the p-value and `R_(adj)^2`, ethnicity should be added to the model first.</p>

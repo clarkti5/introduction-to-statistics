@@ -1,0 +1,61 @@
+MyOpenMath question: Reading 2.3, Example 2.35, How often would chance produce a 64.3% difference?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload malaria_rand_dot_plot.png (it is in this folder),
+   set its variable name to:   maldot
+   and its description to:
+   Stacked dot plot of 100 simulated differences in infection rates (control minus treatment), centered near 0, with values from about -0.55 to 0.64; only 2 dots are at 0.64.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: how often (drop-down), the percent of
+  simulations (exact: 2 of 100), and the conclusion (multiple choice;
+  from the discussion after the example).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.3: Example 2.35, How often would chance produce a 64.3% difference? (OpenIntro Statistics 4e)
+$anstypes = "choices,number,choices"
+
+loadlibrary("stats")
+$questions[0] = array("often","sometimes","rarely","never")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 2
+$answer[1] = 2
+$questions[2] = array("A difference this large is rare under the independence model, so we reject that model and conclude the vaccine was effective.","A difference this large happens often by chance, so the vaccine had no effect.","The simulation proves the vaccine works in every patient.","We cannot draw any conclusion from a simulation.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The dot plot shows the differences in infection rates (placebo minus vaccine) from 100 simulations in which the vaccine had no effect (the independence model). In the actual study, the difference was 64.3% (0.643).</p>
+<p style="text-align:center;">$maldot</p>
+
+<p>How often would you observe a difference of at least 0.643 due to chance alone? [AB0]</p>
+
+<p>In what percent of the simulations was the difference at least 0.643? [AB1]%</p>
+
+<p>Which conclusion does this support?<br/>[AB2]</p>
+
+<p><small>Example 2.35, OpenIntro Statistics Section 2.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>It appears that a difference of at least 64.3% due to chance alone would only happen about 2% of the time (2 of the 100 simulations). Such a low probability indicates a rare event.</p>
+<p>The difference of 64.3% being a rare event suggests two possible interpretations: either the vaccine has no effect and we just happened to observe a rare difference, or the vaccine has an effect. When we conduct formal studies, we usually reject the notion that we just happened to observe a rare event, so here we would reject the independence model and conclude the vaccine was effective at combatting malaria.</p>

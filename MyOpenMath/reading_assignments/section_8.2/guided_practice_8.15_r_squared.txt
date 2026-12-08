@@ -1,0 +1,44 @@
+MyOpenMath question: Reading 8.2, Guided Practice 8.15, R-squared from a correlation
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part: R² as a decimal (accepts the book's 0.94 and the exact 0.9409).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.2: Guided Practice 8.15, R-squared from a correlation (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = 0.94045
+$abstolerance[0] = 0.00055
+$showanswer[0] = "(-0.97)² = 0.9409, about 94%"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The `R^2` of a linear model describes the amount of variation in the response that is explained by the least squares line. If a linear model has a very strong negative relationship with a correlation of &minus;0.97, how much of the variation in the response is explained by the explanatory variable? Give `R^2` as a decimal. [AB0]</p>
+
+<p><small>Guided Practice 8.15, OpenIntro Statistics Section 8.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>About `R^2 = (-0.97)^2 = 0.94` or 94% of the variation is explained by the linear model.</p>

@@ -1,0 +1,78 @@
+MyOpenMath question: Reading 9.5, Example 9.29, Resume callbacks: a model with honors only
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload logitTransformationFigureHoriz.png (it is in this folder),
+   set its variable name to:   logit
+   and its description to:
+   The logistic curve: p sub i (vertical axis, 0 to 1) against logit(p sub i) (horizontal axis, -6 to 6). Marked points: (-5, 0.007), (-4, 0.018), (-3, 0.05), (-2, 0.12), (-1, 0.27), (0, 0.5), (1, 0.73), (2, 0.88), (3, 0.95), (4, 0.982), (5, 0.993), (6, 0.998).
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the probability of a callback without
+  honors, the value of the right side with honors, and the probability
+  with honors.
+- Probabilities within 0.001 (key 0.0759 and 0.1634; the book gives
+  0.076 and 0.163); the logit value within 0.0001.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.5: Example 9.29, Resume callbacks: a model with honors only (OpenIntro Statistics 4e)
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$a = -2.4998
+$b = 0.8668
+$p0 = exp($a)/(1 + exp($a))
+$l1 = $a + $b
+$p1 = exp($l1)/(1 + exp($l1))
+$dp0 = prettyreal($p0,4,"")
+$dp1 = prettyreal($p1,4,"")
+$dl1 = prettyreal($l1,4,"")
+$answer[0] = $p0
+$abstolerance[0] = 0.001
+$showanswer[0] = "$dp0"
+$answer[1] = $l1
+$abstolerance[1] = 0.0001
+$showanswer[1] = "$dl1"
+$answer[2] = $p1
+$abstolerance[2] = 0.001
+$showanswer[2] = "$dp1"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>In a study of job application callback rates, researchers sent fake resumes to job postings in Boston and Chicago. Every resume characteristic (years of experience, honors, military experience, email address, and so on) was randomly assigned, and each resume was randomly given a first name that would usually be interpreted as belonging to a Black or White, male or female applicant. The response is whether the employer called back.</p>
+<p>We start by fitting a logistic regression model with a single predictor, <code>honors</code>, which indicates whether the applicant had any type of honors listed on their resume, such as employee of the month (1 = honors listed, 0 = not). Statistical software gives the model</p>
+<p style="text-align:center;">`log_e(p_i/(1 - p_i)) = -2.4998 + 0.8668 xx text(honors)`</p>
+<p>To convert a value on the logistic scale back to a probability, use `p_i = e^(text(value))/(1 + e^(text(value)))`. The graph below shows the relationship.</p>
+<p style="text-align:center;">$logit</p>
+<p>Round to four decimal places.</p>
+
+<p>If a resume does not list any honors, what is the probability it resulted in a callback? [AB0]</p>
+
+<p>If the resume does list honors, what is the value of the right side of the model equation? [AB1]</p>
+
+<p>What is the probability of a callback for a resume that lists honors? [AB2]</p>
+
+<p><small>Example 9.29, OpenIntro Statistics Section 9.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>If a randomly chosen resume does not list honors, then <code>honors</code> takes value 0 and the right side of the model equation equals &minus;2.4998. Solving for `p_i`: `e^(-2.4998)/(1 + e^(-2.4998)) ~~ $dp0`. Just as we labeled a fitted value of `y_i` with a &ldquo;hat&rdquo; in regression, we do the same for this probability: `hat(p)_i ~~ $dp0`.</p>
+<p>If the resume had listed some honors, then the right side of the model equation is `-2.4998 + 0.8668 xx 1 = $dl1`, which corresponds to a probability `hat(p)_i = e^($dl1)/(1 + e^($dl1)) ~~ $dp1`.</p>
+<p>Notice that we could locate &minus;2.4998 and &minus;1.6330 on the horizontal axis of the graph to estimate the probabilities before formally calculating them.</p>

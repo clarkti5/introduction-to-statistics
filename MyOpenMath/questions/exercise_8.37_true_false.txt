@@ -1,0 +1,52 @@
+MyOpenMath question: Exercise 8.37, True / False
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 2 multiple-choice parts, each a true/false statement with the reasoning
+  built into the choices.
+- Nothing is randomized: there are no numbers to vary.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.37 (OpenIntro Statistics 4e): True / False
+$anstypes = "choices,choices"
+
+// a
+$questions[0] = array("True. Strength depends on how close the correlation is to &minus;1 or 1, and |&minus;0.90| &gt; 0.5.","False. A negative correlation always indicates a weaker relationship than a positive one.","False. &minus;0.90 is less than 0.5.","False. We cannot compare correlations with different signs.")
+$answer[0] = 0
+// b
+$questions[1] = array("False. Correlation measures the linear association between two numerical variables.","True. Correlation measures any kind of association between any two variables.","False. Correlation measures the association between two categorical variables.","True, as long as the two variables have the same units.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine if the following statements are true or false.</p>
+
+<p>(a) A correlation coefficient of &minus;0.90 indicates a stronger linear relationship than a correlation of 0.5.<br/>[AB0]</p>
+
+<p>(b) Correlation is a measure of the association between any two variables.<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) True.</p>
+
+<p>(b) False, correlation is a measure of the linear association between any two numerical variables.</p>

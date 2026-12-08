@@ -1,0 +1,61 @@
+MyOpenMath question: Reading 2.1, Guided Practice 2.16, Estimating the quartiles from a box plot
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload loan_int_rate_box_plot_layout.png (it is in this folder),
+   set its variable name to:   boxplot
+   and its description to:
+   Vertical dot plot of the 50 interest rates beside a labeled box plot: lower whisker about 5.3%, Q1 about 8%, median about 10%, Q3 about 14%, upper whisker about 21.5%, and two suspected outliers near 25% and 26%.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: visual estimates of Q1, Q3 and the IQR.
+  The key is the true values (7.96, 13.72, 5.76); estimates are
+  accepted within 0.5 for the quartiles and 0.75 for the IQR, so the
+  book's visual estimates (8, 14, 6) are accepted.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.1: Guided Practice 2.16, Estimating the quartiles from a box plot (OpenIntro Statistics 4e)
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 7.96
+$abstolerance[0] = 0.5
+$showanswer[0] = "about 8 (true value 7.96)"
+$answer[1] = 13.72
+$abstolerance[1] = 0.5
+$showanswer[1] = "about 14 (true value 13.72)"
+$answer[2] = 5.76
+$abstolerance[2] = 0.75
+$showanswer[2] = "about 6 (true value 5.76)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The plot shows a vertical dot plot of the interest rates of the 50 loans next to a labeled box plot.</p>
+<p style="text-align:center;">$boxplot</p>
+
+<p>Estimate `Q_1` (in percent): [AB0]</p>
+<p>Estimate `Q_3` (in percent): [AB1]</p>
+<p>Estimate the IQR (in percent): [AB2]</p>
+
+<p><small>Guided Practice 2.16, OpenIntro Statistics Section 2.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>These visual estimates will vary a little from one person to the next: `Q_1 = 8`%, `Q_3 = 14`%, `IQR = Q_3 - Q_1 = 6`%. (The true values: `Q_1 = 7.96`%, `Q_3 = 13.72`%, `IQR = 5.76`%.)</p>

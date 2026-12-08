@@ -1,0 +1,57 @@
+MyOpenMath question: Exercise 2.13, Histograms vs. box plots
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload histvsbox.png (it is in this folder),
+   set its variable name to:   histbox
+   and its description to:
+   Two plots of the same data, from about 0 to 30. A histogram with bins of width 2: a peak near 5, a drop near 10, a second peak between 10 and 14, and low counts from 15 to 30. A box plot: box from about 5 to 12, median about 10, whiskers from about 2 to 22, and a few points above the upper whisker.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.13 (OpenIntro Statistics 4e): Histograms vs. box plots
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("The distribution is bimodal","The median is about 10","There are a few observations above 22","The data range from about 0 to 30")
+$answer[0] = 0
+
+// (b)
+$questions[1] = array("More precise values of the observations outside the whiskers, which are marked individually","The distribution has two modes","The number of observations in each bin","The distribution is bimodal, with one peak near 5 and another near 12")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Compare the two plots below.</p>
+
+<p style="text-align:center;">$histbox</p>
+
+<p>(a) Which characteristic of the distribution is apparent in the histogram and not in the box plot?<br/>[AB0]</p>
+
+<p>(b) Which characteristic is apparent in the box plot but not in the histogram?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The histogram shows that the distribution is bimodal, which is not apparent in the box plot.</p>
+
+<p>(b) The box plot makes it easy to identify more precise values of observations outside of the whiskers.</p>

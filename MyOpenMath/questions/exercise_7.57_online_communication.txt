@@ -1,0 +1,78 @@
+MyOpenMath question: Exercise 7.57, Online communication
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven parts: the errors (select all; partial credit), then the
+  corrected H0 and HA (symbol drop-down p, p-hat, mu, x-bar; relation =
+  or not-equal; value).
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.57 (OpenIntro Statistics 4e): Online communication
+$anstypes = "multans,choices,choices,number,choices,choices,number"
+
+// errors
+$questions[0] = array("The hypotheses should be about the population mean (μ), not the sample mean (x̄).","The null hypothesis should use an equal sign.","The alternative hypothesis should be about the null value (10 hours), not the observed sample mean (13.5).","The sample of 60 students is too small for a hypothesis test.","The null value should be 13.5 hours, the sample mean.")
+$answers[0] = "0,1,2"
+$noshuffle[0] = "all"
+$syms = array("p","p̂","μ","x̄")
+$rels = array("=","≠")
+// H0 symbol
+$questions[1] = $syms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 2
+// H0 relation
+$questions[2] = $rels
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+$answer[3] = 10
+// HA symbol
+$questions[4] = $syms
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 2
+// HA relation
+$questions[5] = $rels
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 1
+$answer[6] = 10
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A study suggests that the average college student spends 10 hours per week communicating with others online. You believe that this is an underestimate and decide to collect your own sample for a hypothesis test. You randomly sample 60 students from your dorm and find that on average they spent 13.5 hours a week communicating with others online. A friend of yours, who offers to help you with the hypothesis test, comes up with the following set of hypotheses. Indicate any errors you see.</p>
+<p>`H_0: bar(x) &lt; 10` hours<br/>`H_A: bar(x) &gt; 13.5` hours</p>
+
+<p>Which errors do you see? Select all that apply.<br/>[AB0]</p>
+
+<p>Write the corrected hypotheses (two-sided):</p>
+<p>`H_0`: [AB1] [AB2] [AB3]</p>
+<p>`H_A`: [AB4] [AB5] [AB6]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>First, the hypotheses should be about the population mean (`mu`), not the sample mean. Second, the null hypothesis should have an equal sign and the alternative hypothesis should be about the null hypothesized value, not the observed sample mean. The correct way to set up these hypotheses is shown below:</p>
+<p>`H_0: mu = 10` hours<br/>`H_A: mu != 10` hours</p>
+<p>A two-sided test allows us to consider the possibility that the data show us something that we would find surprising.</p>

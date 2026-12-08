@@ -1,0 +1,57 @@
+MyOpenMath question: Exercise 1.28, Reading the paper
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%. Where the book asks
+  students to explain, the reason is built into the options. The wrong
+  answers were written for this question, not taken from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.28 (OpenIntro Statistics 4e): Reading the paper
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("No. This is an observational study, so it can show an association between smoking and dementia but not that smoking causes it.","Yes. The sample of 23,123 people is large enough to establish causation.","Yes. The researchers adjusted for other factors, so the study shows that smoking causes dementia.","No. Only about 25% of the group developed dementia, which is too few to draw any conclusion.")
+$answer[0] = 0
+
+// (b)
+$questions[1] = array("No. It implies that sleep disorders cause bullying, but this was an observational study. A better conclusion: school children identified as bullies are more likely to suffer from sleep disorders than non-bullies.","Yes. Bullies were twice as likely to have shown symptoms of sleep disorders, which shows that sleep disorders lead to bullying.","No. The study actually shows that bullying causes sleep disorders.","Yes. Both parents and teachers assessed the children, so the conclusion is reliable.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Below are excerpts from two articles published in the <em>NY Times</em>:</p>
+
+<p>(a) An article titled <em>Risks: Smokers Found More Prone to Dementia</em> states the following:</p>
+<blockquote>&ldquo;Researchers analyzed data from 23,123 health plan members who participated in a voluntary exam and health behavior survey from 1978 to 1985, when they were 50-60 years old. 23 years later, about 25% of the group had dementia, including 1,136 with Alzheimer&rsquo;s disease and 416 with vascular dementia. After adjusting for other factors, the researchers concluded that pack-a-day smokers were 37% more likely than nonsmokers to develop dementia, and the risks went up with increased smoking; 44% for one to two packs a day; and twice the risk for more than two packs.&rdquo;</blockquote>
+<p>Based on this study, can we conclude that smoking causes dementia later in life?<br/>[AB0]</p>
+
+<p>(b) Another article titled <em>The School Bully Is Sleepy</em> states the following:</p>
+<blockquote>&ldquo;The University of Michigan study, collected survey data from parents on each child&rsquo;s sleep habits and asked both parents and teachers to assess behavioral concerns. About a third of the students studied were identified by parents or teachers as having problems with disruptive behavior or bullying. The researchers found that children who had behavioral issues and those who were identified as bullies were twice as likely to have shown symptoms of sleep disorders.&rdquo;</blockquote>
+<p>A friend of yours who read the article says, &ldquo;The study shows that sleep disorders lead to bullying in school children.&rdquo; Is this statement justified? If not, how best can you describe the conclusion that can be drawn from this study?<br/>[AB1]</p>
+
+<p><small>Source: Rabin, R. C. 2010. <em>New York Times</em>. Parker-Pope, T. 2011. <em>New York Times</em>. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) No, this is an observational study.</p>
+
+<p>(b) This statement is not justified; it implies a causal association between sleep disorders and bullying. However, this was an observational study. A better conclusion would be &ldquo;School children identified as bullies are more likely to suffer from sleep disorders than non-bullies.&rdquo;</p>

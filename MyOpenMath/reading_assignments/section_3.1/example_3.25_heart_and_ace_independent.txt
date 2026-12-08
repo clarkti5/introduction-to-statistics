@@ -1,0 +1,67 @@
+MyOpenMath question: Reading 3.1, Example 3.25, Are a heart and an ace independent?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: three probabilities (calculated) and the
+  conclusion (drop-down).
+- Probability boxes use the "calculated" answer type: students may enter
+  an exact fraction (e.g. 1/6) or a decimal rounded to four places
+  (0.1667); accepted within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Example 3.25, Are a heart and an ace independent? (OpenIntro Statistics 4e)
+$anstypes = "calculated,calculated,calculated,choices"
+
+loadlibrary("stats")
+$answer[0] = "1/4"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "13/52 = 1/4"
+$answer[1] = "1/13"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "4/52 = 1/13 &asymp; 0.0769"
+$answer[2] = "1/52"
+$abstolerance[2] = 0.00005
+$showanswer[2] = "1/52 &asymp; 0.0192"
+$questions[3] = array("Yes, they are independent, since P(heart) &times; P(ace) = P(heart and ace)","No, they are not independent, since P(heart) &times; P(ace) &ne; P(heart and ace)")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A regular deck has 52 cards: 13 ranks (2 through 10, jack J, queen Q, king K, and ace A) in each of four suits: clubs &clubs;, diamonds <span style="color:#c0392b;">&diams;</span>, hearts <span style="color:#c0392b;">&hearts;</span>, and spades &spades;. The jack, queen, and king are called <em>face cards</em>. Assume the deck is thoroughly shuffled, so every card is equally likely to be drawn.</p>
+<p>Two events `A` and `B` are <em>independent</em> if `P(A text( and ) B) = P(A) xx P(B)`. If we shuffle up a deck of cards and draw one, is the event that the card is a heart independent of the event that the card is an ace? Enter each probability as a fraction (such as 1/6) or as a decimal rounded to four decimal places.</p>
+
+<p>`P(text(heart))` = [AB0]</p>
+<p>`P(text(ace))` = [AB1]</p>
+<p>`P(text(ace of hearts))` = [AB2]</p>
+
+<p>Are the events independent? [AB3]</p>
+
+<p><small>Example 3.25, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The probability the card is a heart is `1/4` and the probability that it is an ace is `1/13`. The probability the card is the ace of hearts is `1/52`. We check whether `P(A text( and ) B) = P(A) xx P(B)` is satisfied:</p>
+<p>`P(text(heart)) xx P(text(ace)) = 1/4 xx 1/13 = 1/52 = P(text(heart and ace))`</p>
+<p>Because the equation holds, the event that the card is a heart and the event that the card is an ace are independent events.</p>

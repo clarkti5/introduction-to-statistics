@@ -1,0 +1,42 @@
+MyOpenMath question: Exercise 2.32, Exam scores
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice part. The reasoning is built into the options.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.32 (OpenIntro Statistics 4e): Exam scores
+$anstypes = "choices"
+
+$questions[0] = array("No, it is likely left skewed: there is a natural boundary at 100 points, and with a mean of 85 a standard deviation of 15 is large, so lower scores must stretch out to the left.","No, it is likely right skewed: a few students score much higher than the average.","Yes, it is likely symmetric, since exam scores are always symmetric.","Yes, it is likely symmetric, since the mean is less than 100.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The average on a history exam (scored out of 100 points) was 85, with a standard deviation of 15. Is the distribution of the scores on this exam symmetric? If not, what shape would you expect this distribution to have?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>No, we would expect this distribution to be left skewed. There are two reasons for this: (1) there is a natural boundary at 100 (it is not possible to score above 100 on the exam), (2) the standard deviation of the distribution is very large compared to the mean.</p>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided Practice 9.19</title>
+<meta name="guided-practice-number" content="9.19">
+<meta name="guided-practice-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="9">
+<meta name="section" content="9.2 Model selection">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Guided Practice 9.19</h1>
+<div class="prompt"><p>Examine Figure <a class="xref" href="#loansModelAllButIssued">9.7</a>, which considers the model including all variables except the variable for the month the loan was issued. If we were using the p-value approach with backward elimination and we were considering this model, which of these variables would be up for elimination? Would we drop that variable, or would we keep it in the model?</p></div>
+<h2>Answer</h2>
+<div class="solution"><p>The <code>bankruptcy</code> predictor is up for elimination since it has the largest p-value. However, since that p-value is smaller than 0.05, we would still keep it in the model.</p></div>
+<h2>Referenced figures</h2>
+<figure id="loansModelAllButIssued">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">1.9213</td>
+<td style="text-align: right;">0.1982</td>
+<td style="text-align: right;">9.69</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">income_ver: <em>source_only</em></td>
+<td style="text-align: right;">0.9740</td>
+<td style="text-align: right;">0.0991</td>
+<td style="text-align: right;">9.83</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">income_ver: <em>verified</em></td>
+<td style="text-align: right;">2.5355</td>
+<td style="text-align: right;">0.1172</td>
+<td style="text-align: right;">21.64</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">debt_to_income</td>
+<td style="text-align: right;">0.0211</td>
+<td style="text-align: right;">0.0029</td>
+<td style="text-align: right;">7.19</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">credit_util</td>
+<td style="text-align: right;">4.8958</td>
+<td style="text-align: right;">0.1619</td>
+<td style="text-align: right;">30.25</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">bankruptcy</td>
+<td style="text-align: right;">0.3869</td>
+<td style="text-align: right;">0.1324</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">0.0035</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">term</td>
+<td style="text-align: right;">0.1537</td>
+<td style="text-align: right;">0.0039</td>
+<td style="text-align: right;">38.97</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">credit_checks</td>
+<td style="text-align: right;">0.2283</td>
+<td style="text-align: right;">0.0182</td>
+<td style="text-align: right;">12.51</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td colspan="3" style="text-align: left;"><span class="math inline">\(R_{adj}^2 = 0.25854\)</span></td>
+<td colspan="2" style="text-align: right;"><span class="math inline">\(df=9992\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<figcaption><span class="fig-num">Figure 9.7.</span> The fit for the regression model after dropping the <code>issued</code> variable.</figcaption>
+</figure>
+<p class="meta">Guided Practice 9.19, from <a href="../../ch_regr_mult_and_log/HTML/9-2-model-selection.html">9.2 Model selection</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

@@ -1,0 +1,88 @@
+MyOpenMath question: Exercise 1.38, City council survey
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Ten drop-downs, equally weighted: for each method (a)-(e), the
+  sampling method and whether it is effective in the city's context. All
+  method drop-downs share one list ($meth) and all effectiveness
+  drop-downs share another ($eff).
+- The book asks for the statistical pros and cons of each method. Here
+  students judge whether it is effective; the Detailed Solution gives
+  the reasons.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.38 (OpenIntro Statistics 4e): City council survey
+$anstypes = "choices,choices,choices,choices,choices,choices,choices,choices,choices,choices"
+
+$meth = array("Simple random sample","Stratified sample","Cluster sample","Multistage sample","Convenience sample")
+$eff = array("Effective","Not effective")
+
+for ($i=0..9) {
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$questions[0] = $meth
+$questions[1] = $eff
+$questions[2] = $meth
+$questions[3] = $eff
+$questions[4] = $meth
+$questions[5] = $eff
+$questions[6] = $meth
+$questions[7] = $eff
+$questions[8] = $meth
+$questions[9] = $eff
+$answer[0] = 0   // (a) simple random sample
+$answer[1] = 0   // (a) effective
+$answer[2] = 1   // (b) stratified
+$answer[3] = 0   // (b) effective
+$answer[4] = 2   // (c) cluster
+$answer[5] = 1   // (c) not effective
+$answer[6] = 3   // (d) multistage
+$answer[7] = 1   // (d) not effective
+$answer[8] = 4   // (e) convenience
+$answer[9] = 1   // (e) not effective
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A city council has requested a household survey be conducted in a suburban area of their city. The area is broken into many distinct and unique neighborhoods, some including large homes, some with only apartments, and others a diverse mixture of housing structures. For each part below, identify the sampling method described, and decide whether it is an effective method in the city&rsquo;s context.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Method</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Sampling method</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Effective?</th></tr>
+<tr><td style="padding:2px 10px;">(a) Randomly sample 200 households from the city.</td><td style="padding:2px 10px;">[AB0]</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">(b) Divide the city into 20 neighborhoods, and sample 10 households from each neighborhood.</td><td style="padding:2px 10px;">[AB2]</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">(c) Divide the city into 20 neighborhoods, randomly sample 3 neighborhoods, and then sample all households from those 3 neighborhoods.</td><td style="padding:2px 10px;">[AB4]</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">(d) Divide the city into 20 neighborhoods, randomly sample 8 neighborhoods, and then randomly sample 50 households from those neighborhoods.</td><td style="padding:2px 10px;">[AB6]</td><td style="padding:2px 10px;">[AB7]</td></tr>
+<tr><td style="padding:2px 10px;">(e) Sample the 200 households closest to the city council offices.</td><td style="padding:2px 10px;">[AB8]</td><td style="padding:2px 10px;">[AB9]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Simple random sampling. This is usually an effective method as it assigns equal probability to each household to be picked.</p>
+
+<p>(b) Stratified sampling. This is an effective method in this setting since neighborhoods are unique and this method allows us to sample from each neighborhood.</p>
+
+<p>(c) Cluster sampling. This is not an effective method in this setting since the resulting sample will not contain households from certain neighborhoods and we are told that some neighborhoods are very different from others.</p>
+
+<p>(d) Multi-stage sampling. This method will suffer from the same issue discussed in part (c).</p>
+
+<p>(e) Convenience sampling. This is not an effective method since it will result in a biased sample for households that are similar to each other (in the same neighborhood) and the sample will not contain any houses from neighborhoods far from the city council offices.</p>

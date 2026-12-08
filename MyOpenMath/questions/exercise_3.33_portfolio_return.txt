@@ -1,0 +1,56 @@
+MyOpenMath question: Exercise 3.33, Portfolio return
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- One number: the expected return as a percent, rounded to two decimal
+  places.
+- The returns are randomized (boom 12-25%, normal 5-10%, recession
+  8-15% decrease). Set $usebook = 1 for the book's numbers (18%, 9%,
+  12%).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.33 (OpenIntro Statistics 4e): Portfolio return
+$anstypes = "number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $bm = 18
+  $nm = 9
+  $rc = 12
+} else {
+  $bm = rand(12,25)
+  $nm = rand(5,10)
+  $rc = rand(8,15)
+}
+$e = ($bm + $nm - $rc)/3
+$de = prettyreal($e,2,"")
+$answer[0] = $e
+$reqdecimals[0] = 2
+$showanswer[0] = "`($bm + $nm - $rc)/3 ~~ $de`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A portfolio&rsquo;s value increases by $bm% during a financial boom and by $nm% during normal times. It decreases by $rc% during a recession. What is the expected return on this portfolio if each scenario is equally likely? Give the answer as a percent. Round to two decimal places.<br/>[AB0]%</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>E(return) = `1/3 xx $bm + 1/3 xx $nm + 1/3 xx (-$rc) ~~` $de, a $de% change in value.</p>

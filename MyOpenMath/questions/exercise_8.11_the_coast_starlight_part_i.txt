@@ -1,0 +1,87 @@
+MyOpenMath question: Exercise 8.11, The Coast Starlight, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload coast_starlight.png (it is in this folder),
+   set its variable name to:   cs
+   and its description to:
+   Scatterplot of travel time (about 20 to 380 minutes) against distance (about 10 to 350 miles) for about 15 stops. Six points cluster at 30 to 60 miles with 20 to 60 minutes; the rest are widely scattered with a slight upward trend, for example near (190, 50), (250, 380) and (350, 210).
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 parts: (a) direction, form and strength drop-downs (key: positive,
+  linear, weak, from the manual's "somewhat weak, positive, possibly
+  linear"); (b) multiple choice; (c) the correlation (0.636).
+- Describing a relationship: direction, form and strength drop-downs
+  (strength: weak / weak-to-moderate / moderate / moderate-to-strong /
+  strong), keyed to the solutions manual's description.
+- The book's part (c) swaps the units ("travel time (in miles) and
+  distance (in minutes)"); the question text corrects this.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.11 (OpenIntro Statistics 4e): The Coast Starlight, Part I
+$anstypes = "choices,choices,choices,choices,number"
+
+$dirs = array("positive","negative","no clear direction")
+$forms = array("linear","curved (nonlinear)")
+$strs = array("weak","weak-to-moderate","moderate","moderate-to-strong","strong")
+// direction
+$questions[0] = $dirs
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// form
+$questions[1] = $forms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// strength
+$questions[2] = $strs
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+// b
+$questions[3] = array("It would not change: changing the units does not change the form, direction, or strength of the relationship.","The relationship would become weaker, since the new units are larger.","The direction would reverse, since the units changed.","The relationship would become curved, since the conversion is not linear.")
+$answer[3] = 0
+// c
+$answer[4] = 0.636
+$abstolerance[4] = 0.0005
+$showanswer[4] = "0.636"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Coast Starlight Amtrak train runs from Seattle to Los Angeles. The scatterplot below displays the distance between each stop (in miles) and the amount of time it takes to travel from one stop to another (in minutes).</p>
+
+<p style="text-align:center;">$cs</p>
+
+<p>(a) Describe the relationship between distance and travel time.</p>
+<p>Direction: [AB0] &nbsp; Form: [AB1] &nbsp; Strength: [AB2]</p>
+
+<p>(b) How would the relationship change if travel time was instead measured in hours, and distance was instead measured in kilometers?<br/>[AB3]</p>
+
+<p>(c) The correlation between distance (in miles) and travel time (in minutes) is `r = 0.636`. What would be the correlation if travel time were measured in hours and distance in kilometers?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) There is a somewhat weak, positive, possibly linear relationship between the distance traveled and travel time. There is clustering near the lower left corner that we should take special note of.</p>
+
+<p>(b) Changing the units will not change the form, direction or strength of the relationship between the two variables. If longer distances measured in miles are associated with longer travel time measured in minutes, longer distances measured in kilometers will be associated with longer travel time measured in hours.</p>
+
+<p>(c) Changing units doesn&rsquo;t affect correlation: `r = 0.636`.</p>

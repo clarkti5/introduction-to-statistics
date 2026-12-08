@@ -1,0 +1,46 @@
+MyOpenMath question: Reading 6.3, Example 6.26, Chi-square tail area: df = 2, cutoff 4.3
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part: the upper tail area (four decimal places, within 0.002), from
+  software. The book also mentions a chi-square table; this version uses
+  software only.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.3: Example 6.26, Chi-square tail area: df = 2, cutoff 4.3 (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = 0.1165
+$abstolerance[0] = 0.002
+$showanswer[0] = "0.1165"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Use software (such as GeoGebra&rsquo;s probability calculator) to find the area of the upper tail of a chi-square distribution with 2 degrees of freedom above a cutoff of 4.3. Round to four decimal places. [AB0]</p>
+
+<p><small>Example 6.26, OpenIntro Statistics Section 6.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Using software, the upper tail area for a chi-square distribution with `df = 2` above 4.3 is 0.1165.</p>

@@ -1,0 +1,86 @@
+MyOpenMath question: Exercise 7.44, Child care hours
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload child_care_hours.png (it is in this folder),
+   set its variable name to:   care
+   and its description to:
+   Side-by-side box plots of child care hours for five education levels. Primary school, lower middle school, upper middle school and college look alike (boxes from about 5 to 30, medians about 15, several high outliers); technical or vocational has a wider box, from about 5 to 50.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 3 parts: the hypotheses (multiple choice), the decision and the conclusion
+  (from the output); the manual's hypotheses say "for all majors" (a typo).
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.44 (OpenIntro Statistics 4e): Child care hours
+$anstypes = "choices,choices,choices"
+
+// hypotheses
+$questions[0] = array("H<sub>0</sub>: Average child care hours is the same for all five education levels (μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>5</sub>). H<sub>A</sub>: At least one pair of means are different.","H<sub>0</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>5</sub>. H<sub>A</sub>: All 5 means are different from one another.","H<sub>0</sub>: x̄<sub>1</sub> = x̄<sub>2</sub> = &hellip; = x̄<sub>5</sub>. H<sub>A</sub>: At least one x̄<sub>i</sub> is different.","H<sub>0</sub>: μ<sub>1</sub> &ne; μ<sub>2</sub> &ne; &hellip; &ne; μ<sub>5</sub>. H<sub>A</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>5</sub>.")
+$answer[0] = 0
+$decide = array("Reject H₀","Do not reject H₀")
+if (0.2846 < 0.05) {
+  $reject = 0
+  $concl = 1
+} else {
+  $reject = 1
+  $concl = 0
+}
+// decision
+$questions[1] = $decide
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = $reject
+// conclusion
+$questions[2] = array("The data do not provide convincing evidence of a difference between the average number of hours spent on child care across educational attainment levels.","The data provide convincing evidence that the average number of child care hours varies across educational attainment levels.","The data prove that education has no effect on child care hours.","The data provide convincing evidence that parents with more education spend less time on child care.")
+$answer[2] = $concl
+$noshuffle[2] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The China Health and Nutrition Survey aims to examine the effects of the health, nutrition, and family planning policies and programs implemented by national and local governments. It, for example, collects information on number of hours Chinese parents spend taking care of their children under age 6. The side-by-side box plots below show the distribution of this variable by educational attainment of the parent. Also provided below is the ANOVA output for comparing average hours across educational attainment categories.</p>
+
+<p style="text-align:center;">$care</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Df</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sum Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Mean Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">F value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;F)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">education</td><td style="padding:2px 10px; text-align:right;">4</td><td style="padding:2px 10px; text-align:right;">4142.09</td><td style="padding:2px 10px; text-align:right;">1035.52</td><td style="padding:2px 10px; text-align:right;">1.26</td><td style="padding:2px 10px; text-align:right;">0.2846</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Residuals</td><td style="padding:2px 10px; text-align:right;">794</td><td style="padding:2px 10px; text-align:right;">653047.83</td><td style="padding:2px 10px; text-align:right;">822.48</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td></tr>
+</table>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>(a) Hypotheses:<br/>[AB0]</p>
+
+<p>(b) What is the conclusion of the hypothesis test? Use `alpha = 0.05`.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB1]</p>
+
+<p>Which conclusion is correct?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) `H_0`: Average child care hours is the same for all education levels: `mu_1 = mu_2 = cdots = mu_5`. `H_A`: At least one pair of means are different.</p>
+
+<p>(b) Since the p-value (0.2846) is greater than 0.05, fail to reject `H_0`. The data do not provide convincing evidence of a difference between the average number of hours spent on child care across educational attainment levels.</p>

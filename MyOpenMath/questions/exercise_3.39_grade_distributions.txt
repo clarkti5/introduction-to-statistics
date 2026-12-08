@@ -1,0 +1,63 @@
+MyOpenMath question: Exercise 3.39, Grade distributions
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Six drop-downs, equally weighted, one per row. They share one list
+  ($vd) that builds in the reasoning: "Valid", "Invalid: the
+  probabilities do not add to 1", "Invalid: a probability is negative
+  or greater than 1". Each row has exactly one correct choice (rows (d)
+  and (f) add to 1 but have a negative probability).
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.39 (OpenIntro Statistics 4e): Grade distributions
+$anstypes = "choices,choices,choices,choices,choices,choices"
+
+$vd = array("Valid","Invalid: the probabilities do not add to 1","Invalid: a probability is negative or greater than 1")
+for ($i=0..5) {
+  $questions[$i] = $vd
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 1   // (a) sum is 1.2
+$answer[1] = 0   // (b) valid
+$answer[2] = 1   // (c) sum is 0.9
+$answer[3] = 2   // (d) negative probability
+$answer[4] = 0   // (e) valid
+$answer[5] = 2   // (f) negative probability
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Each row in the table below is a proposed grade distribution for a class. Identify each as a valid or invalid probability distribution, and choose the reason.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">A</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">B</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">C</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">D</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">F</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;"></th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(a)</td><td style="padding:2px 10px; text-align:right;">0.3</td><td style="padding:2px 10px; text-align:right;">0.3</td><td style="padding:2px 10px; text-align:right;">0.3</td><td style="padding:2px 10px; text-align:right;">0.2</td><td style="padding:2px 10px; text-align:right;">0.1</td><td style="padding:2px 10px; text-align:right;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(b)</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">1</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(c)</td><td style="padding:2px 10px; text-align:right;">0.3</td><td style="padding:2px 10px; text-align:right;">0.3</td><td style="padding:2px 10px; text-align:right;">0.3</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(d)</td><td style="padding:2px 10px; text-align:right;">0.3</td><td style="padding:2px 10px; text-align:right;">0.5</td><td style="padding:2px 10px; text-align:right;">0.2</td><td style="padding:2px 10px; text-align:right;">0.1</td><td style="padding:2px 10px; text-align:right;">-0.1</td><td style="padding:2px 10px; text-align:right;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(e)</td><td style="padding:2px 10px; text-align:right;">0.2</td><td style="padding:2px 10px; text-align:right;">0.4</td><td style="padding:2px 10px; text-align:right;">0.2</td><td style="padding:2px 10px; text-align:right;">0.1</td><td style="padding:2px 10px; text-align:right;">0.1</td><td style="padding:2px 10px; text-align:right;">[AB4]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(f)</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">-0.1</td><td style="padding:2px 10px; text-align:right;">1.1</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">[AB5]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Invalid. Sum is greater than 1. (b) Valid. Probabilities are between 0 and 1, and they sum to 1. In this class, every student gets a C. (c) Invalid. Sum is less than 1. (d) Invalid. There is a negative probability. (e) Valid. Probabilities are between 0 and 1, and they sum to 1. (f) Invalid. There is a negative probability.</p>

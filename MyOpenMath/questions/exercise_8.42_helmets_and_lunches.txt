@@ -1,0 +1,175 @@
+MyOpenMath question: Exercise 8.42, Helmets and lunches
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload helmet_lunch.png (it is in this folder),
+   set its variable name to:   hl
+   and its description to:
+   Scatterplot of the rate of wearing a helmet (about 3% to 58%) against the rate of receiving a reduced-fee lunch (about 2% to 82%) for 12 neighborhoods, with a downward trend: neighborhoods below 25% lunch have helmet rates of about 22% to 58%, two near 50% lunch have about 21% to 22%, and two at about 73% and 81% lunch have about 6% and 4%.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 15 parts: (a) the correlation, -sqrt(0.72) = -0.8485 (negative: helmet use
+  falls as lunch rises; tolerance 0.002); (b) the regression equation
+  (drop-downs and boxes); (c) the intercept sentence and whether it is
+  meaningful (here it is: 0% lunch is close to the data); (d) the slope
+  sentence (key "a decrease of"); (e) the residual and its meaning.
+- Interpretations are fill-in sentences (as for confidence intervals), so
+  no answer choice reveals a number from another part: the slope sentence
+  has drop-downs for the units of each variable and a box for the slope;
+  the intercept sentence has drop-downs for the two variables and a box for
+  the intercept, followed by a multiple-choice part on whether the
+  intercept is meaningful; the R² sentence has a box for the percent and
+  drop-downs for the two variables. The percent accepts answers within 0.5
+  (so a whole-number percent counts).
+- Nothing is randomized: the exercise has a scatterplot of the data.
+- Values: b1 = -0.5371, b0 = 55.3422, prediction at 40% = 33.8588, residual
+  6.1412 (the manual rounds to -0.537, 55.34 and 6.14). Tolerances: slope
+  0.0006 and intercept 0.02, so answers from r = -0.849 or a slope of -0.537
+  are accepted; residual 0.05.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.42 (OpenIntro Statistics 4e): Helmets and lunches
+$anstypes = "number,choices,number,number,choices,choices,choices,number,choices,choices,number,choices,choices,number,choices"
+
+$r = -sqrt(0.72)
+$b1 = $r*16.9/26.7
+$b0 = 38.8 - 30.8*$b1
+$b1r = round($b1,4)
+$ab1r = round(abs($b1),4)
+$b0r = round($b0,4)
+$yh = $b0 + $b1*40
+$yhr = round($yh,4)
+$res = 40 - $yh
+$resr = round($res,4)
+$u1 = array("percentage point of reduced-fee lunches","percentage point of helmet use")
+$u2 = array("percentage points of reduced-fee lunches","percentage points of helmet use")
+// a
+$answer[0] = $r
+$abstolerance[0] = 0.002
+$showanswer[0] = "-0.8485"
+$vars = array("helmet (%)","lunch (%)")
+// response
+$questions[1] = $vars
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// intercept b0
+$answer[2] = $b0
+$abstolerance[2] = 0.02
+$showanswer[2] = "$b0r"
+// slope b1
+$answer[3] = $b1
+$abstolerance[3] = 0.0006
+$showanswer[3] = "$b1r"
+// explanatory
+$questions[4] = $vars
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// intercept sentence: explanatory
+$questions[5] = $vars
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 1
+// intercept sentence: response
+$questions[6] = $vars
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 0
+// intercept sentence: value
+$answer[7] = $b0
+$abstolerance[7] = 0.02
+$showanswer[7] = "$b0r"
+// is the intercept meaningful?
+$questions[8] = array("Yes. A neighborhood with 0% reduced-fee lunches is plausible and close to the data (several neighborhoods are near 0%), so the intercept describes the expected helmet use there.","No. A neighborhood cannot have 0% reduced-fee lunches.","No, because the intercept is larger than the average helmet use.","Yes. It is the average helmet use across all neighborhoods.")
+$answer[8] = 0
+$incdec = array("an increase of","a decrease of")
+$sdir = 0
+if ($b1 < 0) {
+  $sdir = 1
+}
+// slope sentence: explanatory unit
+$questions[9] = $u1
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = 0
+// slope sentence: increase or decrease
+$questions[12] = $incdec
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = $sdir
+// slope sentence: value (absolute)
+$answer[10] = abs($b1)
+$abstolerance[10] = 0.0006
+$showanswer[10] = "$ab1r"
+// slope sentence: response unit
+$questions[11] = $u2
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = 1
+// e
+$answer[13] = $res
+$abstolerance[13] = 0.05
+$showanswer[13] = "$resr"
+if ($res > 0) {
+  $rsg = 0
+} else {
+  $rsg = 1
+}
+// residual meaning
+$questions[14] = array("The residual is positive, so the model underestimates the percentage of bike riders wearing helmets.","The residual is negative, so the model overestimates the percentage of bike riders wearing helmets.","The residual is positive, so the model overestimates the percentage of bike riders wearing helmets.","The residual is negative, so the model underestimates the percentage of bike riders wearing helmets.")
+$answer[14] = $rsg
+$noshuffle[14] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The scatterplot shows the relationship between socioeconomic status measured as the percentage of children in a neighborhood receiving reduced-fee lunches at school (lunch) and the percentage of bike riders in the neighborhood wearing helmets (helmet). The average percentage of children receiving reduced-fee lunches is 30.8% with a standard deviation of 26.7% and the average percentage of bike riders wearing helmets is 38.8% with a standard deviation of 16.9%.</p>
+
+<p style="text-align:center;">$hl</p>
+
+<p>(a) If the `R^2` for the least-squares regression line for these data is 72%, what is the correlation between lunch and helmet? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) Calculate the slope and intercept for the least-squares regression line for these data. Round to four decimal places.</p>
+<p>predicted [AB1] = [AB2] + [AB3] &times; [AB4]</p>
+
+<p>(c) Interpret the intercept of the least-squares regression line in the context of the application by completing the sentence.</p>
+<p>When [AB5] is 0, the model predicts [AB6] to be [AB7].</p>
+
+<p>Is the intercept meaningful in this context?<br/>[AB8]</p>
+
+<p>(d) Interpret the slope of the least-squares regression line in the context of the application by completing the sentence.</p>
+<p>For each additional [AB9], the model predicts [AB12] [AB10] [AB11], on average.</p>
+
+<p>(e) What would the value of the residual be for a neighborhood where 40% of the children receive reduced-fee lunches and 40% of the bike riders wear helmets?<br/>[AB13]</p>
+
+<p>Interpret the meaning of this residual in the context of the application.<br/>[AB14]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The relationship is negative, so `r = -sqrt(R^2) = -sqrt(0.72) = -0.8485`.</p>
+
+<p>(b) `b_1 = r * s_y/s_x = -0.8485 * 16.9/26.7 = $b1r`. `b_0 = bar(y) - b_1 bar(x) = 38.8 - 30.8 * ($b1r) = $b0r`. So `hat(text{helmet}) = $b0r - $ab1r * text{lunch}`.</p>
+
+<p>(c) For a neighborhood with 0% reduced-fee lunch, we would expect $b0r% of the bike riders to wear helmets.</p>
+
+<p>(d) For every additional percentage point of reduced-fee lunches, the model predicts a decrease of $ab1r percentage points in helmet use, on average.</p>
+
+<p>(e) `e = 40 - hat(y) = 40 - ($b0r + ($b1r) * 40) = 40 - $yhr = $resr`. About $resr percentage points more bike riders wear helmets than predicted by the regression model in this neighborhood.</p>

@@ -1,0 +1,60 @@
+MyOpenMath question: Reading 5.3, Example 5.30, Coal: the p-value
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: Z (two decimal places; accepts -8.13,
+  from the book's SE = 0.016, through -8.22, from SE = 0.0158), the
+  two-sided p-value (four decimal places, so 0.0000; within 0.002 as in
+  the exercises), and why the tail is doubled (multiple choice).
+- The book also mentions the normal table; this version uses software only.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Example 5.30, Coal: the p-value (OpenIntro Statistics 4e)
+$anstypes = "number,number,choices"
+
+loadlibrary("stats")
+$answer[0] = -8.17345
+$abstolerance[0] = 0.04855
+$showanswer[0] = "-8.13 (with SE = 0.016) or -8.22 (with SE = 0.0158)"
+$answer[1] = 0
+$abstolerance[1] = 0.002
+$showanswer[1] = "0.0000 (about 4.4 × 10⁻¹⁶)"
+$questions[2] = array("Values of p̂ at least as far into the upper tail (beyond 0.63) are just as extreme, since the test is two-sided.","The normal distribution has total area 2.","The sample size is large.","To make the p-value smaller.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Pew Research asked a random sample of 1000 American adults whether they supported the increased usage of coal to produce energy; 37% did.</p><p>If the null hypothesis `H_0: p = 0.5` were true, `hat(p)` would follow a normal distribution with mean 0.5 and standard error about 0.016. Determine the chance of finding `hat(p)` at least as far into the tails as 0.37. Use software.</p>
+
+<p>Z-score (two decimal places): [AB0]</p>
+
+<p>p-value (four decimal places): [AB1]</p>
+
+<p>Why do we double the lower tail area?<br/>[AB2]</p>
+
+<p><small>Example 5.30, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Since `hat(p)` is so far out in the tail, we know the tail area is going to be very small. We compute the Z-score using the mean of 0.5 and the standard error of 0.016: `Z = (0.37 - 0.5)/0.016 ~~ -8.13` (with the unrounded standard error, 0.0158, `Z ~~ -8.22`). Using software, the lower tail area is about `2.2 xx 10^(-16)`.</p>
+<p>The potential `hat(p)`&rsquo;s in the upper tail beyond 0.63 also represent observations at least as extreme as the observed value of 0.37. To account for these values, we double the lower tail to get the p-value: about `4.4 xx 10^(-16)`, which is 0.0000 to four decimal places. The p-value represents the probability of observing such an extreme sample proportion by chance, if the null hypothesis were true.</p>

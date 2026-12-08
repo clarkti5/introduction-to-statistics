@@ -1,0 +1,64 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.19, The sum of two dice is less than 12
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: what A^c is (multiple choice), P(A^c)
+  and P(A) (calculated).
+- Probability boxes use the "calculated" answer type: students may enter
+  an exact fraction (e.g. 1/6) or a decimal rounded to four places
+  (0.1667); accepted within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.19, The sum of two dice is less than 12 (OpenIntro Statistics 4e)
+$anstypes = "choices,calculated,calculated"
+
+loadlibrary("stats")
+$questions[0] = array("The total is equal to 12.","The total is more than 12.","The total is less than 12.","The total is 2.")
+$answer[0] = 0
+$answer[1] = "1/36"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "1/36 &asymp; 0.0278"
+$answer[2] = "35/36"
+$abstolerance[2] = 0.00005
+$showanswer[2] = "1 - 1/36 = 35/36 &asymp; 0.9722"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>When two fair dice are rolled, the sum has this probability distribution:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.6em;">Dice sum</th><th style="padding:0.2em 0.6em;">2</th><th style="padding:0.2em 0.6em;">3</th><th style="padding:0.2em 0.6em;">4</th><th style="padding:0.2em 0.6em;">5</th><th style="padding:0.2em 0.6em;">6</th><th style="padding:0.2em 0.6em;">7</th><th style="padding:0.2em 0.6em;">8</th><th style="padding:0.2em 0.6em;">9</th><th style="padding:0.2em 0.6em;">10</th><th style="padding:0.2em 0.6em;">11</th><th style="padding:0.2em 0.6em;">12</th></tr>
+<tr><td style="padding:0.2em 0.6em; text-align:center;">Probability</td><td style="padding:0.2em 0.6em; text-align:center;">1/36</td><td style="padding:0.2em 0.6em; text-align:center;">2/36</td><td style="padding:0.2em 0.6em; text-align:center;">3/36</td><td style="padding:0.2em 0.6em; text-align:center;">4/36</td><td style="padding:0.2em 0.6em; text-align:center;">5/36</td><td style="padding:0.2em 0.6em; text-align:center;">6/36</td><td style="padding:0.2em 0.6em; text-align:center;">5/36</td><td style="padding:0.2em 0.6em; text-align:center;">4/36</td><td style="padding:0.2em 0.6em; text-align:center;">3/36</td><td style="padding:0.2em 0.6em; text-align:center;">2/36</td><td style="padding:0.2em 0.6em; text-align:center;">1/36</td></tr>
+</table>
+<p>Let `A` represent the event where we roll two dice and their total is less than 12.</p>
+
+<p>What does the event `A^c` represent?<br/>[AB0]</p>
+
+<p>Enter each probability as a fraction (such as 1/6) or as a decimal rounded to four decimal places.</p>
+<p>`P(A^c)` = [AB1]</p>
+<p>`P(A)` = [AB2]</p>
+
+<p><small>Guided Practice 3.19, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The complement of `A`: when the total is equal to 12. (b) `P(A^c) = 1/36`. (c) Use the probability of the complement from part (b) and the equation for the complement: `P(text(less than 12)) = 1 - P(12) = 1 - 1/36 = 35/36`.</p>

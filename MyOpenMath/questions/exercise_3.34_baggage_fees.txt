@@ -1,0 +1,152 @@
+MyOpenMath question: Exercise 3.34, Baggage fees
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Eleven parts, equally weighted.
+- The probability model is a table with a box for each fee X (whole
+  dollars, exact) and each probability (four decimal places). Means and
+  standard deviations are rounded to the nearest cent. The assumption
+  in (b) is multiple choice with the reasoning built in.
+- The fees (first bag $20, $25 or $30; second bag $30, $35 or $40), the
+  percents (no bags 45-60%, one bag 25-40%, two bags 5-20%) and the
+  number of passengers (100-150, in steps of 10) are randomized. Set
+  $usebook = 1 for the book's numbers ($25, $35; 54%, 34%, 12%; 120).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.34 (OpenIntro Statistics 4e): Baggage fees
+$anstypes = "number,number,number,number,number,number,number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $f1 = 25
+  $f2 = 35
+  $p0 = 54
+  $p1 = 34
+  $np = 120
+} else {
+  {
+    $f1 = 5*rand(4,6)
+    $f2 = 5*rand(6,8)
+    $p0 = rand(45,60)
+    $p1 = rand(25,40)
+    $np = 10*rand(10,15)
+  } where ($p0 + $p1 <= 95 && $p0 + $p1 >= 80)
+}
+$p2 = 100 - $p0 - $p1
+$x2 = $f1 + $f2
+$q0 = $p0/100
+$q1 = $p1/100
+$q2 = $p2/100
+$ex = $f1*$q1 + $x2*$q2
+$v = $ex*$ex*$q0 + ($f1 - $ex)*($f1 - $ex)*$q1 + ($x2 - $ex)*($x2 - $ex)*$q2
+$sd = sqrt($v)
+$et = $np*$ex
+$vt = $np*$v
+$sdt = sqrt($vt)
+$dq0 = prettyreal($q0,2,"")
+$dq1 = prettyreal($q1,2,"")
+$dq2 = prettyreal($q2,2,"")
+$de = prettyreal($ex,2,"")
+$dv = prettyreal($v,4,"")
+$dsd = prettyreal($sd,2,"")
+$det = prettyreal($et,2,"")
+$dvt = prettyreal($vt,2,"")
+$dsdt = prettyreal($sdt,2,"")
+// (a) no bags: X
+$answer[0] = 0
+$answer[1] = $q0
+$reqdecimals[1] = 4
+$showanswer[1] = "$dq0"
+// 1 bag: X
+$answer[2] = $f1
+$answer[3] = $q1
+$reqdecimals[3] = 4
+$showanswer[3] = "$dq1"
+// 2 bags: X
+$answer[4] = $x2
+$answer[5] = $q2
+$reqdecimals[5] = 4
+$showanswer[5] = "$dq2"
+// E(X)
+$answer[6] = $ex
+$reqdecimals[6] = 2
+$showanswer[6] = "$de"
+// SD(X)
+$answer[7] = $sd
+$reqdecimals[7] = 2
+$showanswer[7] = "$dsd"
+// (b) expected revenue for the flight
+$answer[8] = $et
+$reqdecimals[8] = 2
+$showanswer[8] = "$det"
+// (b) SD of the revenue
+$answer[9] = $sdt
+$reqdecimals[9] = 2
+$showanswer[9] = "$dsdt"
+// (b) assumption
+$questions[10] = array("The passengers&rsquo; baggage choices are independent of one another. This is probably not exactly true (for example, families traveling together), but it is a helpful first approximation.","The fees for each passenger follow a normal distribution.","Every passenger checks exactly one bag.","No assumptions are needed for either the expected value or the standard deviation.")
+$answer[10] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>An airline charges the following baggage fees: &#36;$f1 for the first bag and &#36;$f2 for the second. Suppose $p0% of passengers have no checked luggage, $p1% have one piece of checked luggage and $p2% have two pieces. We suppose a negligible portion of people check more than two bags.</p>
+
+<p>(a) Build a probability model, compute the average revenue per passenger, and compute the corresponding standard deviation. Give each fee X in dollars, each probability rounded to four decimal places, and the mean and standard deviation rounded to the nearest cent.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Checked bags</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">Revenue X (dollars)</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">P(X)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">None</td><td style="padding:2px 10px; text-align:right;">[AB0]</td><td style="padding:2px 10px; text-align:right;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">1</td><td style="padding:2px 10px; text-align:right;">[AB2]</td><td style="padding:2px 10px; text-align:right;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">2</td><td style="padding:2px 10px; text-align:right;">[AB4]</td><td style="padding:2px 10px; text-align:right;">[AB5]</td></tr>
+</table>
+
+<p>Average revenue per passenger, E(X) = &#36;[AB6]</p>
+
+<p>Standard deviation, SD(X) = &#36;[AB7]</p>
+
+<p>(b) About how much revenue should the airline expect for a flight of $np passengers? With what standard deviation? Round to the nearest cent.</p>
+
+<p>Expected revenue = &#36;[AB8]</p>
+
+<p>Standard deviation = &#36;[AB9]</p>
+
+<p>What assumption did you make to find the standard deviation, and is it justified?<br/>[AB10]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Event</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">P(X)</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X &middot; P(X)</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">(X &minus; E(X))<sup>2</sup> &middot; P(X)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">No baggage</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">$dq0</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">`(0 - $de)^2 * $dq0`</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">1 checked bag</td><td style="padding:2px 10px; text-align:right;">$f1</td><td style="padding:2px 10px; text-align:right;">$dq1</td><td style="padding:2px 10px; text-align:right;">`$f1 * $dq1`</td><td style="padding:2px 10px; text-align:right;">`($f1 - $de)^2 * $dq1`</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">2 checked bags</td><td style="padding:2px 10px; text-align:right;">$x2</td><td style="padding:2px 10px; text-align:right;">$dq2</td><td style="padding:2px 10px; text-align:right;">`$x2 * $dq2`</td><td style="padding:2px 10px; text-align:right;">`($x2 - $de)^2 * $dq2`</td></tr>
+</table>
+
+<p>(a) E(X) = 0 &times; $dq0 + $f1 &times; $dq1 + $x2 &times; $dq2 = &#36;$de. V(X) = $dv, so SD(X) = `sqrt($dv) ~~` &#36;$dsd.</p>
+
+<p>(b) We assume independence between individual fliers. This probably is not exactly correct, but it would provide a helpful first approximation for the true revenue.</p>
+
+<p>E(X<sub>1</sub> + &hellip; + X<sub>$np</sub>) = $np &times; $de = &#36;$det.</p>
+
+<p>V(X<sub>1</sub> + &hellip; + X<sub>$np</sub>) = $np &times; $dv &asymp; $dvt, so SD = `sqrt($dvt) ~~` &#36;$dsdt.</p>

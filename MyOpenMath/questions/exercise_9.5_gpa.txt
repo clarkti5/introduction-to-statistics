@@ -1,0 +1,172 @@
+MyOpenMath question: Exercise 9.5, GPA
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 12 parts: (a) a 95% confidence interval for the coefficient of gender
+  (df = n - k - 1 = 55 - 4 - 1 = 50); (b) multiple choice.
+- Slope interval (11 parts): the point estimate and SE (read from the
+  output), df = n - k - 1, t* (from MyOpenMath's invtcdf; tolerance 0.005 so a
+  table value is accepted), the margin of error and the bounds (tolerance
+  0.005, so the manual's two-decimal answers are accepted), and the fill-in conclusion sentence.
+- Randomized (output table only): the coefficient of gender (-0.05 to
+  -0.12) and its SE (0.10-0.14) vary around the book's -0.08 and 0.12, with
+  T and p recomputed (two decimals, as in the book). Set $usebook = 1 for
+  the book's output, which shows the book's own t value (-0.68). The gender
+  p-value stays above 0.05 for every draw.
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.- Book numbers: t* = 2.0086, interval (-0.3210, 0.1610); the manual uses
+  t* = 2.01 and gives (-0.32, 0.16).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.5 (OpenIntro Statistics 4e): GPA
+$anstypes = "number,number,number,number,number,number,number,number,choices,number,number,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$usebook = 0
+if ($usebook == 1) {
+  $b1 = -0.08
+  $se = 0.12
+} else {
+  $b1 = -rand(5,12)/100
+  $se = rand(10,14)/100
+}
+$df = 50
+$tg = $b1/$se
+if ($usebook == 1) {
+  $tg = -0.68
+}
+$tat = abs($tg)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pg = 2*$tup
+$db1 = prettyreal($b1,2,"")
+$dse = prettyreal($se,2,"")
+$dtg = prettyreal($tg,2,"")
+$dpg = prettyreal($pg,2,"")
+$cconf = 95
+$cts = abs(invtcdf(1 - (1 - $cconf/100)/2,$df,8))
+$cme = $cts*$se
+$clo = $b1 - $cme
+$chi = $b1 + $cme
+$dcts = prettyreal($cts,4,"")
+$dcme = prettyreal($cme,4,"")
+$dclo = prettyreal($clo,4,"")
+$dchi = prettyreal($chi,4,"")
+$subj = array("the average difference in GPA between male and female students, holding the other variables constant (the true coefficient of gender)","the sample coefficient of gender for these 55 students","the average GPA of male Duke students","the average GPA of all Duke students")
+// point estimate
+$answer[0] = $b1
+$abstolerance[0] = 5e-05
+$showanswer[0] = "$db1"
+// SE
+$answer[1] = $se
+$abstolerance[1] = 5e-05
+$showanswer[1] = "$dse"
+// df
+$answer[2] = $df
+// t* (accepts table values)
+$answer[3] = $cts
+$abstolerance[3] = 0.005
+$showanswer[3] = "$dcts"
+// ME
+$answer[4] = $cme
+$abstolerance[4] = 0.005
+$showanswer[4] = "$dcme"
+// lower
+$answer[5] = $clo
+$abstolerance[5] = 0.005
+$showanswer[5] = "$dclo"
+// upper
+$answer[6] = $chi
+$abstolerance[6] = 0.005
+$showanswer[6] = "$dchi"
+// confidence level
+$answer[7] = $cconf
+// what the interval is about
+$questions[8] = $subj
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 0
+// lower
+$answer[9] = $clo
+$abstolerance[9] = 0.005
+$showanswer[9] = "$dclo"
+// upper
+$answer[10] = $chi
+$abstolerance[10] = 0.005
+$showanswer[10] = "$dchi"
+// b
+$questions[11] = array("Yes. The p-values for all of the slopes are larger than 0.05, so none of the coefficients is significantly different from 0 at the 5% level.","No. The intercept has a p-value of 0.00, so the intervals will not include 0.","No. A confidence interval never includes 0.","Only for outnight, since its estimate is the largest.")
+$answer[11] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A survey of 55 Duke University students asked about their GPA, number of hours they study at night, number of nights they go out, and their gender. Summary output of the regression model is shown below. Note that male is coded as 1.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">3.45</td><td style="padding:2px 10px; text-align:right;">0.35</td><td style="padding:2px 10px; text-align:right;">9.85</td><td style="padding:2px 10px; text-align:right;">0.00</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">studyweek</td><td style="padding:2px 10px; text-align:right;">0.00</td><td style="padding:2px 10px; text-align:right;">0.00</td><td style="padding:2px 10px; text-align:right;">0.27</td><td style="padding:2px 10px; text-align:right;">0.79</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">sleepnight</td><td style="padding:2px 10px; text-align:right;">0.01</td><td style="padding:2px 10px; text-align:right;">0.05</td><td style="padding:2px 10px; text-align:right;">0.11</td><td style="padding:2px 10px; text-align:right;">0.91</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">outnight</td><td style="padding:2px 10px; text-align:right;">0.05</td><td style="padding:2px 10px; text-align:right;">0.05</td><td style="padding:2px 10px; text-align:right;">1.01</td><td style="padding:2px 10px; text-align:right;">0.32</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">gender</td><td style="padding:2px 10px; text-align:right;">$db1</td><td style="padding:2px 10px; text-align:right;">$dse</td><td style="padding:2px 10px; text-align:right;">$dtg</td><td style="padding:2px 10px; text-align:right;">$dpg</td></tr>
+</table>
+
+<p>(a) Calculate a 95% confidence interval for the coefficient of gender in the model, and interpret it in the context of the data. (Use df = n &minus; k &minus; 1, where k is the number of predictors.)</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Point estimate `b_text{gender}` = [AB0] &nbsp; Standard error = [AB1]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: df = [AB2]</p>
+
+<p>Critical value: `t^**` = [AB3]</p>
+
+<p>Margin of error: `ME` = [AB4]</p>
+
+<p>Confidence interval: ( [AB5] , [AB6] )</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>We are [AB7]% confident that [AB8] is between [AB9] and [AB10].</p>
+
+<p>(b) Would you expect a 95% confidence interval for the slope of the remaining variables to include 0?<br/>[AB11]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `df = n - k - 1 = 55 - 4 - 1 = 50`, so `t^**_50 = $dcts`. The interval is `b_text{gender} +- t^** xx SE = $db1 +- $dcts xx $dse = $db1 +- $dcme`, or ($dclo, $dchi). We are 95% confident that male students on average have GPAs between $dclo and $dchi points different from (that is, lower to higher than) female students, when controlling for the other variables in the model.</p>
+
+<p>(b) Yes, since the p-value is larger than 0.05 in all cases (not including the intercept).</p>

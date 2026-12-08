@@ -1,0 +1,88 @@
+MyOpenMath question: Exercise 5.31, Unemployment and relationship problems
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Eight parts, equally weighted: (a) the hypotheses in words (multiple
+  choice) and in symbols (for each of H0 and HA: a drop-down for the
+  difference of parameters, a relation drop-down (= or ≠) and a box for
+  the null value, 0); (b) the meaning of the p-value (multiple choice).
+- The symbols are written as a difference with numbered groups (group 1
+  = unemployed, group 2 = underemployed): p₁ − p₂ = 0, which is
+  equivalent to the book's p_unemp = p_underemp. The Question Text says
+  which group is which.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.31 (OpenIntro Statistics 4e): Unemployment and relationship problems
+$anstypes = "choices,choices,choices,number,choices,choices,number,choices"
+
+$syms2 = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$rels = array("=","≠")
+// (a) words
+$questions[0] = array("H<sub>0</sub>: The proportions of unemployed and underemployed people who are having relationship problems are equal. H<sub>A</sub>: The proportions are different.","H<sub>0</sub>: The sample proportions, 27% and 25%, are equal. H<sub>A</sub>: They are different.","H<sub>0</sub>: Unemployed people have more relationship problems. H<sub>A</sub>: They do not.","H<sub>0</sub>: The proportions are different. H<sub>A</sub>: The proportions are equal.")
+$answer[0] = 0
+// H0 symbol
+$questions[1] = $syms2
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 relation
+$questions[2] = $rels
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+// H0 value
+$answer[3] = 0
+// HA symbol
+$questions[4] = $syms2
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// HA relation
+$questions[5] = $rels
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 1
+// HA value
+$answer[6] = 0
+// (b)
+$questions[7] = array("If in fact the two population proportions are equal, the probability of observing at least a 2% difference between the sample proportions is about 0.35. Since this is a high probability, we fail to reject the null hypothesis: the data do not provide convincing evidence that the proportions are different.","There is a 35% chance that the two population proportions are equal.","There is a 35% chance that the null hypothesis is false.","Since the p-value is 0.35, the proportions differ by 35%, which is convincing evidence of a difference.")
+$answer[7] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A USA Today/Gallup poll asked a group of unemployed and underemployed Americans if they have had major problems in their relationships with their spouse or another close family member as a result of not having a job (if unemployed) or not having a full-time job (if underemployed). 27% of the 1,145 unemployed respondents and 25% of the 675 underemployed respondents said they had major problems in relationships as a result of their employment status.</p>
+
+<p>(a) What are the hypotheses for evaluating if the proportions of unemployed and underemployed people who had relationship problems were different?</p>
+<p>In words:<br/>[AB0]</p>
+<p>In symbols, letting group 1 be the unemployed and group 2 the underemployed:</p>
+<p>`H_0`: [AB1] [AB2] [AB3]</p>
+<p>`H_A`: [AB4] [AB5] [AB6]</p>
+
+<p>(b) The p-value for this hypothesis test is approximately 0.35. Explain what this means in context of the hypothesis test and the data.<br/>[AB7]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) With group 1 the unemployed and group 2 the underemployed, `H_0: p_1 - p_2 = 0` (equivalently, `p_(unemp) = p_(underemp)`): The proportions of unemployed and underemployed people who are having relationship problems are equal. `H_A: p_1 - p_2 != 0`: The proportions of unemployed and underemployed people who are having relationship problems are different.</p>
+
+<p>(b) If in fact the two population proportions are equal, the probability of observing at least a 2% difference between the sample proportions is approximately 0.35. Since this is a high probability we fail to reject the null hypothesis. The data do not provide convincing evidence that the proportion of unemployed and underemployed people who are having relationship problems are different.</p>

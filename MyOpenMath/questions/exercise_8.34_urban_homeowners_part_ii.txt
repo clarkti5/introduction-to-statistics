@@ -1,0 +1,64 @@
+MyOpenMath question: Exercise 8.34, Urban homeowners, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload urban_homeowners_cond.png (it is in this folder),
+   set its variable name to:   uc
+   and its description to:
+   Top: scatterplot of percent who own their home (about 53% to 73%) against percent urban population (about 38% to 95%) for 51 states, with a downward least squares line. Bottom: the residual plot; the residuals are close to 0 on the left and spread out to about -12 to 8 on the right, a fan shape.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 3 parts: (a) the correlation, -sqrt(0.28) = -0.5292 (tolerance 0.002,
+  accepting the manual's -0.53), and how to tell its sign; (b) the residual
+  plot.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.34 (OpenIntro Statistics 4e): Urban homeowners, Part II
+$anstypes = "number,choices,choices"
+
+// a
+$answer[0] = -sqrt(0.28)
+$abstolerance[0] = 0.002
+$showanswer[0] = "-0.5292"
+$questions[1] = array("The regression line has a negative slope, so the correlation is negative.","R² is less than 0.5, so the correlation is negative.","Correlation is always positive, since it is the square root of R².","The residuals are both positive and negative, so we cannot tell.")
+$answer[1] = 0
+// b
+$questions[2] = array("There is a fan shape: little variability when x is small and more when x is large. The residuals have changing variability, so a simple least squares fit is not appropriate.","The residuals are randomly scattered with constant variability, so a simple least squares fit is appropriate.","The residuals show a U-shaped curve, so a curved model is needed, but the variability is constant.","There are no residuals far from 0, so the fit is appropriate.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise "Urban homeowners, Part I" gives a scatterplot displaying the relationship between the percent of families that own their home and the percent of the population living in urban areas. Below is a similar scatterplot, excluding District of Columbia, as well as the residuals plot. There were 51 cases.</p>
+
+<p style="text-align:center;">$uc</p>
+
+<p>(a) For these data, `R^2 = 0.28`. What is the correlation? Round to four decimal places.<br/>[AB0]</p>
+
+<p>How can you tell if the correlation is positive or negative?<br/>[AB1]</p>
+
+<p>(b) Examine the residual plot. What do you observe? Is a simple least squares fit appropriate for these data?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The regression of percent homeownership and percent of the population living in an urban area has a negative slope, so the correlation coefficient will be negative as well. Since `R^2 = 0.28`, `R = -sqrt(0.28) = -0.5292`.</p>
+
+<p>(b) There is a fan shaped pattern apparent in this plot, which indicates non-constant variability in the residuals (little variability when `x` is small, more variability when `x` is large). Since the residuals have changing variability, we should seek more appropriate statistical methods if we want to obtain a reliable estimate of the best fitting straight line.</p>

@@ -1,0 +1,65 @@
+MyOpenMath question: Reading 9.4, Guided Practice 9.20, A model with only the game's condition
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: the two estimates (accepts the output's
+  four decimals and the book's two), significance, and the interpretation.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.4: Guided Practice 9.20, A model with only the game's condition (OpenIntro Statistics 4e)
+$anstypes = "number,number,choices,choices"
+
+loadlibrary("stats")
+$answer[0] = 42.87055
+$abstolerance[0] = 0.00065
+$showanswer[0] = "42.87"
+$answer[1] = 10.8998
+$abstolerance[1] = 0.0003
+$showanswer[1] = "10.90"
+$questions[2] = array("Yes: the p-value is very close to zero","No")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+$questions[3] = array("new games sell for about &#36;10.90 more than used games, on average","used games sell for about &#36;10.90 more than new games","every new game sells for exactly &#36;10.90")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>mariokart</code> data set has 141 Ebay auctions of Mario Kart for the Nintendo Wii. Variables: <code>price</code> (final price plus shipping, &#36;), <code>cond_new</code> (1 if new, 0 if used), <code>stock_photo</code> (1 if the auction&rsquo;s main photo is a stock photo), <code>duration</code> (auction length in days, 1 to 10), and <code>wheels</code> (number of Wii wheels included).</p>
+<p>A linear regression model with the game&rsquo;s condition as the only predictor of auction price:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">Estimate</th><th style="padding:0.2em 0.7em;">Std. Error</th><th style="padding:0.2em 0.7em;">t value</th><th style="padding:0.2em 0.7em;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">(Intercept)</td><td style="padding:0.2em 0.7em; text-align:center;">42.8711</td><td style="padding:0.2em 0.7em; text-align:center;">0.8140</td><td style="padding:0.2em 0.7em; text-align:center;">52.67</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">cond_new</td><td style="padding:0.2em 0.7em; text-align:center;">10.8996</td><td style="padding:0.2em 0.7em; text-align:center;">1.2583</td><td style="padding:0.2em 0.7em; text-align:center;">8.66</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+</table><p style="text-align:center;">`df = 139`</p>
+<p>Write down the equation (two decimal places): `hat(price)` = [AB0] + [AB1] &times; cond_new</p>
+<p>Is the slope statistically different from zero? [AB2]</p>
+<p>Interpretation of the coefficient: [AB3]</p>
+
+<p><small>Guided Practice 9.20, OpenIntro Statistics Section 9.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The equation for the line may be written as `hat(price) = 42.87 + 10.90 xx` cond_new. Examining the regression output, we can see that the p-value for cond_new is very close to zero, indicating there is strong evidence that the coefficient is different from zero when using this simple one-variable model. The cond_new is a two-level categorical variable that takes value 1 when the game is new and value 0 when the game is used. This means the 10.90 model coefficient predicts an extra &#36;10.90 for those games that are new versus those that are used.</p>

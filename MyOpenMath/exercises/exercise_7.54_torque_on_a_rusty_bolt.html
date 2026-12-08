@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 7.54: Torque on a rusty bolt</title>
+<meta name="exercise-number" content="7.54">
+<meta name="exercise-title" content="Torque on a rusty bolt">
+<meta name="exercise-label" content="torque_on_rusty_bolt">
+<meta name="chapter" content="7">
+<meta name="section" content="Chapter 7 exercises">
+<meta name="has-solution" content="false">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="false" data-label="torque_on_rusty_bolt" data-number="7.54">
+<p><span class="eoce-num">7.54</span> <strong class="eoce-title">Torque on a rusty bolt.</strong> Project Farm is a YouTube channel that routinely compares different products. In one episode, the channel evaluated different options for loosening rusty bolts. Eight options were evaluated, including a control group where no treatment was given (“none” in the graph), to determine which was most effective. For all treatments, there were four bolts tested, except for a treatment of heat with a blow torch, where only two data points were collected. The results are shown in the figure below:</p>
+<div class="center">
+<p><img alt='A side-by-side dot plot is shown for "Torque required to loosen a rusty bolt, in foot-pounds". There are only 2 to 4 observations per option, which are roughly as follows: Heat (82, 98), WD-40 (106, 118, 129, 131), Royal Purple (108, 114, 122, 132), PB Blaster (110, 124, 127, 128), Liquid Wrench (85, 88, 98, 114), AeroKroil (107, 125, 132, 134), Acetone/ATF (105, 107, 114, 129), and "none" (110, 123, 129, 142).)' class="oi-figure" src="figures/torque_on_rusty_bolt_dot_plot.svg" style="width:80%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p><span class="anchor" id="torque_on_rusty_bolt_appropriate"></span> Do you think it is reasonable to apply ANOVA in this case?</p></li>
+<li><p>Regardless of your answer in part (<a class="xref" href="../../ch_inference_for_means/HTML/7-6-chapter-exercises.html#torque_on_rusty_bolt_appropriate">a</a>), describe hypotheses for ANOVA in this context, and use the table below to carry out the test. Give your conclusion in the context of the data.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">treatment</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3603.43</td>
+<td style="text-align: right;">514.78</td>
+<td style="text-align: right;">4.03</td>
+<td style="text-align: right;">0.0056</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">2812.80</td>
+<td style="text-align: right;">127.85</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+<li><p><span class="anchor" id="torque_on_rusty_bolt_pvalues"></span> The table below are p-values for pairwise <span class="math inline">\(t\)</span>-tests comparing each of the different groups. These p-values have not been corrected for multiple comparisons. Which pair of groups appears most likely to represent a difference?</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">AeroKroil</th>
+<th style="text-align: center;">Heat</th>
+<th style="text-align: center;">Liquid Wrench</th>
+<th style="text-align: center;">none</th>
+<th style="text-align: center;">PB Blaster</th>
+<th style="text-align: center;">Royal Purple</th>
+<th style="text-align: center;">WD-40</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Acetone/ATF</td>
+<td style="text-align: center;">0.2026</td>
+<td style="text-align: center;">0.0308</td>
+<td style="text-align: center;">0.0476</td>
+<td style="text-align: center;">0.1542</td>
+<td style="text-align: center;">0.3294</td>
+<td style="text-align: center;">0.5222</td>
+<td style="text-align: center;">0.3744</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AeroKroil</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.0027</td>
+<td style="text-align: center;">0.0025</td>
+<td style="text-align: center;">0.8723</td>
+<td style="text-align: center;">0.7551</td>
+<td style="text-align: center;">0.5143</td>
+<td style="text-align: center;">0.6883</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Heat</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.5580</td>
+<td style="text-align: center;">0.0020</td>
+<td style="text-align: center;">0.0050</td>
+<td style="text-align: center;">0.0096</td>
+<td style="text-align: center;">0.0059</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Liquid Wrench</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.0017</td>
+<td style="text-align: center;">0.0053</td>
+<td style="text-align: center;">0.0117</td>
+<td style="text-align: center;">0.0065</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">none</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.6371</td>
+<td style="text-align: center;">0.4180</td>
+<td style="text-align: center;">0.5751</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PB Blaster</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.7318</td>
+<td style="text-align: center;">0.9286</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Royal Purple</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.8000</td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+<li><p>There are 28 p-values shown in the table in part (<a class="xref" href="../../ch_inference_for_means/HTML/7-6-chapter-exercises.html#torque_on_rusty_bolt_pvalues">c</a>). Determine if any of them are statistically significant after correcting for multiple comparisons. If so, which one(s)? Explain your answer.</p></li>
+</ol>
+</div>
+<p class="source"><span class="source-label">Source:</span> Project Farm on YouTube, <a href="https://www.openintro.org/redirect.php?go=textbook-torque_on_rusty_bolt">youtu.be/xUEob2oAKVs</a>, April 16, 2018.</p>
+<p class="meta">Exercise 7.54, from <a href="../../ch_inference_for_means/HTML/7-6-chapter-exercises.html#torque_on_rusty_bolt">Chapter 7 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

@@ -1,0 +1,42 @@
+MyOpenMath question: Reading 6.1, Guided Practice 6.10, A monthly payday poll
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (exact; 323 with z* = 1.96 or the software value).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.1: Guided Practice 6.10, A monthly payday poll (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = 323
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A simple random sample of 826 payday loan borrowers was surveyed to better understand their interests around regulation and costs. 70% of the responses supported new regulations on payday lenders.</p><p>The margin of error for a sample proportion is `z^** sqrt((p(1-p))/n)`. To find the sample size needed for a margin of error smaller than some value, solve for `n` and <strong>always round up</strong>.</p><p>Suppose we want to continually track the support of payday borrowers for regulation on lenders, with a new poll every month. A margin of error of 0.05 with 95% confidence would be acceptable. Based on the original sample, where 70% supported some form of regulation, how big should our monthly sample be? [AB0]</p>
+
+<p><small>Guided Practice 6.10, OpenIntro Statistics Section 6.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We complete the same computations as before, except now we use 0.70 instead of 0.5 for `p`: `1.96 xx sqrt((0.70(1-0.70))/n) &lt;= 0.05 -> n >= 322.7`. A sample size of 323 or more would be reasonable. (Reminder: always round up for sample size calculations!) Given that we plan to track this poll over time, we also may want to periodically repeat these calculations to ensure that we&rsquo;re being thoughtful in our sample size recommendations in case the baseline rate fluctuates.</p>

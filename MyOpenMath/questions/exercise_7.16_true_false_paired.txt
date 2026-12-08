@@ -1,0 +1,66 @@
+MyOpenMath question: Exercise 7.16, True / False: paired
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 multiple-choice parts, equally weighted, with the reasoning built in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.16 (OpenIntro Statistics 4e): True / False: paired
+$anstypes = "choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("True.","False. We do inference on each data set separately.","False. We first take the average of each data set.","False. We take the ratio of each pair.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("True. Pairing needs each observation in one data set to correspond to exactly one observation in the other, so the data sets must be the same size.","False. Paired data can have any sizes.","False. We can drop observations at random until the sizes match.","True, because the means would differ.")
+$answer[1] = 0
+// (c)
+$questions[2] = array("True. That is what it means for the data to be paired.","False. Each observation corresponds to all observations in the other set.","False. Pairing only requires the same sample size.","False. Paired data sets are independent.")
+$answer[2] = 0
+// (d)
+$questions[3] = array("False. We find the difference of each pair of observations, and then we do inference on these differences.","True. That is how paired differences are computed.","True, so that the differences have mean 0.","False. We divide by the average instead.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine if the following statements are true or false, and choose the explanation for your reasoning.</p>
+
+<p>(a) In a paired analysis we first take the difference of each pair of observations, and then we do inference on these differences.<br/>[AB0]</p>
+
+<p>(b) Two data sets of different sizes cannot be analyzed as paired data.<br/>[AB1]</p>
+
+<p>(c) Consider two sets of data that are paired with each other. Each observation in one data set has a natural correspondence with exactly one observation from the other data set.<br/>[AB2]</p>
+
+<p>(d) Consider two sets of data that are paired with each other. Each observation in one data set is subtracted from the average of the other data set&rsquo;s observations.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) True.</p>
+
+<p>(b) True.</p>
+
+<p>(c) True.</p>
+
+<p>(d) False. We find the difference of each pair of observations, and then we do inference on these differences.</p>

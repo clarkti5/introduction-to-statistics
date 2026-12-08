@@ -1,0 +1,125 @@
+MyOpenMath question: Reading 5.3, Example 5.33, Nuclear arms reduction: a hypothesis test
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Seventeen parts, equally weighted, in the Prepare-Check-Calculate-
+  Conclude steps, as in the Chapter 5 exercises:
+    Prepare: H0 and HA, and the point estimate (symbol drop-down, value);
+    Check: independence (multiple choice), the successes and failures
+      using p0 (exact), and whether both are at least 10;
+    Calculate: SE using p0 (within 0.0001), Z (within 0.01), and the
+      two-sided p-value (within 0.002; key 0.0001, book 0.0002);
+    Conclude: the decision and the conclusion (not shuffled; the
+      direction follows the sign of p̂ - 0.5).
+- Hypotheses as in the Chapter 5 exercises: for each of H0 and HA, a symbol
+  drop-down (p, p̂, μ, x̄), a relation drop-down (= or ≠), and the null value.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Example 5.33, Nuclear arms reduction: a hypothesis test (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,choices,number,number,choices,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$syms = array("p","p̂","μ","x̄")
+$questions[0] = $syms
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$rels = array("=","≠")
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$answer[2] = 0.5
+$abstolerance[2] = 0.0001
+$questions[3] = $syms
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+$answer[5] = 0.5
+$abstolerance[5] = 0.0001
+$questions[6] = $syms
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+$answer[7] = 0.56
+$abstolerance[7] = 0.0001
+$questions[8] = array("The poll was a simple random sample of US adults, so the observations are independent.","The sample size is at least 30.","The sample proportion is close to 0.5.","The sample is large, so independence holds automatically.")
+$answer[8] = 0
+$answer[9] = 514
+$answer[10] = 514
+$questions[11] = array("Yes, both are at least 10","No, at least one is less than 10")
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = 0
+$answer[12] = sqrt(0.25/1028)
+$abstolerance[12] = 0.0001
+$showanswer[12] = "0.0156"
+$answer[13] = 3.85
+$abstolerance[13] = 0.01
+$showanswer[13] = "(0.56 - 0.50)/0.0156 ≈ 3.85"
+$answer[14] = 0.0001
+$abstolerance[14] = 0.002
+$showanswer[14] = "0.0001 (the book, from tail areas rounded to 0.0001, gives 0.0002)"
+$questions[15] = array("Reject H₀","Do not reject H₀")
+$displayformat[15] = "select"
+$noshuffle[15] = "all"
+$answer[15] = 0
+$questions[16] = array("The data do not provide strong evidence of a majority either way.","The data provide strong evidence against H₀; since p̂ = 0.56 is above 0.5, a majority of Americans supported nuclear arms reduction.","The data provide strong evidence against H₀; since p̂ = 0.56 is above 0.5, a majority of Americans opposed nuclear arms reduction.","The data prove that exactly 56% of Americans supported nuclear arms reduction.")
+$answer[16] = 1
+$noshuffle[16] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A simple random sample of 1028 US adults in March 2013 showed that 56% support nuclear arms reduction.</p><p>Does this provide convincing evidence that a majority of Americans supported (or opposed) nuclear arms reduction at the 5% significance level? Use `p` for the proportion of all US adults who support it. Round to four decimal places, except the test statistic (two).</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+<p>Independence:<br/>[AB8]</p>
+<p>Success-failure condition: successes [AB9], failures [AB10]</p>
+<p>Are both at least 10? [AB11]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+<p>Standard error: `SE` = [AB12]</p>
+<p>Test statistic: `Z` = [AB13]</p>
+<p>p-value: [AB14]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+<p>Decision: [AB15]</p>
+<p>Conclusion:<br/>[AB16]</p>
+
+<p><small>Example 5.33, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p><strong>Prepare.</strong> `H_0: p = 0.5`, `H_A: p != 0.5`. The point estimate is `hat(p) = 0.56`.</p>
+<p><strong>Check.</strong> The poll was of a simple random sample of US adults, meaning the observations are independent. In a one-proportion hypothesis test, the success-failure condition is checked using the null proportion: `n p_0 = n(1 - p_0) = 1028 xx 0.5 = 514 >= 10`. With these conditions verified, we can model `hat(p)` using a normal model.</p>
+<p><strong>Calculate.</strong> The null value is used again for the standard error: `SE_(hat(p)) = sqrt((0.5(1 - 0.5))/1028) ~~ 0.0156`. The test statistic is `Z = (0.56 - 0.50)/0.0156 ~~ 3.85`. The upper tail area is about 0.0001, and we double this tail area to get the p-value: about 0.0001 to four decimal places with software (0.0002 in the book).</p>
+<p><strong>Conclude.</strong> Because the p-value is smaller than 0.05, we reject `H_0`. The poll provides convincing evidence that a majority of Americans supported nuclear arms reduction efforts in March 2013.</p>

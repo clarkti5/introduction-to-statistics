@@ -1,0 +1,56 @@
+MyOpenMath question: Reading 1.1, Guided Practice 1.1, Stents: proportion of strokes in the treatment group
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part: the proportion, rounded to four decimal places (0.2009;
+  the book shows 0.20). Accepted within 0.0001.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 1.1: Guided Practice 1.1, Stents: proportion of strokes in the treatment group (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$p = 45/224
+$dp = prettyreal($p,4,"")
+$answer[0] = $p
+$abstolerance[0] = 0.0001
+$showanswer[0] = "`45/224 ~~ $dp`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Researchers conducted an experiment with 451 patients at risk of stroke to answer the question: <em>Does the use of stents reduce the risk of stroke?</em> Each volunteer patient was randomly assigned to one of two groups. Patients in the <strong>treatment group</strong> received a stent and medical management (medications, management of risk factors, and help in lifestyle modification). Patients in the <strong>control group</strong> received the same medical management but did not receive stents. Researchers randomly assigned 224 patients to the treatment group and 227 to the control group, and recorded whether each patient had a stroke by 30 days and by 365 days after enrollment.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">0&ndash;30 days: stroke</th><th style="padding:0.2em 0.7em;">no event</th><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">0&ndash;365 days: stroke</th><th style="padding:0.2em 0.7em;">no event</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">treatment</td><td style="padding:0.2em 0.7em; text-align:center;">33</td><td style="padding:0.2em 0.7em; text-align:center;">191</td><td style="padding:0.2em 0.7em; text-align:center;"></td><td style="padding:0.2em 0.7em; text-align:center;">45</td><td style="padding:0.2em 0.7em; text-align:center;">179</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">control</td><td style="padding:0.2em 0.7em; text-align:center;">13</td><td style="padding:0.2em 0.7em; text-align:center;">214</td><td style="padding:0.2em 0.7em; text-align:center;"></td><td style="padding:0.2em 0.7em; text-align:center;">28</td><td style="padding:0.2em 0.7em; text-align:center;">199</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">46</td><td style="padding:0.2em 0.7em; text-align:center;">405</td><td style="padding:0.2em 0.7em; text-align:center;"></td><td style="padding:0.2em 0.7em; text-align:center;">73</td><td style="padding:0.2em 0.7em; text-align:center;">378</td></tr>
+</table>
+<p>Of the 224 patients in the treatment group, 45 had a stroke by the end of the first year. Using these two numbers, compute the proportion of patients in the treatment group who had a stroke by the end of their first year. Round to four decimal places.</p>
+
+<p>Proportion: [AB0]</p>
+
+<p><small>Guided Practice 1.1, OpenIntro Statistics Section 1.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The proportion of the 224 patients who had a stroke within 365 days: `45/224 ~~ $dp`, or about 20%.</p>

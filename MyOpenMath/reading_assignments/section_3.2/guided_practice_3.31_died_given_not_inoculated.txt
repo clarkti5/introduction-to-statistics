@@ -1,0 +1,61 @@
+MyOpenMath question: Reading 3.2, Guided Practice 3.31, Smallpox: died, given not inoculated
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the notation (multiple choice) and the
+  probability (within 0.0001; 0.1356/0.9608 and 844/5980 both give
+  0.1411).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Guided Practice 3.31, Smallpox: died, given not inoculated (OpenIntro Statistics 4e)
+$anstypes = "choices,number"
+
+loadlibrary("stats")
+$questions[0] = array("P(result = died | inoculated = no)","P(inoculated = no | result = died)","P(result = died and inoculated = no)","P(result = died)")
+$answer[0] = 0
+$answer[1] = 0.1411
+$abstolerance[1] = 0.0001
+$showanswer[1] = "0.1356/0.9608 &asymp; 0.1411"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>smallpox</code> data set has 6,224 individuals exposed to smallpox in Boston in 1721. Doctors at the time believed that inoculation, which involves exposing a person to the disease in a controlled form, could reduce the likelihood of death. Each person has two variables: <code>inoculated</code> (yes or no) and <code>result</code> (lived or died).</p><table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">result</th><th style="padding:0.2em 0.7em;">inoculated: yes</th><th style="padding:0.2em 0.7em;">inoculated: no</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">lived</td><td style="padding:0.2em 0.7em; text-align:center;">238</td><td style="padding:0.2em 0.7em; text-align:center;">5136</td><td style="padding:0.2em 0.7em; text-align:center;">5374</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">died</td><td style="padding:0.2em 0.7em; text-align:center;">6</td><td style="padding:0.2em 0.7em; text-align:center;">844</td><td style="padding:0.2em 0.7em; text-align:center;">850</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">244</td><td style="padding:0.2em 0.7em; text-align:center;">5980</td><td style="padding:0.2em 0.7em; text-align:center;">6224</td></tr>
+</table><table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">result</th><th style="padding:0.2em 0.7em;">inoculated: yes</th><th style="padding:0.2em 0.7em;">inoculated: no</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">lived</td><td style="padding:0.2em 0.7em; text-align:center;">0.0382</td><td style="padding:0.2em 0.7em; text-align:center;">0.8252</td><td style="padding:0.2em 0.7em; text-align:center;">0.8634</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">died</td><td style="padding:0.2em 0.7em; text-align:center;">0.0010</td><td style="padding:0.2em 0.7em; text-align:center;">0.1356</td><td style="padding:0.2em 0.7em; text-align:center;">0.1366</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">0.0392</td><td style="padding:0.2em 0.7em; text-align:center;">0.9608</td><td style="padding:0.2em 0.7em; text-align:center;">1.0000</td></tr>
+</table>
+<p>Write out, in formal notation, the probability a randomly selected person who was not inoculated died from smallpox:<br/>[AB0]</p>
+
+<p>Find this probability (four decimal places): [AB1]</p>
+
+<p><small>Guided Practice 3.31, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`P(text(result = died) | text(inoculated = no)) = (P(text(result = died and inoculated = no)))/(P(text(inoculated = no))) = 0.1356/0.9608 ~~ 0.1411`.</p>

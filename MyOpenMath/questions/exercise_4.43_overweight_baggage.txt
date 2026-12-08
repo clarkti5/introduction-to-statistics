@@ -1,0 +1,101 @@
+MyOpenMath question: Exercise 4.43, Overweight baggage
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- One percent, rounded to two decimal places, accepted within 0.2
+  percentage points.
+- Normal probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator, and are accepted within a small tolerance so
+  that a student who uses a normal table or rounds Z first is not marked
+  wrong.
+- The numbers are randomized (mean 40-50 pounds, SD 2.5-4.0 pounds, the
+  limit 3-8 pounds above the mean). Set $usebook = 1 for the book's
+  numbers (45, 3.2, 50).
+- With the book's numbers the key gives 5.91%; the book's 5.94% comes
+  from the table Z-score 1.56.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.43 (OpenIntro Statistics 4e): Overweight baggage
+$anstypes = "number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $m = 45
+  $s = 3.2
+  $lim = 50
+} else {
+  $m = rand(40,50)
+  $s = rand(25,40)/10
+  $lim = $m + rand(3,8)
+}
+$z = ($lim - $m)/$s
+$p = 1 - normalcdf($z,8)
+$dz = prettyreal($z,2,"")
+$dp2 = prettyreal(100*$p,2,"")
+$dp = prettyreal($p,4,"")
+$df = prettyreal(normalcdf($z,8),4,"")
+$tt0 = round($m + (-2)*$s,1)
+$tt1 = round($m + (-1)*$s,1)
+$tt2 = round($m + (0)*$s,1)
+$tt3 = round($m + (1)*$s,1)
+$tt4 = round($m + (2)*$s,1)
+$answer[0] = 100*$p
+$abstolerance[0] = 0.2
+$showanswer[0] = "$dp2"
+$s = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa7 = $z
+if ($sa7 < -3.5) {
+  $sa7 = -3.5
+}
+$sb7 = 9
+if ($sb7 > 3.5) {
+  $sb7 = 3.5
+}
+$sh7 = "[" . $sa7 . ",0]"
+for ($i=0..40) {
+  $sx7 = $sa7 + ($sb7 - $sa7)*$i/40
+  $sh7 .= ",[" . round($sx7,4) . "," . round(0.398942*exp(-$sx7*$sx7/2),4) . "]"
+}
+$sh7 .= ",[" . $sb7 . ",0]"
+$s .= 'stroke="none";fill="lightblue";path([' . $sh7 . ']);'
+$s .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$s .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$s .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $tt0 . '","below");'
+$s .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $tt1 . '","below");'
+$s .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $tt2 . '","below");'
+$s .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $tt3 . '","below");'
+$s .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $tt4 . '","below");'
+$s .= 'line([' . ($z) . ',0],[' . ($z) . ',0.45]);text([' . ($z) . ',0.45],"' . "" . $lim . '","above");'
+$s = showasciisvg($s,420,170,"Baggage weights N($m, $s), shaded above $lim")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose weights of the checked baggage of airline passengers follow a nearly normal distribution with mean $m pounds and standard deviation $s pounds. Most airlines charge a fee for baggage that weigh in excess of $lim pounds. Determine what percent of airline passengers incur this fee. Round to two decimal places.<br/>[AB0]%</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Let X represent the weight of the checked bag, then `X ~ N(mu = $m, sigma = $s)`. P(X &gt; $lim) = P(Z &gt; `($lim - $m)/$s`) = P(Z &gt; $dz) = 1 &minus; $df = $dp, so about $dp2% of passengers incur overweight baggage fees.</p>
+<p style="text-align:center;">$s</p>
+
+<p><small>Normal probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

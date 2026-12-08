@@ -1,0 +1,76 @@
+MyOpenMath question: Exercise 3.6, Dice rolls
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three probabilities, equally weighted, rounded to four decimal places.
+- The sums are randomized: (a) is an impossible sum (1 or 13), (b) is a
+  sum from 3 to 11, and (c) is 2 or 12. The book uses 1, 5 and 12.
+  Set $usebook = 1 for those.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.6 (OpenIntro Statistics 4e): Dice rolls
+$anstypes = "number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $z = 1
+  $s = 5
+  $t = 12
+} else {
+  $z = randfrom(array(1,13))
+  $s = rand(3,11)
+  $t = randfrom(array(2,12))
+}
+$ways = 6 - abs($s - 7)
+$ds = prettyreal($ways/36,4,"")
+
+// (a) impossible sum
+$answer[0] = 0
+$reqdecimals[0] = 4
+$showanswer[0] = "0"
+// (b)
+$answer[1] = $ways/36
+$reqdecimals[1] = 4
+$showanswer[1] = "`$ways/36 ~~ $ds`"
+// (c)
+$answer[2] = 1/36
+$reqdecimals[2] = 4
+$showanswer[2] = "`1/36 ~~ 0.0278`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>If you roll a pair of fair dice, what is the probability of</p>
+
+<p>(a) getting a sum of $z? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) getting a sum of $s? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) getting a sum of $t? Round to four decimal places.<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) P(sum of $z) = 0. With two dice the possible sums are 2 through 12.</p>
+
+<p>(b) Of the 36 equally likely outcomes, $ways give a sum of $s, so P(sum of $s) = `$ways/36 ~~` $ds.</p>
+
+<p>(c) Only one outcome gives a sum of $t (double 1s for 2, double 6s for 12), so P(sum of $t) = `1/36 ~~ 0.0278`.</p>

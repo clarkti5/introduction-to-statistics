@@ -1,0 +1,73 @@
+MyOpenMath question: Reading 5.2, Example 5.13, Ebola poll: a 95% confidence interval
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Seven parts, equally weighted: z*, the bounds, and the fill-in
+  interpretation. Key: 0.82 ± 1.96 × 0.0119 = (0.7967, 0.8433); the
+  book's (0.796, 0.844), from SE = 0.012, also counts.
+- Confidence-interval conventions as in the Chapter 5-6 exercises: z* from
+  software (within 0.01, so the book's rounded z* also counts), SE to four
+  decimal places (within 0.0001), bounds within 0.001, and the fill-in
+  interpretation "We are __% confident that [drop-down] is between __ and
+  __" (the drop-down is not shuffled).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.2: Example 5.13, Ebola poll: a 95% confidence interval (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number,choices,number,number"
+
+loadlibrary("stats")
+$answer[0] = 1.96
+$abstolerance[0] = 0.01
+$showanswer[0] = "1.96"
+$answer[1] = 0.7967
+$abstolerance[1] = 0.001
+$answer[2] = 0.8433
+$abstolerance[2] = 0.001
+$answer[3] = 95
+$subj = array("the proportion of all New York adults in October 2014 who supported the quarantine","the proportion of the 1,042 adults in the poll who supported the quarantine","the sample proportion in a new poll of 1,042 New York adults")
+$questions[4] = $subj
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+$answer[5] = 0.7967
+$abstolerance[5] = 0.001
+$answer[6] = 0.8433
+$abstolerance[6] = 0.001
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>In New York City on October 23rd, 2014, a doctor who had recently been treating Ebola patients in Guinea was diagnosed with Ebola. Soon thereafter, a poll of 1,042 randomly sampled New York adults found that 82% favored a &ldquo;mandatory 21-day quarantine for anyone who has come in contact with an Ebola patient.&rdquo;</p><p>The point estimate is `hat(p) = 0.82` with standard error `SE ~~ 0.0119`. Construct a 95% confidence interval for `p`, the proportion of New York adults who supported the quarantine. Round to four decimal places.</p>
+
+<p>`z^**` = [AB0]</p>
+
+<p>Confidence interval: ( [AB1] , [AB2] )</p>
+
+<p>Interpretation: We are [AB3]% confident that [AB4] is between [AB5] and [AB6].</p>
+
+<p><small>Example 5.13, OpenIntro Statistics Section 5.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Using the standard error `SE ~~ 0.0119`, the point estimate 0.82, and `z^** = 1.96` for a 95% confidence level, the confidence interval is</p>
+<p>`text(point estimate) +- z^** xx SE -> 0.82 +- 1.96 xx 0.0119 -> (0.7967, 0.8433)`</p>
+<p>We are 95% confident that the proportion of New York adults in October 2014 who supported a quarantine for anyone who had come into contact with an Ebola patient was between 0.797 and 0.843. (The book, using `SE = 0.012`, reports 0.796 to 0.844.)</p>

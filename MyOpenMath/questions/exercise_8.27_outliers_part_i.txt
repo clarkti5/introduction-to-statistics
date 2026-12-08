@@ -1,0 +1,101 @@
+MyOpenMath question: Exercise 8.27, Outliers, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload outliers_1.png (it is in this folder),
+   set its variable name to:   out
+   and its description to:
+   Three scatterplots with regression lines, labeled (a) to (c). (a) Most points form a steep downward trend in the left third of the plot, with one point far away in the lower right; the line does not follow the bulk of the points. (b) Most points form a downward trend in the upper left, with one point far away in the lower right lying almost exactly on the line. (c) The points form a downward trend around the line, with one point far above the line at the top middle.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 9 drop-down parts: for each plot, where the outlier is, whether it has
+  high leverage, and whether it is influential, keyed to the manual.
+- Nothing is randomized: the exercise has a figure of the data.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.27 (OpenIntro Statistics 4e): Outliers, Part I
+$anstypes = "choices,choices,choices,choices,choices,choices,choices,choices,choices"
+
+$loc = array("upper left","upper middle","upper right","lower left","lower middle","lower right")
+$yn = array("Yes","No")
+// (a) location
+$questions[0] = $loc
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 5
+// (a) high leverage?
+$questions[1] = $yn
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// (a) influential?
+$questions[2] = $yn
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+// (b) location
+$questions[3] = $loc
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 5
+// (b) high leverage?
+$questions[4] = $yn
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// (b) influential?
+$questions[5] = $yn
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 1
+// (c) location
+$questions[6] = $loc
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+// (c) high leverage?
+$questions[7] = $yn
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = 1
+// (c) influential?
+$questions[8] = $yn
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Identify the outliers in the scatterplots shown below, and determine what type of outliers they are.</p>
+
+<p style="text-align:center;">$out</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Plot</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Location of the outlier</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">High leverage?</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Influential?</th></tr>
+<tr><td style="padding:2px 10px;">(a)</td><td style="padding:2px 10px;">[AB0]</td><td style="padding:2px 10px;">[AB1]</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">(b)</td><td style="padding:2px 10px;">[AB3]</td><td style="padding:2px 10px;">[AB4]</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">(c)</td><td style="padding:2px 10px;">[AB6]</td><td style="padding:2px 10px;">[AB7]</td><td style="padding:2px 10px;">[AB8]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) There is an outlier in the bottom right. Since it is far from the center of the data, it is a point with high leverage. It is also an influential point since, without that observation, the regression line would have a very different slope.</p>
+
+<p>(b) There is an outlier in the bottom right. Since it is far from the center of the data, it is a point with high leverage. However, it does not appear to be affecting the line much, so it is not an influential point.</p>
+
+<p>(c) The observation is in the center of the data (in the x-axis direction), so this point does not have high leverage. This means the point won&rsquo;t have much effect on the slope of the line and so is not an influential point.</p>

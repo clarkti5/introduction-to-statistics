@@ -1,0 +1,400 @@
+MyOpenMath question: Exercise 6.34, Barking deer
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload barking_deer.jpg (it is in this folder),
+   set its variable name to:   deer
+   and its description to:
+   A barking deer, with pronged horns and a reddish brown coat, looking out through leaves and foliage.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Twenty-one parts, equally weighted, in the Prepare-Check-Calculate-
+  Conclude steps:
+    Prepare: the hypotheses in words (multiple choice) and the null
+      proportion for each habitat (exact; "Other" is 1 minus the rest,
+      0.409);
+    Check: the expected count for each habitat (two decimal places,
+      accepted within 0.01), whether all are at least 5 (drop-down), and
+      independence (multiple choice; the book notes we are not told
+      whether the sites were sampled randomly, so the correct choice
+      states the assumption);
+    Calculate: each habitat's contribution (O - E)^2/E, the degrees of
+      freedom, the chi-square statistic, and the p-value;
+    Conclude: the decision, the conclusion in context (not shuffled),
+      and which habitat contributes most to the statistic (drop-down,
+      following the student's numbers).
+- Rounding: expected counts to two decimal places (accepted within
+  0.01); contributions and the chi-square statistic to two decimal
+  places; the p-value to four decimal places (accepted within 0.002).
+  The statistic is accepted within 0.05, so a student who adds rounded
+  contributions (or uses rounded expected counts) is not marked wrong.
+  Degrees of freedom are exact. p-values come from MyOpenMath's stats
+  library: 1 - chi2cdf(X2, df).
+  Contributions are accepted within 0.05 for the same reason.
+- The Detailed Solution has a chi-square curve for the student's
+  degrees of freedom with the right tail beyond the statistic shaded,
+  drawn with showasciisvg; a statistic past the right edge is marked at
+  the edge, labeled "off the chart".
+- The counts are randomized (380-480 sites; woods 2-8, grassplot 10-25,
+  deciduous forests 50-80, the rest "Other"); the land proportions stay
+  as in the book. Set $usebook = 1 for the book's numbers.
+- With the book's numbers the key gives X2 = 284.06; the solutions manual
+  rounds the expected counts to whole numbers and uses 67 instead of 61
+  for deciduous forests (a typo), giving 277.48.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.34 (OpenIntro Statistics 4e): Barking deer
+$anstypes = "choices,number,number,number,number,number,number,number,number,choices,choices,number,number,number,number,number,number,number,choices,choices,choices"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $o1 = 4
+  $o2 = 16
+  $o3 = 61
+  $n = 426
+} else {
+  $n = rand(380,480)
+  $o1 = rand(2,8)
+  $o2 = rand(10,25)
+  $o3 = rand(50,80)
+}
+$o4 = $n - $o1 - $o2 - $o3
+$q1 = 0.048
+$q2 = 0.147
+$q3 = 0.396
+$q4 = 0.409
+$e1 = $n*$q1
+$c1 = ($o1 - $e1)^2/$e1
+$de1 = prettyreal($e1,2,"")
+$dc1 = prettyreal($c1,2,"")
+$e2 = $n*$q2
+$c2 = ($o2 - $e2)^2/$e2
+$de2 = prettyreal($e2,2,"")
+$dc2 = prettyreal($c2,2,"")
+$e3 = $n*$q3
+$c3 = ($o3 - $e3)^2/$e3
+$de3 = prettyreal($e3,2,"")
+$dc3 = prettyreal($c3,2,"")
+$e4 = $n*$q4
+$c4 = ($o4 - $e4)^2/$e4
+$de4 = prettyreal($e4,2,"")
+$dc4 = prettyreal($c4,2,"")
+$x2 = $c1 + $c2 + $c3 + $c4
+$dx2 = prettyreal($x2,2,"")
+$pv = 1 - chi2cdf($x2,3)
+$dpv = prettyreal($pv,4,"")
+// the category contributing most (for the last part)
+$big = 0
+$bigc = $c1
+if ($c2 > $bigc) {
+  $big = 1
+  $bigc = $c2
+}
+if ($c3 > $bigc) {
+  $big = 2
+  $bigc = $c3
+}
+if ($c4 > $bigc) {
+  $big = 3
+  $bigc = $c4
+}
+$cats = array("Woods","Cultivated grassplot","Deciduous forests","Other")
+$bigname = "woods"
+if ($big == 1) {
+  $bigname = "cultivated grassplot"
+}
+if ($big == 2) {
+  $bigname = "deciduous forests"
+}
+if ($big == 3) {
+  $bigname = "other habitats"
+}
+if ($pv < 0.05) {
+  $reject = 0
+  $concl = 1
+} else {
+  $reject = 1
+  $concl = 0
+}
+
+// Prepare
+// hypotheses
+$questions[0] = array("H<sub>0</sub>: The deer forage in each habitat in proportion to the land it covers (no preference). H<sub>A</sub>: The deer forage in some habitats more or less than their share of the land (some preference).","H<sub>0</sub>: The deer prefer some habitats over others. H<sub>A</sub>: The deer forage in each habitat in proportion to the land it covers.","H<sub>0</sub>: The deer forage equally often in all four habitat types. H<sub>A</sub>: They do not.","H<sub>0</sub>: The observed counts 4, 16, 61 and 345 are the true counts. H<sub>A</sub>: They are not.")
+$answer[0] = 0
+// null proportion: Woods
+$answer[1] = $q1
+// null proportion: Cultivated grassplot
+$answer[2] = $q2
+// null proportion: Deciduous forests
+$answer[3] = $q3
+// null proportion: Other
+$answer[4] = $q4
+
+// Check
+// expected: Woods
+$answer[5] = $e1
+$abstolerance[5] = 0.01
+$showanswer[5] = "$n &times; $q1 &asymp; $de1"
+// expected: Cultivated grassplot
+$answer[6] = $e2
+$abstolerance[6] = 0.01
+$showanswer[6] = "$n &times; $q2 &asymp; $de2"
+// expected: Deciduous forests
+$answer[7] = $e3
+$abstolerance[7] = 0.01
+$showanswer[7] = "$n &times; $q3 &asymp; $de3"
+// expected: Other
+$answer[8] = $e4
+$abstolerance[8] = 0.01
+$showanswer[8] = "$n &times; $q4 &asymp; $de4"
+$cnt5 = array("Yes, all expected counts are at least 5","No, at least one expected count is less than 5")
+// expected counts at least 5
+$questions[9] = $cnt5
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = 0
+// independence
+$questions[10] = array("We are not told whether the forage sites were sampled randomly, so we must assume the sites are independent of one another before going on.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[10] = 0
+
+// Calculate
+// contribution: Woods
+$answer[11] = $c1
+$abstolerance[11] = 0.05
+$showanswer[11] = "`($o1 - $de1)^2/$de1 ~~ $dc1`"
+// contribution: Cultivated grassplot
+$answer[12] = $c2
+$abstolerance[12] = 0.05
+$showanswer[12] = "`($o2 - $de2)^2/$de2 ~~ $dc2`"
+// contribution: Deciduous forests
+$answer[13] = $c3
+$abstolerance[13] = 0.05
+$showanswer[13] = "`($o3 - $de3)^2/$de3 ~~ $dc3`"
+// contribution: Other
+$answer[14] = $c4
+$abstolerance[14] = 0.05
+$showanswer[14] = "`($o4 - $de4)^2/$de4 ~~ $dc4`"
+// df
+$answer[15] = 3
+$showanswer[15] = "4 - 1 = 3"
+// chi-square
+$answer[16] = $x2
+$abstolerance[16] = 0.05
+$showanswer[16] = "$dx2"
+// p-value
+$answer[17] = $pv
+$abstolerance[17] = 0.002
+$showanswer[17] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+// decision
+$questions[18] = $decide
+$displayformat[18] = "select"
+$noshuffle[18] = "all"
+$answer[18] = $reject
+// conclusion
+$questions[19] = array("The data do not provide convincing evidence that barking deer prefer to forage in certain habitats over others.","The data provide convincing evidence that barking deer prefer to forage in certain habitats over others.","The data prove that barking deer forage in each habitat in proportion to its share of the land.","The data provide convincing evidence that barking deer prefer to forage in all four habitats equally.")
+$answer[19] = $concl
+$noshuffle[19] = "all"
+// largest contribution
+$questions[20] = $cats
+$displayformat[20] = "select"
+$noshuffle[20] = "all"
+$answer[20] = $big
+
+// chi-square curve with df = 3, right tail beyond the statistic shaded
+$c1df = 3
+$c1R = round($c1df + 5*sqrt(2*$c1df),0)
+$c1g = 1
+$c1h = $c1df/2
+if ($c1df == 1) {
+  $c1g = 1.7724539
+}
+if ($c1df == 3) {
+  $c1g = 0.8862269
+}
+if ($c1df == 4) {
+  $c1g = 1
+}
+if ($c1df == 5) {
+  $c1g = 1.3293404
+}
+if ($c1df == 6) {
+  $c1g = 2
+}
+if ($c1df == 7) {
+  $c1g = 3.3233510
+}
+if ($c1df == 8) {
+  $c1g = 6
+}
+if ($c1df == 9) {
+  $c1g = 11.6317284
+}
+if ($c1df == 10) {
+  $c1g = 24
+}
+if ($c1df == 11) {
+  $c1g = 52.3427778
+}
+if ($c1df == 12) {
+  $c1g = 120
+}
+$c1c = 1/(2^$c1h*$c1g)
+$c1y0 = 0
+if ($c1df == 2) {
+  $c1y0 = 0.5
+}
+if ($c1df == 1) {
+  $c1y0 = 0.6
+}
+$c1ymax = $c1y0
+$c1pts = "[0," . $c1y0 . "]"
+for ($i=1..80) {
+  $c1x = $c1R*$i/80
+  $c1y = $c1c*$c1x^($c1h - 1)*exp(-$c1x/2)
+  if ($c1y > 0.6) {
+    $c1y = 0.6
+  }
+  if ($c1y > $c1ymax) {
+    $c1ymax = $c1y
+  }
+  $c1pts .= ",[" . round($c1x,4) . "," . round($c1y,5) . "]"
+}
+$c1s = $x2
+$c1edge = 0
+if ($c1s > $c1R) {
+  $c1s = $c1R
+  $c1edge = 1
+}
+$c1sh = "[" . round($c1s,4) . ",0]"
+for ($i=0..40) {
+  $c1x = $c1s + ($c1R - $c1s)*$i/40
+  $c1y = $c1c*$c1x^($c1h - 1)*exp(-$c1x/2)
+  if ($c1y > 0.6) {
+    $c1y = 0.6
+  }
+  $c1sh .= ",[" . round($c1x,4) . "," . round($c1y,5) . "]"
+}
+$c1sh .= ",[" . $c1R . ",0]"
+$c1top = 1.3*$c1ymax
+$c1bot = -0.2*$c1ymax
+$c1mt = 1.12*$c1ymax
+$c1tk = -0.04*$c1ymax
+$c1lab = "χ² = " . $dx2
+if ($c1edge == 1) {
+  $c1lab = $c1lab . " (off the chart)"
+}
+$c1an = "above"
+if ($c1s > 0.6*$c1R) {
+  $c1an = "left"
+}
+$scurve = 'initPicture(' . (-0.03*$c1R) . ',' . (1.03*$c1R) . ',' . $c1bot . ',' . $c1top . ');'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $c1sh . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $c1pts . ']);strokewidth="1";line([0,0],[' . $c1R . ',0]);'
+$scurve .= 'line([0,0],[0,' . $c1tk . ']);text([0,' . $c1tk . '],"0","below");'
+$scurve .= 'line([' . $c1s . ',0],[' . $c1s . ',' . $c1mt . ']);text([' . $c1s . ',' . $c1mt . '],"' . $c1lab . '","' . $c1an . '");'
+$scurve = showasciisvg($scurve,420,170,"Chi-square curve with $c1df degrees of freedom; the right tail beyond the test statistic is shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Microhabitat factors associated with forage and bed sites of barking deer in Hainan Island, China were examined. In this region woods make up 4.8% of the land, cultivated grass plot makes up 14.7%, and deciduous forests make up 39.6%. Of the $n sites where the deer forage, $o1 were categorized as woods, $o2 as cultivated grassplot, and $o3 as deciduous forests. The table below summarizes these data.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Woods</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Cultivated grassplot</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Deciduous forests</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Other</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Total</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Count</td><td style="padding:2px 10px; text-align:right;">$o1</td><td style="padding:2px 10px; text-align:right;">$o2</td><td style="padding:2px 10px; text-align:right;">$o3</td><td style="padding:2px 10px; text-align:right;">$o4</td><td style="padding:2px 10px; text-align:right;">$n</td></tr>
+</table>
+
+<p>Do these data provide convincing evidence that barking deer prefer to forage in certain habitats over others? Conduct a chi-square goodness of fit test using a significance level of `alpha = 0.05`. Give proportions and the p-value to four decimal places, and expected counts, contributions and the test statistic to two decimal places.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:<br/>[AB0]</p>
+
+<p>Null proportion for each habitat:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Woods</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Cultivated grassplot</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Deciduous forests</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Other</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Proportion</td><td style="padding:2px 10px; text-align:right;">[AB1]</td><td style="padding:2px 10px; text-align:right;">[AB2]</td><td style="padding:2px 10px; text-align:right;">[AB3]</td><td style="padding:2px 10px; text-align:right;">[AB4]</td></tr>
+</table>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Expected counts under `H_0`:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Woods</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Cultivated grassplot</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Deciduous forests</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Other</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Expected</td><td style="padding:2px 10px; text-align:right;">[AB5]</td><td style="padding:2px 10px; text-align:right;">[AB6]</td><td style="padding:2px 10px; text-align:right;">[AB7]</td><td style="padding:2px 10px; text-align:right;">[AB8]</td></tr>
+</table>
+
+<p>Are the expected counts large enough? [AB9]</p>
+
+<p>Is the independence condition met?<br/>[AB10]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Contribution of each habitat, `((O - E)^2)/E`:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Woods</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Cultivated grassplot</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Deciduous forests</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Other</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Contribution</td><td style="padding:2px 10px; text-align:right;">[AB11]</td><td style="padding:2px 10px; text-align:right;">[AB12]</td><td style="padding:2px 10px; text-align:right;">[AB13]</td><td style="padding:2px 10px; text-align:right;">[AB14]</td></tr>
+</table>
+
+<p>Degrees of freedom: `df` = [AB15]</p>
+
+<p>Test statistic: `X^2` = [AB16]</p>
+
+<p>p-value: [AB17]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB18]</p>
+
+<p>Which conclusion is correct?<br/>[AB19]</p>
+
+<p>Which habitat contributes the most to the test statistic? [AB20]</p>
+
+<p style="text-align:center;">$deer<br/><small>Photo by Shrikant Rao (http://flic.kr/p/4Xjdkk), CC BY 2.0 license.</small></p>
+
+<p><small>Source: Teng, Liwei, Zhensheng Liu, Yan-Ling SONG, and Zhigao Zeng. 2004. &ldquo;Forage and Bed Sites Characteristics of Indian Muntjac (Muntiacus Muntjak) in Hainan Island, China.&rdquo; Ecological Research 19 (6): 675&ndash;81. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p><strong>Prepare.</strong> `H_0`: The distribution of foraging sites follows the distribution of available land type (no preference). `H_A`: The distribution of foraging sites does not follow the distribution of available land type (some preference). The null proportions are 0.048, 0.147, 0.396, and 1 &minus; (0.048 + 0.147 + 0.396) = 0.409. We use a chi-square goodness of fit test.</p>
+
+<p><strong>Check.</strong> Independence: we are not told if these plots are sampled randomly, so we must assume the sites are independent. Sample size: the expected counts are</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Woods</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Cultivated grassplot</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Deciduous forests</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Other</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Observed</td><td style="padding:2px 10px; text-align:right;">$o1</td><td style="padding:2px 10px; text-align:right;">$o2</td><td style="padding:2px 10px; text-align:right;">$o3</td><td style="padding:2px 10px; text-align:right;">$o4</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Expected</td><td style="padding:2px 10px; text-align:right;">$de1</td><td style="padding:2px 10px; text-align:right;">$de2</td><td style="padding:2px 10px; text-align:right;">$de3</td><td style="padding:2px 10px; text-align:right;">$de4</td></tr>
+</table>
+<p>These are all at least 5.</p>
+
+<p><strong>Calculate.</strong></p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Woods</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Cultivated grassplot</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Deciduous forests</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Other</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`((O - E)^2)/E`</td><td style="padding:2px 10px; text-align:right;">$dc1</td><td style="padding:2px 10px; text-align:right;">$dc2</td><td style="padding:2px 10px; text-align:right;">$dc3</td><td style="padding:2px 10px; text-align:right;">$dc4</td></tr>
+</table>
+<p>`X^2 = $dc1 + $dc2 + $dc3 + $dc4 ~~ $dx2`, `df = 4 - 1 = 3`, and the p-value is P(`chi_3^2 > $dx2`) &asymp; $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> Since the p-value is less than 5%, we reject `H_0`. The data provide strong evidence that barking deer prefer to forage in certain habitats over others. The largest contribution comes from $bigname.</p>

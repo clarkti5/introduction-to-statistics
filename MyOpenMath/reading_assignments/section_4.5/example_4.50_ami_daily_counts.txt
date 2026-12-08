@@ -1,0 +1,64 @@
+MyOpenMath question: Reading 4.5, Example 4.50, Heart attacks in NYC: the distribution of daily counts
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload amiIncidencesOver100Days.png (it is in this folder),
+   set its variable name to:   ami
+   and its description to:
+   Histogram of AMI events by day in NYC over 365 days. Horizontal axis 0 to 11 events; frequencies about 14 at 1, 50 at 2, 69 at 3, 82 at 4, 54 at 5, 43 at 6, 23 at 7, 17 at 8, 6 at 9, 6 at 10, and 1 at 11.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the histogram's shape (drop-down), an
+  estimate of the mean from the histogram (accepted within 0.5 of the
+  sample mean, 4.38), and the closest standard deviation (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.5: Example 4.50, Heart attacks in NYC: the distribution of daily counts (OpenIntro Statistics 4e)
+$anstypes = "choices,number,choices"
+
+loadlibrary("stats")
+$questions[0] = array("unimodal and skewed to the right","unimodal and symmetric","unimodal and skewed to the left","bimodal")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$answer[1] = 4.38
+$abstolerance[1] = 0.5
+$showanswer[1] = "4.38 (the historical average is 4.4)"
+$questions[2] = array("about 0.5","about 2","about 4.4","about 8")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>There are about 8 million individuals in New York City. How many individuals might we expect to be hospitalized for acute myocardial infarction (AMI), i.e. a heart attack, each day? According to historical records, the average number is about 4.4 individuals. However, we would also like to know the approximate distribution of counts. The histogram below shows the number of AMI occurrences on each of 365 days in NYC.</p>
+<p style="text-align:center;">$ami</p>
+
+<p>Describe the shape of the distribution: [AB0]</p>
+
+<p>Estimate the mean number of AMI events per day from the histogram (one decimal place): [AB1]</p>
+
+<p>Which value is closest to the standard deviation of the daily counts? [AB2]</p>
+
+<p><small>Example 4.50, OpenIntro Statistics Section 4.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>A histogram of the number of occurrences of AMI on 365 days for NYC is shown above. The sample mean (4.38) is similar to the historical average of 4.4. The sample standard deviation is about 2, and the histogram indicates that about 70% of the data fall between 2.4 and 6.4. The distribution&rsquo;s shape is unimodal and skewed to the right.</p>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 9.15: Possum classification, Part I</title>
+<meta name="exercise-number" content="9.15">
+<meta name="exercise-title" content="Possum classification, Part I">
+<meta name="exercise-label" content="possum_classification_model_select">
+<meta name="chapter" content="9">
+<meta name="section" content="9.5 Introduction to logistic regression">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="possum_classification_model_select" data-number="9.15">
+<p><span class="eoce-num">9.15</span> <strong class="eoce-title">Possum classification, Part I.</strong> The common brushtail possum of the Australia region is a bit cuter than its distant cousin, the American opossum (see Figure <a class="xref" href="../../ch_regr_simple_linear/HTML/8-1-fitting-a-line-residuals-and-correlation.html#brushtail_possum">8.4</a>). We consider 104 brushtail possums from two regions in Australia, where the possums may be considered a random sample from the population. The first region is Victoria, which is in the eastern half of Australia and traverses the southern coast. The second region consists of New South Wales and Queensland, which make up eastern and northeastern Australia. We use logistic regression to differentiate between possums in these two regions. The outcome variable, called <code>population</code>, takes value 1 when a possum is from Victoria and 0 when it is from New South Wales or Queensland. We consider five predictors: <code>sex_male</code> (an indicator for a possum being male), <code>head_length</code>, <code>skull_ width</code>, <code>total_length</code>, and <code>tail_length</code>. Each variable is summarized in a histogram. The full logistic regression model and a reduced model after variable selection are summarized in the table.</p>
+<div class="center">
+<p><img alt='Six plots are shown for the distributions of each predictor variable. For the "sex\_male" categorical variable, about 42 observations are "0 (female)" and 65 are "1 (male)". For the "head\_length (in mm)" variable, a histogram is shown that is approximately bell-shaped, centered at about 93, and has a standard deviation of about 3. For the "skull\_width (in mm)" variable, a histogram is shown for a slightly right-skewed distribution is shown with its peak at about 56 and a standard deviation of about 3. For the "total\_length (in cm)" variable, a histogram is shown with most values ranging from about 80 to 95, with no major outliers. For the "tail\_length (in cm)" variable, a histogram is shown with most data between about 33 and 42, with no major outliers. For the "population" categorical variable, about 58 observations are "0 (Not Victoria)" and 45 are "1 (Victoria)".' class="oi-figure" src="figures/possum_variables.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"></td>
+<td colspan="4" style="text-align: center;"><em>Full Model</em></td>
+<td style="text-align: right;"></td>
+<td colspan="4" style="text-align: center;"><em>Reduced Model</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">SE</td>
+<td style="text-align: right;">Z</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>Z<span class="math inline">\(|\)</span>)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">SE</td>
+<td style="text-align: right;">Z</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>Z<span class="math inline">\(|\)</span>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">39.2349</td>
+<td style="text-align: right;">11.5368</td>
+<td style="text-align: right;">3.40</td>
+<td style="text-align: right;">0.0007</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">33.5095</td>
+<td style="text-align: right;">9.9053</td>
+<td style="text-align: right;">3.38</td>
+<td style="text-align: right;">0.0007</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">sex_male</td>
+<td style="text-align: right;">-1.2376</td>
+<td style="text-align: right;">0.6662</td>
+<td style="text-align: right;">-1.86</td>
+<td style="text-align: right;">0.0632</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-1.4207</td>
+<td style="text-align: right;">0.6457</td>
+<td style="text-align: right;">-2.20</td>
+<td style="text-align: right;">0.0278</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">head_length</td>
+<td style="text-align: right;">-0.1601</td>
+<td style="text-align: right;">0.1386</td>
+<td style="text-align: right;">-1.16</td>
+<td style="text-align: right;">0.2480</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">skull_width</td>
+<td style="text-align: right;">-0.2012</td>
+<td style="text-align: right;">0.1327</td>
+<td style="text-align: right;">-1.52</td>
+<td style="text-align: right;">0.1294</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-0.2787</td>
+<td style="text-align: right;">0.1226</td>
+<td style="text-align: right;">-2.27</td>
+<td style="text-align: right;">0.0231</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">total_length</td>
+<td style="text-align: right;">0.6488</td>
+<td style="text-align: right;">0.1531</td>
+<td style="text-align: right;">4.24</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.5687</td>
+<td style="text-align: right;">0.1322</td>
+<td style="text-align: right;">4.30</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">tail_length</td>
+<td style="text-align: right;">-1.8708</td>
+<td style="text-align: right;">0.3741</td>
+<td style="text-align: right;">-5.00</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-1.8057</td>
+<td style="text-align: right;">0.3599</td>
+<td style="text-align: right;">-5.02</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Examine each of the predictors. Are there any outliers that are likely to have a very large influence on the logistic regression model?</p></li>
+<li><p>The summary table for the full model indicates that at least one variable should be eliminated when using the p-value approach for variable selection: <code>head_length</code>. The second component of the table summarizes the reduced model following variable selection. Explain why the remaining estimates change between the two models.</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) There are a few potential outliers, e.g. on the left in the <code>total_length</code> variable, but nothing that will be of serious concern in a data set this large. (b) When coefficient estimates are sensitive to which variables are included in the model, this typically indicates that some variables are collinear. For example, a possum’s gender may be related to its head length, which would explain why the coefficient (and p-value) for <code>sex_male</code> changed when we removed the <code>head_length</code> variable. Likewise, a possum’s skull width is likely to be related to its head length, probably even much more closely related than the head length was to gender.</p></div>
+<p class="meta">Exercise 9.15, from <a href="../../ch_regr_mult_and_log/HTML/9-5-introduction-to-logistic-regression.html#possum_classification_model_select">9.5 Introduction to logistic regression</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

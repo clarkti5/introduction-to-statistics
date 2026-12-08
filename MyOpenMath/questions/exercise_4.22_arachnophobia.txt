@@ -1,0 +1,101 @@
+MyOpenMath question: Exercise 4.22, Arachnophobia
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: (a)-(c) binomial probabilities rounded
+  to four decimal places; (d) multiple choice with the reasoning built
+  in.
+- The percent (5-12%) and the tent size (8-12) are randomized, keeping
+  the chance of 2 or more in a tent at least 8%, so (d) is always "no."
+  Set $usebook = 1 for the book's numbers (7%, 10).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.22 (OpenIntro Statistics 4e): Arachnophobia
+$anstypes = "number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $pp = 7
+  $n = 10
+} else {
+  {
+    $pp = rand(5,12)
+    $n = rand(8,12)
+  } where (1 - (1-$pp/100)^$n - $n*($pp/100)*(1-$pp/100)^($n-1) >= 0.08)
+}
+$p = $pp/100
+$q = 1 - $p
+$p0 = $q^$n
+$p1 = nCr($n,1)*($p)^(1)*(1-($p))^(($n)-(1))
+$pb = nCr($n,2)*($p)^(2)*(1-($p))^(($n)-(2))
+$pa = 1 - $p0
+$pc = $p0 + $p1
+$pm = 1 - $pc
+$n2 = $n - 2
+$dp0 = prettyreal($p0,4,"")
+$dp1 = prettyreal($p1,4,"")
+$dpa = prettyreal($pa,4,"")
+$dpb = prettyreal($pb,4,"")
+$dpc = prettyreal($pc,4,"")
+$dpm = prettyreal($pm,4,"")
+$dpm2 = prettyreal(100*$pm,2,"")
+$dpc2 = prettyreal(100*$pc,2,"")
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`1 - $q^$n ~~ $dpa`"
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "`(($n),(2)) $p^2 $q^$n2 ~~ $dpb`"
+// (c)
+$answer[2] = $pc
+$reqdecimals[2] = 4
+$showanswer[2] = "$dp0 + $dp1 = $dpc"
+// (d)
+$questions[3] = array("No. There is about a $dpm2% chance that 2 or more teenagers in a tent are afraid of spiders, which is not small (above the usual 5% cutoff).","Yes. Most teenagers are not afraid of spiders, so random assignment will work.","Yes. The chance that at most 1 is afraid is $dpc2%, which is more than 50%.","No. Random assignment always puts at least two afraid teenagers in some tent.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A Gallup Poll found that $pp% of teenagers (ages 13 to 17) suffer from arachnophobia and are extremely afraid of spiders. At a summer camp there are $n teenagers sleeping in each tent. Assume that these $n teenagers are independent of each other. Round to four decimal places.</p>
+
+<p>(a) Calculate the probability that at least one of them suffers from arachnophobia.<br/>[AB0]</p>
+
+<p>(b) Calculate the probability that exactly 2 of them suffer from arachnophobia.<br/>[AB1]</p>
+
+<p>(c) Calculate the probability that at most 1 of them suffers from arachnophobia.<br/>[AB2]</p>
+
+<p>(d) If the camp counselor wants to make sure no more than 1 teenager in each tent is afraid of spiders, does it seem reasonable for him to randomly assign teenagers to tents?<br/>[AB3]</p>
+
+<p><small>Source: Gallup Poll, What Frightens America&rsquo;s Youth?, March 29, 2005. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) P(at least one afraid) = 1 &minus; P(none afraid) = `1 - $q^$n ~~` 1 &minus; $dp0 = $dpa.</p>
+
+<p>(b) `P(X = 2) = (($n),(2)) $p^2 $q^$n2 ~~` $dpb.</p>
+
+<p>(c) P(at most 1 afraid) = P(none afraid) + P(1 afraid) = $dp0 + $dp1 = $dpc.</p>
+
+<p>(d) If the group of $n teenagers in a tent is a random sample, then there is about a $dpc2% chance that at most one of them will be afraid of spiders, and hence about a $dpm2% chance that 2 or more teenagers will be afraid of spiders in any particular tent. Because this probability is somewhat large (we often use 0.05 as a somewhat arbitrary cutoff), he probably should not randomly assign the teenagers to their tents.</p>

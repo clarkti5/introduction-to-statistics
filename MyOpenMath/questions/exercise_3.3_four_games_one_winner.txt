@@ -1,0 +1,63 @@
+MyOpenMath question: Exercise 3.3, Four games, one winner
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four drop-downs, equally weighted, sharing one list ($flips): 10
+  flips or 100 flips. The book asks students to explain; the Detailed
+  Solution does.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.3 (OpenIntro Statistics 4e): Four games, one winner
+$anstypes = "choices,choices,choices,choices"
+
+$flips = array("10 flips","100 flips")
+for ($i=0..3) {
+  $questions[$i] = $flips
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 0   // 10
+$answer[1] = 1   // 100
+$answer[2] = 1   // 100
+$answer[3] = 0   // 10
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Below are four versions of the same game. Your archnemesis gets to pick the version of the game, and then you get to choose how many times to flip a coin: 10 times or 100 times. Identify how many coin flips you should choose for each version of the game. It costs &#36;1 to play each game.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Version</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Number of flips</th></tr>
+<tr><td style="padding:2px 10px;">(a) If the proportion of heads is larger than 0.60, you win &#36;1.</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">(b) If the proportion of heads is larger than 0.40, you win &#36;1.</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">(c) If the proportion of heads is between 0.40 and 0.60, you win &#36;1.</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">(d) If the proportion of heads is smaller than 0.30, you win &#36;1.</td><td style="padding:2px 10px;">[AB3]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) 10 tosses. Fewer tosses mean more variability in the sample fraction of heads, meaning there&rsquo;s a better chance of getting at least 60% heads.</p>
+
+<p>(b) 100 tosses. More flips means the observed proportion of heads would often be closer to the average, 0.50, and therefore also above 0.40.</p>
+
+<p>(c) 100 tosses. With more flips, the observed proportion of heads would often be closer to the average, 0.50.</p>
+
+<p>(d) 10 tosses. Fewer flips would increase variability in the fraction of tosses that are heads.</p>

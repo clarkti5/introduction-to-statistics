@@ -1,0 +1,94 @@
+MyOpenMath question: Exercise 1.6, Stealers, study components
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Parts: (a) research question, (b) who the subjects are and how many,
+  (c) how many variables, (d) four drop-downs classifying each item.
+  Parts (a), (b), the count and (c) are worth twice as much as each
+  drop-down ($answeights).
+- Two items (major, GPA) were written for this question and are not
+  variables in the study.
+- The variable-type parts are drop-down menus that all share one list
+  of options ($vt in the Common Control). As in the 4th edition, there
+  is a single "Categorical" option, with no ordinal/not-ordinal split,
+  even where the solutions manual makes that distinction. Each drop-down is its own part,
+  so students get partial credit for each one they classify correctly.
+- Nothing is randomized: the numbers describe a real study.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.6 (OpenIntro Statistics 4e): Stealers, study components
+$anstypes = "choices,choices,number,number,choices,choices,choices,choices"
+$answeights = array(2,2,2,2,1,1,1,1)
+
+// (a) research question
+$questions[0] = array("Is there a difference between the unethical behaviors of people who identify themselves as having low and high social-class rank?","Do children in a nearby laboratory like candy?","Do UC Berkeley undergraduates eat more candy than students at other universities?","How much money do the families of UC Berkeley undergraduates earn?")
+$answer[0] = 0
+
+// (b) subjects, and how many
+$questions[1] = array("University of California, Berkeley undergraduates","Children in a nearby laboratory","Jars of individually wrapped candies","All adults in California")
+$answer[1] = 0
+$answer[2] = 129
+
+// (c) number of variables
+$answer[3] = 2
+
+// (d) variable types, one drop-down per item.
+$vt = array("Numerical, continuous","Numerical, discrete","Categorical","Not a variable in this study")
+for ($i=4..7) {
+  $questions[$i] = $vt
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[4] = 2   // categorical
+$answer[5] = 1   // discrete
+$answer[6] = 3   // not in this study
+$answer[7] = 3   // not in this study
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In a study of the relationship between socio-economic class and unethical behavior, 129 University of California undergraduates at Berkeley were asked to identify themselves as having low or high social-class by comparing themselves to others with the most (least) money, most (least) education, and most (least) respected jobs. They were also presented with a jar of individually wrapped candies and informed that the candies were for children in a nearby laboratory, but that they could take some if they wanted. After completing some unrelated tasks, participants reported the number of candies they had taken.</p>
+
+<p>(a) Identify the main research question of the study.<br/>[AB0]</p>
+
+<p>(b) Who are the subjects in this study?<br/>[AB1]</p>
+<p>How many subjects are included?<br/>[AB2]</p>
+
+<p>(c) The study found that students who were identified as upper-class took more candy than others. How many variables were recorded for each subject in the study in order to conclude these findings?<br/>[AB3]</p>
+
+<p>(d) For each item below, decide whether it is a variable in this study. If it is, identify it as numerical or categorical. If numerical, state whether it is continuous or discrete. (Some of the items are not variables in this study.)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Item</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">Social-class rank (low or high)</td><td style="padding:2px 10px;">[AB4]</td></tr>
+<tr><td style="padding:2px 10px;">Number of candies taken</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">Student's major</td><td style="padding:2px 10px;">[AB6]</td></tr>
+<tr><td style="padding:2px 10px;">Student's grade point average</td><td style="padding:2px 10px;">[AB7]</td></tr>
+</table>
+
+<p><small>Source: Piff, P. K., D. M. Stancato, S. C&ocirc;t&eacute;, R. Mendoza-Denton, and D. Keltner. 2012. &ldquo;Higher Social Class Predicts Increased Unethical Behavior.&rdquo; <em>Proceedings of the National Academy of Sciences</em>. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The research question is &ldquo;Is there a difference between the unethical behaviors of people who identify themselves as having low and high social-class rank?&rdquo;</p>
+
+<p>(b) The cases are 129 University of California at Berkeley undergraduates.</p>
+
+<p>(c) Two variables: (1) social-class rank (categorical) and (2) number of candies taken (numerical, discrete).</p>
+
+<p>(d) Social-class rank is categorical. The number of candies taken is numerical and discrete. The student's major and grade point average are not described as part of this study.</p>

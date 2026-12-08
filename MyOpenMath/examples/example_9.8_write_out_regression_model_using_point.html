@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 9.8</title>
+<meta name="example-number" content="9.8">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="9">
+<meta name="section" content="9.1 Introduction to multiple regression">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 9.8</h1>
+<div class="prompt"><p>Write out the regression model using the point estimates from Figure <a class="xref" href="#loansFullModelOutput">9.5</a>. How many predictors are there in this model?</p></div>
+<h2>Solution</h2>
+<div class="solution"><p><span class="anchor" id="loansFullModelEqWCoef"></span>The fitted model for the interest rate is given by: <span><span class="math display">\[\begin{aligned}
+  \widehat{\texttt{rate}}
+    &amp;= 1.925 +
+        0.975 \times \texttt{income\_ver}_{\texttt{source\_only}} +
+        2.537 \times \texttt{income\_ver}_{\texttt{verified}} +
+        0.021 \times \texttt{debt\_to\_income} \\
+    &amp;\qquad\  +
+        4.896 \times \texttt{credit\_util} +
+        0.386 \times \texttt{bankruptcy} +
+        0.154 \times \texttt{term} \\
+    &amp;\qquad\  +
+        0.028 \times \texttt{issued}_{\texttt{Jan2018}}
+        -0.040 \times \texttt{issued}_{\texttt{Mar2018}} +
+        0.228 \times \texttt{credit\_checks}
+  
+\end{aligned}\]</span></span>If we count up the number of predictor coefficients, we get the <em>effective</em> number of predictors in the model: <span class="math inline">\(k = 9\)</span>. Notice that the <code>issued</code> categorical predictor counts as two, once for the two levels shown in the model. In general, a categorical predictor with <span class="math inline">\(p\)</span> different levels will be represented by <span class="math inline">\(p - 1\)</span> terms in a multiple regression model.</p></div>
+<h2>Referenced figures</h2>
+<figure id="loansFullModelOutput">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">1.9251</td>
+<td style="text-align: right;">0.2102</td>
+<td style="text-align: right;">9.16</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">income_ver: <em>source_only</em></td>
+<td style="text-align: right;">0.9750</td>
+<td style="text-align: right;">0.0991</td>
+<td style="text-align: right;">9.83</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">income_ver: <em>verified</em></td>
+<td style="text-align: right;">2.5374</td>
+<td style="text-align: right;">0.1172</td>
+<td style="text-align: right;">21.65</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">debt_to_income</td>
+<td style="text-align: right;">0.0211</td>
+<td style="text-align: right;">0.0029</td>
+<td style="text-align: right;">7.18</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">credit_util</td>
+<td style="text-align: right;">4.8959</td>
+<td style="text-align: right;">0.1619</td>
+<td style="text-align: right;">30.24</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">bankruptcy</td>
+<td style="text-align: right;">0.3864</td>
+<td style="text-align: right;">0.1324</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">0.0035</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">term</td>
+<td style="text-align: right;">0.1537</td>
+<td style="text-align: right;">0.0039</td>
+<td style="text-align: right;">38.96</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">issued: <em>Jan2018</em></td>
+<td style="text-align: right;">0.0276</td>
+<td style="text-align: right;">0.1081</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.7981</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">issued: <em>Mar2018</em></td>
+<td style="text-align: right;">-0.0397</td>
+<td style="text-align: right;">0.1065</td>
+<td style="text-align: right;">-0.37</td>
+<td style="text-align: right;">0.7093</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">credit_checks</td>
+<td style="text-align: right;">0.2282</td>
+<td style="text-align: right;">0.0182</td>
+<td style="text-align: right;">12.51</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td colspan="2" style="text-align: right;"><span class="math inline">\(df=9990\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<figcaption><span class="fig-num">Figure 9.5.</span> Output for the regression model, where <code>interest_rate</code> is the outcome and the variables listed are the predictors.</figcaption>
+</figure>
+<p class="meta">Example 9.8, from <a href="../../ch_regr_mult_and_log/HTML/9-1-introduction-to-multiple-regression.html">9.1 Introduction to multiple regression</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

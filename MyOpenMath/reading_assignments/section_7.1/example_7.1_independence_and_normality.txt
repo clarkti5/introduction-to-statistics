@@ -1,0 +1,67 @@
+MyOpenMath question: Reading 7.1, Example 7.1, Independence and normality in two samples
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload outliers_and_ss_condition.png (it is in this folder),
+   set its variable name to:   samples
+   and its description to:
+   Two histograms. Sample 1 (n = 15): values from 0 to 7 with a small gap between 5 and 6 and three observations between 6 and 7. Sample 2 (n = 50): most values between 0 and 5, with one extreme outlier near 22.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: three drop-downs and the reason for
+  sample 2 (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.1: Example 7.1, Independence and normality in two samples (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Yes, the condition is met","No, the condition is not met")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("Yes, the condition is met","No, the condition is not met")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("Yes, the condition is met","No, the condition is not met")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 1
+$questions[3] = array("Sample 2 has an extreme outlier (about 5 times further from the center than the next observation), and even with n ≥ 30 such an extreme outlier breaks the normality condition.","Sample 2 is larger than 30, so normality always fails.","Sample 2 is right skewed, and any skew breaks the condition.","Sample 2 has fewer than 30 observations.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>To use the `t`-distribution for a sample mean, we need <strong>independence</strong> (e.g. a simple random sample) and <strong>normality</strong>. The rule of thumb: when `n &lt; 30`, check for clear outliers; when `n >= 30`, check for particularly extreme outliers.</p>
+<p>The plots below come from simple random samples from different populations, with sample sizes `n_1 = 15` and `n_2 = 50`.</p>
+<p style="text-align:center;">$samples</p>
+
+<p>Is the independence condition met for both samples? [AB0]</p>
+<p>Is the normality condition met for sample 1? [AB1]</p>
+<p>Is the normality condition met for sample 2? [AB2]</p>
+<p>Why?<br/>[AB3]</p>
+
+<p><small>Example 7.1, OpenIntro Statistics Section 7.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Each sample is from a simple random sample of its respective population, so the independence condition is satisfied. The first sample has fewer than 30 observations, so we are watching for any clear outliers. None are present; while there is a small gap in the histogram between 5 and 6, this gap is small and 20% of the observations in this small sample are represented in that far right bar of the histogram, so we can hardly call these clear outliers. With no clear outliers, the normality condition is reasonably met.</p>
+<p>The second sample has a sample size greater than 30 and includes an outlier that appears to be roughly 5 times further from the center of the distribution than the next furthest observation. This is an example of a particularly extreme outlier, so the normality condition would not be satisfied.</p>

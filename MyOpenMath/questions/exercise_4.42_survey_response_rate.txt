@@ -1,0 +1,99 @@
+MyOpenMath question: Exercise 4.42, Survey response rate
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- One probability, rounded to four decimal places (essentially 0).
+- The normal-approximation answer accepts anything from the smallest to
+  the largest of: the normal approximation without the continuity
+  correction, with the 0.5 correction (plus 0.002 either
+  side).
+- Normal probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator, and are accepted within a small tolerance so
+  that a student who uses a normal table or rounds Z first is not marked
+  wrong.
+- The numbers are randomized (response rate 5-12%, 10,000-20,000
+  households in steps of 1,000, and a count at least 3.5 standard
+  deviations above the mean, rounded to a multiple of 100, so the
+  answer stays essentially 0 as in the book). Set $usebook = 1 for the
+  book's numbers (9%, 15,000, 1,500).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.42 (OpenIntro Statistics 4e): Survey response rate
+$anstypes = "number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $pp = 9
+  $n = 15000
+  $x = 1500
+} else {
+  $pp = rand(5,12)
+  $n = 1000*rand(10,20)
+  $x = 0
+}
+$p = $pp/100
+$mu = $n*$p
+$sd = sqrt($n*$p*(1-$p))
+if ($usebook == 0) {
+  $x = 100*ceil(($mu + 3.5*$sd)/100)
+}
+$z = ($x - $mu)/$sd
+$zc = ($x - 0.5 - $mu)/$sd
+$pn = 1 - normalcdf($z,8)
+$pc = 1 - normalcdf($zc,8)
+$dmu = prettyreal($mu,2,"")
+$dsd = prettyreal($sd,2,"")
+$dz = prettyreal($z,2,"")
+$dpn = prettyreal($pn,4,"")
+$dpc = prettyreal($pc,4,"")
+$sn = prettyint($n)
+$sx = prettyint($x)
+$smu = prettyint($mu)
+// P(X >= x)
+$lo0 = $pn
+$hi0 = $pn
+if ($pc < $lo0) {
+  $lo0 = $pc
+}
+if ($pc > $hi0) {
+  $hi0 = $pc
+}
+$answer[0] = ($lo0 + $hi0)/2
+$abstolerance[0] = ($hi0 - $lo0)/2 + 0.002
+$showanswer[0] = "$dpn (essentially 0)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Pew Research reported that the typical response rate to their surveys is only $pp%. If for a particular survey $sn households are contacted, what is the probability that at least $sx will agree to respond? Round to four decimal places.<br/>[AB0]</p>
+
+<p><small>Source: Pew Research Center, Assessing the Representativeness of Public Opinion Surveys, May 15, 2012. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>Let X be the number of households who decide to respond. X has a binomial distribution with n = $sn and p = $p. We are interested in P(X &ge; $sx), and we use the normal approximation to the binomial: `mu = np = $smu` and `sigma = sqrt(np(1-p)) ~~ $dsd`.</p>
+
+<p>P(X &ge; $sx) = P(Z &gt; `($x - $smu)/$dsd`) = P(Z &gt; $dz) &asymp; 0 ($dpn to four decimal places).</p>
+
+<p>With such large numbers applying the continuity correction of 0.5 would barely make a difference.</p>
+
+<p><small>Normal probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

@@ -1,0 +1,45 @@
+MyOpenMath question: Exercise 8.30, Crawling babies, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 1 multiple-choice part with the reasoning built in.
+- Nothing is randomized: the exercise describes a point in the earlier
+  scatterplot.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.30 (OpenIntro Statistics 4e): Crawling babies, Part II
+$anstypes = "choices"
+
+$questions[0] = array("No high leverage, and not influential: the point is near the horizontal center of the data (temperatures range from about 30&deg;F to 73&deg;F), so it has little effect on the slope.","High leverage and influential: its crawling age is far below the others.","High leverage but not influential: it is far from the rest of the data in the vertical direction.","Influential but not high leverage: any outlier changes the slope a lot.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise "Crawling babies, Part I" introduces data on the average monthly temperature during the month babies first try to crawl (about 6 months after birth) and the average first crawling age for babies born in a given month.</p>
+
+<p>A scatterplot of average crawling age against average temperature (Crawling babies, Part I) reveals a potential outlying month when the average temperature is about 53&deg;F and average crawling age is about 28.5 weeks. Does this point have high leverage? Is it an influential point?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>The outlier is located in the bottom center of the plot. The point does not have high leverage since it is near the center of the data on the horizontal axis. Since it is not a point of high leverage, it is also not an influential point.</p>

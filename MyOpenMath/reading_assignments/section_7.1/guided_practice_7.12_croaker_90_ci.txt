@@ -1,0 +1,64 @@
+MyOpenMath question: Reading 7.1, Guided Practice 7.12, Croaker fish: a 90% confidence interval
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: the bounds and the fill-in interpretation.
+  Key (0.2556, 0.3184); the book's (0.256, 0.318) also counts.
+- t-distribution conventions as in the Chapter 7 exercises: t* from software
+  (four decimal places, within 0.01, so a t-table value counts), SE to four
+  decimal places, T to two decimal places (within 0.01), two-sided p-values
+  to four decimal places (within 0.002).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.1: Guided Practice 7.12, Croaker fish: a 90% confidence interval (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,choices,number,number"
+
+loadlibrary("stats")
+$answer[0] = 0.2556
+$abstolerance[0] = 0.001
+$answer[1] = 0.3184
+$abstolerance[1] = 0.001
+$answer[2] = 90
+$subj = array("the average mercury content of all croaker white fish (Pacific)","the average mercury content of the 15 fish in the sample","the mercury content of 90% of croaker white fish")
+$questions[3] = $subj
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+$answer[4] = 0.2556
+$abstolerance[4] = 0.001
+$answer[5] = 0.3184
+$abstolerance[5] = 0.001
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Based on a sample of 15 croaker white fish (Pacific), the FDA reports a sample mean and standard deviation of 0.287 and 0.069 ppm (parts per million) of mercury. The 15 observations ranged from 0.18 to 0.41 ppm. Assume the observations are independent.</p><p>With `SE ~~ 0.0178`, `df = 14`, and `t^**_(14) ~~ 1.7613`, compute a 90% confidence interval for the average mercury content of croaker white fish (Pacific). Round to four decimal places.</p>
+
+<p>Confidence interval: ( [AB0] , [AB1] )</p>
+
+<p>Interpretation: We are [AB2]% confident that [AB3] is between [AB4] and [AB5].</p>
+
+<p><small>Guided Practice 7.12, OpenIntro Statistics Section 7.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`bar(x) +- t^**_(14) xx SE -> 0.287 +- 1.7613 xx 0.0178 -> (0.2556, 0.3184)`. We are 90% confident that the average mercury content of croaker white fish (Pacific) is between 0.256 and 0.318 ppm.</p>

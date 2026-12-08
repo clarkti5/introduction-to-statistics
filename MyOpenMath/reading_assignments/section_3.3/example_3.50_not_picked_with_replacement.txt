@@ -1,0 +1,58 @@
+MyOpenMath question: Reading 3.3, Example 3.50, Not picked for 3 questions (repeats allowed)
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the probability (calculated; key
+  (14/15)^3 = 0.8130, book 0.813) and the comparison (drop-down).
+- "Calculated" boxes accept an exact fraction or expression, or a decimal
+  rounded to four places (within 0.00005).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.3: Example 3.50, Not picked for 3 questions (repeats allowed) (OpenIntro Statistics 4e)
+$anstypes = "calculated,choices"
+
+loadlibrary("stats")
+$answer[0] = "(14/15)^3"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "(14/15)^3 &asymp; 0.8130"
+$questions[1] = array("slightly higher than","slightly lower than","exactly the same as")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Professors sometimes select a student at random to answer a question. Each student has an equal chance of being selected, and there are 15 people in your class (none are skipping).</p>
+<p>Now suppose the professor randomly picks without regard to who she already selected, i.e. students can be picked more than once. What is the probability that you will not be picked for any of the three questions? Enter each probability as a fraction (such as 1/15) or as a decimal rounded to four decimal places.</p>
+
+<p>[AB0]</p>
+
+<p>Your chance of not being picked is [AB1] it was when she picked a new person for each question (0.80).</p>
+
+<p><small>Example 3.50, OpenIntro Statistics Section 3.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Each pick is independent, and the probability of not being picked for any individual question is `14/15`. Thus, we can use the Multiplication Rule for independent processes:</p>
+<p>`P(text(not picked in 3 questions)) = 14/15 xx 14/15 xx 14/15 ~~ 0.8130`</p>
+<p>You have a slightly higher chance of not being picked compared to when she picked a new person for each question. However, you now may be picked more than once.</p>

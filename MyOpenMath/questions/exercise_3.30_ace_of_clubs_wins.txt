@@ -1,0 +1,128 @@
+MyOpenMath question: Exercise 3.30, Ace of clubs wins
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Eleven parts, equally weighted.
+- The probability model is a table with a box for each value of X
+  (whole dollars, exact) and each probability (four decimal places).
+  The expected winnings and the standard deviation are rounded to the
+  nearest cent. Part (b) is multiple choice with the reasoning built in.
+- The prizes are randomized (spade $3-$7, club $8-$12, ace of clubs extra
+  $15-$25). Set $usebook = 1 for the book's prizes ($5, $10, $20).
+- The answer key uses unrounded probabilities, so E(X) = 215/52 = 4.13
+  with the book's prizes; the solutions manual's 4.14 comes from rounding
+  each product first.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.30 (OpenIntro Statistics 4e): Ace of clubs wins
+$anstypes = "number,number,number,number,number,number,number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $s = 5
+  $c = 10
+  $x = 20
+} else {
+  $s = rand(3,7)
+  $c = rand(8,12)
+  $x = rand(15,25)
+}
+$ace = $c + $x
+$ex = ($s*13 + $c*12 + $ace*1)/52
+$ex2 = ($s*$s*13 + $c*$c*12 + $ace*$ace*1)/52
+$v = $ex2 - $ex*$ex
+$sd = sqrt($v)
+$de = prettyreal($ex,2,"")
+$de4 = prettyreal($ex,4,"")
+$dv = prettyreal($v,4,"")
+$dsd = prettyreal($sd,2,"")
+$top = $ace
+// (a) red: X
+$answer[0] = 0
+$answer[1] = 26/52
+$reqdecimals[1] = 4
+$showanswer[1] = "0.5000"
+// spade: X
+$answer[2] = $s
+$answer[3] = 13/52
+$reqdecimals[3] = 4
+$showanswer[3] = "0.2500"
+// club other than the ace: X
+$answer[4] = $c
+$answer[5] = 12/52
+$reqdecimals[5] = 4
+$showanswer[5] = "`12/52 ~~ 0.2308`"
+// ace of clubs: X
+$answer[6] = $ace
+$answer[7] = 1/52
+$reqdecimals[7] = 4
+$showanswer[7] = "`1/52 ~~ 0.0192`"
+// E(X)
+$answer[8] = $ex
+$reqdecimals[8] = 2
+$showanswer[8] = "$de"
+// SD(X)
+$answer[9] = $sd
+$reqdecimals[9] = 2
+$showanswer[9] = "$dsd"
+// (b)
+$questions[10] = array("At most &#36;$de, the expected winnings. Paying more than that, you would lose money on average.","At most &#36;$top, the largest prize you can win.","At most &#36;$dsd, the standard deviation of the winnings.","At most &#36;$s, since about half the cards are black.")
+$answer[10] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Consider the following card game with a well-shuffled deck of cards. If you draw a red card, you win nothing. If you get a spade, you win &#36;$s. For any club, you win &#36;$c plus an extra &#36;$x for the ace of clubs.</p>
+
+<p>(a) Create a probability model for the amount you win at this game. Give each amount X in dollars and each probability rounded to four decimal places. Also, find the expected winnings for a single game and the standard deviation of the winnings, rounded to the nearest cent.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Card drawn</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X (dollars)</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">P(X)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Red card</td><td style="padding:2px 10px; text-align:right;">[AB0]</td><td style="padding:2px 10px; text-align:right;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Spade</td><td style="padding:2px 10px; text-align:right;">[AB2]</td><td style="padding:2px 10px; text-align:right;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Club other than the ace of clubs</td><td style="padding:2px 10px; text-align:right;">[AB4]</td><td style="padding:2px 10px; text-align:right;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Ace of clubs</td><td style="padding:2px 10px; text-align:right;">[AB6]</td><td style="padding:2px 10px; text-align:right;">[AB7]</td></tr>
+</table>
+
+<p>Expected winnings, E(X) = &#36;[AB8]</p>
+
+<p>Standard deviation, SD(X) = &#36;[AB9]</p>
+
+<p>(b) What is the maximum amount you would be willing to pay to play this game?<br/>[AB10]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Event</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">P(X)</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X &middot; P(X)</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X<sup>2</sup> &middot; P(X)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Red</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">26/52</td><td style="padding:2px 10px; text-align:right;">0</td><td style="padding:2px 10px; text-align:right;">0</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Spade</td><td style="padding:2px 10px; text-align:right;">$s</td><td style="padding:2px 10px; text-align:right;">13/52</td><td style="padding:2px 10px; text-align:right;">`$s * 13/52`</td><td style="padding:2px 10px; text-align:right;">`$s^2 * 13/52`</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Club</td><td style="padding:2px 10px; text-align:right;">$c</td><td style="padding:2px 10px; text-align:right;">12/52</td><td style="padding:2px 10px; text-align:right;">`$c * 12/52`</td><td style="padding:2px 10px; text-align:right;">`$c^2 * 12/52`</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Ace of clubs</td><td style="padding:2px 10px; text-align:right;">$ace</td><td style="padding:2px 10px; text-align:right;">1/52</td><td style="padding:2px 10px; text-align:right;">`$ace * 1/52`</td><td style="padding:2px 10px; text-align:right;">`$ace^2 * 1/52`</td></tr>
+</table>
+
+<p>(a) E(X) = 0 + `$s * 13/52 + $c * 12/52 + $ace * 1/52 ~~` $de4, about &#36;$de.</p>
+
+<p>V(X) = E(X<sup>2</sup>) &minus; E(X)<sup>2</sup> = `$s^2 * 13/52 + $c^2 * 12/52 + $ace^2 * 1/52 - $de4^2 ~~` $dv, so SD(X) = `sqrt($dv) ~~` &#36;$dsd.</p>
+
+<p>(b) If you are playing with the goal of making money, you should not play unless the cost of the game is less than &#36;$de.</p>

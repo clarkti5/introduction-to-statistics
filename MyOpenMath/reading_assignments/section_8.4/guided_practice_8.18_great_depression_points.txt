@@ -1,0 +1,49 @@
+MyOpenMath question: Reading 8.4, Guided Practice 8.18, Should the Great Depression be removed?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload unemploymentAndChangeInHouse.png (it is in this folder),
+   set its variable name to:   unemp
+   and its description to:
+   Scatterplot of the percent change in House seats for the President's party (about -27% to +4%) against the unemployment rate (about 3.5% to 11.5%) for midterm elections from 1898 to 2018, marked Democrat or Republican, with a slightly decreasing least squares line. A few points are labeled (McKinley 1898, Reagan 1982, Obama 2010, Clinton 1994, Bush 2002, Trump 2018).
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part (the book gives two considerations rather than a
+  single answer; the key states both).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.4: Guided Practice 8.18, Should the Great Depression be removed? (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("Each point would have very high leverage on the line, and such extreme years may not help us understand years with modest unemployment; on the other hand, they are exceptional cases, and removing them discards important information.","They should be removed because they do not fit the theory.","They must be kept because removing any data is never allowed.","They should be removed because the sample size is too large.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>We consider every midterm election from 1898 to 2018, except those during the Great Depression, and model the percent change in House seats for the President&rsquo;s party against the unemployment rate. One political theory suggests the higher the unemployment rate, the worse the President&rsquo;s party will do in the midterm elections.</p>
+<p style="text-align:center;">$unemp</p>
+<p>The data for the Great Depression (1934 and 1938) were removed because the unemployment rate was 21% and 18%, respectively. Which is a reasonable view of whether they should be removed for this investigation?<br/>[AB0]</p>
+
+<p><small>Guided Practice 8.18, OpenIntro Statistics Section 8.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We will provide two considerations. Each of these points would have very high leverage on any least-squares regression line, and years with such high unemployment may not help us understand what would happen in other years where the unemployment is only modestly high. On the other hand, these are exceptional cases, and we would be discarding important information if we exclude them from a final analysis.</p>

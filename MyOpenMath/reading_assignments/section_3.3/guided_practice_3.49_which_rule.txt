@@ -1,0 +1,55 @@
+MyOpenMath question: Reading 3.3, Guided Practice 3.49, Which rule allowed us to multiply?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the rule (drop-down) and the kind of
+  probabilities multiplied (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.3: Guided Practice 3.49, Which rule allowed us to multiply? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("the General Multiplication Rule","the Multiplication Rule for independent processes","the Addition Rule for disjoint events","the complement rule")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("One marginal probability and two conditional probabilities","Three marginal probabilities of independent events","Three joint probabilities","Three probabilities of disjoint events")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Professors sometimes select a student at random to answer a question. Each student has an equal chance of being selected, and there are 15 people in your class (none are skipping).</p>
+<p>In Example 3.48, the professor asked 3 questions without picking anyone twice, and we found `P(text(not picked in 3 questions)) = 14/15 xx 13/14 xx 12/13 = 0.80`.</p>
+
+<p>What rule permitted us to multiply these probabilities? [AB0]</p>
+
+<p>The three probabilities that were multiplied were:<br/>[AB1]</p>
+
+<p><small>Guided Practice 3.49, OpenIntro Statistics Section 3.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The three probabilities we computed were actually one marginal probability, `P(text(Q1 = not_picked))`, and two conditional probabilities:</p>
+<p>`P(text(Q2 = not_picked) | text(Q1 = not_picked))` and `P(text(Q3 = not_picked) | text(Q1 = not_picked, Q2 = not_picked))`</p>
+<p>Using the General Multiplication Rule, the product of these three probabilities is the probability of not being picked in 3 questions.</p>

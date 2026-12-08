@@ -1,0 +1,293 @@
+MyOpenMath question: Exercise 4.3, GRE scores, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Fifteen parts, equally weighted:
+    (a) four boxes for the means and standard deviations in the short-hand
+        N(mu, sigma) (exact);
+    (b) the two Z-scores (rounded to two decimal places, accepted within
+        0.01), and "draw a standard normal curve and mark these two
+        Z-scores" as a choice among four marked curves;
+    (c), (d), (g), (h) multiple choice with the reasoning built in ((d)
+        is not shuffled, and its answer follows the student's numbers);
+    (e) the two percentiles and (f) the two percents who did better, as
+        percents rounded to two decimal places.
+- The normal curves are drawn from each student's own numbers with
+  showasciisvg: the curve is fixed, and the control code marks the Z-scores or fills the region
+  under it between the cutoffs (40 points along the curve) and labels the
+  axis. The graph choices are stacked vertically at 320 x 135 (large enough
+  that MyOpenMath's labels are not cut off); the Detailed Solution
+  repeats the correct graph at 360 x 150.
+- Probabilities come from MyOpenMath's stats library (normalcdf, with
+  8 decimals), matching software such as GeoGebra's probability
+  calculator. Percents are accepted within 0.2 percentage points, so a
+  student who uses a normal table or rounds Z first is not marked wrong.
+- The scores are randomized (Verbal mean 148-153, SD 6-9; Quant mean
+  150-155, SD 7.00-9.00; Sophia 2-14 points above each mean, with Z at
+  most 2 and the two Z-scores at least 0.3 apart). Set $usebook = 1 for
+  the book's numbers.
+- With the book's numbers the answers use unrounded Z-scores (90.07% and
+  69.90%, as in the book's answer); the solutions manual's 0.9014 and
+  0.6984 come from a table with rounded Z-scores.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.3 (OpenIntro Statistics 4e): GRE scores, Part I
+$anstypes = "number,number,number,number,number,number,choices,choices,choices,number,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $vm = 151
+  $vs = 7
+  $vx = 160
+  $qm = 153
+  $qs = 7.67
+  $qx = 157
+} else {
+  {
+    $vm = rand(148,153)
+    $vs = rand(6,9)
+    $vx = $vm + rand(2,14)
+    $qm = rand(150,155)
+    $qs = rand(700,900)/100
+    $qx = $qm + rand(2,14)
+    $zv = ($vx - $vm)/$vs
+    $zq = ($qx - $qm)/$qs
+  } where (abs($zv - $zq) >= 0.3 && $zv <= 2 && $zq <= 2)
+}
+$zv = ($vx - $vm)/$vs
+$zq = ($qx - $qm)/$qs
+$dzv = prettyreal($zv,2,"")
+$dzq = prettyreal($zq,2,"")
+$ndzv = prettyreal(-$zv,2,"")
+$ndzq = prettyreal(-$zq,2,"")
+$pv = normalcdf($zv,8)
+$pq = normalcdf($zq,8)
+$qpv = prettyreal($pv,4,"")
+$qpq = prettyreal($pq,4,"")
+$dpv = prettyreal(100*$pv,2,"")
+$dpq = prettyreal(100*$pq,2,"")
+$dbv = prettyreal(100 - 100*$pv,2,"")
+$dbq = prettyreal(100 - 100*$pq,2,"")
+$vd = $vx - $vm
+$qd = $qx - $qm
+if ($zv > $zq) {
+  $better = 0
+  $bname = "Verbal Reasoning"
+  $bz = $dzv
+} else {
+  $better = 1
+  $bname = "Quantitative Reasoning"
+  $bz = $dzq
+}
+// axis labels in raw units for the percentile figures (mean +/- 1, 2, 3 SD)
+$tvm2 = round($vm + (-2)*$vs,2)
+$tvm1 = round($vm + (-1)*$vs,2)
+$tvp1 = round($vm + (1)*$vs,2)
+$tvp2 = round($vm + (2)*$vs,2)
+$tqm2 = round($qm + (-2)*$qs,2)
+$tqm1 = round($qm + (-1)*$qs,2)
+$tqp1 = round($qm + (1)*$qs,2)
+$tqp2 = round($qm + (2)*$qs,2)
+$vxlab = "Sophia: $vx"
+$qxlab = "Sophia: $qx"
+
+$answer[0] = $vm   // (a) Verbal mean
+$answer[1] = $vs   // (a) Verbal SD
+$answer[2] = $qm   // (a) Quant mean
+$answer[3] = $qs   // (a) Quant SD
+// (b) Z for Verbal
+$answer[4] = $zv
+$abstolerance[4] = 0.01
+$showanswer[4] = "`($vx - $vm)/$vs ~~ $dzv`"
+// (b) Z for Quant
+$answer[5] = $zq
+$abstolerance[5] = 0.01
+$showanswer[5] = "`($qx - $qm)/$qs ~~ $dzq`"
+$gm1 = 'initPicture(-3.7,3.7,-0.142,0.71);'
+$gm1 .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$gm1 .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$gm1 .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$gm1 .= 'line([' . ($zv) . ',0],[' . ($zv) . ',0.45]);text([' . ($zv) . ',0.45],"' . "VR" . '","above");'
+$gm1 .= 'line([' . ($zq) . ',0],[' . ($zq) . ',0.52]);text([' . ($zq) . ',0.52],"' . "QR" . '","above");'
+$gm1 = showasciisvg($gm1,320,135,"Marked curve choice")
+$gm2 = 'initPicture(-3.7,3.7,-0.142,0.71);'
+$gm2 .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$gm2 .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$gm2 .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$gm2 .= 'line([' . ($zv) . ',0],[' . ($zv) . ',0.45]);text([' . ($zv) . ',0.45],"' . "QR" . '","above");'
+$gm2 .= 'line([' . ($zq) . ',0],[' . ($zq) . ',0.52]);text([' . ($zq) . ',0.52],"' . "VR" . '","above");'
+$gm2 = showasciisvg($gm2,320,135,"Marked curve choice")
+$gm3 = 'initPicture(-3.7,3.7,-0.142,0.71);'
+$gm3 .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$gm3 .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$gm3 .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$gm3 .= 'line([' . (-$zv) . ',0],[' . (-$zv) . ',0.45]);text([' . (-$zv) . ',0.45],"' . "VR" . '","above");'
+$gm3 .= 'line([' . (-$zq) . ',0],[' . (-$zq) . ',0.52]);text([' . (-$zq) . ',0.52],"' . "QR" . '","above");'
+$gm3 = showasciisvg($gm3,320,135,"Marked curve choice")
+$gm4 = 'initPicture(-3.7,3.7,-0.142,0.71);'
+$gm4 .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$gm4 .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$gm4 .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$gm4 .= 'line([' . (-$zv) . ',0],[' . (-$zv) . ',0.45]);text([' . (-$zv) . ',0.45],"' . "VR" . '","above");'
+$gm4 .= 'line([' . ($zq) . ',0],[' . ($zq) . ',0.52]);text([' . ($zq) . ',0.52],"' . "QR" . '","above");'
+$gm4 = showasciisvg($gm4,320,135,"Marked curve choice")
+// (b) mark the Z-scores
+$questions[6] = array($gm1,$gm2,$gm3,$gm4)
+$answer[6] = 0
+// (c)
+$questions[7] = array("She scored $dzv standard deviations above the mean on the Verbal Reasoning section and $dzq standard deviations above the mean on the Quantitative Reasoning section.","She scored $dzv points above the mean on the Verbal Reasoning section and $dzq points above the mean on the Quantitative Reasoning section.","She did better than $dzv% of test takers on the Verbal Reasoning section and $dzq% on the Quantitative Reasoning section.","She scored $dzv standard deviations below the mean on the Verbal Reasoning section and $dzq standard deviations below the mean on the Quantitative Reasoning section.")
+$answer[7] = 0
+// (d) the answer depends on which Z-score is larger
+$questions[8] = array("Verbal Reasoning, since her Z-score on that section is higher","Quantitative Reasoning, since her Z-score on that section is higher","The section with the higher raw score, since raw scores measure performance directly","Neither; scores on different sections cannot be compared")
+$answer[8] = $better
+$noshuffle[8] = "all"
+// (e) Verbal percentile
+$answer[9] = 100*$pv
+$abstolerance[9] = 0.2
+$showanswer[9] = "$dpv"
+// (e) Quant percentile
+$answer[10] = 100*$pq
+$abstolerance[10] = 0.2
+$showanswer[10] = "$dpq"
+// (f) did better on Verbal
+$answer[11] = 100 - 100*$pv
+$abstolerance[11] = 0.2
+$showanswer[11] = "$dbv"
+// (f) did better on Quant
+$answer[12] = 100 - 100*$pq
+$abstolerance[12] = 0.2
+$showanswer[12] = "$dbq"
+// (g)
+$questions[13] = array("The two sections are on different scales (different means and standard deviations), so the same raw score can mean very different standing. Z-scores or percentiles compare her to the other test takers.","Raw scores can be compared directly, since both sections are scored out of the same maximum.","The section with the higher raw score is always the one she did better on.","Raw scores are fine to compare as long as both distributions are nearly normal.")
+$answer[13] = 0
+// (h)
+$questions[14] = array("The Z-scores in (b) would not change, since Z-scores can be computed for any distribution. But we could not find the percentiles and percents in (e) and (f) with the normal model.","Nothing would change, since Z-scores and percentiles do not depend on the shape of the distribution.","All of the answers would change, including the Z-scores in (b).","Only the Z-scores in (b) would change; the percentiles would stay the same.")
+$answer[14] = 0
+
+// figures for the Detailed Solution
+$smark = 'initPicture(-3.7,3.7,-0.117,0.71);'
+$smark .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$smark .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$smark .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$smark .= 'line([' . ($zv) . ',0],[' . ($zv) . ',0.45]);text([' . ($zv) . ',0.45],"' . "VR, Z = " . $dzv . '","above");'
+$smark .= 'line([' . ($zq) . ',0],[' . ($zq) . ',0.52]);text([' . ($zq) . ',0.52],"' . "QR, Z = " . $dzq . '","above");'
+$smark = showasciisvg($smark,420,170,"Standard normal curve with vertical lines at Z = $dzv (VR) and Z = $dzq (QR)")
+$sv = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa26 = -9
+if ($sa26 < -3.5) {
+  $sa26 = -3.5
+}
+$sb26 = $zv
+if ($sb26 > 3.5) {
+  $sb26 = 3.5
+}
+$sh26 = "[" . $sa26 . ",0]"
+for ($i=0..40) {
+  $sx26 = $sa26 + ($sb26 - $sa26)*$i/40
+  $sh26 .= ",[" . round($sx26,4) . "," . round(0.398942*exp(-$sx26*$sx26/2),4) . "]"
+}
+$sh26 .= ",[" . $sb26 . ",0]"
+$sv .= 'stroke="none";fill="lightblue";path([' . $sh26 . ']);'
+$sv .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sv .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sv .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $tvm2 . '","below");'
+$sv .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $tvm1 . '","below");'
+$sv .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $vm . '","below");'
+$sv .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $tvp1 . '","below");'
+$sv .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $tvp2 . '","below");'
+$sv .= 'line([' . ($zv) . ',0],[' . ($zv) . ',0.45]);text([' . ($zv) . ',0.45],"' . $vxlab . '","above");'
+$sv = showasciisvg($sv,420,170,"Verbal scores, N($vm, $vs), shaded below $vx")
+$sq = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa27 = -9
+if ($sa27 < -3.5) {
+  $sa27 = -3.5
+}
+$sb27 = $zq
+if ($sb27 > 3.5) {
+  $sb27 = 3.5
+}
+$sh27 = "[" . $sa27 . ",0]"
+for ($i=0..40) {
+  $sx27 = $sa27 + ($sb27 - $sa27)*$i/40
+  $sh27 .= ",[" . round($sx27,4) . "," . round(0.398942*exp(-$sx27*$sx27/2),4) . "]"
+}
+$sh27 .= ",[" . $sb27 . ",0]"
+$sq .= 'stroke="none";fill="lightblue";path([' . $sh27 . ']);'
+$sq .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sq .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sq .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $tqm2 . '","below");'
+$sq .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $tqm1 . '","below");'
+$sq .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $qm . '","below");'
+$sq .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $tqp1 . '","below");'
+$sq .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $tqp2 . '","below");'
+$sq .= 'line([' . ($zq) . ',0],[' . ($zq) . ',0.45]);text([' . ($zq) . ',0.45],"' . $qxlab . '","above");'
+$sq = showasciisvg($sq,420,170,"Quantitative scores, N($qm, $qs), shaded below $qx")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Sophia who took the Graduate Record Examination (GRE) scored $vx on the Verbal Reasoning section and $qx on the Quantitative Reasoning section. The mean score for Verbal Reasoning section for all test takers was $vm with a standard deviation of $vs, and the mean score for the Quantitative Reasoning was $qm with a standard deviation of $qs. Suppose that both distributions are nearly normal.</p>
+
+<p>(a) Write down the short-hand for these two normal distributions.</p>
+<p>Verbal: N(&mu; = [AB0], &sigma; = [AB1])<br/>Quant: N(&mu; = [AB2], &sigma; = [AB3])</p>
+
+<p>(b) What is Sophia&rsquo;s Z-score on the Verbal Reasoning section? On the Quantitative Reasoning section? Round to two decimal places.</p>
+<p>Verbal: Z<sub>VR</sub> = [AB4] &nbsp;&nbsp; Quant: Z<sub>QR</sub> = [AB5]</p>
+<p>Which standard normal curve correctly marks these two Z-scores?</p>
+<p>[AB6]</p>
+
+<p>(c) What do these Z-scores tell you?<br/>[AB7]</p>
+
+<p>(d) Relative to others, which section did she do better on?<br/>[AB8]</p>
+
+<p>(e) Find her percentile scores for the two exams. Give each as a percent. Round to two decimal places.</p>
+<p>Verbal: [AB9]% &nbsp;&nbsp; Quant: [AB10]%</p>
+
+<p>(f) What percent of the test takers did better than her on the Verbal Reasoning section? On the Quantitative Reasoning section? Round to two decimal places.</p>
+<p>Verbal: [AB11]% &nbsp;&nbsp; Quant: [AB12]%</p>
+
+<p>(g) Why could simply comparing raw scores from the two sections lead to an incorrect conclusion as to which section a student did better on?<br/>[AB13]</p>
+
+<p>(h) If the distributions of the scores on these exams are not nearly normal, would your answers to parts (b) - (f) change?<br/>[AB14]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Verbal: `N(mu = $vm, sigma = $vs)`, Quant: `N(mu = $qm, sigma = $qs)`.</p>
+
+<p>(b) `Z_(VR) = (x - mu)/sigma = ($vx - $vm)/$vs ~~ $dzv` and `Z_(QR) = ($qx - $qm)/$qs ~~ $dzq`.</p>
+<p style="text-align:center;">$smark</p>
+
+<p>(c) She scored $dzv standard deviations above the mean on the Verbal Reasoning section and $dzq standard deviations above the mean on the Quantitative Reasoning section.</p>
+
+<p>(d) She did better on the $bname section since her Z-score on that section was higher ($bz).</p>
+
+<p>(e) Using software (for example, GeoGebra&rsquo;s probability calculator) with the unrounded Z-scores: Verbal percentile = P(Z &lt; $dzv) = $qpv &asymp; $dpv%; Quant percentile = P(Z &lt; $dzq) = $qpq &asymp; $dpq%.</p>
+<p style="text-align:center;">$sv</p>
+<p style="text-align:center;">$sq</p>
+
+<p>(f) 100% &minus; $dpv% = $dbv% did better than her on the Verbal Reasoning section, and 100% &minus; $dpq% = $dbq% did better than her on the Quantitative Reasoning section.</p>
+
+<p>(g) We cannot compare the raw scores since they are on different scales. Her scores will be measured relative to the merits of other students on each exam, so it is helpful to consider the Z-score. Comparing her percentile scores is a more appropriate way of determining how well she did compared to others taking the exams.</p>
+
+<p>(h) The answer to part (b) would not change as Z-scores can be calculated for distributions that are not normal. However, we could not answer parts (d)-(f) since we cannot use the normal model to calculate probabilities and percentiles without a normal distribution.</p>

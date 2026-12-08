@@ -1,0 +1,45 @@
+MyOpenMath question: Exercise 2.7, Days off at a mining plant
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- The solutions manual notes that firing any 10 employees whose average
+  number of days off is below the plant's mean would raise the average,
+  and that firing the 10 with the fewest days off has the biggest
+  impact. Of the three options in the book, only "the fewest number of
+  days off" is graded correct.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.7 (OpenIntro Statistics 4e): Days off at a mining plant
+$anstypes = "choices"
+
+$questions[0] = array("Those who have the least number of days off","Those who have the most number of days off","Those who have about the average number of days off")
+$answer[0] = 0
+$noshuffle[0] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Workers at a particular mining site receive an average of 35 days paid vacation, which is lower than the national average. The manager of this plant is under pressure from a local union to increase the amount of paid time off. However, he does not want to give more days off to the workers because that would be costly. Instead he decides he should fire 10 employees in such a way as to raise the average number of days off that are reported by his employees. In order to achieve this goal, should he fire employees who have the most number of days off, least number of days off, or those who have about the average number of days off?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>He should fire employees who have the least number of days off. In fact, firing any 10 employees whose average number of days off is between the minimum and the mean number of days off for the entire workforce at this plant would raise the average, but firing the 10 employees with the minimum number of days off will have the biggest impact on the average. Firing employees with about the average number of days off would leave the average about the same, and firing those with the most days off would lower it.</p>

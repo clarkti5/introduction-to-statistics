@@ -1,0 +1,45 @@
+MyOpenMath question: Reading 2.1, Guided Practice 2.3, A horseshoe-shaped association
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part with five choices (students recognize the
+  book's example instead of inventing one; the wrong answers all have
+  steadily increasing relationships).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.1: Guided Practice 2.3, A horseshoe-shaped association (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("Health (vertical axis) and daily water consumption (horizontal axis)","Total cost (vertical axis) and number of identical items bought (horizontal axis)","Temperature in degrees Fahrenheit (vertical axis) and in degrees Celsius (horizontal axis)","Distance traveled (vertical axis) and time spent driving at a constant speed (horizontal axis)","Adult height (vertical axis) and shoe size (horizontal axis)")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Which pair of variables would most likely have a horseshoe-shaped association (`nn` or &#8994;) in a scatterplot?<br/>[AB0]</p>
+
+<p><small>Guided Practice 2.3, OpenIntro Statistics Section 2.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Consider the case where your vertical axis represents something &ldquo;good&rdquo; and your horizontal axis represents something that is only good in moderation. Health and water consumption fit this description: we require some water to survive, but consume too much and it becomes toxic and can kill a person. The other pairs all increase together steadily.</p>

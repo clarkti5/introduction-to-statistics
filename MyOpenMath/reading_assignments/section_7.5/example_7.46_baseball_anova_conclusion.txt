@@ -1,0 +1,57 @@
+MyOpenMath question: Reading 7.5, Example 7.46, Baseball positions: the ANOVA conclusion
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the decision and the conclusion.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.5: Example 7.46, Baseball positions: the ANOVA conclusion (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Reject H₀","Do not reject H₀")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("The data provide strong evidence that the average on-base percentage varies by player's primary field position.","The data do not provide strong evidence of any difference.","The data prove outfielders have the highest on-base percentage.","The data prove all three positions are different from each other.")
+$answer[1] = 0
+$noshuffle[1] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The <code>bat18</code> data set has 429 Major League Baseball players from 2018, each with at least 100 at bats. On-base percentage (OBP) is roughly the fraction of times a player gets on base or hits a home run. Players are grouped by position: outfield (OF), infield (IF), and catcher (C).</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">OF</th><th style="padding:0.2em 0.7em;">IF</th><th style="padding:0.2em 0.7em;">C</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Sample size (`n_i`)</td><td style="padding:0.2em 0.7em; text-align:center;">160</td><td style="padding:0.2em 0.7em; text-align:center;">205</td><td style="padding:0.2em 0.7em; text-align:center;">64</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Sample mean (`bar(x)_i`)</td><td style="padding:0.2em 0.7em; text-align:center;">0.320</td><td style="padding:0.2em 0.7em; text-align:center;">0.318</td><td style="padding:0.2em 0.7em; text-align:center;">0.302</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Sample SD (`s_i`)</td><td style="padding:0.2em 0.7em; text-align:center;">0.043</td><td style="padding:0.2em 0.7em; text-align:center;">0.038</td><td style="padding:0.2em 0.7em; text-align:center;">0.038</td></tr>
+</table><p>The ANOVA `F` statistic is about 5.077 with `df_G = 2` and `df_E = 426`, and the p-value is about 0.0066. Does this provide strong evidence against the null hypothesis, at `alpha = 0.05`?</p>
+
+<p>Decision: [AB0]</p>
+<p>Conclusion:<br/>[AB1]</p>
+
+<p><small>Example 7.46, OpenIntro Statistics Section 7.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The p-value is smaller than 0.05, indicating the evidence is strong enough to reject the null hypothesis at a significance level of 0.05. That is, the data provide strong evidence that the average on-base percentage varies by player&rsquo;s primary field position.</p>

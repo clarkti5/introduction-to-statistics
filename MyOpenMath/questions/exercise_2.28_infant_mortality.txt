@@ -1,0 +1,73 @@
+MyOpenMath question: Exercise 2.28, Infant mortality
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload infantmortality.png (it is in this folder),
+   set its variable name to:   infant
+   and its description to:
+   A relative frequency histogram of infant mortality (per 1000 live births) for countries, with bins of width 10 from 0 to 120. Approximate fractions of countries: 0-10: 0.38; 10-20: 0.22; 20-30: 0.11; 30-40: 0.06; 40-50: 0.06; 50-60: 0.08; 60-70: 0.04; 70-80: 0.03; 80-90: 0; 90-100: 0.01; 100-110: 0.01; 110-120: about 0.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: Q1, median and Q3 estimates, graded as
+  ranges with MyOpenMath's interval form of $answer, and (b) multiple
+  choice.
+    Q1      [0, 10]    (25th percentile falls in the 0-10 bin; manual: about 5)
+    median  [10, 20]   (manual: about 15)
+    Q3      [30, 40]   (manual: about 35)
+  Widen or narrow these to taste.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.28 (OpenIntro Statistics 4e): Infant mortality
+$anstypes = "number,number,number,choices"
+
+// (a) Q1, median, Q3, graded as ranges
+$answer[0] = "[0,10]"
+$showanswer[0] = "About 5"
+$answer[1] = "[10,20]"
+$showanswer[1] = "About 15"
+$answer[2] = "[30,40]"
+$showanswer[2] = "About 35"
+
+// (b)
+$questions[3] = array("Larger, since the distribution is right skewed","Smaller, since the distribution is right skewed","About the same, since the distribution is symmetric")
+$answer[3] = 0
+$noshuffle[3] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The infant mortality rate is defined as the number of infant deaths per 1,000 live births. This rate is often used as an indicator of the level of health in a country. The relative frequency histogram below shows the distribution of estimated infant death rates for 224 countries for which such data were available in 2014.</p>
+
+<p style="text-align:center;">$infant</p>
+
+<p>(a) Estimate Q1, the median, and Q3 from the histogram.</p>
+
+<p>Q1:<br/>[AB0]</p>
+
+<p>Median:<br/>[AB1]</p>
+
+<p>Q3:<br/>[AB2]</p>
+
+<p>(b) Would you expect the mean of this data set to be smaller or larger than the median?<br/>[AB3]</p>
+
+<p><small>Source: CIA Factbook, Country Comparisons, 2014. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) First we eyeball the heights of the bars in the relative frequency histogram: about 0.38, 0.22, 0.11, 0.06, 0.06, 0.08, 0.04, 0.03, 0, 0.01, 0.01, 0. Remember that these relative frequencies must add up to 1. Then, find out which bin the 25th, 50th, and 75th percentiles fall in and estimate Q1, median (Q2), and Q3 as the midpoint of those bins, respectively: Q1 &asymp; 5, Q2 &asymp; 15, Q3 &asymp; 35.</p>
+
+<p>(b) Since the distribution is right skewed, we would expect the mean to be higher than the median.</p>

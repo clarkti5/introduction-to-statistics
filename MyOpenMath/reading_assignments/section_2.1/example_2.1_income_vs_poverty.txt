@@ -1,0 +1,55 @@
+MyOpenMath question: Reading 2.1, Example 2.1, Median household income vs. poverty rate
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload medianHHIncomePoverty.png (it is in this folder),
+   set its variable name to:   incpov
+   and its description to:
+   Scatterplot of median household income (vertical axis, $0 to $120k) against poverty rate (horizontal axis, 0% to 50%) for US counties, with a dashed curve fit to the data. Income falls steeply as poverty rises from 0% to about 20%, then levels off.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: linear or nonlinear (drop-down) and the
+  description of the trend (multiple choice, from the plot).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.1: Example 2.1, Median household income vs. poverty rate (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("nonlinear (curved)","linear")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("Income tends to decrease as the poverty rate increases, falling steeply at first and then leveling off.","Income tends to increase as the poverty rate increases.","Income decreases at a constant rate as the poverty rate increases.","There is no relationship between income and poverty rate.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The plot below shows median household income against the poverty rate for 3,142 counties. A statistical model has been fit to the data and is shown as a dashed line.</p>
+<p style="text-align:center;">$incpov</p>
+<p>Is the relationship linear or nonlinear? [AB0]</p>
+
+<p>Which best describes the relationship?<br/>[AB1]</p>
+
+<p><small>Example 2.1, OpenIntro Statistics Section 2.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The relationship is evidently nonlinear, as highlighted by the dashed line. This is different from previous scatterplots we&rsquo;ve seen, which show relationships that do not show much, if any, curvature in the trend. Counties with higher poverty rates tend to have lower median household income, with the decrease leveling off at higher poverty rates.</p>

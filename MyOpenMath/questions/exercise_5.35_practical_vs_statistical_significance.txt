@@ -1,0 +1,42 @@
+MyOpenMath question: Exercise 5.35, Practical vs. statistical significance
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice parts, equally weighted, with the reasoning built
+  into the choices.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.35 (OpenIntro Statistics 4e): Practical vs. statistical significance
+$anstypes = "choices"
+
+$questions[0] = array("True. As the sample size grows, the standard error shrinks; with a tiny standard error, even very small differences between the null value and the point estimate give statistically significant results.","False. Large samples make the standard error larger, so small differences are never significant.","False. Statistical significance depends only on the size of the difference, not the sample size.","True, but only if the difference is also practically important.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine whether the following statement is true or false, and choose the explanation for your reasoning: &ldquo;With large sample sizes, even small differences between the null value and the observed point estimate can be statistically significant.&rdquo;<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>True. If the sample size gets ever larger, then the standard error will become ever smaller. Eventually, when the sample size is large enough and the standard error is tiny, we can find statistically significant yet very small differences between the null value and point estimate (assuming they are not exactly equal).</p>

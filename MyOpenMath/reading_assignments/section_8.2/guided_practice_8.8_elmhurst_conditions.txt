@@ -1,0 +1,71 @@
+MyOpenMath question: Reading 8.2, Guided Practice 8.8, Can we apply least squares to the Elmhurst data?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload elmhurstScatterW2Lines.png (it is in this folder),
+   set its variable name to:   elm2
+   and its description to:
+   Scatterplot of gift aid from the university ($0 to about $33k) against family income ($0 to about $270k) for 50 Elmhurst freshmen, with a solid least squares line and a dashed line, both decreasing. The points scatter around the lines with no obvious outliers and roughly constant spread.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Five drop-downs, equally weighted: the four conditions and the verdict.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.2: Guided Practice 8.8, Can we apply least squares to the Elmhurst data? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Yes","No")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("Yes","No")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("Yes","No")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+$questions[3] = array("Yes","No")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+$questions[4] = array("Least squares regression can be applied to these data","We should not apply least squares regression to these data")
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The Elmhurst data: family income (`x`) and gift aid from the university (`y`) for a random sample of 50 freshman students at Elmhurst College.</p>
+<p style="text-align:center;">$elm2</p>
+<p>Least squares requires linearity, nearly normal residuals (no clear outliers), constant variability, and independent observations (be wary of time series data).</p>
+<p>Does the trend appear linear? [AB0]</p>
+<p>Do the data fall around the line with no obvious outliers? [AB1]</p>
+<p>Is the variability roughly constant? [AB2]</p>
+<p>Are the observations reasonably independent (not a time series)? [AB3]</p>
+<p>Verdict: [AB4]</p>
+
+<p><small>Guided Practice 8.8, OpenIntro Statistics Section 8.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The trend appears to be linear, the data fall around the line with no obvious outliers, the variance is roughly constant. These are also not time series observations. Least squares regression can be applied to these data.</p>

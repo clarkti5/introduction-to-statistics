@@ -1,0 +1,59 @@
+MyOpenMath question: Reading 6.2, Guided Practice 6.14, Mammogram study: experiment or observational study?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: experiment or observational study
+  (drop-down), and whether causal conclusions are possible (multiple
+  choice). The second part comes from the last sentence of the book's
+  answer.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Guided Practice 6.14, Mammogram study: experiment or observational study? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("An experiment","An observational study")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("Yes, because the women were randomly assigned to the two groups.","No, because it is an observational study.","No, because other factors could change over 30 years.","Yes, because the sample is very large.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A 30-year study was conducted with nearly 90,000 female participants. During a 5-year screening period, each woman was randomized to one of two groups: in the first group, women received regular mammograms to screen for breast cancer, and in the second group, women received regular non-mammogram breast cancer exams. No intervention was made during the following 25 years of the study, and we consider death resulting from breast cancer over the full 30-year period.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th></th><th colspan="2" style="padding:0.2em 0.8em;">Death from breast cancer?</th></tr>
+<tr><th></th><th style="padding:0.2em 0.8em;">Yes</th><th style="padding:0.2em 0.8em;">No</th></tr>
+<tr><td>Mammogram</td><td style="text-align:center;">500</td><td style="text-align:center;">44,425</td></tr>
+<tr><td>Control</td><td style="text-align:center;">505</td><td style="text-align:center;">44,405</td></tr>
+</table>
+<p>Is this study an experiment or an observational study? [AB0]</p>
+
+<p>Will we be able to make causal conclusions based on this study?<br/>[AB1]</p>
+
+<p><small>Guided Practice 6.14, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>This is an experiment. Patients were randomized to receive mammograms or a standard breast cancer exam. We will be able to make causal conclusions based on this study.</p>

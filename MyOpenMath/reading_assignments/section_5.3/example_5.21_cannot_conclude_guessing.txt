@@ -1,0 +1,43 @@
+MyOpenMath question: Reading 5.3, Example 5.21, Why we can't conclude they guessed
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Example 5.21, Why we can't conclude they guessed (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("Failing to reject H₀ does not mean H₀ is true; there may be a real difference we could not detect with a sample of only 50.","The confidence interval proves the adults were guessing.","The sample proportion was exactly 1/3.","The adults were shown to know the answer.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A question from the book <em>Factfulness</em> by Hans Rosling, Anna Rosling R&ouml;nnlund, and Ola Rosling: &ldquo;How many of the world&rsquo;s 1 year old children today have been vaccinated against some disease: (a) 20%, (b) 50%, (c) 80%?&rdquo; Random guessing would give the correct answer 1-in-3 of the time. In a simple random sample of 50 college-educated adults, 24% (12 people) got it right.</p><p>The 95% confidence interval for the proportion who answer correctly is about (0.122, 0.358). It contains 0.333, so we fail to reject `H_0: p = 0.333`. Why can&rsquo;t we conclude that college-educated adults simply guessed on the infant vaccination question?<br/>[AB0]</p>
+
+<p><small>Example 5.21, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>While we failed to reject `H_0`, that does not necessarily mean the null hypothesis is true. Perhaps there was an actual difference, but we were not able to detect it with the relatively small sample of 50.</p>

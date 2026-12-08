@@ -1,0 +1,68 @@
+MyOpenMath question: Reading 8.3, Reading Check 8.3, Leverage, influential points, and removing outliers
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload outlierPlots.png (it is in this folder),
+   set its variable name to:   outliers
+   and its description to:
+   Six scatterplots, numbered (1) to (6), each with a least squares line and a residual plot below it. Every data set has at least one outlier.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted, all multiple choice: the definitions of
+  high leverage and influential points, which plots in Example 8.17
+  have high leverage without being influential ((2) and (6)), and the
+  section's advice on removing outliers.
+- Uses the same image as Example 8.17.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.3: Reading Check 8.3, Leverage, influential points, and removing outliers (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("It falls horizontally far from the center of the cloud of points.","It falls vertically far from the least squares line.","It has the largest residual in the data set.","It lies close to the least squares line.")
+$answer[0] = 0
+$questions[1] = array("Had we fitted the line without it, the point would have been unusually far from the least squares line.","It has a large residual.","It is the point with the largest x-value.","Removing it would not change the least squares line.")
+$answer[1] = 0
+$questions[2] = array("(2) and (6)","(1) and (6)","(3) and (5)","(1) and (2)")
+$answer[2] = 0
+$noshuffle[2] = "all"
+$questions[3] = array("Don't remove outliers without a very good reason: models that ignore exceptional (and interesting) cases often perform poorly.","Always remove influential points before fitting the final line.","Remove any point whose residual is larger than 2.","Remove points with high leverage, since they distort the slope.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef6ee; border-left:4px solid #3a7d44; padding:0.4em 0.8em;"><em>Reading check: questions on the section text. You get three tries; then the answer is shown.</em></p>
+
+<p>The six plots from Example 8.17 are shown again below.</p>
+<p style="text-align:center;">$outliers</p>
+
+<p>A point has <em>high leverage</em> when:<br/>[AB0]</p>
+
+<p>A point is usually called <em>influential</em> when:<br/>[AB1]</p>
+
+<p>Which two plots have an outlier with high leverage that is <em>not</em> influential?<br/>[AB2]</p>
+
+<p>What does the section advise about removing outliers?<br/>[AB3]</p>
+
+<p><small>Reading check written for OpenIntro Statistics Section 8.3, using the section&rsquo;s text and numbers. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Points that fall horizontally away from the center of the cloud tend to pull harder on the line, so we call them points with high leverage. If one of these high leverage points does appear to actually invoke its influence on the slope of the line &ndash; as in cases (3), (4), and (5) of Example 8.17 &ndash; then we call it an influential point. Usually we can say a point is influential if, had we fitted the line without it, the influential point would have been unusually far from the least squares line.</p>
+<p>In plots (2) and (6), the outlier is horizontally far from the rest of the data (high leverage), but it falls close to the line, so it is not influential. In plot (1), the outlier is near the middle horizontally, so it does not have high leverage.</p>
+<p>It is tempting to remove outliers. Don&rsquo;t do this without a very good reason. Models that ignore exceptional (and interesting) cases often perform poorly.</p>

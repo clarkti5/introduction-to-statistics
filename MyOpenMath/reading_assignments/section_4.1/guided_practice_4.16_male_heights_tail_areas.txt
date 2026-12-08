@@ -1,0 +1,66 @@
+MyOpenMath question: Reading 4.1, Guided Practice 4.16, Taller than 6'2"; shorter than 5'9"
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: each Z (within 0.01) and probability.
+  The book rounds Z first (1.21 -> 0.1131; -0.30 -> 0.3821); software
+  with the unrounded Z gives 0.1127 and 0.3809. Each probability
+  accepts anything between the two.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.1: Guided Practice 4.16, Taller than 6'2"; shorter than 5'9" (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 1.21
+$abstolerance[0] = 0.01
+$showanswer[0] = "(74 - 70)/3.3 &asymp; 1.21"
+$answer[1] = 0.1129
+$abstolerance[1] = 0.0003
+$showanswer[1] = "0.1131 (0.1127 with the unrounded Z)"
+$answer[2] = -0.3
+$abstolerance[2] = 0.01
+$showanswer[2] = "(69 - 70)/3.3 &asymp; -0.30"
+$answer[3] = 0.3815
+$abstolerance[3] = 0.0007
+$showanswer[3] = "0.3821 (0.3809 with the unrounded Z)"
+$c1 = showasciisvg('initPicture(-3.7,3.7,-0.12,0.52);stroke="none";fill="lightblue";path([[1.212,0.0000],[1.212,0.1914],[1.269,0.1783],[1.326,0.1655],[1.384,0.1532],[1.441,0.1413],[1.498,0.1299],[1.555,0.1190],[1.612,0.1087],[1.670,0.0990],[1.727,0.0898],[1.784,0.0812],[1.841,0.0732],[1.898,0.0658],[1.956,0.0589],[2.013,0.0526],[2.070,0.0468],[2.127,0.0415],[2.184,0.0367],[2.242,0.0323],[2.299,0.0284],[2.356,0.0249],[2.413,0.0217],[2.470,0.0189],[2.528,0.0164],[2.585,0.0141],[2.642,0.0122],[2.699,0.0104],[2.756,0.0089],[2.814,0.0076],[2.871,0.0065],[2.928,0.0055],[2.985,0.0046],[3.042,0.0039],[3.100,0.0033],[3.157,0.0027],[3.214,0.0023],[3.271,0.0019],[3.328,0.0016],[3.386,0.0013],[3.443,0.0011],[3.500,0.0009],[3.500,0.0000]]);stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3.0,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2.0,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1.0,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0.0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1.0,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2.0,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3.0,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);strokewidth="1";line([-3.6,0],[3.6,0]);line([0.000,0],[0.000,-0.015]);text([0.000,-0.015],"70","below");line([1.212,0],[1.212,-0.015]);text([1.212,-0.015],"74","below");',420,170,"Normal curve centered at 70 inches with the region above 74 shaded.")
+$c2 = showasciisvg('initPicture(-3.7,3.7,-0.12,0.52);stroke="none";fill="lightblue";path([[-3.500,0.0000],[-3.500,0.0009],[-3.420,0.0012],[-3.340,0.0015],[-3.260,0.0020],[-3.180,0.0025],[-3.100,0.0033],[-3.020,0.0042],[-2.941,0.0053],[-2.861,0.0067],[-2.781,0.0084],[-2.701,0.0104],[-2.621,0.0129],[-2.541,0.0158],[-2.461,0.0193],[-2.381,0.0234],[-2.301,0.0283],[-2.221,0.0339],[-2.141,0.0403],[-2.061,0.0477],[-1.981,0.0560],[-1.901,0.0654],[-1.822,0.0759],[-1.742,0.0875],[-1.662,0.1003],[-1.582,0.1142],[-1.502,0.1292],[-1.422,0.1452],[-1.342,0.1621],[-1.262,0.1799],[-1.182,0.1984],[-1.102,0.2173],[-1.022,0.2366],[-0.942,0.2559],[-0.862,0.2750],[-0.783,0.2937],[-0.703,0.3117],[-0.623,0.3286],[-0.543,0.3443],[-0.463,0.3584],[-0.383,0.3707],[-0.303,0.3810],[-0.303,0.0000]]);stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3.0,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2.0,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1.0,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0.0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1.0,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2.0,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3.0,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);strokewidth="1";line([-3.6,0],[3.6,0]);line([0.000,0],[0.000,-0.015]);text([0.000,-0.015],"70","below");line([-0.303,0],[-0.303,-0.015]);text([-0.303,-0.015],"69","below");',420,170,"Normal curve centered at 70 inches with the region below 69 shaded.")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Heights of adult males in the US closely follow a normal distribution, `N(mu = 70 text( in), sigma = 3.3 text( in))`.</p><p>The <em>Z-score</em> of an observation `x` is the number of standard deviations it falls above or below the mean: `Z = (x - mu)/sigma`. Use software (such as GeoGebra&rsquo;s probability calculator) to find areas under the normal curve.</p><p>Round Z-scores to two decimal places and probabilities to four.</p>
+
+<p>(a) Probability that a randomly selected adult male is at least 6&prime;2&Prime; (74 inches): Z = [AB0], probability = [AB1]</p>
+
+<p>(b) Probability that an adult male is shorter than 5&prime;9&Prime; (69 inches): Z = [AB2], probability = [AB3]</p>
+
+<p><small>Guided Practice 4.16, OpenIntro Statistics Section 4.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `Z = (74 - 70)/3.3 ~~ 1.21 -> 0.8869`, then subtract this value from 1 to get 0.1131.</p>
+<p style="text-align:center;">$c1</p>
+<p>(b) `Z = (69 - 70)/3.3 ~~ -0.30 -> 0.3821`.</p>
+<p style="text-align:center;">$c2</p>
+<p>(With the unrounded Z-scores, software gives 0.1127 and 0.3809.)</p>

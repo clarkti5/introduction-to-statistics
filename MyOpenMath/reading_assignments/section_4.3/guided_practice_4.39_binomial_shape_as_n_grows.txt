@@ -1,0 +1,57 @@
+MyOpenMath question: Reading 4.3, Guided Practice 4.39, The binomial shape as n grows
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload fourBinomialModelsShowingApproxToNormal.png (it is in this folder),
+   set its variable name to:   binhists
+   and its description to:
+   Four hollow histograms of binomial distributions with p = 0.10 and n = 10, 30, 100, and 300. The n = 10 histogram is blocky and right skewed; as n increases, the histograms become smoother and more symmetric, and the n = 300 histogram looks bell shaped.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: what happens to the shape (multiple
+  choice) and which distribution the last histogram resembles
+  (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.3: Guided Practice 4.39, The binomial shape as n grows (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("It changes from blocky and right skewed to smooth and symmetric.","It becomes more strongly right skewed.","It becomes left skewed.","It does not change.")
+$answer[0] = 0
+$questions[1] = array("the normal distribution","the geometric distribution","a uniform distribution")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The figure shows hollow histograms for simulated samples from the binomial distribution with `p = 0.10`, using four different sample sizes: `n = 10, 30, 100, 300`.</p>
+<p style="text-align:center;">$binhists</p>
+
+<p>What happens to the shape of the distributions as the sample size increases?<br/>[AB0]</p>
+
+<p>The last hollow histogram resembles [AB1].</p>
+
+<p><small>Guided Practice 4.39, OpenIntro Statistics Section 4.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The distribution is transformed from a blocky and skewed distribution into one that rather resembles the normal distribution in the last hollow histogram.</p>

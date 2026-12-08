@@ -1,0 +1,67 @@
+MyOpenMath question: Exercise 1.22, Stressed out, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: (a) the type of study, (b) whether a
+  causal conclusion is possible, (c) possible confounding variables
+  (select all that apply).
+- The book asks students to state confounders. Here they select them
+  from a list; the three wrong items were written for this question.
+- Select-all parts give partial credit by default. Add
+  $scoremethod[2] = "allornothing" to the Common Control to remove it.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.22 (OpenIntro Statistics 4e): Stressed out, Part I
+$anstypes = "choices,choices,multans"
+
+// (a)
+$questions[0] = array("Observational study","Experiment")
+$answer[0] = 0
+$noshuffle[0] = "all"
+
+// (b)
+$questions[1] = array("No, because the study is observational","Yes, because the students were randomly sampled","Yes, because the students were otherwise healthy","No, because the students were not blinded")
+$answer[1] = 0
+
+// (c) select all that apply
+$questions[2] = array("Caffeine (coffee consumption)","Lack of sleep","Whether the student is in high school","Whether the student gets muscle cramps","The number of students surveyed")
+$answers[2] = "0,1"
+$noshuffle[2] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A study that surveyed a random sample of otherwise healthy high school students found that they are more likely to get muscle cramps when they are stressed. The study also noted that students drink more coffee and sleep less when they are stressed.</p>
+
+<p>(a) What type of study is this?<br/>[AB0]</p>
+
+<p>(b) Can this study be used to conclude a causal relationship between increased stress and muscle cramps?<br/>[AB1]</p>
+
+<p>(c) Which of the following are possible confounding variables that might explain the observed relationship between increased stress and muscle cramps? Select all that apply.<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Observational.</p>
+
+<p>(b) No, since the study is observational we cannot infer causation.</p>
+
+<p>(c) Caffeine and lack of sleep are potential confounding variables that might explain the observed relationship between stress and muscle cramps, i.e. students might be experiencing muscle cramps due to increased caffeine consumption or lack of sleep.</p>

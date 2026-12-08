@@ -1,0 +1,99 @@
+MyOpenMath question: Exercise 4.37, University admissions
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- One probability, rounded to four decimal places.
+- The normal-approximation answer accepts anything from the smallest to
+  the largest of: the normal approximation without the continuity
+  correction, with the 0.5 correction (plus 0.002 either
+  side).
+  (The exact binomial probability lies between them.)
+- Normal probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator, and are accepted within a small tolerance so
+  that a student who uses a normal table or rounds Z first is not marked
+  wrong.
+- The numbers are randomized (2,000-3,000 admitted in steps of 100, a
+  60-75% chance of accepting, and dorm spots 1.0-2.0 standard deviations
+  above the expected number). Set $usebook = 1 for the book's numbers
+  (2,500, 70%, 1,786).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.37 (OpenIntro Statistics 4e): University admissions
+$anstypes = "number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $n = 2500
+  $pp = 70
+  $spots = 1786
+} else {
+  $n = 100*rand(20,30)
+  $pp = rand(60,75)
+  $c = rand(100,200)/100
+}
+$p = $pp/100
+$mu = $n*$p
+$sd = sqrt($n*$p*(1-$p))
+if ($usebook == 0) {
+  $spots = round($mu + $c*$sd,0)
+}
+$x = $spots + 1
+$z = ($x - $mu)/$sd
+$zc = ($x - 0.5 - $mu)/$sd
+$pn = 1 - normalcdf($z,8)
+$pc = 1 - normalcdf($zc,8)
+$xc = $x - 0.5
+$dmu = prettyreal($mu,2,"")
+$dsd = prettyreal($sd,2,"")
+$dz = prettyreal($z,2,"")
+$dzc = prettyreal($zc,2,"")
+$dpn = prettyreal($pn,4,"")
+$dpc = prettyreal($pc,4,"")
+$sn = prettyint($n)
+$ss = prettyint($spots)
+$sx = prettyint($x)
+// P(X >= spots + 1)
+$lo0 = $pn
+$hi0 = $pn
+if ($pc < $lo0) {
+  $lo0 = $pc
+}
+if ($pc > $hi0) {
+  $hi0 = $pc
+}
+$answer[0] = ($lo0 + $hi0)/2
+$abstolerance[0] = ($hi0 - $lo0)/2 + 0.002
+$showanswer[0] = "$dpn (normal approximation); $dpc (with the 0.5 correction)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose a university announced that it admitted $sn students for the following year&rsquo;s freshman class. However, the university has dorm room spots for only $ss freshman students. If there is a $pp% chance that an admitted student will decide to accept the offer and attend this university, what is the approximate probability that the university will not have enough dormitory room spots for the freshman class? Round to four decimal places.<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Let X be the number of students among the $sn who decide to attend. X is binomial with n = $sn and p = $p. The university will not have enough spots if X &ge; $sx. Using the normal approximation with `mu = np = $dmu` and `sigma = sqrt(np(1-p)) ~~ $dsd`: `Z = ($x - $dmu)/$dsd ~~ $dz`, and P(Z &gt; $dz) &asymp; $dpn.</p>
+
+<p>With such large numbers, applying the continuity correction of 0.5 barely makes a difference: P(X &gt; $xc) = P(Z &gt; $dzc) &asymp; $dpc.</p>
+
+<p><small>Normal probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

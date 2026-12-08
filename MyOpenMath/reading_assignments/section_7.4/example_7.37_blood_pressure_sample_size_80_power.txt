@@ -1,0 +1,59 @@
+MyOpenMath question: Reading 7.4, Example 7.37, A blood pressure trial: sample size for 80% power
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the Z-score for 80% (within 0.01), the
+  number of standard errors between the centers (within 0.01), and n per
+  group (251 with the book's 0.84 and 1.96; 252 with software values;
+  both accepted).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.4: Example 7.37, A blood pressure trial: sample size for 80% power (OpenIntro Statistics 4e)
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 0.84
+$abstolerance[0] = 0.01
+$showanswer[0] = "0.84 (software: 0.8416)"
+$answer[1] = 2.8
+$abstolerance[1] = 0.01
+$showanswer[1] = "0.84 + 1.96 = 2.8"
+$answer[2] = 251.5
+$abstolerance[2] = 0.5001
+$showanswer[2] = "251 (252 with software z-values)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A pharmaceutical company has developed a new drug for lowering blood pressure and is preparing a clinical trial. They recruit people who are taking a particular standard blood pressure medication; people in the control group will continue to take their current medication. Previous studies suggest the standard deviation of patients&rsquo; systolic blood pressures will be about 12 mmHg, with a roughly symmetric distribution.</p><p>The <em>power</em> of a test is the probability of rejecting `H_0` when the alternative is true. For large samples, the difference in sample means is approximately normal, so we can use the normal distribution (with software) in place of the `t`-distribution.</p><p>What sample size per group will lead to a power of 80% for detecting a 3 mmHg difference, using `alpha = 0.05`? The rejection region extends `1.96 xx SE` from the center of the null distribution, and for 80% power the alternative distribution&rsquo;s center must be another `Z xx SE` beyond that, where `Z` cuts off a lower tail of 80%.</p>
+
+<p>`Z` for a lower tail of 80% (two decimal places): [AB0]</p>
+<p>The centers must be `Z + 1.96 =` [AB1] standard errors apart.</p>
+<p>Solve `3 = (Z + 1.96) xx sqrt(12^2/n + 12^2/n)` for `n`, rounding up: [AB2] patients per group</p>
+
+<p><small>Example 7.37, OpenIntro Statistics Section 7.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>For a moderately large sample size per group, the Z-score for a lower tail of 80% would be about `Z = 0.84`. The rejection region extends `1.96 xx SE` from the center of the null distribution, so the target distance between the centers is `0.84 xx SE + 1.96 xx SE = 2.8 xx SE`. We want this distance to equal the minimum effect size of interest, 3 mmHg:</p>
+<p>`3 = 2.8 xx sqrt(12^2/n + 12^2/n) -> n = 2.8^2/3^2 xx (12^2 + 12^2) = 250.88`</p>
+<p>We should target 251 patients per group in order to achieve 80% power at the 0.05 significance level for this context.</p>

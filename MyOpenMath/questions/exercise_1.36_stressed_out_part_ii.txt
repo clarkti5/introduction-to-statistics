@@ -1,0 +1,54 @@
+MyOpenMath question: Exercise 1.36, Stressed out, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%. The reason is built into
+  the options for (b). The wrong answers were written for this
+  question, not taken from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.36 (OpenIntro Statistics 4e): Stressed out, Part II
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("Observational study","Experiment")
+$answer[0] = 1
+$noshuffle[0] = "all"
+
+// (b)
+$questions[1] = array("Yes, since the study is an experiment: subjects were randomly assigned to increased or baseline stress","No, since the study is observational","No, since the subjects were not randomly sampled","Yes, since the elevator stops abruptly")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In a study evaluating the relationship between stress and muscle cramps, half the subjects are randomly assigned to be exposed to increased stress by being placed into an elevator that falls rapidly and stops abruptly and the other half are left at no or baseline stress.</p>
+
+<p>(a) What type of study is this?<br/>[AB0]</p>
+
+<p>(b) Can this study be used to conclude a causal relationship between increased stress and muscle cramps?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) This is an experiment.</p>
+
+<p>(b) Yes, since the study is an experiment, we can infer causation.</p>

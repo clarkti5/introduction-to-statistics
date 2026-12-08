@@ -1,0 +1,129 @@
+MyOpenMath question: Exercise 9.17, Possum classification, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 9 parts: (a) the logistic equation and which variables are positively
+  associated (multiple choice); (b) the log-odds, the probability, and how
+  much to trust it (multiple choice).
+- Logistic equation: the left side, log(p̂/(1 − p̂)), is printed; there is a
+  box for the intercept and for each coefficient, with the predictor names
+  printed (tolerance 0.00005: the coefficients are copied from the output).
+- Randomized: the possum's sex and measurements (skull width 55-64 mm, tail
+  length 34-40 cm, total length 80-92 cm, all within the range of the data).
+  Set $usebook = 1 for the book's male possum with a 63 mm skull, 37 cm tail
+  and 83 cm total length.
+- Tolerances: log-odds 0.005, probability 0.0006 (so a three-decimal answer
+  is accepted).
+- Book numbers: log-odds -5.0781, probability 0.0062.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.17 (OpenIntro Statistics 4e): Possum classification, Part II
+$anstypes = "number,number,number,number,number,choices,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $sx = 1
+  $sk = 63
+  $tl = 37
+  $tot = 83
+} else {
+  $sx = rand(0,1)
+  $sk = rand(55,64)
+  $tl = rand(34,40)
+  $tot = rand(80,92)
+}
+if ($sx == 1) {
+  $sexw = "male"
+} else {
+  $sexw = "female"
+}
+$lo = 33.5095 - 1.4207*$sx - 0.2787*$sk + 0.5687*$tot - 1.8057*$tl
+$lor = round($lo,4)
+$p = exp($lo)/(1 + exp($lo))
+$pr = round($p,4)
+// intercept
+$answer[0] = 33.5095
+$abstolerance[0] = 5e-05
+$showanswer[0] = "33.5095"
+// sex_male
+$answer[1] = -1.4207
+$abstolerance[1] = 5e-05
+$showanswer[1] = "-1.4207"
+// skull_width
+$answer[2] = -0.2787
+$abstolerance[2] = 5e-05
+$showanswer[2] = "-0.2787"
+// total_length
+$answer[3] = 0.5687
+$abstolerance[3] = 5e-05
+$showanswer[3] = "0.5687"
+// tail_length
+$answer[4] = -1.8057
+$abstolerance[4] = 5e-05
+$showanswer[4] = "-1.8057"
+$questions[5] = array("Only total_length.","sex_male and total_length.","skull_width and tail_length.","All of them, since all of their p-values are small.")
+$answer[5] = 0
+$answer[6] = $lo
+$abstolerance[6] = 0.005
+$showanswer[6] = "$lor"
+$answer[7] = $p
+$abstolerance[7] = 0.0006
+$showanswer[7] = "$pr"
+$questions[8] = array("Somewhat cautious: we have not run diagnostics on the model, and a possum in a US zoo may differ from the wild Australian possums in the data, though it is encouraging that it was captured in the wild.","Completely confident: the p-values for all of the predictors are small.","Completely confident: logistic regression probabilities are always exact.","Not at all: logistic regression cannot be used to classify individual animals.")
+$answer[8] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The common brushtail possum of the Australia region is a bit cuter than its distant cousin, the American opossum. We consider 104 brushtail possums from two regions in Australia, where the possums may be considered a random sample from the population. The first region is Victoria, which is in the eastern half of Australia and traverses the southern coast. The second region consists of New South Wales and Queensland, which make up eastern and northeastern Australia. We use logistic regression to differentiate between possums in these two regions. The outcome variable, called population, takes value 1 when a possum is from Victoria and 0 when it is from New South Wales or Queensland.</p>
+<p>A reduced logistic regression model for classifying the possums is summarized below.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">SE</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Z</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|Z|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">33.5095</td><td style="padding:2px 10px; text-align:right;">9.9053</td><td style="padding:2px 10px; text-align:right;">3.38</td><td style="padding:2px 10px; text-align:right;">0.0007</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">sex_male</td><td style="padding:2px 10px; text-align:right;">-1.4207</td><td style="padding:2px 10px; text-align:right;">0.6457</td><td style="padding:2px 10px; text-align:right;">-2.20</td><td style="padding:2px 10px; text-align:right;">0.0278</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">skull_width</td><td style="padding:2px 10px; text-align:right;">-0.2787</td><td style="padding:2px 10px; text-align:right;">0.1226</td><td style="padding:2px 10px; text-align:right;">-2.27</td><td style="padding:2px 10px; text-align:right;">0.0231</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">total_length</td><td style="padding:2px 10px; text-align:right;">0.5687</td><td style="padding:2px 10px; text-align:right;">0.1322</td><td style="padding:2px 10px; text-align:right;">4.30</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">tail_length</td><td style="padding:2px 10px; text-align:right;">-1.8057</td><td style="padding:2px 10px; text-align:right;">0.3599</td><td style="padding:2px 10px; text-align:right;">-5.02</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+</table>
+
+<p>(a) Write out the form of the model.</p>
+<p>`log(hat(p)/(1 - hat(p)))` = [AB0] + [AB1] &times; sex_male + [AB2] &times; skull_width + [AB3] &times; total_length + [AB4] &times; tail_length</p>
+
+<p>Which of the variables are positively associated with a possum being from Victoria, when controlling for the other variables?<br/>[AB5]</p>
+
+<p>(b) Suppose we see a brushtail possum at a zoo in the US, and a sign says the possum had been captured in the wild in Australia, but it doesn&rsquo;t say which part of Australia. However, the sign does indicate that the possum is $sexw, its skull is about $sk mm wide, its tail is $tl cm long, and its total length is $tot cm.</p>
+
+<p>Calculate the log-odds, `log(hat(p)/(1 - hat(p)))`, for this possum. Round to four decimal places.<br/>[AB6]</p>
+
+<p>What is the reduced model&rsquo;s computed probability that this possum is from Victoria? Round to four decimal places.<br/>[AB7]</p>
+
+<p>How confident are you in the model&rsquo;s accuracy of this probability calculation?<br/>[AB8]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `log(hat(p)/(1 - hat(p))) = 33.5095 - 1.4207 xx text{sex_male} - 0.2787 xx text{skull_width} + 0.5687 xx text{total_length} - 1.8057 xx text{tail_length}`. Only total_length has a positive association with a possum being from Victoria.</p>
+
+<p>(b) `log(hat(p)/(1 - hat(p))) = 33.5095 - 1.4207 xx $sx - 0.2787 xx $sk + 0.5687 xx $tot - 1.8057 xx $tl = $lor`.</p>
+<p>Then `hat(p) = e^($lor)/(1 + e^($lor)) = $pr`.</p>
+<p>We have not run diagnostics on the model, and we should have a little skepticism that the model will hold for a possum found in a US zoo. However, it is encouraging that the possum was caught in the wild. (Answers regarding the reliability of the model probability will vary.)</p>

@@ -1,0 +1,50 @@
+MyOpenMath question: Reading 4.3, Guided Practice 4.31, 40 case files: mean and SD
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the mean (exact) and SD (two decimal
+  places, within 0.01; book 2.9).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.3: Guided Practice 4.31, 40 case files: mean and SD (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = 28
+$answer[1] = sqrt(40*0.7*0.3)
+$abstolerance[1] = 0.01
+$showanswer[1] = "sqrt(40 &times; 0.7 &times; 0.3) &asymp; 2.90"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <em>binomial distribution</em> describes the number of successes `k` in `n` independent trials, each with the same probability of success `p`: `P(k) = ((n),(k)) p^k (1-p)^(n-k)`, where `((n),(k)) = (n!)/(k!(n-k)!)`. Its mean is `mu = np` and its standard deviation is `sigma = sqrt(np(1-p))`.</p><p>Each person does not exceed the deductible with probability 0.7. If we randomly sampled 40 case files, how many of the cases would you expect to not have exceeded the deductible in a given year? What is the standard deviation of that number?</p>
+
+<p>Mean: [AB0]</p>
+
+<p>Standard deviation (two decimal places): [AB1]</p>
+
+<p><small>Guided Practice 4.31, OpenIntro Statistics Section 4.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`mu = np = 40 xx 0.7 = 28` and `sigma = sqrt(np(1-p)) = sqrt(40 xx 0.7 xx 0.3) ~~ 2.90`. Because very roughly 95% of observations fall within 2 standard deviations of the mean, we would probably observe at least 22 but fewer than 34 individuals in our sample who would not exceed the deductible.</p>

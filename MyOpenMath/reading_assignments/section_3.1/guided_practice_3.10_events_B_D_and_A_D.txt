@@ -1,0 +1,62 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.10, Which events are disjoint?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload disjointSets.png (it is in this folder),
+   set its variable name to:   events
+   and its description to:
+   Outcomes 1 to 6 from rolling a die. Event A circles 1 and 2; event D circles 2 and 3; event B circles 4 and 6. A and B share no outcomes.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the outcomes in D (multiple choice) and
+  whether B and D, and A and D, are disjoint (drop-downs).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.10, Which events are disjoint? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("{2, 3}","{1, 2}","{4, 6}","{2, 3, 4}")
+$answer[0] = 0
+$questions[1] = array("Yes, they are disjoint","No, they are not disjoint")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("Yes, they are disjoint","No, they are not disjoint")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Consider rolling one fair die. Let `A = {1, 2}`, `B = {4, 6}`, and `D = {2, 3}`.</p>
+<p style="text-align:center;">$events</p>
+
+<p>What outcomes are represented by event `D`?<br/>[AB0]</p>
+
+<p>Are events `B` and `D` disjoint? [AB1]</p>
+
+<p>Are events `A` and `D` disjoint? [AB2]</p>
+
+<p><small>Guided Practice 3.10, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Outcomes 2 and 3. (b) Yes, events `B` and `D` are disjoint because they share no outcomes. (c) The events `A` and `D` share an outcome in common, 2, and so are not disjoint.</p>

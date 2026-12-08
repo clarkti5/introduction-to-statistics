@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 7.40: Student performance across discussion sections</title>
+<meta name="exercise-number" content="7.40">
+<meta name="exercise-title" content="Student performance across discussion sections">
+<meta name="exercise-label" content="student_performance_sections">
+<meta name="chapter" content="7">
+<meta name="section" content="7.5 Comparing many means with ANOVA">
+<meta name="has-solution" content="false">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="false" data-label="student_performance_sections" data-number="7.40">
+<p><span class="eoce-num">7.40</span> <strong class="eoce-title">Student performance across discussion sections.</strong> A professor who teaches a large introductory statistics class (197 students) with eight discussion sections would like to test if student performance differs by discussion section, where each discussion section has a different teaching assistant. The summary table below shows the average final exam score for each discussion section as well as the standard deviation of scores and the number of students in each section.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Sec 1</th>
+<th style="text-align: right;">Sec 2</th>
+<th style="text-align: right;">Sec 3</th>
+<th style="text-align: right;">Sec 4</th>
+<th style="text-align: right;">Sec 5</th>
+<th style="text-align: right;">Sec 6</th>
+<th style="text-align: right;">Sec 7</th>
+<th style="text-align: right;">Sec 8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(n_i\)</span></td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(\bar{x}_i\)</span></td>
+<td style="text-align: right;">92.94</td>
+<td style="text-align: right;">91.11</td>
+<td style="text-align: right;">91.80</td>
+<td style="text-align: right;">92.45</td>
+<td style="text-align: right;">89.30</td>
+<td style="text-align: right;">88.30</td>
+<td style="text-align: right;">90.12</td>
+<td style="text-align: right;">93.35</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(s_i\)</span></td>
+<td style="text-align: right;">4.21</td>
+<td style="text-align: right;">5.58</td>
+<td style="text-align: right;">3.43</td>
+<td style="text-align: right;">5.92</td>
+<td style="text-align: right;">9.32</td>
+<td style="text-align: right;">7.27</td>
+<td style="text-align: right;">6.93</td>
+<td style="text-align: right;">4.57</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The ANOVA output below can be used to test for differences between the average scores from the different discussion sections.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">section</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">525.01</td>
+<td style="text-align: right;">75.00</td>
+<td style="text-align: right;">1.87</td>
+<td style="text-align: right;">0.0767</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">189</td>
+<td style="text-align: right;">7584.11</td>
+<td style="text-align: right;">40.13</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>Conduct a hypothesis test to determine if these data provide convincing evidence that the average score varies across some (or all) groups. Check conditions and describe any assumptions you must make to proceed with the test.</p>
+</div>
+
+<p class="meta">Exercise 7.40, from <a href="../../ch_inference_for_means/HTML/7-5-comparing-many-means-with-anova.html#student_performance_sections">7.5 Comparing many means with ANOVA</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

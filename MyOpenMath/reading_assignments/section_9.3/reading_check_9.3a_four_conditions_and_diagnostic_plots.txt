@@ -1,0 +1,74 @@
+MyOpenMath question: Reading 9.3, Reading Check 9.3a, Four conditions and their diagnostic plots
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Six drop-downs, equally weighted: match each condition to the plot the
+  section uses for it, then two findings from the loans model.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.3: Reading Check 9.3a, Four conditions and their diagnostic plots (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices,choices,choices,choices"
+
+loadlibrary("stats")
+$plots = array("a histogram of the residuals","absolute values of the residuals against the fitted values","residuals in the order the data were collected","residuals against each predictor")
+$questions[0] = $plots
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = $plots
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 1
+$questions[2] = $plots
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 2
+$questions[3] = $plots
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 3
+$questions[4] = array("only particularly extreme observations would be a concern","any skew at all means the model must be abandoned")
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+$questions[5] = array("more variability for larger fitted values","less variability for larger fitted values","no change at all")
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef6ee; border-left:4px solid #3a7d44; padding:0.4em 0.8em;"><em>Reading check: questions on the section text. You get three tries; then the answer is shown.</em></p>
+
+<p>Multiple regression generally depends on four conditions. Match each to the diagnostic plot the section uses to check it.</p>
+<p>The residuals are nearly normal: [AB0]</p>
+<p>The variability of the residuals is nearly constant: [AB1]</p>
+<p>The residuals are independent: [AB2]</p>
+<p>Each variable is linearly related to the outcome: [AB3]</p>
+<p>For the loans model (10,000 loans), when checking the histogram of residuals for outliers, [AB4].</p>
+<p>The plot of absolute residuals against fitted values showed [AB5].</p>
+
+<p><small>Reading check written for OpenIntro Statistics Section 9.3, using the section&rsquo;s text and numbers. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Multiple regression methods generally depend on four conditions: the residuals of the model are nearly normal (less important for larger data sets), the variability of the residuals is nearly constant, the residuals are independent, and each variable is linearly related to the outcome.</p>
+<p>To check them, the section uses a histogram of the residuals (looking for outliers; with a very large data set, only particularly extreme observations would be a concern), the absolute values of the residuals against the fitted values (for constant variance; there was more evident variability for larger fitted values), the residuals in the order of their data collection (for independence; the month issued was not important), and the residuals against each predictor (for linearity, and for differences in variability between groups).</p>

@@ -1,0 +1,49 @@
+MyOpenMath question: Reading 8.1, Guided Practice 8.6, Fitting curves by eye
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload corForNonLinearPlots.png (it is in this folder),
+   set its variable name to:   nonlin
+   and its description to:
+   Three scatterplots with strong but nonlinear relationships: an upside-down U shape (R = -0.23), a wave shape (R = 0.31), and a step-like pattern (R = 0.50).
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part (the book says answers will vary; students pick
+  the reasonable description).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.1: Guided Practice 8.6, Fitting curves by eye (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("A curve that stays close to most of the points and follows the overall trend (rising then falling, a wave, or steps)","A straight line through the middle of each plot","A horizontal line at the mean of y","A curve that passes exactly through every point")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>No straight line is a good fit for the data sets below; in each case there is a strong but nonlinear relationship, so the correlation is relatively weak.</p>
+<p style="text-align:center;">$nonlin</p>
+<p>Imagine drawing a nonlinear curve on each plot. What is important in a good fit?<br/>[AB0]</p>
+
+<p><small>Guided Practice 8.6, OpenIntro Statistics Section 8.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We&rsquo;ll leave it to you to draw the lines. In general, the lines you draw should be close to most points and reflect overall trends in the data.</p>

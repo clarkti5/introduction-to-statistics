@@ -1,0 +1,48 @@
+MyOpenMath Reading Assignment: Section 7.1, One-sample means with the t-distribution
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 7.1           Independence and normality
+  2. Example 7.2           t18 below -2.10
+  3. Example 7.3           t20 above 1.65
+  4. Example 7.4           t2 beyond 3
+  5. Guided Practice 7.5   t19 above -1.79
+  6. Example 7.6           Dolphins: conditions
+  7. Example 7.7           Dolphins: SE
+  8. Example 7.8           Dolphins: df and t*
+  9. Example 7.9           Dolphins: 95% CI
+ 10. Guided Practice 7.10  Croaker: normality
+ 11. Example 7.11          Croaker: SE, df, t*
+ 12. Guided Practice 7.12  Croaker: 90% CI
+ 13. Guided Practice 7.13  Do 90% of fish fall in the CI?
+ 14. Guided Practice 7.14  Cherry Blossom: hypotheses
+ 15. Guided Practice 7.15  Cherry Blossom: normality
+ 16. Example 7.16          Cherry Blossom: the test
+
+This is a heavy section (16 items), so here is a suggested CORE assignment
+of 11; the other 5 are quick t-area or interpretation items.
+
+  CORE:  Example 7.1, Example 7.2, Example 7.6, Example 7.8, Example 7.9,
+         Example 7.11, GP 7.12, GP 7.13, GP 7.14, GP 7.15, Example 7.16
+  EXTRA: Example 7.3, Example 7.4, GP 7.5, Example 7.7, GP 7.10
+
+GP 7.14, GP 7.15, and Example 7.16 together make one Prepare-Check-
+Calculate-Conclude test, split the way the book splits it.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 7.1 HTML page is hosted; locally it
+is ch_inference_for_means/HTML/7-1-one-sample-means-with-the-t-distribution.html)
+---------------------------------------------------------------------
+<p><strong>Reading 7.1: One-sample means with the t-distribution.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 7.1</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

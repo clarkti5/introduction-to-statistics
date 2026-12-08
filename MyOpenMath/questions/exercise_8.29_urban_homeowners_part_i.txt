@@ -1,0 +1,94 @@
+MyOpenMath question: Exercise 8.29, Urban homeowners, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload urban_homeowners_outlier.png (it is in this folder),
+   set its variable name to:   uh
+   and its description to:
+   Scatterplot of percent of families who own their home (about 40% to 75%) against percent urban population (40% to 100%) for 52 states and territories. Homeownership tends to decrease as urban population increases, and it varies more on the right. One point at 100% urban has homeownership of about 43%, far below the rest.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 6 parts: (a) direction, form and strength drop-downs (key: negative,
+  linear, moderate-to-strong, from the manual's "somewhat linear") and a
+  multiple-choice part on the outlier and increasing variability; (b) high
+  leverage and influential (drop-downs, both yes).
+- Describing a relationship: direction, form and strength drop-downs
+  (strength: weak / weak-to-moderate / moderate / moderate-to-strong /
+  strong), keyed to the solutions manual's description.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.29 (OpenIntro Statistics 4e): Urban homeowners, Part I
+$anstypes = "choices,choices,choices,choices,choices,choices"
+
+$yn = array("Yes","No")
+$dirs = array("positive","negative","no clear direction")
+$forms = array("linear","curved (nonlinear)")
+$strs = array("weak","weak-to-moderate","moderate","moderate-to-strong","strong")
+// direction
+$questions[0] = $dirs
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+// form
+$questions[1] = $forms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// strength
+$questions[2] = $strs
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 3
+$questions[3] = array("There is one outlier, a state where 100% of the population is urban, and the variability in homeownership increases from left to right.","The relationship is clearly curved, with no outliers.","The variability in homeownership is the same across the plot, with no outliers.","There are two clusters of states with no relationship within either one.")
+$answer[3] = 0
+// (b) high leverage?
+$questions[4] = $yn
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// (b) influential?
+$questions[5] = $yn
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The scatterplot below shows the percent of families who own their home vs. the percent of the population living in urban areas. There are 52 observations, each corresponding to a state in the US. Puerto Rico and District of Columbia are also included.</p>
+
+<p style="text-align:center;">$uh</p>
+
+<p>(a) Describe the relationship between the percent of families who own their home and the percent of the population living in urban areas.</p>
+<p>Direction: [AB0] &nbsp; Form: [AB1] &nbsp; Strength: [AB2]</p>
+
+<p>Which other features of the plot are notable?<br/>[AB3]</p>
+
+<p>(b) The outlier at the bottom right corner is District of Columbia, where 100% of the population is considered urban. What type of an outlier is this observation?</p>
+
+<p>Does it have high leverage? [AB4]</p>
+
+<p>Is it influential? [AB5]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) There is a negative, moderate-to-strong, somewhat linear relationship between percent of families who own their home and the percent of the population living in urban areas in 2010. There is one outlier: a state where 100% of the population is urban. The variability in the percent of homeownership also increases as we move from left to right in the plot.</p>
+
+<p>(b) The outlier is located in the bottom right corner, horizontally far from the center of the other points, so it is a point with high leverage. It is an influential point since excluding this point from the analysis would greatly affect the slope of the regression line.</p>

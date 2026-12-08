@@ -1,0 +1,58 @@
+MyOpenMath question: Reading 5.1, Example 5.2, Does the Central Limit Theorem apply?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: independence (multiple choice), np and
+  n(1 - p) (exact), and whether the CLT applies (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.1: Example 5.2, Does the Central Limit Theorem apply? (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,choices"
+
+loadlibrary("stats")
+$questions[0] = array("The observations are independent draws, as from a simple random sample.","The sample size is at least 30.","The population proportion is close to 0.5.","The sample proportion equals the population proportion.")
+$answer[0] = 0
+$answer[1] = 880
+$answer[2] = 120
+$questions[3] = array("Yes, both conditions hold, so p̂ is approximately normal","No, the success-failure condition fails")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A Pew Research poll asked a random sample of 1000 American adults whether they supported expanding the role of solar power; 88.7% did. To study sampling variability, the section simulates many samples of size `n = 1000` from a population where the true proportion is `p = 0.88`.</p><p>The Central Limit Theorem says `hat(p)` is approximately normal when the observations are independent and the success-failure condition holds: `np` and `n(1-p)` are both at least 10. Confirm that it applies when `p = 0.88` and `n = 1000`.</p>
+
+<p>Independence:<br/>[AB0]</p>
+
+<p>`np` = [AB1] &nbsp; `n(1 - p)` = [AB2]</p>
+
+<p>Does the CLT apply? [AB3]</p>
+
+<p><small>Example 5.2, OpenIntro Statistics Section 5.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p><strong>Independence.</strong> There are `n = 1000` observations for each sample proportion `hat(p)`, and each of those observations are independent draws. The most common way for observations to be considered independent is if they are from a simple random sample.</p>
+<p><strong>Success-failure condition.</strong> `np = 1000 xx 0.88 = 880 >= 10` and `n(1-p) = 1000 xx (1 - 0.88) = 120 >= 10`.</p>
+<p>The independence and success-failure conditions are both satisfied, so the Central Limit Theorem applies, and it&rsquo;s reasonable to model `hat(p)` using a normal distribution.</p>

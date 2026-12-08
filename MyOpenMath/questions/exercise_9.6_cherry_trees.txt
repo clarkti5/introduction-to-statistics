@@ -1,0 +1,203 @@
+MyOpenMath question: Exercise 9.6, Cherry trees
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 14 parts: (a) a 95% confidence interval for the coefficient of height
+  (the Chapter 8 interval layout, with df = n - k - 1 = 31 - 2 - 1 = 28);
+  (b) the predicted volume, whether the model over- or underestimates
+  (fixed order, keyed to the prediction) and by how much.
+- Randomized (output table only): the coefficient of height (0.30-0.38)
+  and its SE (0.11-0.15) vary around the book's 0.34 and 0.13, with T and p
+  recomputed (shown to two decimals, as in the book); the prediction in (b)
+  uses the randomized coefficient. Set $usebook = 1 for the book's output,
+  which shows the book's own t value (2.61).
+- Slope interval (11 parts): the point estimate and SE (read from the
+  output), df = n - k - 1, t* (from MyOpenMath's invtcdf; tolerance 0.005 so a
+  table value is accepted), the margin of error and the bounds (tolerance
+  0.005, so the manual's two-decimal answers are accepted), and the fill-in conclusion sentence.
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.- Book numbers: t* = 2.0484, interval (0.0737, 0.6063); predicted volume
+  22.093, underestimated by 2.107.
+- Discrepancy: the manual computes (0.07, 0.61) but interprets the interval
+  as "0.083 to 0.617 cubic feet". The key uses the computed interval.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.6 (OpenIntro Statistics 4e): Cherry trees
+$anstypes = "number,number,number,number,number,number,number,number,choices,number,number,number,choices,number"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$usebook = 0
+if ($usebook == 1) {
+  $b1 = 0.34
+  $se = 0.13
+} else {
+  $b1 = rand(30,38)/100
+  $se = rand(11,15)/100
+}
+$df = 28
+$th = $b1/$se
+if ($usebook == 1) {
+  $th = 2.61
+}
+$tat = abs($th)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$ph = 2*$tup
+$db1 = prettyreal($b1,2,"")
+$dse = prettyreal($se,2,"")
+$dth = prettyreal($th,2,"")
+$dph = prettyreal($ph,2,"")
+$pr = -57.99 + $b1*79 + 4.71*11.3
+$prr = round($pr,4)
+$res = 24.2 - $pr
+$resr = round($res,4)
+$amt = round(abs($res),4)
+if ($pr < 24.2) {
+  $ouw = "underestimates"
+} else {
+  $ouw = "overestimates"
+}
+$cconf = 95
+$cts = abs(invtcdf(1 - (1 - $cconf/100)/2,$df,8))
+$cme = $cts*$se
+$clo = $b1 - $cme
+$chi = $b1 + $cme
+$dcts = prettyreal($cts,4,"")
+$dcme = prettyreal($cme,4,"")
+$dclo = prettyreal($clo,4,"")
+$dchi = prettyreal($chi,4,"")
+$subj = array("the average change in volume (in cubic feet) for each additional foot of height, holding diameter constant (the true coefficient of height)","the sample coefficient of height for these 31 trees","the average volume of black cherry trees","the average height of black cherry trees")
+// point estimate
+$answer[0] = $b1
+$abstolerance[0] = 5e-05
+$showanswer[0] = "$db1"
+// SE
+$answer[1] = $se
+$abstolerance[1] = 5e-05
+$showanswer[1] = "$dse"
+// df
+$answer[2] = $df
+// t* (accepts table values)
+$answer[3] = $cts
+$abstolerance[3] = 0.005
+$showanswer[3] = "$dcts"
+// ME
+$answer[4] = $cme
+$abstolerance[4] = 0.005
+$showanswer[4] = "$dcme"
+// lower
+$answer[5] = $clo
+$abstolerance[5] = 0.005
+$showanswer[5] = "$dclo"
+// upper
+$answer[6] = $chi
+$abstolerance[6] = 0.005
+$showanswer[6] = "$dchi"
+// confidence level
+$answer[7] = $cconf
+// what the interval is about
+$questions[8] = $subj
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 0
+// lower
+$answer[9] = $clo
+$abstolerance[9] = 0.005
+$showanswer[9] = "$dclo"
+// upper
+$answer[10] = $chi
+$abstolerance[10] = 0.005
+$showanswer[10] = "$dchi"
+$answer[11] = $pr
+$abstolerance[11] = 0.01
+$showanswer[11] = "$prr"
+if ($pr < 24.2) {
+  $ou = 0
+} else {
+  $ou = 1
+}
+// over or under
+$questions[12] = array("The model underestimates the volume, since the predicted volume is less than the actual volume (a positive residual).","The model overestimates the volume, since the predicted volume is greater than the actual volume (a negative residual).","The model overestimates the volume, since the predicted volume is less than the actual volume.","The model underestimates the volume, since the predicted volume is greater than the actual volume.")
+$answer[12] = $ou
+$noshuffle[12] = "all"
+$answer[13] = abs(24.2 - $pr)
+$abstolerance[13] = 0.01
+$showanswer[13] = "$amt"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Timber yield is approximately equal to the volume of a tree, however, this value is difficult to measure without first cutting the tree down. Instead, other variables, such as height and diameter, may be used to predict a tree's volume and yield. Researchers wanting to understand the relationship between these variables for black cherry trees collected data from 31 such trees in the Allegheny National Forest, Pennsylvania. Height is measured in feet, diameter in inches (at 54 inches above ground), and volume in cubic feet.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">-57.99</td><td style="padding:2px 10px; text-align:right;">8.64</td><td style="padding:2px 10px; text-align:right;">-6.71</td><td style="padding:2px 10px; text-align:right;">0.00</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">height</td><td style="padding:2px 10px; text-align:right;">$db1</td><td style="padding:2px 10px; text-align:right;">$dse</td><td style="padding:2px 10px; text-align:right;">$dth</td><td style="padding:2px 10px; text-align:right;">$dph</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">diameter</td><td style="padding:2px 10px; text-align:right;">4.71</td><td style="padding:2px 10px; text-align:right;">0.26</td><td style="padding:2px 10px; text-align:right;">17.82</td><td style="padding:2px 10px; text-align:right;">0.00</td></tr>
+</table>
+
+<p>(a) Calculate a 95% confidence interval for the coefficient of height, and interpret it in the context of the data. (Use df = n &minus; k &minus; 1, where k is the number of predictors.)</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Point estimate `b_text{height}` = [AB0] &nbsp; Standard error = [AB1]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: df = [AB2]</p>
+
+<p>Critical value: `t^**` = [AB3]</p>
+
+<p>Margin of error: `ME` = [AB4]</p>
+
+<p>Confidence interval: ( [AB5] , [AB6] )</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>We are [AB7]% confident that [AB8] is between [AB9] and [AB10].</p>
+
+<p>(b) One tree in this sample is 79 feet tall, has a diameter of 11.3 inches, and is 24.2 cubic feet in volume.</p>
+
+<p>What is the model&rsquo;s predicted volume (in cubic feet) for this tree?<br/>[AB11]</p>
+
+<p>Does the model overestimate or underestimate the volume of this tree?<br/>[AB12]</p>
+
+<p>By how much (in cubic feet)?<br/>[AB13]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) `df = n - k - 1 = 31 - 2 - 1 = 28`, so `t^**_28 = $dcts`. The interval is `b_text{height} +- t^** xx SE = $db1 +- $dcts xx $dse = $db1 +- $dcme`, or ($dclo, $dchi). We are 95% confident that for each additional foot of height, the volume of a tree is expected to change on average by $dclo to $dchi cubic feet, when controlling for diameter.</p>
+
+<p>(b) `hat(y) = -57.99 + $db1 * 79 + 4.71 * 11.3 = $prr`. The actual volume is 24.2 cubic feet, so the residual is `24.2 - $prr = $resr`: the model $ouw the volume of this tree by $amt cubic feet.</p>

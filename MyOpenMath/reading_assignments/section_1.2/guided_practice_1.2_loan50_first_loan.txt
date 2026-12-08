@@ -1,0 +1,61 @@
+MyOpenMath question: Reading 1.2, Guided Practice 1.2, loan50: reading the first row
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, both drop-downs: the first loan's grade
+  and the borrower's home ownership status.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 1.2: Guided Practice 1.2, loan50: reading the first row (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("A","B","C","D","E","F","G")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+$questions[1] = array("rent","mortgage","own")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The table below displays rows 1, 2, 3, and 50 of a data set for 50 randomly sampled loans offered through Lending Club, a peer-to-peer lending company. These observations are called the <code>loan50</code> data set. Each row represents a single loan (a <em>case</em>), and each column is a <em>variable</em>.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">loan_amount</th><th style="padding:0.2em 0.7em;">interest_rate</th><th style="padding:0.2em 0.7em;">term</th><th style="padding:0.2em 0.7em;">grade</th><th style="padding:0.2em 0.7em;">state</th><th style="padding:0.2em 0.7em;">total_income</th><th style="padding:0.2em 0.7em;">homeownership</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">1</td><td style="padding:0.2em 0.7em; text-align:center;">22000</td><td style="padding:0.2em 0.7em; text-align:center;">10.90</td><td style="padding:0.2em 0.7em; text-align:center;">60</td><td style="padding:0.2em 0.7em; text-align:center;">B</td><td style="padding:0.2em 0.7em; text-align:center;">NJ</td><td style="padding:0.2em 0.7em; text-align:center;">59000</td><td style="padding:0.2em 0.7em; text-align:center;">rent</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">2</td><td style="padding:0.2em 0.7em; text-align:center;">6000</td><td style="padding:0.2em 0.7em; text-align:center;">9.92</td><td style="padding:0.2em 0.7em; text-align:center;">36</td><td style="padding:0.2em 0.7em; text-align:center;">B</td><td style="padding:0.2em 0.7em; text-align:center;">CA</td><td style="padding:0.2em 0.7em; text-align:center;">60000</td><td style="padding:0.2em 0.7em; text-align:center;">rent</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">3</td><td style="padding:0.2em 0.7em; text-align:center;">25000</td><td style="padding:0.2em 0.7em; text-align:center;">26.30</td><td style="padding:0.2em 0.7em; text-align:center;">36</td><td style="padding:0.2em 0.7em; text-align:center;">E</td><td style="padding:0.2em 0.7em; text-align:center;">SC</td><td style="padding:0.2em 0.7em; text-align:center;">75000</td><td style="padding:0.2em 0.7em; text-align:center;">mortgage</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">&vellip;</td><td style="padding:0.2em 0.7em; text-align:center;">&vellip;</td><td style="padding:0.2em 0.7em; text-align:center;">&vellip;</td><td style="padding:0.2em 0.7em; text-align:center;">&vellip;</td><td style="padding:0.2em 0.7em; text-align:center;">&vellip;</td><td style="padding:0.2em 0.7em; text-align:center;">&vellip;</td><td style="padding:0.2em 0.7em; text-align:center;">&vellip;</td><td style="padding:0.2em 0.7em; text-align:center;">&vellip;</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">50</td><td style="padding:0.2em 0.7em; text-align:center;">15000</td><td style="padding:0.2em 0.7em; text-align:center;">6.08</td><td style="padding:0.2em 0.7em; text-align:center;">36</td><td style="padding:0.2em 0.7em; text-align:center;">A</td><td style="padding:0.2em 0.7em; text-align:center;">TX</td><td style="padding:0.2em 0.7em; text-align:center;">77500</td><td style="padding:0.2em 0.7em; text-align:center;">mortgage</td></tr>
+</table>
+<p>What is the grade of the first loan? [AB0]</p>
+
+<p>What is the home ownership status of the borrower for that first loan? [AB1]</p>
+
+<p><small>Guided Practice 1.2, OpenIntro Statistics Section 1.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The loan&rsquo;s grade is B, and the borrower rents their residence.</p>

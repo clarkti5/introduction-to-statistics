@@ -1,0 +1,29 @@
+MyOpenMath Reading Assignment: Section 2.3, Case study: malaria vaccine
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 2.30          Apple products, left vs. right
+  2. Guided Practice 2.31  The independence assumption
+  3. Guided Practice 2.32  Experiment or observational?
+  4. Example 2.33          Is the difference real?
+  5. Guided Practice 2.34  One simulated difference
+  6. Example 2.35          How often by chance?
+
+Example 2.35 needs malaria_rand_dot_plot.png.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 2.3 HTML page is hosted; locally it
+is ch_summarizing_data/HTML/2-3-case-study-malaria-vaccine.html)
+---------------------------------------------------------------------
+<p><strong>Reading 2.3: Case study: malaria vaccine.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 2.3</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

@@ -1,0 +1,70 @@
+MyOpenMath question: Reading 9.4, Guided Practice 9.21, The full model's equation
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: the five estimates (accepts the output's
+  four decimals and two-decimal rounding) and k (exact).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.4: Guided Practice 9.21, The full model's equation (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 36.2105
+$abstolerance[0] = 0.0006
+$showanswer[0] = "36.21"
+$answer[1] = 5.1303
+$abstolerance[1] = 0.0004
+$showanswer[1] = "5.13"
+$answer[2] = 1.08015
+$abstolerance[2] = 0.00025
+$showanswer[2] = "1.08"
+$answer[3] = -0.0284
+$abstolerance[3] = 0.0017
+$showanswer[3] = "-0.03"
+$answer[4] = 7.2876
+$abstolerance[4] = 0.0025
+$showanswer[4] = "7.29"
+$answer[5] = 4
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>mariokart</code> data set has 141 Ebay auctions of Mario Kart for the Nintendo Wii. Variables: <code>price</code> (final price plus shipping, &#36;), <code>cond_new</code> (1 if new, 0 if used), <code>stock_photo</code> (1 if the auction&rsquo;s main photo is a stock photo), <code>duration</code> (auction length in days, 1 to 10), and <code>wheels</code> (number of Wii wheels included).</p>
+<p>Output for the full model, with price as the outcome:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">Estimate</th><th style="padding:0.2em 0.7em;">Std. Error</th><th style="padding:0.2em 0.7em;">t value</th><th style="padding:0.2em 0.7em;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">(Intercept)</td><td style="padding:0.2em 0.7em; text-align:center;">36.2110</td><td style="padding:0.2em 0.7em; text-align:center;">1.5140</td><td style="padding:0.2em 0.7em; text-align:center;">23.92</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">cond_new</td><td style="padding:0.2em 0.7em; text-align:center;">5.1306</td><td style="padding:0.2em 0.7em; text-align:center;">1.0511</td><td style="padding:0.2em 0.7em; text-align:center;">4.88</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">stock_photo</td><td style="padding:0.2em 0.7em; text-align:center;">1.0803</td><td style="padding:0.2em 0.7em; text-align:center;">1.0568</td><td style="padding:0.2em 0.7em; text-align:center;">1.02</td><td style="padding:0.2em 0.7em; text-align:center;">0.3085</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">duration</td><td style="padding:0.2em 0.7em; text-align:center;">-0.0268</td><td style="padding:0.2em 0.7em; text-align:center;">0.1904</td><td style="padding:0.2em 0.7em; text-align:center;">-0.14</td><td style="padding:0.2em 0.7em; text-align:center;">0.8882</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">wheels</td><td style="padding:0.2em 0.7em; text-align:center;">7.2852</td><td style="padding:0.2em 0.7em; text-align:center;">0.5547</td><td style="padding:0.2em 0.7em; text-align:center;">13.13</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+</table><p style="text-align:center;">`df = 136`</p>
+<p>Write out the model&rsquo;s equation using the point estimates (two decimal places):</p>
+<p>`hat(price)` = [AB0] + [AB1] &times; cond_new + [AB2] &times; stock_photo + ( [AB3] ) &times; duration + [AB4] &times; wheels</p>
+<p>How many predictors are in this model? `k` = [AB5]</p>
+
+<p><small>Guided Practice 9.21, OpenIntro Statistics Section 9.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`hat(price) = 36.21 + 5.13 xx` cond_new `+ 1.08 xx` stock_photo `- 0.03 xx` duration `+ 7.29 xx` wheels, with the `k = 4` predictors.</p>

@@ -1,0 +1,61 @@
+MyOpenMath question: Reading 6.3, Example 6.36, S&P500: the p-value
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the p-value (within 0.002; software gives
+  0.5947 for X² = 4.61, the book 0.5951), the decision, and the conclusion.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.3: Example 6.36, S&P500: the p-value (OpenIntro Statistics 4e)
+$anstypes = "number,choices,choices"
+
+loadlibrary("stats")
+$answer[0] = 0.5947
+$abstolerance[0] = 0.002
+$showanswer[0] = "0.5947"
+$questions[1] = array("Reject H₀","Do not reject H₀")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 1
+$questions[2] = array("We do not have sufficient evidence to reject the notion that the waiting times follow a geometric distribution, i.e. that trading days are independent.","The data provide strong evidence that trading days are not independent.","The data prove that trading days are independent.","The data prove the market is due for an up day after several down days.")
+$answer[2] = 0
+$noshuffle[2] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Daily changes in the S&amp;P500 over 10 years were labeled Up or Down, and the number of days until each positive (Up) trading day was recorded. If trading days are independent, these waiting times should follow a geometric distribution. The table shows the observed counts and the expected counts under the geometric model.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">Days</th><th style="padding:0.2em 0.7em;">1</th><th style="padding:0.2em 0.7em;">2</th><th style="padding:0.2em 0.7em;">3</th><th style="padding:0.2em 0.7em;">4</th><th style="padding:0.2em 0.7em;">5</th><th style="padding:0.2em 0.7em;">6</th><th style="padding:0.2em 0.7em;">7+</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Observed</td><td style="padding:0.2em 0.7em; text-align:center;">717</td><td style="padding:0.2em 0.7em; text-align:center;">369</td><td style="padding:0.2em 0.7em; text-align:center;">155</td><td style="padding:0.2em 0.7em; text-align:center;">69</td><td style="padding:0.2em 0.7em; text-align:center;">28</td><td style="padding:0.2em 0.7em; text-align:center;">14</td><td style="padding:0.2em 0.7em; text-align:center;">10</td><td style="padding:0.2em 0.7em; text-align:center;">1362</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Geometric model</td><td style="padding:0.2em 0.7em; text-align:center;">743</td><td style="padding:0.2em 0.7em; text-align:center;">338</td><td style="padding:0.2em 0.7em; text-align:center;">154</td><td style="padding:0.2em 0.7em; text-align:center;">70</td><td style="padding:0.2em 0.7em; text-align:center;">32</td><td style="padding:0.2em 0.7em; text-align:center;">14</td><td style="padding:0.2em 0.7em; text-align:center;">12</td><td style="padding:0.2em 0.7em; text-align:center;">1362</td></tr>
+</table><p>The chi-square test statistic is `X^2 = sum (O - E)^2/E` over the categories, where `O` is an observed count and `E` the expected count. Under `H_0`, `X^2` follows a chi-square distribution with `df = k - 1` degrees of freedom for `k` categories (when every expected count is at least 5), and the p-value is the upper tail area. Use software for chi-square areas.</p><p>`H_0`: the waiting times follow the geometric model (trading days are independent). `H_A`: they do not. The chi-square test statistic is `X^2 = 4.61` with `df = 6`. Use `alpha = 0.05`.</p>
+
+<p>p-value (four decimal places): [AB0]</p>
+<p>Decision: [AB1]</p>
+<p>Conclusion:<br/>[AB2]</p>
+
+<p><small>Example 6.36, OpenIntro Statistics Section 6.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Using software, the upper tail area of a chi-square distribution with `df = 6` above 4.61 is about 0.595. Ultimately, we do not have sufficient evidence to reject the notion that the wait times follow a geometric distribution for the last 10 years of data for the S&amp;P500, i.e. we cannot reject the notion that trading days are independent.</p>

@@ -1,0 +1,66 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.20, Two-dice probabilities using complements
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted (calculated).
+- Probability boxes use the "calculated" answer type: students may enter
+  an exact fraction (e.g. 1/6) or a decimal rounded to four places
+  (0.1667); accepted within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.20, Two-dice probabilities using complements (OpenIntro Statistics 4e)
+$anstypes = "calculated,calculated,calculated"
+
+loadlibrary("stats")
+$answer[0] = "31/36"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "1 - 5/36 = 31/36 &asymp; 0.8611"
+$answer[1] = "11/12"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "1 - 3/36 = 33/36 = 11/12 &asymp; 0.9167"
+$answer[2] = "11/12"
+$abstolerance[2] = 0.00005
+$showanswer[2] = "1 - 3/36 = 11/12 &asymp; 0.9167"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>When two fair dice are rolled, the sum has this probability distribution:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.6em;">Dice sum</th><th style="padding:0.2em 0.6em;">2</th><th style="padding:0.2em 0.6em;">3</th><th style="padding:0.2em 0.6em;">4</th><th style="padding:0.2em 0.6em;">5</th><th style="padding:0.2em 0.6em;">6</th><th style="padding:0.2em 0.6em;">7</th><th style="padding:0.2em 0.6em;">8</th><th style="padding:0.2em 0.6em;">9</th><th style="padding:0.2em 0.6em;">10</th><th style="padding:0.2em 0.6em;">11</th><th style="padding:0.2em 0.6em;">12</th></tr>
+<tr><td style="padding:0.2em 0.6em; text-align:center;">Probability</td><td style="padding:0.2em 0.6em; text-align:center;">1/36</td><td style="padding:0.2em 0.6em; text-align:center;">2/36</td><td style="padding:0.2em 0.6em; text-align:center;">3/36</td><td style="padding:0.2em 0.6em; text-align:center;">4/36</td><td style="padding:0.2em 0.6em; text-align:center;">5/36</td><td style="padding:0.2em 0.6em; text-align:center;">6/36</td><td style="padding:0.2em 0.6em; text-align:center;">5/36</td><td style="padding:0.2em 0.6em; text-align:center;">4/36</td><td style="padding:0.2em 0.6em; text-align:center;">3/36</td><td style="padding:0.2em 0.6em; text-align:center;">2/36</td><td style="padding:0.2em 0.6em; text-align:center;">1/36</td></tr>
+</table>
+<p>Find the following probabilities for rolling two dice. Enter each probability as a fraction (such as 1/6) or as a decimal rounded to four decimal places.</p>
+
+<p>The sum of the dice is not 6: [AB0]</p>
+
+<p>The sum is at least 4, that is, `B = (4, 5, Ellipsis, 12)`: [AB1]</p>
+
+<p>The sum is no more than 10, that is, `D = (2, 3, Ellipsis, 10)`: [AB2]</p>
+
+<p><small>Guided Practice 3.20, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) First find `P(6) = 5/36`, then use the complement: `P(text(not ) 6) = 1 - P(6) = 31/36`.</p>
+<p>(b) First find the complement, which requires much less effort: `P(2 text( or ) 3) = 1/36 + 2/36 = 1/12`. Then calculate `P(B) = 1 - P(B^c) = 1 - 1/12 = 11/12`.</p>
+<p>(c) As before, finding the complement is the clever way to determine `P(D)`. First find `P(D^c) = P(11 text( or ) 12) = 2/36 + 1/36 = 1/12`. Then calculate `P(D) = 1 - P(D^c) = 11/12`.</p>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 1.1: Migraine and acupuncture, Part I</title>
+<meta name="exercise-number" content="1.1">
+<meta name="exercise-title" content="Migraine and acupuncture, Part I">
+<meta name="exercise-label" content="migraine_and_acupuncture_intro">
+<meta name="chapter" content="1">
+<meta name="section" content="1.1 Case study: using stents to prevent strokes">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="migraine_and_acupuncture_intro" data-number="1.1">
+<p><span class="eoce-num">1.1</span> <strong class="eoce-title">Migraine and acupuncture, Part I.</strong> A migraine is a particularly painful type of headache, which patients sometimes wish to treat with acupuncture. To determine whether acupuncture relieves migraine pain, researchers conducted a randomized controlled study where 89 females diagnosed with migraine headaches were randomly assigned to one of two groups: treatment or control. 43 patients in the treatment group received acupuncture that is specifically designed to treat migraines. 46 patients in the control group received placebo acupuncture (needle insertion at non-acupoint locations). 24 hours after patients received acupuncture, they were asked if they were pain free. Results are summarized in the contingency table below.</p>
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Pain free</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Treatment</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">33</td>
+<td style="text-align: center;">43</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span><em>Group</em></span></td>
+<td style="text-align: left;">Control</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">44</td>
+<td style="text-align: center;">46</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">89</td>
+</tr>
+</tbody>
+</table></div>
+<div class="center">
+<p><img alt='An ear is show, with an "M" shown near the front lower lobe of the ear and an "S" shown near the middle upper portion of the ear.' class="oi-figure" src="figures/earacupuncture.svg" style="width:20.25%"/></p>
+</div>
+<p><span> Figure from the original paper displaying the appropriate area (M) versus the inappropriate area (S) used in the treatment of migraine attacks.</span></p>
+<ol class="parts" type="a">
+<li><p>What percent of patients in the treatment group were pain free 24 hours after receiving acupuncture?</p></li>
+<li><p>What percent were pain free in the control group?</p></li>
+<li><p>In which group did a higher percent of patients become pain free 24 hours after receiving acupuncture?</p></li>
+<li><p>Your findings so far might suggest that acupuncture is an effective treatment for migraines for all people who suffer from migraines. However, this is not the only possible conclusion that can be drawn based on your findings so far. What is one other possible explanation for the observed difference between the percentages of patients that are pain free 24 hours after receiving acupuncture in the two groups?</p></li>
+</ol>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> Allais, G., M. Romoli, S. Rolando, G. Airola, I. Castagnoli Gabellari,
+R. Allais, and C. Benedetto. 2011. <em>Neurological Sci.</em> 32 (1):
+173–75.</p>
+<h2>Solution</h2>
+<div class="solution"><p>(a) Treatment: <span class="math inline">\(10/43 = 0.23 \rightarrow 23\%\)</span>.<br/>
+(b) Control: <span class="math inline">\(2/46 = 0.04 \rightarrow 4\%\)</span>. (c) A higher percentage of patients in the treatment group were pain free 24 hours after receiving acupuncture. (d) It is possible that the observed difference between the two group percentages is due to chance.</p></div>
+<p class="meta">Exercise 1.1, from <a href="../../ch_intro_to_data/HTML/1-1-case-study-using-stents-to-prevent-strokes.html#migraine_and_acupuncture_intro">1.1 Case study: using stents to prevent strokes</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

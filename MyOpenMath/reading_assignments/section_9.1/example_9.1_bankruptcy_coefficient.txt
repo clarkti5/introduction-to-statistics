@@ -1,0 +1,57 @@
+MyOpenMath question: Reading 9.1, Example 9.1, Interpreting the bankruptcy coefficient
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two drop-downs, equally weighted.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.1: Example 9.1, Interpreting the bankruptcy coefficient (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("0.74% higher, on average, for borrowers with a past bankruptcy","0.74% lower, on average, for borrowers with a past bankruptcy","12.34% for borrowers with a past bankruptcy")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("Yes: the p-value is very close to zero","No: the p-value is large")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The <code>loans</code> data set has 10,000 loans from the peer-to-peer lender Lending Club. The outcome is the loan&rsquo;s interest rate (in percent). The variable <code>income_ver</code> describes whether the borrower&rsquo;s income source and amount have been verified (levels <code>verified</code>, <code>source_only</code>, and <code>not</code>), and <code>bankruptcy</code> is 1 if the borrower has a past bankruptcy in their record and 0 if not.</p>
+<p>A model for interest rate with the single predictor bankruptcy:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">Estimate</th><th style="padding:0.2em 0.7em;">Std. Error</th><th style="padding:0.2em 0.7em;">t value</th><th style="padding:0.2em 0.7em;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">(Intercept)</td><td style="padding:0.2em 0.7em; text-align:center;">12.3380</td><td style="padding:0.2em 0.7em; text-align:center;">0.0533</td><td style="padding:0.2em 0.7em; text-align:center;">231.49</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">bankruptcy</td><td style="padding:0.2em 0.7em; text-align:center;">0.7368</td><td style="padding:0.2em 0.7em; text-align:center;">0.1529</td><td style="padding:0.2em 0.7em; text-align:center;">4.82</td><td style="padding:0.2em 0.7em; text-align:center;">&lt;0.0001</td></tr>
+</table><p style="text-align:center;">`df = 9998`</p>
+<p>Interpret the coefficient for the past bankruptcy variable: the model predicts an interest rate [AB0].</p>
+<p>Is this coefficient significantly different from 0? [AB1]</p>
+
+<p><small>Example 9.1, OpenIntro Statistics Section 9.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The bankruptcy variable takes one of two values: 1 when the borrower has a bankruptcy in their history and 0 otherwise. A slope of 0.74 means that the model predicts a 0.74% higher interest rate for those borrowers with a bankruptcy in their record. (See Section 8.2.8 for a review of the interpretation for two-level categorical predictor variables.) Examining the regression output, we can see that the p-value for bankruptcy is very close to zero, indicating there is strong evidence the coefficient is different from zero when using this simple one-predictor model.</p>

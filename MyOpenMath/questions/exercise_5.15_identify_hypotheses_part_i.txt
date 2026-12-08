@@ -1,0 +1,114 @@
+MyOpenMath question: Exercise 5.15, Identify hypotheses, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Fourteen parts, equally weighted.
+- For each situation: the hypotheses in words (multiple choice, with the
+  null and alternative together in each option), then in symbols (a
+  symbol drop-down: p, p-hat, mu, x-bar; a relation drop-down: = or ≠;
+  and a box for the null value, for each of H0 and HA). As in the
+  book's solutions, the alternative is two-sided.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.15 (OpenIntro Statistics 4e): Identify hypotheses, Part I
+$anstypes = "choices,choices,choices,number,choices,choices,number,choices,choices,choices,number,choices,choices,number"
+
+$syms = array("p","p̂","μ","x̄")
+$rels = array("=","≠")
+// (a) words
+$questions[0] = array("H<sub>0</sub>: Neither a majority nor a minority of students&rsquo; grades improved (the proportion is 0.5). H<sub>A</sub>: Either a majority or a minority of students&rsquo; grades improved (the proportion is not 0.5).","H<sub>0</sub>: Most students&rsquo; grades improved. H<sub>A</sub>: Most students&rsquo; grades did not improve.","H<sub>0</sub>: The proportion of the 200 sampled students whose grades improved is 0.5. H<sub>A</sub>: It is not 0.5.","H<sub>0</sub>: The tutoring improves grades. H<sub>A</sub>: The tutoring does not improve grades.")
+$answer[0] = 0
+// (a) H0 symbol
+$questions[1] = $syms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 relation: =
+$questions[2] = $rels
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+// H0 value
+$answer[3] = 0.5
+// (a) HA symbol
+$questions[4] = $syms
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// HA relation: not equal
+$questions[5] = $rels
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 1
+// HA value
+$answer[6] = 0.5
+// (b) words
+$questions[7] = array("H<sub>0</sub>: The average amount of company time each employee spends not working during March Madness is 15 minutes. H<sub>A</sub>: It is different from 15 minutes.","H<sub>0</sub>: Employees spend more than 15 minutes not working during March Madness. H<sub>A</sub>: They spend 15 minutes.","H<sub>0</sub>: The proportion of employees who watch March Madness is 15%. H<sub>A</sub>: It is not 15%.","H<sub>0</sub>: The sample average time spent not working is 15 minutes. H<sub>A</sub>: It is different from 15 minutes.")
+$answer[7] = 0
+// (b) H0 symbol
+$questions[8] = $syms
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 2
+// H0 relation: =
+$questions[9] = $rels
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = 0
+// H0 value
+$answer[10] = 15
+// (b) HA symbol
+$questions[11] = $syms
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = 2
+// HA relation: not equal
+$questions[12] = $rels
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = 1
+// HA value
+$answer[13] = 15
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Write the null and alternative hypotheses in words and then symbols for each of the following situations.</p>
+
+<p>(a) A tutoring company would like to understand if most students tend to improve their grades (or not) after they use their services. They sample 200 of the students who used their service in the past year and ask them if their grades have improved or declined from the previous year.</p>
+<p>In words:<br/>[AB0]</p>
+<p>In symbols:</p>
+<p>`H_0`: [AB1] [AB2] [AB3]</p>
+<p>`H_A`: [AB4] [AB5] [AB6]</p>
+
+<p>(b) Employers at a firm are worried about the effect of March Madness, a basketball championship held each spring in the US, on employee productivity. They estimate that on a regular business day employees spend on average 15 minutes of company time checking personal email, making personal phone calls, etc. They also collect data on how much company time employees spend on such non-business activities during March Madness. They want to determine if these data provide convincing evidence that employee productivity changed during March Madness.</p>
+<p>In words:<br/>[AB7]</p>
+<p>In symbols:</p>
+<p>`H_0`: [AB8] [AB9] [AB10]</p>
+<p>`H_A`: [AB11] [AB12] [AB13]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `H_0: p = 0.5` (Neither a majority nor minority of students&rsquo; grades improved). `H_A: p != 0.5` (Either a majority or a minority of students&rsquo; grades improved).</p>
+
+<p>(b) `H_0: mu = 15` (The average amount of company time each employee spends not working is 15 minutes for March Madness.) `H_A: mu != 15` (The average amount of company time each employee spends not working is different than 15 minutes for March Madness.)</p>

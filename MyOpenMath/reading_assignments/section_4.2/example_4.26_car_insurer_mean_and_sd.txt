@@ -1,0 +1,51 @@
+MyOpenMath question: Reading 4.2, Example 4.26, Expected number of driver files
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, two decimal places (within 0.005).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.2: Example 4.26, Expected number of driver files (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = 1/0.88
+$abstolerance[0] = 0.005
+$showanswer[0] = "1/0.88 &asymp; 1.14"
+$answer[1] = sqrt(0.12/0.88^2)
+$abstolerance[1] = 0.005
+$showanswer[1] = "sqrt(0.12/0.88^2) &asymp; 0.39"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>If the probability of a success in one trial is `p`, the trials are independent, and we count the trials until the first success, the number of trials follows a <em>geometric distribution</em>: the probability the first success is on the `n`th trial is `(1 - p)^(n-1) p`, with mean `mu = 1/p` and standard deviation `sigma = sqrt((1 - p)/p^2)`.</p><p>Suppose a car insurer has determined that 88% of its drivers will not exceed their deductible in a given year. If someone at the company were to randomly draw driver files until they found one that had not exceeded their deductible, what is the expected number of drivers the insurance employee must check? What is the standard deviation of the number of driver files that must be drawn? Round to two decimal places.</p>
+
+<p>Expected number: [AB0]</p>
+
+<p>Standard deviation: [AB1]</p>
+
+<p><small>Example 4.26, OpenIntro Statistics Section 4.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>In this example, a success is again when someone will not exceed the insurance deductible, which has probability `p = 0.88`. The expected number of people to be checked is `1/p = 1/0.88 ~~ 1.14` and the standard deviation is `sqrt((1-p)/p^2) ~~ 0.39`.</p>

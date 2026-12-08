@@ -1,0 +1,62 @@
+MyOpenMath question: Reading 3.2, Guided Practice 3.30, Incorrect, given the photo is about fashion
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the probability (within 0.0001), the
+  sum (within 0.0001), and why it is 1 (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Guided Practice 3.30, Incorrect, given the photo is about fashion (OpenIntro Statistics 4e)
+$anstypes = "number,number,choices"
+
+loadlibrary("stats")
+$answer[0] = 0.3626
+$abstolerance[0] = 0.0001
+$showanswer[0] = "0.0615/0.1696 &asymp; 0.3626"
+$answer[1] = 1
+$abstolerance[1] = 0.0001
+$showanswer[1] = "0.6374 + 0.3626 = 1"
+$questions[2] = array("Given the photo is about fashion, the ML algorithm must have predicted either fashion or not, so the two conditional probabilities are complements.","The two events are independent.","All probabilities in the table sum to 1.","The ML algorithm is always correct.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>photo_classify</code> data set has 1822 photos from a photo sharing website. Each photo gets two classifications: <code>mach_learn</code> is a machine learning (ML) system&rsquo;s prediction (<code>pred_fashion</code> or <code>pred_not</code>), and <code>truth</code> is whether the photo is actually about fashion (<code>fashion</code> or <code>not</code>).</p><table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">truth: fashion</th><th style="padding:0.2em 0.7em;">truth: not</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">mach_learn: pred_fashion</td><td style="padding:0.2em 0.7em; text-align:center;">0.1081</td><td style="padding:0.2em 0.7em; text-align:center;">0.0121</td><td style="padding:0.2em 0.7em; text-align:center;">0.1202</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">mach_learn: pred_not</td><td style="padding:0.2em 0.7em; text-align:center;">0.0615</td><td style="padding:0.2em 0.7em; text-align:center;">0.8183</td><td style="padding:0.2em 0.7em; text-align:center;">0.8798</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">0.1696</td><td style="padding:0.2em 0.7em; text-align:center;">0.8304</td><td style="padding:0.2em 0.7em; text-align:center;">1.00</td></tr>
+</table>
+<p>In Guided Practice 3.29 you found `P(text(mach_learn is pred_fashion) | text(truth is fashion)) ~~ 0.6374`. Round to four decimal places.</p>
+
+<p>Probability that the algorithm is incorrect if it is known the photo is about fashion, `P(text(mach_learn is pred_not) | text(truth is fashion))`: [AB0]</p>
+
+<p>`P(text(pred_fashion) | text(fashion)) + P(text(pred_not) | text(fashion))` = [AB1]</p>
+
+<p>Why is this sum 1?<br/>[AB2]</p>
+
+<p><small>Guided Practice 3.30, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `(P(text(mach_learn is pred_not and truth is fashion)))/(P(text(truth is fashion))) = 0.0615/0.1696 ~~ 0.3626`. (b) The total equals 1. (c) Under the condition the photo is about fashion, the ML algorithm must have either predicted it was about fashion or predicted it was not about fashion. The complement still works for conditional probabilities, provided the probabilities are conditioned on the same information.</p>

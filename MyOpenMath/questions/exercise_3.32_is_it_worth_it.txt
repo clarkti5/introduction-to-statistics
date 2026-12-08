@@ -1,0 +1,119 @@
+MyOpenMath question: Exercise 3.32, Is it worth it?
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Ten parts, equally weighted.
+- The probability model is a table with a box for each profit X (whole
+  dollars, exact; a loss is negative) and each probability (four
+  decimal places). The expected profit is rounded to the nearest cent.
+  Part (b) is multiple choice with the reasoning built in.
+- The cost ($2 or $3) and the prizes (face card $2-$4, ace $4-$6, extra for
+  the ace of clubs $15-$25) are randomized; the expected profit is always
+  negative, so (b) is always "no." Set $usebook = 1 for the book's
+  numbers ($2; $3, $5, $20).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.32 (OpenIntro Statistics 4e): Is it worth it?
+$anstypes = "number,number,number,number,number,number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $cost = 2
+  $f = 3
+  $a = 5
+  $x = 20
+} else {
+  $cost = rand(2,3)
+  $f = rand(2,4)
+  $a = rand(4,6)
+  $x = rand(15,25)
+}
+$x0 = -$cost
+$x1 = $f - $cost
+$x2 = $a - $cost
+$x3 = $a + $x - $cost
+$ex = ($x0*36 + $x1*12 + $x2*3 + $x3*1)/52
+$de = prettyreal($ex,2,"")
+$de4 = prettyreal($ex,4,"")
+$dloss = prettyreal(-$ex,2,"")
+// (a) number card: X
+$answer[0] = $x0
+$answer[1] = 36/52
+$reqdecimals[1] = 4
+$showanswer[1] = "`36/52 ~~ 0.6923`"
+// J, Q, K: X
+$answer[2] = $x1
+$answer[3] = 12/52
+$reqdecimals[3] = 4
+$showanswer[3] = "`12/52 ~~ 0.2308`"
+// ace other than clubs: X
+$answer[4] = $x2
+$answer[5] = 3/52
+$reqdecimals[5] = 4
+$showanswer[5] = "`3/52 ~~ 0.0577`"
+// ace of clubs: X
+$answer[6] = $x3
+$answer[7] = 1/52
+$reqdecimals[7] = 4
+$showanswer[7] = "`1/52 ~~ 0.0192`"
+// E(profit)
+$answer[8] = $ex
+$reqdecimals[8] = 2
+$showanswer[8] = "$de"
+// (b)
+$questions[9] = array("No. His expected profit is negative (&minus;&#36;$dloss per game), so he expects to lose money on average.","Yes. He can win &#36;$x3 on a single game.","Yes. Almost half of the cards win him something.","No. Gambling never has a positive expected profit for anyone.")
+$answer[9] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Andy is always looking for ways to make money fast. Lately, he has been trying to make money by gambling. Here is the game he is considering playing: The game costs &#36;$cost to play. He draws a card from a deck. If he gets a number card (2-10), he wins nothing. For any face card (jack, queen or king), he wins &#36;$f. For any ace, he wins &#36;$a, and he wins an <em>extra</em> &#36;$x if he draws the ace of clubs.</p>
+
+<p>(a) Create a probability model for Andy&rsquo;s profit per game (winnings minus the cost) and find his expected profit per game. Give each profit X in dollars (a loss is negative), each probability rounded to four decimal places, and the expected profit rounded to the nearest cent.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Card drawn</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">Profit X (dollars)</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">P(X)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Number card (2-10)</td><td style="padding:2px 10px; text-align:right;">[AB0]</td><td style="padding:2px 10px; text-align:right;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Face card (J, Q, K)</td><td style="padding:2px 10px; text-align:right;">[AB2]</td><td style="padding:2px 10px; text-align:right;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Ace other than the ace of clubs</td><td style="padding:2px 10px; text-align:right;">[AB4]</td><td style="padding:2px 10px; text-align:right;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Ace of clubs</td><td style="padding:2px 10px; text-align:right;">[AB6]</td><td style="padding:2px 10px; text-align:right;">[AB7]</td></tr>
+</table>
+
+<p>Expected profit, E(X) = &#36;[AB8]</p>
+
+<p>(b) Would you recommend this game to Andy as a good way to make money?<br/>[AB9]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Event</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">P(X)</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X &middot; P(X)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Number</td><td style="padding:2px 10px; text-align:right;">$x0</td><td style="padding:2px 10px; text-align:right;">`36/52 ~~ 0.6923`</td><td style="padding:2px 10px; text-align:right;">`$x0 * 36/52`</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">J, Q, K</td><td style="padding:2px 10px; text-align:right;">$x1</td><td style="padding:2px 10px; text-align:right;">`12/52 ~~ 0.2308`</td><td style="padding:2px 10px; text-align:right;">`$x1 * 12/52`</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Ace (not clubs)</td><td style="padding:2px 10px; text-align:right;">$x2</td><td style="padding:2px 10px; text-align:right;">`3/52 ~~ 0.0577`</td><td style="padding:2px 10px; text-align:right;">`$x2 * 3/52`</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Ace of clubs</td><td style="padding:2px 10px; text-align:right;">$x3</td><td style="padding:2px 10px; text-align:right;">`1/52 ~~ 0.0192`</td><td style="padding:2px 10px; text-align:right;">`$x3 * 1/52`</td></tr>
+</table>
+
+<p>(a) E(X) = `$x0 * 36/52 + $x1 * 12/52 + $x2 * 3/52 + $x3 * 1/52 ~~` $de4, about &#36;$de.</p>
+
+<p>(b) No, he is expected to lose money on average.</p>

@@ -1,0 +1,47 @@
+MyOpenMath question: Reading 3.2, Guided Practice 3.36, Smallpox: proportion of inoculated people who died
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (within 0.0001).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Guided Practice 3.36, Smallpox: proportion of inoculated people who died (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = 0.0246
+$abstolerance[0] = 0.0001
+$showanswer[0] = "1 - 0.9754 = 0.0246"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>smallpox</code> data set has 6,224 individuals exposed to smallpox in Boston in 1721. Doctors at the time believed that inoculation, which involves exposing a person to the disease in a controlled form, could reduce the likelihood of death. Each person has two variables: <code>inoculated</code> (yes or no) and <code>result</code> (lived or died).</p>
+<p>If 97.54% of the inoculated people lived, what proportion of inoculated people must have died? Give a proportion (not a percent).</p>
+
+<p>[AB0]</p>
+
+<p><small>Guided Practice 3.36, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>There were only two possible outcomes: lived or died. This means that 100% &minus; 97.54% = 2.46% of the people who were inoculated died, a proportion of 0.0246.</p>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 9.29</title>
+<meta name="example-number" content="9.29">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="9">
+<meta name="section" content="9.5 Introduction to logistic regression">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 9.29</h1>
+<div class="prompt"><p>We start by fitting a model with a single predictor: <code>honors</code>. This variable indicates whether the applicant had any type of honors listed on their resume, such as employee of the month. The following logistic regression model was fit using statistical software: <span class="math display">\[\begin{aligned}
+    \log_e \left( \frac{p_i}{1-p_i} \right)
+      = -2.4998{} +
+          0.8668{} \times\text{\texttt{honors}}
+    
+\end{aligned}\]</span> (a) If a resume is randomly selected from the study and it does not have any honors listed, what is the probability resulted in a callback?</p>
+<p>(b) What would the probability be if the resume did list some honors?</p></div>
+<h2>Solution</h2>
+<div class="solution"><p><span class="anchor" id="logisticExampleWithHonors"></span>(a) If a randomly chosen resume from those sent out is considered, and it does not list honors, then <code>honors</code> takes value 0 and the right side of the model equation equals -2.4998. Solving for <span class="math inline">\(p_i\)</span>: <span class="math inline">\(\frac{e^{-2.4998{}}}{1 + e^{-2.4998{}}}
+      = 0.076{}\)</span>. Just as we labeled a fitted value of <span class="math inline">\(y_i\)</span> with a “hat” in single-variable and multiple regression, we do the same for this probability: <span class="math inline">\(\hat{p}_i = 0.076{}\)</span>.</p>
+<p>(b) If the resume had listed some honors, then the right side of the model equation is <span class="math inline">\(-2.4998{} + 0.8668{} \times 1
+      = -1.6330{}\)</span>, which corresponds to a probability <span class="math inline">\(\hat{p}_i = 0.163{}\)</span>.</p>
+<p>Notice that we could examine -2.4998 and -1.6330 in Figure <a class="xref" href="#logitTransformationFigureHoriz">9.22</a> to estimate the probability before formally calculating the value.</p></div>
+<h2>Referenced figures</h2>
+<figure id="logitTransformationFigureHoriz">
+<p><img alt='The plot is shown showing the values of "logit(p-sub-i)" on the horizontal axis with values ranging from -6 to positive 6, and "p-sub-i" on the vertical axis with values ranging from 0 to 1. The shape of the curve is a sort of "swoop". It starts flat near 0, and curves upwards reaching a maximum slope as it crosses logit of 0 and a proportion of 0.5, at which point the slope starts tapering off again and flattening out as it approaches a value of 1. The following points are annotated on the curve, where the first value of each pair is for the logit value and the second is for the corresponding probability: (-5, 0.007), (-4, 0.018), (-3, 0.05), (-2, 0.12), (-1, 0.27), (0, 0.5), (1, 0.73), (2, 0.88), (3, 0.95), (4, 0.982), (5, 0.993), (6, 0.998).' class="oi-figure" src="figures/logitTransformationFigureHoriz.svg" style="max-width:100%"/></p>
+<figcaption><span class="fig-num">Figure 9.22.</span> Values of <span class="math inline">\(p_i\)</span> against values of <span class="math inline">\(logit(p_i)\)</span>.</figcaption>
+</figure>
+<p class="meta">Example 9.29, from <a href="../../ch_regr_mult_and_log/HTML/9-5-introduction-to-logistic-regression.html">9.5 Introduction to logistic regression</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

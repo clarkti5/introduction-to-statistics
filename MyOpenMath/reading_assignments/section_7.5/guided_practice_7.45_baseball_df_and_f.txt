@@ -1,0 +1,57 @@
+MyOpenMath question: Reading 7.5, Guided Practice 7.45, Baseball positions: degrees of freedom and F
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the two df (exact) and F (within 0.01, so
+  5.08 and the book's 5.077 count).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.5: Guided Practice 7.45, Baseball positions: degrees of freedom and F (OpenIntro Statistics 4e)
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 2
+$answer[1] = 426
+$answer[2] = 5.08
+$abstolerance[2] = 0.01
+$showanswer[2] = "0.00803/0.00158 ≈ 5.08"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>bat18</code> data set has 429 Major League Baseball players from 2018, each with at least 100 at bats. On-base percentage (OBP) is roughly the fraction of times a player gets on base or hits a home run. Players are grouped by position: outfield (OF), infield (IF), and catcher (C).</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">OF</th><th style="padding:0.2em 0.7em;">IF</th><th style="padding:0.2em 0.7em;">C</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Sample size (`n_i`)</td><td style="padding:0.2em 0.7em; text-align:center;">160</td><td style="padding:0.2em 0.7em; text-align:center;">205</td><td style="padding:0.2em 0.7em; text-align:center;">64</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Sample mean (`bar(x)_i`)</td><td style="padding:0.2em 0.7em; text-align:center;">0.320</td><td style="padding:0.2em 0.7em; text-align:center;">0.318</td><td style="padding:0.2em 0.7em; text-align:center;">0.302</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Sample SD (`s_i`)</td><td style="padding:0.2em 0.7em; text-align:center;">0.043</td><td style="padding:0.2em 0.7em; text-align:center;">0.038</td><td style="padding:0.2em 0.7em; text-align:center;">0.038</td></tr>
+</table><p>ANOVA uses the test statistic `F = (MSG)/(MSE)`, where the mean square between groups (MSG) has `df_G = k - 1` and the mean square error (MSE) has `df_E = n - k`, for `k` groups and `n` total observations. The p-value is the upper tail area of the `F`-distribution.</p><p>For the baseball data, `MSG = 0.00803` and `MSE = 0.00158`. Identify the degrees of freedom associated with MSG and MSE and compute the `F` statistic (two decimal places).</p>
+
+<p>`df_G` = [AB0]</p>
+<p>`df_E` = [AB1]</p>
+<p>`F` = [AB2]</p>
+
+<p><small>Guided Practice 7.45, OpenIntro Statistics Section 7.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>There are `k = 3` groups, so `df_G = k - 1 = 2`. There are `n = n_1 + n_2 + n_3 = 429` total observations, so `df_E = n - k = 426`. Then `F = (MSG)/(MSE) = 0.00803/0.00158 ~~ 5.08`. (`F = 5.077` was computed by using values for MSG and MSE that were not rounded.)</p>

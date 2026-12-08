@@ -1,0 +1,351 @@
+MyOpenMath question: Exercise 6.33, Open source textbook
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 17 parts, equally weighted.
+- Parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: the hypotheses in words (multiple choice) and the null
+      proportion for each category (as decimals, accepted within 0.001);
+    Check: the expected counts (two decimal places, accepted within
+      0.01), whether all are at least 5 (drop-down), and independence
+      (multiple choice with the reasoning built in);
+    Calculate: each category's contribution (O - E)^2/E,
+      the degrees of freedom (exact), the chi-square
+      statistic, and the p-value;
+    Conclude: the decision (drop-down, following the student's numbers)
+      and the conclusion in context (multiple choice, not shuffled).
+- Rounding: expected counts to two decimal places (accepted within
+  0.01); contributions and the chi-square statistic to two decimal
+  places; the p-value to four decimal places (accepted within 0.002).
+  The statistic is accepted within 0.05, so a student who adds rounded
+  contributions (or uses rounded expected counts) is not marked wrong.
+  Degrees of freedom are exact. p-values come from MyOpenMath's stats
+  library: 1 - chi2cdf(X2, df).
+  Contributions are accepted within 0.05 for the same reason.
+- The Detailed Solution has a chi-square curve for the student's
+  degrees of freedom with the right tail beyond the statistic shaded,
+  drawn with showasciisvg; a statistic past the right edge is marked at
+  the edge, labeled "off the chart".
+- The survey is randomized (110-150 students; 52-66% hard copy, 18-30% printed, the rest online), so some versions reject H0 and some do not; the book's numbers do not. Set $usebook = 1 for the book's numbers (71, 30, 25 of 126).
+- With the book's numbers the key gives X2 = 2.32, df = 2 and p = 0.3135,
+  as in the solutions manual (0.313).
+- The independence choice follows the manual: the sample is not random,
+  so the condition is assumed.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.33 (OpenIntro Statistics 4e): Open source textbook
+$anstypes = "choices,number,number,number,number,number,number,choices,choices,number,number,number,number,number,number,choices,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $n = 126
+  $o1 = 71
+  $o2 = 30
+} else {
+  $n = rand(110,150)
+  $o1 = round($n*rand(52,66)/100,0)
+  $o2 = round($n*rand(18,30)/100,0)
+}
+$o3 = $n - $o1 - $o2
+loadlibrary("stats")
+$cnt5 = array("Yes, all expected counts are at least 5","No, at least one expected count is less than 5")
+$decide = array("Reject H₀","Do not reject H₀")
+$gn = $n
+$gq0 = 0.60
+$ge0 = $gn*$gq0
+$gc0 = ($o1 - $ge0)^2/$ge0
+$gde0 = prettyreal($ge0,2,"")
+$gdc0 = prettyreal($gc0,2,"")
+$gq1 = 0.25
+$ge1 = $gn*$gq1
+$gc1 = ($o2 - $ge1)^2/$ge1
+$gde1 = prettyreal($ge1,2,"")
+$gdc1 = prettyreal($gc1,2,"")
+$gq2 = 0.15
+$ge2 = $gn*$gq2
+$gc2 = ($o3 - $ge2)^2/$ge2
+$gde2 = prettyreal($ge2,2,"")
+$gdc2 = prettyreal($gc2,2,"")
+$gx2 = $gc0 + $gc1 + $gc2
+$gdx2 = prettyreal($gx2,2,"")
+$gpv = 1 - chi2cdf($gx2,2)
+$gdpv = prettyreal($gpv,4,"")
+$gemin = $ge0
+if ($ge1 < $gemin) {
+  $gemin = $ge1
+}
+if ($ge2 < $gemin) {
+  $gemin = $ge2
+}
+if ($gemin < 5) {
+  $gc5 = 1
+} else {
+  $gc5 = 0
+}
+if ($gpv < 0.05) {
+  $greject = 0
+  $gconcl = 1
+  $gdec = "Since the p-value is less than `alpha = 0.05`, we reject `H_0`."
+} else {
+  $greject = 1
+  $gconcl = 0
+  $gdec = "Since the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+if ($gconcl == 0) {
+  $gctext = "The data do not provide strong evidence that the professor&rsquo;s predictions were inaccurate."
+}
+if ($gconcl == 1) {
+  $gctext = "The data provide strong evidence that the professor&rsquo;s predictions were inaccurate: the formats students used do not follow his predicted distribution."
+}
+// hypotheses
+$questions[0] = array("H<sub>0</sub>: The distribution of the format of the book used by the students follows the professor&rsquo;s predictions (60%, 25%, 15%). H<sub>A</sub>: The distribution does not follow the professor&rsquo;s predictions.","H<sub>0</sub>: The distribution does not follow the professor&rsquo;s predictions. H<sub>A</sub>: The distribution follows the professor&rsquo;s predictions.","H<sub>0</sub>: Students are equally likely to use each of the three formats. H<sub>A</sub>: They are not.","H<sub>0</sub>: The sample counts match the professor&rsquo;s predictions exactly. H<sub>A</sub>: Every predicted percent is wrong.")
+$answer[0] = 0
+// null proportion: Hard copy
+$answer[1] = $gq0
+$abstolerance[1] = 0.001
+$showanswer[1] = "0.60"
+// null proportion: Print
+$answer[2] = $gq1
+$abstolerance[2] = 0.001
+$showanswer[2] = "0.25"
+// null proportion: Online
+$answer[3] = $gq2
+$abstolerance[3] = 0.001
+$showanswer[3] = "0.15"
+// expected: Hard copy
+$answer[4] = $ge0
+$abstolerance[4] = 0.01
+$showanswer[4] = "$gn &times; 0.60 &asymp; $gde0"
+// expected: Print
+$answer[5] = $ge1
+$abstolerance[5] = 0.01
+$showanswer[5] = "$gn &times; 0.25 &asymp; $gde1"
+// expected: Online
+$answer[6] = $ge2
+$abstolerance[6] = 0.01
+$showanswer[6] = "$gn &times; 0.15 &asymp; $gde2"
+// expected counts at least 5
+$questions[7] = $cnt5
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = $gc5
+// independence
+$questions[8] = array("The sample is not random, but if the proportions are stable from one term to the next and students are not affecting each other&rsquo;s choices, we can assume independence.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[8] = 0
+// contribution: Hard copy
+$answer[9] = $gc0
+$abstolerance[9] = 0.05
+$showanswer[9] = "`($o1 -$gde0)^2/$gde0 ~~ $gdc0`"
+// contribution: Print
+$answer[10] = $gc1
+$abstolerance[10] = 0.05
+$showanswer[10] = "`($o2 -$gde1)^2/$gde1 ~~ $gdc1`"
+// contribution: Online
+$answer[11] = $gc2
+$abstolerance[11] = 0.05
+$showanswer[11] = "`($o3 -$gde2)^2/$gde2 ~~ $gdc2`"
+// df
+$answer[12] = 2
+$showanswer[12] = "3 - 1 = 2"
+// chi-square
+$answer[13] = $gx2
+$abstolerance[13] = 0.05
+$showanswer[13] = "$gdx2"
+// p-value
+$answer[14] = $gpv
+$abstolerance[14] = 0.002
+$showanswer[14] = "$gdpv"
+// decision
+$questions[15] = $decide
+$displayformat[15] = "select"
+$noshuffle[15] = "all"
+$answer[15] = $greject
+// conclusion
+$questions[16] = array("The data do not provide strong evidence that the professor&rsquo;s predictions were inaccurate.","The data provide strong evidence that the professor&rsquo;s predictions were inaccurate: the formats students used do not follow his predicted distribution.","The data prove that the professor&rsquo;s predictions were exactly right.","The data provide strong evidence that every one of the professor&rsquo;s predicted percents is wrong.")
+$answer[16] = $gconcl
+$noshuffle[16] = "all"
+// chi-square curve with df = 2, right tail beyond the statistic shaded
+$c1df = 2
+$c1R = round($c1df + 5*sqrt(2*$c1df),0)
+$c1g = 1
+$c1h = $c1df/2
+if ($c1df == 1) {
+  $c1g = 1.7724539
+}
+if ($c1df == 3) {
+  $c1g = 0.8862269
+}
+if ($c1df == 4) {
+  $c1g = 1
+}
+if ($c1df == 5) {
+  $c1g = 1.3293404
+}
+if ($c1df == 6) {
+  $c1g = 2
+}
+if ($c1df == 7) {
+  $c1g = 3.3233510
+}
+if ($c1df == 8) {
+  $c1g = 6
+}
+if ($c1df == 9) {
+  $c1g = 11.6317284
+}
+if ($c1df == 10) {
+  $c1g = 24
+}
+if ($c1df == 11) {
+  $c1g = 52.3427778
+}
+if ($c1df == 12) {
+  $c1g = 120
+}
+$c1c = 1/(2^$c1h*$c1g)
+$c1y0 = 0
+if ($c1df == 2) {
+  $c1y0 = 0.5
+}
+if ($c1df == 1) {
+  $c1y0 = 0.6
+}
+$c1ymax = $c1y0
+$c1pts = "[0," . $c1y0 . "]"
+for ($i=1..80) {
+  $c1x = $c1R*$i/80
+  $c1y = $c1c*$c1x^($c1h - 1)*exp(-$c1x/2)
+  if ($c1y > 0.6) {
+    $c1y = 0.6
+  }
+  if ($c1y > $c1ymax) {
+    $c1ymax = $c1y
+  }
+  $c1pts .= ",[" . round($c1x,4) . "," . round($c1y,5) . "]"
+}
+$c1s = $gx2
+$c1edge = 0
+if ($c1s > $c1R) {
+  $c1s = $c1R
+  $c1edge = 1
+}
+$c1sh = "[" . round($c1s,4) . ",0]"
+for ($i=0..40) {
+  $c1x = $c1s + ($c1R - $c1s)*$i/40
+  $c1y = $c1c*$c1x^($c1h - 1)*exp(-$c1x/2)
+  if ($c1y > 0.6) {
+    $c1y = 0.6
+  }
+  $c1sh .= ",[" . round($c1x,4) . "," . round($c1y,5) . "]"
+}
+$c1sh .= ",[" . $c1R . ",0]"
+$c1top = 1.3*$c1ymax
+$c1bot = -0.2*$c1ymax
+$c1mt = 1.12*$c1ymax
+$c1tk = -0.04*$c1ymax
+$c1lab = "χ² = " . $gdx2
+if ($c1edge == 1) {
+  $c1lab = $c1lab . " (off the chart)"
+}
+$c1an = "above"
+if ($c1s > 0.6*$c1R) {
+  $c1an = "left"
+}
+$gcurve = 'initPicture(' . (-0.03*$c1R) . ',' . (1.03*$c1R) . ',' . $c1bot . ',' . $c1top . ');'
+$gcurve .= 'stroke="none";fill="lightblue";path([' . $c1sh . ']);'
+$gcurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $c1pts . ']);strokewidth="1";line([0,0],[' . $c1R . ',0]);'
+$gcurve .= 'line([0,0],[0,' . $c1tk . ']);text([0,' . $c1tk . '],"0","below");'
+$gcurve .= 'line([' . $c1s . ',0],[' . $c1s . ',' . $c1mt . ']);text([' . $c1s . ',' . $c1mt . '],"' . $c1lab . '","' . $c1an . '");'
+$gcurve = showasciisvg($gcurve,420,170,"Chi-square curve with $c1df degrees of freedom; the right tail beyond the test statistic is shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A professor using an open source introductory statistics book predicts that 60% of the students will purchase a hard copy of the book, 25% will print it out from the web, and 15% will read it online. At the end of the semester he asks his students to complete a survey where they indicate what format of the book they used. Of the $n students, $o1 said they bought a hard copy of the book, $o2 said they printed it out from the web, and $o3 said they read it online. Test whether the professor&rsquo;s predictions were inaccurate, using a significance level of `alpha = 0.05`. Give expected counts, contributions and the test statistic to two decimal places, and the p-value to four decimal places.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:<br/>[AB0]</p>
+
+<p>Null proportion for each category (as decimals):</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Format</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Hard copy</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Print</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Online</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Proportion</td><td style="padding:2px 10px; text-align:right;">[AB1]</td><td style="padding:2px 10px; text-align:right;">[AB2]</td><td style="padding:2px 10px; text-align:right;">[AB3]</td></tr>
+</table>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Expected counts under `H_0`:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Format</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Hard copy</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Print</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Online</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Expected</td><td style="padding:2px 10px; text-align:right;">[AB4]</td><td style="padding:2px 10px; text-align:right;">[AB5]</td><td style="padding:2px 10px; text-align:right;">[AB6]</td></tr>
+</table>
+
+<p>Are the expected counts large enough? [AB7]</p>
+
+<p>Is the independence condition met?<br/>[AB8]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Contribution of each category, `((O - E)^2)/E`:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Format</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Hard copy</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Print</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Online</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Contribution</td><td style="padding:2px 10px; text-align:right;">[AB9]</td><td style="padding:2px 10px; text-align:right;">[AB10]</td><td style="padding:2px 10px; text-align:right;">[AB11]</td></tr>
+</table>
+
+<p>Degrees of freedom: `df` = [AB12]</p>
+
+<p>Test statistic: `X^2` = [AB13]</p>
+
+<p>p-value: [AB14]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB15]</p>
+
+<p>Which conclusion is correct?<br/>[AB16]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p><strong>Prepare.</strong> H<sub>0</sub>: The distribution of the format of the book used by the students follows the professor&rsquo;s predictions (60%, 25%, 15%). H<sub>A</sub>: The distribution does not follow the professor&rsquo;s predictions. The null proportions are 0.60, 0.25, 0.15.</p>
+
+<p><strong>Check.</strong> The sample is not random, but if the proportions are stable from one term to the next and students are not affecting each other&rsquo;s choices, we can assume independence. Sample size: the expected counts, `E = n xx p_0`, are</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Format</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Hard copy</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Print</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Online</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Observed</td><td style="padding:2px 10px; text-align:right;">$o1</td><td style="padding:2px 10px; text-align:right;">$o2</td><td style="padding:2px 10px; text-align:right;">$o3</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Expected</td><td style="padding:2px 10px; text-align:right;">$gde0</td><td style="padding:2px 10px; text-align:right;">$gde1</td><td style="padding:2px 10px; text-align:right;">$gde2</td></tr>
+</table>
+<p>These are all at least 5.</p>
+
+<p><strong>Calculate.</strong></p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Format</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Hard copy</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Print</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Online</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">`((O - E)^2)/E`</td><td style="padding:2px 10px; text-align:right;">$gdc0</td><td style="padding:2px 10px; text-align:right;">$gdc1</td><td style="padding:2px 10px; text-align:right;">$gdc2</td></tr>
+</table>
+<p>`X^2 = sum ((O - E)^2)/E ~~ $gdx2`, `df = 3 - 1 = 2`, and the p-value is P(`chi_2^2 > $gdx2`) &asymp; $gdpv.</p>
+<p style="text-align:center;">$gcurve</p>
+
+<p><strong>Conclude.</strong> $gdec $gctext</p>

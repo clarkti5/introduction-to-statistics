@@ -1,0 +1,44 @@
+MyOpenMath question: Reading 7.4, Example 7.32, A blood pressure trial: the standard error
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (four decimal places; accepts 1.6971 and the book's 1.70).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.4: Example 7.32, A blood pressure trial: the standard error (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = 1.69855
+$abstolerance[0] = 0.00155
+$showanswer[0] = "sqrt(12²/100 + 12²/100) ≈ 1.6971"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A pharmaceutical company has developed a new drug for lowering blood pressure and is preparing a clinical trial. They recruit people who are taking a particular standard blood pressure medication; people in the control group will continue to take their current medication. Previous studies suggest the standard deviation of patients&rsquo; systolic blood pressures will be about 12 mmHg, with a roughly symmetric distribution.</p><p>For two independent samples, `SE = sqrt(s_1^2/n_1 + s_2^2/n_2)`.</p><p>If we had 100 patients per group, what would be the approximate standard error for `bar(x)_(trmt) - bar(x)_(ctrl)`? Round to four decimal places. [AB0]</p>
+
+<p><small>Example 7.32, OpenIntro Statistics Section 7.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`SE = sqrt(s_(trmt)^2/n_(trmt) + s_(ctrl)^2/n_(ctrl)) = sqrt(12^2/100 + 12^2/100) ~~ 1.70`. This may be an imperfect estimate, since the standard deviation estimate we used may not be perfectly correct for this group of patients. However, it is sufficient for our purposes.</p>

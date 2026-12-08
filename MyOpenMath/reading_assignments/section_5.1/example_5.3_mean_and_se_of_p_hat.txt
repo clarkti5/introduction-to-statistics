@@ -1,0 +1,51 @@
+MyOpenMath question: Reading 5.1, Example 5.3, The mean and standard error of p̂
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, within 0.0001. The SE key is 0.0103 at
+  four decimal places (the book rounds to 0.010 and uses 0.010 afterward).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.1: Example 5.3, The mean and standard error of p̂ (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = 0.88
+$abstolerance[0] = 0.0001
+$answer[1] = sqrt(0.88*0.12/1000)
+$abstolerance[1] = 0.0001
+$showanswer[1] = "sqrt(0.88(0.12)/1000) ≈ 0.0103"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A Pew Research poll asked a random sample of 1000 American adults whether they supported expanding the role of solar power; 88.7% did. To study sampling variability, the section simulates many samples of size `n = 1000` from a population where the true proportion is `p = 0.88`.</p><p>According to the Central Limit Theorem, the mean of the sampling distribution of `hat(p)` is `mu_(hat(p)) = p` and its standard error is `SE_(hat(p)) = sqrt((p(1-p))/n)`. Compute these when `p = 0.88` and `n = 1000`. Round to four decimal places.</p>
+
+<p>`mu_(hat(p))` = [AB0]</p>
+
+<p>`SE_(hat(p))` = [AB1]</p>
+
+<p><small>Example 5.3, OpenIntro Statistics Section 5.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The mean of the `hat(p)`&rsquo;s is simply the population proportion: `mu_(hat(p)) = 0.88`. The standard error is `SE_(hat(p)) = sqrt((0.88(1 - 0.88))/1000) ~~ 0.0103` (about 0.010, the value the book uses from here on).</p>

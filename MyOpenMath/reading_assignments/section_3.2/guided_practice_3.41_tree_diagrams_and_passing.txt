@@ -1,0 +1,151 @@
+MyOpenMath question: Reading 3.2, Guided Practice 3.41, Tree diagrams and passing the course
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- The tree is graded on a fill-in tree in the Question Text, built as an
+  HTML table with the branch lines drawn as cell borders, as in Exercise
+  3.19: two drop-downs choose the variable for each level of branches
+  (the same two options, not shuffled), then a box on each branch and a
+  box for each joint probability. Branch and joint probabilities within
+  0.0001.
+- The Detailed Solution draws the tree with showasciisvg ($tree), followed
+  by the same tree as a table.
+- Then (b) P(passed) and (c) P(can construct | passed), within 0.0001
+  (keys 0.8820 and 0.8578, as in the book). Sixteen parts in all.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Guided Practice 3.41, Tree diagrams and passing the course (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,number,number,number,number,number,number,number,number,number,number,number,number"
+
+loadlibrary("stats")
+$tvars = array("Can construct tree diagrams?","Passed?")
+$questions[0] = $tvars
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$questions[1] = $tvars
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[0] = 0
+$answer[1] = 1
+$tp0 = 0.78
+$answer[2] = $tp0
+$abstolerance[2] = 0.0001
+$showanswer[2] = "0.78"
+$tc00 = 0.97
+$answer[4] = $tc00
+$abstolerance[4] = 0.0001
+$showanswer[4] = "0.97"
+$tj00 = $tp0*$tc00
+$dtj00 = prettyreal($tj00,4,"")
+$answer[8] = $tj00
+$abstolerance[8] = 0.0001
+$showanswer[8] = "0.78 &times; 0.97 = $dtj00"
+$tc01 = 0.03
+$answer[5] = $tc01
+$abstolerance[5] = 0.0001
+$showanswer[5] = "0.03"
+$tj01 = $tp0*$tc01
+$dtj01 = prettyreal($tj01,4,"")
+$answer[9] = $tj01
+$abstolerance[9] = 0.0001
+$showanswer[9] = "0.78 &times; 0.03 = $dtj01"
+$tp1 = 0.22
+$answer[3] = $tp1
+$abstolerance[3] = 0.0001
+$showanswer[3] = "0.22"
+$tc10 = 0.57
+$answer[6] = $tc10
+$abstolerance[6] = 0.0001
+$showanswer[6] = "0.57"
+$tj10 = $tp1*$tc10
+$dtj10 = prettyreal($tj10,4,"")
+$answer[10] = $tj10
+$abstolerance[10] = 0.0001
+$showanswer[10] = "0.22 &times; 0.57 = $dtj10"
+$tc11 = 0.43
+$answer[7] = $tc11
+$abstolerance[7] = 0.0001
+$showanswer[7] = "0.43"
+$tj11 = $tp1*$tc11
+$dtj11 = prettyreal($tj11,4,"")
+$answer[11] = $tj11
+$abstolerance[11] = 0.0001
+$showanswer[11] = "0.22 &times; 0.43 = $dtj11"
+$tree = 'initPicture(0,100,0,66);'
+$tree .= 'line([3,33.4],[30,47.4]);line([3,33.4],[30,19.4]);'
+$tree .= 'line([31,47.4],[58,55.8]);line([31,47.4],[58,39.0]);line([31,19.4],[58,27.8]);line([31,19.4],[58,11.0]);'
+$tree .= 'text([15,63],"Can construct tree diagrams?");text([45,63],"Passed?");'
+$tree .= 'text([15,40.4],"Yes, 0.78","above");'
+$tree .= 'text([42,51.6],"Passed, 0.97","above");'
+$tree .= 'text([59,55.8],"' . "0.78 * 0.97 = $dtj00" . '","right");'
+$tree .= 'text([42,43.2],"Did not pass, 0.03","below");'
+$tree .= 'text([59,39.0],"' . "0.78 * 0.03 = $dtj01" . '","right");'
+$tree .= 'text([15,26.4],"No, 0.22","below");'
+$tree .= 'text([42,23.6],"Passed, 0.57","above");'
+$tree .= 'text([59,27.8],"' . "0.22 * 0.57 = $dtj10" . '","right");'
+$tree .= 'text([42,15.2],"Did not pass, 0.43","below");'
+$tree .= 'text([59,11.0],"' . "0.22 * 0.43 = $dtj11" . '","right");'
+$treealt = "Tree diagram. First branch, Can construct tree diagrams?: Yes 0.78; No 0.22. Second branch, Passed?: after Yes, Passed 0.97 (joint $dtj00) and Did not pass 0.03 (joint $dtj01); after No, Passed 0.57 (joint $dtj10) and Did not pass 0.43 (joint $dtj11)."
+$tree = showasciisvg($tree,560,330,$treealt)
+$answer[12] = $tj00+$tj10
+$abstolerance[12] = 0.0001
+$showanswer[12] = "0.7566 + 0.1254 = 0.8820"
+$answer[13] = $tj00/($tj00+$tj10)
+$abstolerance[13] = 0.0001
+$showanswer[13] = "0.7566/0.8820 &asymp; 0.8578"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>After an introductory statistics course, 78% of students can successfully construct tree diagrams. Of those who can construct tree diagrams, 97% passed, while only 57% of those students who could not construct tree diagrams passed.</p>
+<p>Organize this information into a tree diagram. Choose the variable for each level of branches, then enter the probability on each branch and the joint probability at the end of each path. Round to four decimal places.</p>
+<table style="border-collapse:collapse; margin:0.75em 0;">
+<tr><td></td><td></td><th style="padding:0 6px 6px 6px; text-align:left; font-weight:normal;">[AB0]</th><th style="padding:0 6px 6px 6px; text-align:left; font-weight:normal;">[AB1]</th><th style="padding:0 6px 6px 6px; text-align:left;">Joint probability</th></tr>
+<tr><td rowspan="8" style="padding:0 4px; vertical-align:middle;">&#9679;</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Passed, [AB4]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB8]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Yes, [AB2]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">Did not pass, [AB5]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB9]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0; border-bottom:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Passed, [AB6]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB10]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">No, [AB3]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">Did not pass, [AB7]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB11]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+</table>
+
+<p>Probability that a randomly selected student passed: [AB12]</p>
+
+<p>Probability a student is able to construct a tree diagram if it is known that she passed: [AB13]</p>
+
+<p><small>Guided Practice 3.41, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>A tree diagram of this scenario:</p>
+<p style="text-align:center;">$tree</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Can construct tree diagrams?</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Passed?</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Joint probability</th></tr>
+<tr><td style="padding:2px 10px;">Yes (0.78)</td><td style="padding:2px 10px;">Passed (0.97)</td><td style="padding:2px 10px;">0.78 &times; 0.97 = $dtj00</td></tr>
+<tr><td style="padding:2px 10px;">Yes (0.78)</td><td style="padding:2px 10px;">Did not pass (0.03)</td><td style="padding:2px 10px;">0.78 &times; 0.03 = $dtj01</td></tr>
+<tr><td style="padding:2px 10px;">No (0.22)</td><td style="padding:2px 10px;">Passed (0.57)</td><td style="padding:2px 10px;">0.22 &times; 0.57 = $dtj10</td></tr>
+<tr><td style="padding:2px 10px;">No (0.22)</td><td style="padding:2px 10px;">Did not pass (0.43)</td><td style="padding:2px 10px;">0.22 &times; 0.43 = $dtj11</td></tr>
+</table>
+<p>(b) Identify which two joint probabilities represent students who passed, and add them: `P(text(passed)) = 0.7566 + 0.1254 = 0.8820`.</p>
+<p>(c) `P(text(construct tree diagram) | text(passed)) = 0.7566/0.8820 ~~ 0.8578`.</p>

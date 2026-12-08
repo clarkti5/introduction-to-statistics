@@ -1,0 +1,54 @@
+MyOpenMath question: Reading 7.4, Guided Practice 7.38, Separation for 90% power at alpha = 0.01
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted (within 0.01).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.4: Guided Practice 7.38, Separation for 90% power at alpha = 0.01 (OpenIntro Statistics 4e)
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 1.28
+$abstolerance[0] = 0.01
+$showanswer[0] = "1.2816"
+$answer[1] = 2.58
+$abstolerance[1] = 0.01
+$showanswer[1] = "2.5758"
+$answer[2] = 3.86
+$abstolerance[2] = 0.01
+$showanswer[2] = "1.28 + 2.58 = 3.86"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <em>power</em> of a test is the probability of rejecting `H_0` when the alternative is true. For large samples, the difference in sample means is approximately normal, so we can use the normal distribution (with software) in place of the `t`-distribution.</p><p>Suppose the targeted power was 90% and we were using `alpha = 0.01`. How many standard errors should separate the centers of the null and alternative distributions, where the alternative distribution is centered at the minimum effect size of interest? Use software; round to two decimal places.</p>
+
+<p>`Z` with 90% of the distribution below it: [AB0]</p>
+<p>Rejection-region cutoff for `alpha = 0.01` (in standard errors): [AB1]</p>
+<p>Number of standard errors between the centers: [AB2]</p>
+
+<p><small>Guided Practice 7.38, OpenIntro Statistics Section 7.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>First, find the Z-score such that 90% of the distribution is below it: `Z = 1.28`. Next, find the cutoffs for the rejection regions: `+-2.58`. Then the difference in centers should be about `1.28 xx SE + 2.58 xx SE = 3.86 xx SE`.</p>

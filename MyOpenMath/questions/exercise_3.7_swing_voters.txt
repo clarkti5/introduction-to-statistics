@@ -1,0 +1,133 @@
+MyOpenMath question: Exercise 3.7, Swing voters
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: (a) and (f) multiple choice with the
+  reasoning built in, (b)-(e) percents rounded to two decimal places.
+- The book's part (b) asks students to draw a Venn diagram. Here (b)
+  asks for the one region the other parts don't cover; the Venn diagram,
+  drawn from the student's own numbers with showasciisvg, is in the
+  Detailed Solution, with the regions also listed in text.
+- The percents are randomized (Independent 30-40%, swing 18-28%, both
+  8-14%), and a where condition keeps P(Independent) x P(swing) at least
+  2 points away from P(both), so (f) is always "dependent." Set
+  $usebook = 1 for the book's numbers (35%, 23%, 11%).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.7 (OpenIntro Statistics 4e): Swing voters
+$anstypes = "choices,number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $pa = 35
+  $pb = 23
+  $pb2 = 11
+} else {
+  {
+    $pa = rand(30,40)
+    $pb = rand(18,28)
+    $pb2 = rand(8,14)
+  } where (abs($pa*$pb/100 - $pb2) >= 2)
+}
+
+// regions (percents)
+$aonly = $pa - $pb2
+$bonly = $pb - $pb2
+$union = $pa + $pb - $pb2
+$neither = 100 - $union
+$prod = $pa*$pb/100
+$daonly = prettyreal($aonly,0,"")
+$dboth = prettyreal($pb2,0,"")
+$dbonly = prettyreal($bonly,0,"")
+$dneither = prettyreal($neither,0,"")
+$dunion = prettyreal($union,0,"")
+$dprod = prettyreal($prod,2,"")
+
+// (a) disjoint?
+$questions[0] = array("No. Some people are in both groups, so the events can happen at the same time.","Yes. A person cannot be in both groups.","Yes. The two percents add to less than 100%.","No. The two percents are different.")
+$answer[0] = 0
+// (b) Swing only, percent
+$answer[1] = $bonly
+$reqdecimals[1] = 2
+$showanswer[1] = "$dbonly"
+// (c) Independent only, percent
+$answer[2] = $aonly
+$reqdecimals[2] = 2
+$showanswer[2] = "$daonly"
+// (d) either, percent
+$answer[3] = $union
+$reqdecimals[3] = 2
+$showanswer[3] = "$dunion"
+// (e) neither, percent
+$answer[4] = $neither
+$reqdecimals[4] = 2
+$showanswer[4] = "$dneither"
+// (f) independent?
+$questions[5] = array("No. P(Independent) &times; P(Swing) does not equal P(both), so the events are dependent.","Yes. P(Independent) &times; P(Swing) equals P(both).","Yes. The survey respondents were randomly sampled.","No. The events are disjoint, so they must be dependent.")
+$answer[5] = 0
+
+// Venn diagram for the Detailed Solution, drawn from this student's numbers
+$venn = 'initPicture(0,100,0,62);'
+$venn .= 'rect([2,2],[98,60]);circle([39,29],22);circle([61,29],22);'
+$venn .= 'text([30,56],"Independent");text([70,56],"Swing");'
+$venn .= 'text([28,29],"' . "$daonly%" . '");'
+$venn .= 'text([50,29],"' . "$dboth%" . '");'
+$venn .= 'text([72,29],"' . "$dbonly%" . '");'
+$venn .= 'text([82,6],"' . "Neither: $dneither%" . '");'
+$vennalt = "Venn diagram with overlapping circles Independent and Swing. Independent only: $daonly%. Both: $dboth%. Swing only: $dbonly%. Neither: $dneither%."
+$venn = showasciisvg($venn,420,260,$vennalt)
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A Pew Research survey asked 2,373 randomly sampled registered voters their political affiliation (Republican, Democrat, or Independent) and whether or not they identify as swing voters. $pa% of respondents identified as Independent, $pb% identified as swing voters, and $pb2% identified as both.</p>
+
+<p>(a) Are being Independent and being a swing voter disjoint, i.e. mutually exclusive?<br/>[AB0]</p>
+
+<p>(b) What percent of voters are swing voters but not Independent? Round to two decimal places.<br/>[AB1] %</p>
+
+<p>(c) What percent of voters are Independent but not swing voters? Round to two decimal places.<br/>[AB2] %</p>
+
+<p>(d) What percent of voters are Independent or swing voters? Round to two decimal places.<br/>[AB3] %</p>
+
+<p>(e) What percent of voters are neither Independent nor swing voters? Round to two decimal places.<br/>[AB4] %</p>
+
+<p>(f) Is the event that someone is a swing voter independent of the event that someone is a political Independent?<br/>[AB5]</p>
+
+<p><small>Source: Pew Research Center, With Voters Focused on Economy, Obama Lead Narrows, data collected between April 4-15, 2012. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) No, there are voters who are both Independent and swing voters.</p>
+
+<p>The Venn diagram below summarizes the variables and their probabilities.</p>
+<p style="text-align:center;">$venn</p>
+<p>Independent only: $daonly%. Both: $dboth%. Swing only: $dbonly%. Neither: $dneither%.</p>
+
+<p>(b) Since $pb% of voters are swing voters and $pb2% are both, the other $dbonly% are swing voters who are not Independent.</p>
+
+<p>(c) Each Independent voter is either a swing voter or not. Since $pa% of voters are Independents and $pb2% are both Independent and swing voters, the other $daonly% must not be swing voters.</p>
+
+<p>(d) Use the General Addition Rule: P(Independent or swing) = P(Independent) + P(swing) &minus; P(Independent and swing) = $pa% + $pb% &minus; $pb2% = $dunion%.</p>
+
+<p>(e) P(neither) = 100% &minus; $dunion% = $dneither%.</p>
+
+<p>(f) P(Independent) &times; P(swing) = `0.$pa xx 0.$pb ~~` $dprod%, which does not equal P(Independent and swing) = $pb2%, so the events are dependent.</p>

@@ -1,0 +1,109 @@
+MyOpenMath question: Exercise 6.44, Acetaminophen and liver damage
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) which proportion to plan with
+  (multiple choice: 0.5, since there is no earlier estimate), z*
+  (accepted within 0.01), the sample size (rounded up; anything from the
+  value with the software z* to the value with the table z*, 2.33, is
+  accepted), and the money needed (the matching range of
+  payment x sample size); (b) the effect of fewer subjects (multiple
+  choice).
+- The margin of error (2%, 2.5% or 3%) and the payment (&#36;15, &#36;20 or
+  &#36;25) are randomized. Set $usebook = 1 for the book's numbers (2%,
+  &#36;20).
+- With the book's numbers the key gives n = 3,383 and &#36;67,660 (z* =
+  2.3263); the solutions manual uses 2.33 and gets 3,394 and &#36;67,880.
+  Both are accepted.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.44 (OpenIntro Statistics 4e): Acetaminophen and liver damage
+$anstypes = "choices,number,number,number,choices"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $mep = 2
+  $pay = 20
+} else {
+  $mep = randfrom(array(2,2.5,3))
+  $pay = randfrom(array(15,20,25))
+}
+$mes = $mep/100
+$zs = invnormalcdf(0.99,8)
+$dzs = prettyreal($zs,4,"")
+// (a) p to use
+$questions[0] = array("0.5: with no earlier estimate of the proportion, 0.5 gives the largest (most conservative) sample size.","0: no one has liver damage until we find out otherwise.","0.98, the confidence level.","0.02, the margin of error.")
+$answer[0] = 0
+// z*
+$answer[1] = $zs
+$abstolerance[1] = 0.01
+$showanswer[1] = "$dzs"
+$ss_zs = invnormalcdf(1 - (1 - 98/100)/2,8)
+$ss_lo = ceil($ss_zs^2*0.5*(1-0.5)/($mes)^2)
+$ss_hi = ceil(2.33^2*0.5*(1-0.5)/($mes)^2)
+if ($ss_hi < $ss_lo) {
+  $ss_t = $ss_lo
+  $ss_lo = $ss_hi
+  $ss_hi = $ss_t
+}
+$answer[2] = ($ss_lo + $ss_hi)/2
+$abstolerance[2] = ($ss_hi - $ss_lo)/2 + 0.5
+$dss_zs = prettyreal($ss_zs,4,"")
+$showanswer[2] = "$ss_lo (using z* = $dss_zs; $ss_hi with z* = 2.33)"
+$m_lo = $pay*$ss_lo
+$m_hi = $pay*$ss_hi
+$sm_lo = prettyint($m_lo)
+$sm_hi = prettyint($m_hi)
+$answer[3] = ($m_lo + $m_hi)/2
+$abstolerance[3] = ($m_hi - $m_lo)/2 + 0.5
+$showanswer[3] = "&#36;$sm_lo (using z* = $dzs; &#36;$sm_hi with z* = 2.33)"
+// (b)
+$questions[4] = array("Fewer subjects increase the margin of error, so the interval would be wider (less precise).","The interval would be narrower.","The interval would stay the same width, since the confidence level is unchanged.","The interval would shift to the left.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>It is believed that large doses of acetaminophen (the active ingredient in over the counter pain relievers like Tylenol) may cause damage to the liver. A researcher wants to conduct a study to estimate the proportion of acetaminophen users who have liver damage. For participating in this study, he will pay each subject &#36;$pay and provide a free medical consultation if the patient has liver damage.</p>
+
+<p>(a) If he wants to limit the margin of error of his 98% confidence interval to $mep%, what is the minimum amount of money he needs to set aside to pay his subjects? Round the critical value to four decimal places.</p>
+
+<p>What proportion should he use in the sample size calculation?<br/>[AB0]</p>
+
+<p>Critical value: `z^**` = [AB1]</p>
+
+<p>Minimum number of subjects: [AB2]</p>
+
+<p>Minimum amount of money: &#36;[AB3]</p>
+
+<p>(b) The amount you calculated in part (a) is substantially over his budget so he decides to use fewer subjects. How will this affect the width of his confidence interval?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Since we are not given information from a previous study to use as an estimate for `hat(p)`, we use 0.5, as it will yield the most conservative estimate. With `z^** = $dzs`:</p>
+<p>`ME = z^** sqrt((hat(p)(1 - hat(p)))/n) <= $mes -> n >= ($dzs^2 xx 0.5 xx 0.5)/($mes)^2`</p>
+<p>so the researcher needs at least $ss_lo subjects, and therefore needs to set aside at least &#36;$pay &times; $ss_lo = &#36;$sm_lo. (With the table value 2.33, these are $ss_hi subjects and &#36;$sm_hi.)</p>
+
+<p>(b) Decreasing the sample size would increase the margin of error, hence make the interval wider, i.e. the interval would lose precision.</p>

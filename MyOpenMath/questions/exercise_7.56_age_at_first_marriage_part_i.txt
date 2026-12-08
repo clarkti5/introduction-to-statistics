@@ -1,0 +1,216 @@
+MyOpenMath question: Exercise 7.56, Age at first marriage, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload age_at_first_marriage_intro_hist.png (it is in this folder),
+   set its variable name to:   age
+   and its description to:
+   Histogram of age at first marriage, right skewed and centered near 23, from about 12 to 45.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Fifteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: the parameter (multiple choice) and the point estimate
+      (symbol drop-down: p, p-hat, mu, x-bar; then its value);
+    Check: independence and normality (multiple choice);
+    Calculate: df, t*, SE, ME and the bounds (ME and bounds accepted
+      within 0.01, so a t-table value of t* is accepted);
+    Conclude: "We are __% confident that [drop-down] is between __ and
+      __." (drop-down not shuffled: the population mean first).
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- Nothing is randomized: the exercise has a figure of the data.
+- The solutions manual uses z* = 1.96 and gets (23.32, 23.56); the key uses
+  t* with df = 5533 (1.9604) and gets (23.3156, 23.5644). Both are accepted.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.56 (OpenIntro Statistics 4e): Age at first marriage, Part I
+$anstypes = "choices,choices,number,choices,choices,number,number,number,number,number,number,number,choices,number,number"
+
+loadlibrary("stats")
+$n = 5534
+$xb = 23.44
+$s = 4.72
+$conf = 95
+$df = $n - 1
+$se = $s/sqrt($n)
+$dxb = prettyreal($xb,4,"")
+$dse = prettyreal($se,4,"")
+$ts = abs(invtcdf(1 - (1 - $conf/100)/2,$df,8))
+$me = $ts*$se
+$lo = $xb - $me
+$hi = $xb + $me
+$dts = prettyreal($ts,4,"")
+$dme = prettyreal($me,4,"")
+$dlo = prettyreal($lo,4,"")
+$dhi = prettyreal($hi,4,"")
+
+// Prepare
+// parameter
+$questions[0] = array("μ, the average age at first marriage of all US women","x̄, the average age at first marriage of all US women","μ, the average age for the 5,534 sampled women","p, the proportion of women who married")
+$answer[0] = 0
+$syms = array("p","p̂","μ","x̄")
+// point estimate symbol
+$questions[1] = $syms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 3
+// point estimate
+$answer[2] = $xb
+$abstolerance[2] = 0.001
+$showanswer[2] = "$dxb"
+
+// Check
+// independence
+$questions[3] = array("The sample is random, and 5,534 women make up less than 10% of US women, so the observations are independent.","The sample size is at least 10, so the observations are independent.","The sample is large, so independence holds automatically.","Met: every woman marries only once.")
+$answer[3] = 0
+// normality
+$questions[4] = array("Yes. The data are only moderately skewed, and the sample is very large.","No. The data are skewed, so the t procedure cannot be used.","Yes, because the mean is close to the median.","We cannot check it without the raw data.")
+$answer[4] = 0
+
+// Calculate
+// df
+$answer[5] = $df
+$showanswer[5] = "$n - 1 = $df"
+// t*
+$answer[6] = $ts
+$abstolerance[6] = 0.01
+$showanswer[6] = "$dts"
+// SE
+$answer[7] = $se
+$abstolerance[7] = 0.001
+$showanswer[7] = "`$s/sqrt($n) ~~ $dse`"
+// ME
+$answer[8] = $me
+$abstolerance[8] = 0.01
+$showanswer[8] = "`$dts xx $dse ~~ $dme`"
+// lower
+$answer[9] = $lo
+$abstolerance[9] = 0.01
+$showanswer[9] = "$dlo"
+// upper
+$answer[10] = $hi
+$abstolerance[10] = 0.01
+$showanswer[10] = "$dhi"
+
+// Conclude
+$subj = array("the average age at first marriage of all US women","the average age at first marriage for the 5,534 sampled women","the sample mean in a new random sample")
+// confidence level
+$answer[11] = $conf
+// what the interval is about
+$questions[12] = $subj
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = 0
+// lower
+$answer[13] = $lo
+$abstolerance[13] = 0.01
+$showanswer[13] = "$dlo"
+// upper
+$answer[14] = $hi
+$abstolerance[14] = 0.01
+$showanswer[14] = "$dhi"
+
+$t20df = $df
+$t20v = abs($ts)
+$t20m = $t20v
+if ($t20m > 4.3) {
+  $t20m = 4.3
+}
+$t20pts = ""
+for ($i=0..90) {
+  $t20x = -4.5 + 9*$i/90
+  $t20y = 0.4*(1 + $t20x*$t20x/$t20df)^(-($t20df + 1)/2)
+  if ($i > 0) {
+    $t20pts .= ","
+  }
+  $t20pts .= "[" . round($t20x,4) . "," . round($t20y,5) . "]"
+}
+$t20sm = "[" . (-$t20m) . ",0]"
+for ($i=0..40) {
+  $t20x = (-$t20m) + ($t20m - ((-$t20m)))*$i/40
+  $t20y = 0.4*(1 + $t20x*$t20x/$t20df)^(-($t20df + 1)/2)
+  $t20sm .= ",[" . round($t20x,4) . "," . round($t20y,5) . "]"
+}
+$t20sm .= ",[" . $t20m . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t20sm . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t20pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t20m) . ',0],[' . (-$t20m) . ',0.46]);text([' . (-$t20m) . ',0.46],"-' . "" . $dts . '","above");'
+$scurve .= 'line([' . $t20m . ',0],[' . $t20m . ',0.46]);text([' . $t20m . ',0.46],"' . "" . $dts . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t20df degrees of freedom, the middle area between -t* and t* shaded")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The National Survey of Family Growth conducted by the Centers for Disease Control gathers information on family life, marriage and divorce, pregnancy, infertility, use of contraception, and men&rsquo;s and women&rsquo;s health. One of the variables collected on this survey is the age at first marriage. The histogram below shows the distribution of ages at first marriage of 5,534 randomly sampled women between 2006 and 2010. The average age at first marriage among these women is 23.44 with a standard deviation of 4.72.</p>
+
+<p style="text-align:center;">$age</p>
+
+<p>Estimate the average age at first marriage of women using a 95% confidence interval, and interpret this interval in context. Round to four decimal places.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>What parameter is being estimated?<br/>[AB0]</p>
+
+<p>Point estimate: [AB1] = [AB2]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB3]</p>
+
+<p>Is the normality condition met?<br/>[AB4]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: `df` = [AB5]</p>
+
+<p>Critical value: `t^**` = [AB6]</p>
+
+<p>Standard error: `SE` = [AB7]</p>
+
+<p>Margin of error: `ME` = [AB8]</p>
+
+<p>Confidence interval: ( [AB9] , [AB10] )</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Complete the interpretation of the confidence interval:</p>
+<p>We are [AB11]% confident that [AB12] is between [AB13] and [AB14].</p>
+
+<p><small>Source: Centers for Disease Control and Prevention, National Survey of Family Growth, 2010. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p><strong>Prepare.</strong> The parameter is `mu`, the average age at first marriage of all US women. The point estimate is `bar(x) = $dxb`.</p>
+
+<p><strong>Check.</strong> The sample is random, and 5,534 women make up less than 10% of US women, so the observations are independent. Yes. The data are only moderately skewed, and the sample is very large.</p>
+
+<p><strong>Calculate.</strong> `df = $n - 1 = $df`, so for $conf% confidence `t^** = $dts`.</p>
+<p style="text-align:center;">$scurve</p>
+<p>`SE = s/sqrt(n) = $s/sqrt($n) ~~ $dse`, and `ME = t^** xx SE = $dts xx $dse ~~ $dme`.</p>
+<p>`bar(x) +- ME = $dxb +- $dme`, so the interval is ($dlo, $dhi).</p>
+
+<p><strong>Conclude.</strong> We are $conf% confident that the average age at first marriage of all US women is between $dlo and $dhi. </p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>

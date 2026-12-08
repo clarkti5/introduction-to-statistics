@@ -1,0 +1,95 @@
+MyOpenMath question: Reading 5.2, Guided Practice 5.15, A 99% confidence interval for wind turbines
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Thirteen parts, equally weighted: the success-failure counts (exact)
+  and the normal-model decision (drop-down), then the interval: point
+  estimate, z*, SE, bounds, and the fill-in interpretation. Key
+  (0.8188, 0.8772) with software z*; the book's (0.8186, 0.8774) counts.
+- Confidence-interval conventions as in the Chapter 5-6 exercises: z* from
+  software (within 0.01, so the book's rounded z* also counts), SE to four
+  decimal places (within 0.0001), bounds within 0.001, and the fill-in
+  interpretation "We are __% confident that [drop-down] is between __ and
+  __" (the drop-down is not shuffled).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.2: Guided Practice 5.15, A 99% confidence interval for wind turbines (OpenIntro Statistics 4e)
+$anstypes = "number,number,choices,choices,number,number,number,number,number,number,choices,number,number"
+
+loadlibrary("stats")
+$answer[0] = 848
+$answer[1] = 152
+$questions[2] = array("Yes: the sample is random and both counts are at least 10","No: at least one count is less than 10")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+$syms = array("p","p̂","μ","x̄")
+$questions[3] = $syms
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+$answer[4] = 0.848
+$abstolerance[4] = 0.0001
+$answer[5] = 2.5758
+$abstolerance[5] = 0.01
+$showanswer[5] = "2.5758"
+$answer[6] = sqrt(0.848*0.152/1000)
+$abstolerance[6] = 0.0001
+$showanswer[6] = "0.0114"
+$answer[7] = 0.8188
+$abstolerance[7] = 0.001
+$answer[8] = 0.8772
+$abstolerance[8] = 0.001
+$answer[9] = 99
+$subj = array("the proportion of all American adults who support expanding wind turbines","the proportion of the 1000 adults in the sample who support expanding wind turbines","the sample proportion in a new poll of 1000 American adults")
+$questions[10] = $subj
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = 0
+$answer[11] = 0.8188
+$abstolerance[11] = 0.001
+$answer[12] = 0.8772
+$abstolerance[12] = 0.001
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>In the same Pew Research poll of 1000 randomly sampled American adults, 84.8% supported expanding the use of wind turbines.</p><p>Confidence interval: point estimate `+-` `z^** xx SE`.</p><p>(a) Is it reasonable to model `hat(p)` using a normal distribution? The survey was a random sample.</p>
+<p>Successes: [AB0] &nbsp; Failures: [AB1]</p>
+<p>[AB2]</p>
+
+<p>(b) Create and interpret a 99% confidence interval. Round to four decimal places.</p>
+
+<p>Point estimate: [AB3] = [AB4]</p>
+
+<p>`z^**` = [AB5]</p>
+<p>`SE` = [AB6]</p>
+<p>Confidence interval: ( [AB7] , [AB8] )</p>
+
+<p>Interpretation: We are [AB9]% confident that [AB10] is between [AB11] and [AB12].</p>
+
+<p><small>Guided Practice 5.15, OpenIntro Statistics Section 5.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The survey was a random sample and counts are both `>= 10` (`1000 xx 0.848 = 848` and `1000 xx 0.152 = 152`), so independence and the success-failure condition are satisfied, and `hat(p) = 0.848` can be modeled using a normal distribution.</p>
+<p>(b) The point estimate is `hat(p) = 0.848`. For a 99% confidence interval, `z^** ~~ 2.5758` (the book uses 2.58). The standard error is `SE_(hat(p)) = sqrt((0.848(1 - 0.848))/1000) ~~ 0.0114`. The interval is `0.848 +- 2.5758 xx 0.0114 -> (0.8188, 0.8772)`. We are 99% confident the proportion of American adults that support expanding the use of wind turbines in 2018 is between 81.9% and 87.7%.</p>

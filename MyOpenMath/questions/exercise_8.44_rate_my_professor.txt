@@ -1,0 +1,198 @@
+MyOpenMath question: Exercise 8.44, Rate my professor
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload these 2 images (they are in this folder),
+   each with the variable name and description shown:
+   - rate_my_prof_scatter.png
+     variable name:   rs
+     description:
+     Scatterplot of teaching evaluation (2 to 5) against standardized beauty score (about -1.6 to 2) for 463 professors: a wide cloud with a slight upward trend.
+   - rate_my_prof_diagnostics.png
+     variable name:   rd
+     description:
+     Three diagnostic plots. Left: residuals against beauty score, randomly scattered around 0 between about -1.8 and 1.1 with similar spread throughout. Middle: a histogram of the residuals from -2 to 1.5, unimodal and somewhat left skewed. Right: residuals against order of data collection (1 to about 460), with no pattern.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 15 parts: (a) the slope; (b) the slope test (hypotheses, T and the p-value
+  read from the output, the decision and the conclusion); (c) four condition
+  verdicts from the diagnostic plots, as in the manual.
+- (a) accepts 0.1325 (from the means: (3.9983 - 4.010)/(-0.0883)) through
+  0.1330 (from T × SE = 4.13 × 0.0322): the key is the midpoint 0.13275 with
+  tolerance 0.0006. The manual gives 0.133.
+- Slope test in Prepare-Check-Calculate-Conclude form: hypotheses (symbol /
+  relation / value drop-downs and boxes, with β₁ among b₁, β₀, b₀, ρ, R;
+  two-sided, following the course convention), T and the p-value read from
+  the output, the decision and the conclusion (fixed order, with the
+  direction keyed to the sign of the slope).
+- Conditions: each of the four conditions for least squares (linearity,
+  independence, nearly normal residuals, constant variability) is a
+  multiple-choice part with three verdicts in a fixed order (met / not met
+  or questionable / cannot check, so must assume), each with a reason. The
+  book asks students to check these visually without reporting them; the
+  key follows the manual.
+- Discrepancy: the manual uses a one-sided alternative (β_beauty > 0);
+  following the course convention the test is two-sided, with the
+  conclusion's direction from the sign of the slope.
+- The book's fourth diagnostic plot (a normal probability plot) is not
+  shown in the exercise and is not included.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.44 (OpenIntro Statistics 4e): Rate my professor
+$anstypes = "number,choices,choices,number,choices,choices,number,number,number,choices,choices,choices,choices,choices,choices"
+
+$t = 4.13
+$pv = 0
+// a
+$answer[0] = 0.13275
+$abstolerance[0] = 0.0006
+$showanswer[0] = "0.1325 (from the means) or 0.1330 (from T &times; SE)"
+$syb = array("β₁","b₁","β₀","b₀","ρ","R")
+$rels = array("=","≠")
+// H0 symbol beta1
+$questions[1] = $syb
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 relation
+$questions[2] = $rels
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+// H0 value
+$answer[3] = 0
+// HA symbol
+$questions[4] = $syb
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// HA relation
+$questions[5] = $rels
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 1
+// HA value
+$answer[6] = 0
+// T from the output
+$answer[7] = 4.13
+$abstolerance[7] = 0.005
+$showanswer[7] = "4.13"
+// p-value from the output
+$answer[8] = 0
+$abstolerance[8] = 0.0001
+$showanswer[8] = "0.0000"
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < 0.05) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = 0.05`, we reject `H_0`."
+  if ($t < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+$questions[10] = array("The data do not provide convincing evidence that teaching evaluation and beauty are associated.","The data provide convincing evidence that the slope of the relationship between teaching evaluation and beauty is positive: the true slope is greater than 0.","The data provide convincing evidence that the slope of the relationship between teaching evaluation and beauty is negative: the true slope is less than 0.","The data prove that the sample slope is exactly the true slope.")
+$answer[10] = $concl
+$noshuffle[10] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide convincing evidence that teaching evaluation and beauty are associated."
+}
+if ($concl == 1) {
+  $dir = "The data provide convincing evidence that the slope of the relationship between teaching evaluation and beauty is positive: the true slope is greater than 0."
+}
+if ($concl == 2) {
+  $dir = "The data provide convincing evidence that the slope of the relationship between teaching evaluation and beauty is negative: the true slope is less than 0."
+}
+// decision
+$questions[9] = $decide
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = $reject
+// linearity
+$questions[11] = array("Met: the residuals against beauty show no curved pattern; the relationship does not appear nonlinear.","Not met or questionable: the residuals show a curved pattern.","Cannot check, so we must assume it: we have no residual plot.")
+$answer[11] = 0
+$noshuffle[11] = "all"
+// independence
+$questions[12] = array("Met: the professors are a random sample, and the residuals against order of data collection show no pattern.","Not met or questionable: the residuals against order of data collection show a trend.","Cannot check, so we must assume it: we do not know how the professors were chosen.")
+$answer[12] = 0
+$noshuffle[12] = "all"
+// nearly normal residuals
+$questions[13] = array("Met: the histogram of residuals is symmetric and bell-shaped.","Not met or questionable: the histogram of residuals is unimodal but somewhat left skewed, so this condition may not be satisfied.","Cannot check, so we must assume it: we would need a normal probability plot.")
+$answer[13] = 1
+$noshuffle[13] = "all"
+// constant variability
+$questions[14] = array("Met: the residuals are randomly scattered around 0 with about the same spread across beauty scores.","Not met or questionable: the residuals fan out for higher beauty scores.","Cannot check, so we must assume it: we would need a histogram of the residuals.")
+$answer[14] = 0
+$noshuffle[14] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Many college courses conclude by giving students the opportunity to evaluate the course and the instructor anonymously. However, the use of these student evaluations as an indicator of course quality and teaching effectiveness is often criticized because these measures may reflect the influence of non-teaching related characteristics, such as the physical appearance of the instructor. Researchers at University of Texas, Austin collected data on teaching evaluation score (higher score means better) and standardized beauty score (a score of 0 means average, negative score means below average, and a positive score means above average) for a sample of 463 professors. The scatterplot below shows the relationship between these variables, and regression output is provided for predicting teaching evaluation score from beauty score.</p>
+
+<p style="text-align:center;">$rs</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">4.010</td><td style="padding:2px 10px; text-align:right;">0.0255</td><td style="padding:2px 10px; text-align:right;">157.21</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">beauty</td><td style="padding:2px 10px; text-align:right;"><span style="border:1px solid #000; padding:0 1.5em;">&nbsp;</span></td><td style="padding:2px 10px; text-align:right;">0.0322</td><td style="padding:2px 10px; text-align:right;">4.13</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+</table>
+
+<p>(a) Given that the average standardized beauty score is &minus;0.0883 and average teaching evaluation score is 3.9983, calculate the slope. (Alternatively, the slope may be computed using just the information provided in the model summary table.) Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) Do these data provide convincing evidence that the slope of the relationship between teaching evaluation and beauty is positive? Use `alpha = 0.05` and a two-sided test.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+<p>Hypotheses:</p>
+<p>`H_0`: [AB1] [AB2] [AB3]</p>
+<p>`H_A`: [AB4] [AB5] [AB6]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+<p>Read the test statistic and p-value for the slope from the output.</p>
+<p>`T` = [AB7] &nbsp; p-value = [AB8]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+<p>Decision: [AB9]</p>
+<p>Which conclusion is correct?<br/>[AB10]</p>
+
+<p>(c) Check whether each condition required for linear regression is satisfied for this model, based on the diagnostic plots below.<br/><p style="text-align:center;">$rd</p></p>
+<p>For each condition for fitting a least squares line, choose the best assessment.</p>
+
+<p>Linearity:<br/>[AB11]</p>
+
+<p>Independent observations:<br/>[AB12]</p>
+
+<p>Nearly normal residuals:<br/>[AB13]</p>
+
+<p>Constant variability:<br/>[AB14]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The regression line passes through `(bar(x), bar(y))`: `3.9983 = 4.010 + b_1 * (-0.0883)`, so `-0.0117 = b_1 * (-0.0883)` and `b_1 = 0.1325` (or, from the table, `b_1 = T * SE = 4.13 * 0.0322 = 0.1330`).</p>
+
+<p>(b) <strong>Prepare.</strong> `H_0`: `beta_1 = 0`. `H_A`: `beta_1 != 0`.</p>
+<p><strong>Calculate.</strong> From the output, `T = 4.13` and the p-value is approximately 0.</p>
+<p><strong>Conclude.</strong> We reject `H_0`. The data provide convincing evidence that the slope of the relationship between teaching evaluation and beauty is positive.</p>
+
+<p>(c) Nearly normal residuals: the distribution of residuals looks unimodal but somewhat left skewed, so this assumption may not be satisfied. Constant variance of residuals: the residuals vs. beauty score plot shows residuals that are randomly distributed around 0. Independent observations: we are told the sample is random, so the observations are independent (and the residuals against order of collection show no pattern). Linear relationship: beauty score seems to be linearly associated with teaching evaluation score, or at least, the relationship doesn&rsquo;t appear nonlinear.</p>

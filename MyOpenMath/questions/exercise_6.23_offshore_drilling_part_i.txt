@@ -1,0 +1,355 @@
+MyOpenMath question: Exercise 6.23, Offshore drilling, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Twenty parts, equally weighted, in the Prepare-Check-Calculate-Conclude
+  steps:
+    Prepare: H0 and HA (for each: a drop-down for the difference of
+      parameters, a relation drop-down, = or ≠, and the null value, 0),
+      then the point estimate (the same drop-down, then its value);
+    Check: the pooled proportion, then the successes and failures for
+      each group (labeled only "successes" and "failures," so students
+      must know to use the pooled proportion; two decimal places,
+      accepted within 0.01), whether all four are at least 10, and
+      independence;
+    Calculate: the standard error (pooled), Z (two decimal places), and
+      the two-sided p-value;
+    Conclude: the decision and the conclusion in context (not shuffled;
+      the direction follows the sign of the point estimate).
+- Two-sample symbols use numbered groups with Unicode subscripts (p₁ − p₂,
+  p̂₁ − p̂₂, μ₁ − μ₂, x̄₁ − x̄₂); the Question Text says which group is 1
+  and which is 2.
+- Proportions and the standard error are rounded to four decimal places
+  (accepted within 0.0001); Z within 0.01; the p-value within 0.002.
+- The table is randomized: each count moves by up to 10% from the book's count, so some versions reject H0 and some do not. Set $usebook = 1 for the book's table.
+- With the book's numbers the key gives Z = -3.16 and p = 0.0016; the
+  book's -3.18 and 0.0014 come from rounding the sample proportions to
+  three decimal places first.
+  The wrong answers were written for this question, not taken from
+  the book.- Part (a), the two percents (two decimal places, accepted within
+  0.01), is shown before the test and graded as the last two parts.
+  Twenty-two parts in all.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.23 (OpenIntro Statistics 4e): Offshore drilling, Part I
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,number,number,number,number,number,choices,choices,number,number,number,choices,choices,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $s1 = 154
+  $s2 = 132
+  $o1 = 180
+  $o2 = 126
+  $d1 = 104
+  $d2 = 131
+} else {
+  $s1 = 154 + rand(-15,15)
+  $s2 = 132 + rand(-13,13)
+  $o1 = 180 + rand(-18,18)
+  $o2 = 126 + rand(-12,12)
+  $d1 = 104 + rand(-10,10)
+  $d2 = 131 + rand(-13,13)
+}
+$c1 = $s1 + $o1 + $d1
+$c2 = $s2 + $o2 + $d2
+$snn = prettyint($c1 + $c2)
+$x1 = $d1
+$n1 = $c1
+$x2 = $d2
+$n2 = $c2
+$alpha = 0.05
+$p1 = $x1/$n1
+$p2 = $x2/$n2
+$diff = $p1 - $p2
+$pp = ($x1 + $x2)/($n1 + $n2)
+$xt = $x1 + $x2
+$nt = $n1 + $n2
+$e11 = $n1*$pp
+$e12 = $n1*(1-$pp)
+$e21 = $n2*$pp
+$e22 = $n2*(1-$pp)
+$se = sqrt($pp*(1-$pp)*(1/$n1 + 1/$n2))
+$z = $diff/$se
+$pv = 2*(1 - normalcdf(abs($z),10))
+$dp1 = prettyreal($p1,4,"")
+$dp2 = prettyreal($p2,4,"")
+$ddiff = prettyreal($diff,4,"")
+$dpp = prettyreal($pp,4,"")
+$dse = prettyreal($se,4,"")
+$dz = prettyreal($z,2,"")
+$dpv = prettyreal($pv,4,"")
+$sxt = round($xt,2)
+$de11 = prettyreal($e11,2,"")
+$de12 = prettyreal($e12,2,"")
+$de21 = prettyreal($e21,2,"")
+$de22 = prettyreal($e22,2,"")
+$sn1 = prettyint($n1)
+$sn2 = prettyint($n2)
+$az = abs($z)
+$zm = $az
+if ($zm > 3.5) {
+  $zm = 3.5
+}
+if ($zm < -3.5) {
+  $zm = -3.5
+}
+$nzm = -$zm
+$daz = prettyreal($az,2,"")
+if ($pv < $alpha) {
+  $reject = 0
+  if ($diff < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+  $dec = "Since the p-value is less than `alpha = $alpha`, we reject `H_0`."
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Since the p-value is greater than `alpha = $alpha`, we do not reject `H_0`."
+}
+if ($concl == 0) {
+  $dir = "The data do not provide strong evidence that the proportions of college graduates and non-graduates who do not know enough to have an opinion are different."
+}
+if ($concl == 1) {
+  $dir = "The data provide strong evidence that the proportions are different; since the sample proportion is higher for college graduates, college graduates are more likely to not know enough to have an opinion."
+}
+if ($concl == 2) {
+  $dir = "The data provide strong evidence that the proportions are different; since the sample proportion is lower for college graduates, college graduates are less likely to not know enough to have an opinion."
+}
+
+// Prepare
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$rels = array("=","≠")
+// H0 symbol
+$questions[0] = $sy
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = 0
+// HA symbol
+$questions[3] = $sy
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = 0
+// point estimate symbol: p-hat difference
+$questions[6] = $sy
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+// point estimate
+$answer[7] = $diff
+$abstolerance[7] = 0.0001
+$showanswer[7] = "`$dp1 - $dp2 ~~ $ddiff`"
+
+// Check (uses the pooled proportion)
+// pooled proportion
+$answer[8] = $pp
+$abstolerance[8] = 0.0001
+$showanswer[8] = "`$sxt/$nt ~~ $dpp`"
+// group 1 successes
+$answer[9] = $e11
+$abstolerance[9] = 0.01
+$showanswer[9] = "$n1 &times; $dpp &asymp; $de11"
+// group 1 failures
+$answer[10] = $e12
+$abstolerance[10] = 0.01
+$showanswer[10] = "$n1 &times; (1 - $dpp) &asymp; $de12"
+// group 2 successes
+$answer[11] = $e21
+$abstolerance[11] = 0.01
+$showanswer[11] = "$n2 &times; $dpp &asymp; $de21"
+// group 2 failures
+$answer[12] = $e22
+$abstolerance[12] = 0.01
+$showanswer[12] = "$n2 &times; (1 - $dpp) &asymp; $de22"
+$sf4 = array("Yes, all four are at least 10","No, at least one is less than 10")
+// success-failure
+$questions[13] = $sf4
+$displayformat[13] = "select"
+$noshuffle[13] = "all"
+$answer[13] = 0
+// independence
+$questions[14] = array("The voters are a random sample (fewer than 10% of California voters), and the two groups are independent of each other, so the observations are independent.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[14] = 0
+
+// Calculate
+// SE (pooled)
+$answer[15] = $se
+$abstolerance[15] = 0.0001
+$showanswer[15] = "$dse"
+// Z
+$answer[16] = $z
+$abstolerance[16] = 0.01
+$showanswer[16] = "`$ddiff/$dse ~~ $dz`"
+// p-value
+$answer[17] = $pv
+$abstolerance[17] = 0.002
+$showanswer[17] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+// decision
+$questions[18] = $decide
+$displayformat[18] = "select"
+$noshuffle[18] = "all"
+$answer[18] = $reject
+$questions[19] = array("The data do not provide strong evidence that the proportions of college graduates and non-graduates who do not know enough to have an opinion are different.","The data provide strong evidence that the proportions are different; since the sample proportion is higher for college graduates, college graduates are more likely to not know enough to have an opinion.","The data provide strong evidence that the proportions are different; since the sample proportion is lower for college graduates, college graduates are less likely to not know enough to have an opinion.","The data prove that the proportions of college graduates and non-graduates who do not know enough to have an opinion are exactly equal.")
+$answer[19] = $concl
+$noshuffle[19] = "all"
+
+$scurve = 'initPicture(-3.7,3.7,-0.117,0.71);'
+$sa10 = -9
+if ($sa10 < -3.5) {
+  $sa10 = -3.5
+}
+$sb10 = $nzm
+if ($sb10 > 3.5) {
+  $sb10 = 3.5
+}
+$sh10 = "[" . $sa10 . ",0]"
+for ($i=0..40) {
+  $sx10 = $sa10 + ($sb10 - $sa10)*$i/40
+  $sh10 .= ",[" . round($sx10,4) . "," . round(0.398942*exp(-$sx10*$sx10/2),4) . "]"
+}
+$sh10 .= ",[" . $sb10 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh10 . ']);'
+$sa10 = $zm
+if ($sa10 < -3.5) {
+  $sa10 = -3.5
+}
+$sb10 = 9
+if ($sb10 > 3.5) {
+  $sb10 = 3.5
+}
+$sh10 = "[" . $sa10 . ",0]"
+for ($i=0..40) {
+  $sx10 = $sa10 + ($sb10 - $sa10)*$i/40
+  $sh10 .= ",[" . round($sx10,4) . "," . round(0.398942*exp(-$sx10*$sx10/2),4) . "]"
+}
+$sh10 .= ",[" . $sb10 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh10 . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$scurve .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$scurve .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$scurve .= 'line([' . ($nzm) . ',0],[' . ($nzm) . ',0.45]);text([' . ($nzm) . ',0.45],"' . "-" . $daz . '","above");'
+$scurve .= 'line([' . ($zm) . ',0],[' . ($zm) . ',0.52]);text([' . ($zm) . ',0.52],"' . "" . $daz . '","above");'
+$scurve = showasciisvg($scurve,420,170,"Standard normal curve with both tails beyond -$daz and $daz shaded (the p-value)")
+$pc1 = prettyreal(100*$p1,2,"")
+$pc2 = prettyreal(100*$p2,2,"")
+// (a) college grads
+$answer[20] = 100*$p1
+$abstolerance[20] = 0.01
+$showanswer[20] = "`$x1/$n1 ~~` $pc1%"
+// (a) non-grads
+$answer[21] = 100*$p2
+$abstolerance[21] = 0.01
+$showanswer[21] = "`$x2/$n2 ~~` $pc2%"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A survey asked $snn randomly sampled registered voters in California &ldquo;Do you support? Or do you oppose? Drilling for oil and natural gas off the Coast of California? Or do you not know enough to say?&rdquo; Below is the distribution of responses, separated based on whether or not the respondent graduated from college.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="2" style="padding:2px 10px; border-bottom:1px solid #000;"><em>College Grad</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Yes</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">No</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Support</td><td style="padding:2px 10px; text-align:right;">$s1</td><td style="padding:2px 10px; text-align:right;">$s2</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Oppose</td><td style="padding:2px 10px; text-align:right;">$o1</td><td style="padding:2px 10px; text-align:right;">$o2</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Do not know</td><td style="padding:2px 10px; text-align:right;">$d1</td><td style="padding:2px 10px; text-align:right;">$d2</td></tr>
+<tr style="border-top:1px solid #000;"><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">$c1</td><td style="padding:2px 10px; text-align:right;">$c2</td></tr>
+</table>
+
+<p>Conduct a hypothesis test to determine if the data provide strong evidence that the proportion of college graduates who do not know enough to have an opinion is different than that of non-college graduates. Let group 1 be college graduates and group 2 be non-college graduates. Use a significance level of `alpha = 0.05`. Round to four decimal places, except the test statistic and the success and failure counts (two decimal places).</p>
+
+<p>(a) What percent of college graduates and what percent of the non-college graduates in this sample do not know enough to have an opinion? Round to two decimal places.</p>
+<p>College graduates: [AB20]% &nbsp;&nbsp; Non-college graduates: [AB21]%</p>
+
+<p>(b) The hypothesis test:</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Pooled proportion: `hat(p)_(pool)` = [AB8]</p>
+
+<p>Success-failure condition:</p>
+
+<p>Group 1 (college graduates), successes: [AB9]</p>
+
+<p>Group 1 (college graduates), failures: [AB10]</p>
+
+<p>Group 2 (non-college graduates), successes: [AB11]</p>
+
+<p>Group 2 (non-college graduates), failures: [AB12]</p>
+
+<p>Is the success-failure condition met? [AB13]</p>
+
+<p>Is the independence condition met?<br/>[AB14]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Standard error: `SE` = [AB15]</p>
+
+<p>Test statistic: `Z` = [AB16] (round to two decimal places)</p>
+
+<p>p-value: [AB17]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB18]</p>
+
+<p>Which conclusion is correct?<br/>[AB19]</p>
+
+<p><small>Source: Survey USA, Election Poll #16804, data collected July 8-11, 2010. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) College grads: `$x1/$n1 ~~` $pc1%. Non-college grads: `$x2/$n2 ~~` $pc2%.</p>
+
+<p>(b)</p>
+
+<p><strong>Prepare.</strong> With group 1 = college graduates and group 2 = non-college graduates: `H_0: p_1 - p_2 = 0` (that is, `p_1 = p_2`), `H_A: p_1 - p_2 != 0`. The point estimate is `hat(p)_1 - hat(p)_2 = $dp1 - $dp2 ~~ $ddiff`.</p>
+
+<p><strong>Check.</strong> The voters are a random sample (fewer than 10% of California voters), and the two groups are independent of each other, so the observations are independent. For a test, the success-failure condition uses the pooled proportion, `hat(p)_(pool) = $sxt/$nt ~~ $dpp`: group 1 has $de11 and $de12, and group 2 has $de21 and $de22. All are at least 10.</p>
+
+<p><strong>Calculate.</strong> `SE = sqrt(hat(p)_(pool)(1 - hat(p)_(pool))(1/n_1 + 1/n_2)) = sqrt($dpp(1 - $dpp)(1/$n1 + 1/$n2)) ~~ $dse`. `Z = ($ddiff - 0)/$dse ~~ $dz`, so the p-value is $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec $dir</p>

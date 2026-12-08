@@ -1,0 +1,52 @@
+MyOpenMath question: Exercise 2.4, Office productivity
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload productivitysketches.png (it is in this folder),
+   set its variable name to:   sketches
+   and its description to:
+   Four sketches of productivity against stress, labeled Plot A to Plot D. Plot A: a straight line rising from left to right. Plot B: an upside-down U, low at both ends and highest in the middle. Plot C: a U shape, high at both ends and lowest in the middle. Plot D: a straight line falling from left to right.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice part. The book asks students to sketch a plot.
+  Here they choose which of four sketches matches; the four sketches
+  were drawn for this question (productivitysketches.png), with the
+  correct one as Plot B. The options are not shuffled, so the plot
+  letters always match the figure.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.4 (OpenIntro Statistics 4e): Office productivity
+$anstypes = "choices"
+
+$questions[0] = array("Plot A","Plot B","Plot C","Plot D")
+$answer[0] = 1
+$noshuffle[0] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Office productivity is relatively low when the employees feel no stress about their work or job security. However, high levels of stress can also lead to reduced employee productivity.</p>
+
+<p style="text-align:center;">$sketches</p>
+
+<p>Which plot best represents the relationship between stress and productivity?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>Plot B. Productivity is low when stress is low, rises to a peak at moderate stress, and falls again when stress is high.</p>

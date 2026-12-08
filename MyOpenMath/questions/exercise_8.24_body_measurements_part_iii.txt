@@ -1,0 +1,223 @@
+MyOpenMath question: Exercise 8.24, Body measurements, Part III
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 24 parts: (a) the regression equation (drop-downs and boxes); (b) the
+  slope sentence (with "an increase of / a decrease of") and the intercept
+  sentence, and whether the intercept is meaningful; (c) R² and the R²
+  sentence; (d) the prediction at 100 cm; (e) the residual for 160 cm and its
+  meaning (fixed order, keyed to its sign); (f) extrapolation.
+- Randomized like 8.23: the means, standard deviations and r vary around the
+  book's values (shoulder girth mean 105.00-109.40 and SD 9.80-10.80; height
+  mean 169.00-173.00 and SD 9.00-9.80; r 0.62-0.72). Set $usebook = 1 for
+  the book's numbers. The 100 cm and 160 cm stay fixed.
+- Interpretations are fill-in sentences (as for confidence intervals), so
+  no answer choice reveals a number from another part: the slope sentence
+  has drop-downs for the units of each variable and a box for the slope;
+  the intercept sentence has drop-downs for the two variables and a box for
+  the intercept, followed by a multiple-choice part on whether the
+  intercept is meaningful; the R² sentence has a box for the percent and
+  drop-downs for the two variables. The percent accepts answers within 0.5
+  (so a whole-number percent counts).
+- Regression coefficients, predictions, residuals and R² are rounded to
+  four decimal places. The key uses unrounded values; tolerances accept
+  answers computed from coefficients rounded to four decimal places.
+- Book numbers: b1 = 0.6080, b0 = 105.9651, R² = 0.4489, prediction
+  166.7626, residual -6.7626.
+- Discrepancy: the exercise gives r = 0.67, but the manual uses 0.666 (so
+  b1 = 0.604, b0 = 106.39, R² = 0.44, prediction 167, residual -7). The key
+  uses the exercise's 0.67.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.24 (OpenIntro Statistics 4e): Body measurements, Part III
+$anstypes = "choices,number,number,choices,choices,number,choices,choices,choices,choices,number,choices,number,number,choices,choices,number,number,choices,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $xbar = 107.20
+  $sx = 10.37
+  $ybar = 171.14
+  $sy = 9.41
+  $r = 0.67
+} else {
+  $xbar = rand(10500,10940)/100
+  $sx = rand(980,1080)/100
+  $ybar = rand(16900,17300)/100
+  $sy = rand(900,980)/100
+  $r = rand(62,72)/100
+}
+$b1 = $r*$sy/$sx
+$b0 = $ybar - $b1*$xbar
+$b1r = round($b1,4)
+$b0r = round($b0,4)
+$r2 = $r^2
+$r2r = round($r2,4)
+$r2p = round(100*$r2,2)
+$yh = $b0 + $b1*100
+$yhr = round($yh,4)
+$res = 160 - $yh
+$resr = round($res,4)
+$u1 = array("centimeter of shoulder girth","centimeter of height")
+$u2 = array("centimeters of shoulder girth","centimeters of height")
+$vars = array("height (cm)","shoulder girth (cm)")
+// response
+$questions[0] = $vars
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// intercept b0
+$answer[1] = $b0
+$abstolerance[1] = 0.06
+$showanswer[1] = "$b0r"
+// slope b1
+$answer[2] = $b1
+$abstolerance[2] = 0.0006
+$showanswer[2] = "$b1r"
+// explanatory
+$questions[3] = $vars
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+$incdec = array("an increase of","a decrease of")
+$sdir = 0
+if ($b1 < 0) {
+  $sdir = 1
+}
+// slope sentence: explanatory unit
+$questions[4] = $u1
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// slope sentence: increase or decrease
+$questions[7] = $incdec
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = $sdir
+// slope sentence: value (absolute)
+$answer[5] = abs($b1)
+$abstolerance[5] = 0.0006
+$showanswer[5] = "$b1r"
+// slope sentence: response unit
+$questions[6] = $u2
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+// intercept sentence: explanatory
+$questions[8] = $vars
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 1
+// intercept sentence: response
+$questions[9] = $vars
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = 0
+// intercept sentence: value
+$answer[10] = $b0
+$abstolerance[10] = 0.06
+$showanswer[10] = "$b0r"
+// is the intercept meaningful?
+$questions[11] = array("No. A shoulder girth of 0 cm is impossible (and far outside the data), so the intercept only adjusts the height of the line.","Yes. It is the average height of the people in the study.","Yes. It is how much taller a person gets for each centimeter of shoulder girth.","No, because the intercept is positive.")
+$answer[11] = 0
+// c
+$answer[12] = $r2
+$abstolerance[12] = 0.0005
+$showanswer[12] = "$r2r"
+// R^2 sentence: percent
+$answer[13] = 100*$r2
+$abstolerance[13] = 0.5
+$showanswer[13] = "$r2p"
+// R^2 sentence: response
+$questions[14] = $vars
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = 0
+// R^2 sentence: explanatory
+$questions[15] = $vars
+$displayformat[15] = "select"
+$noshuffle[15] = "all"
+$answer[15] = 1
+// d
+$answer[16] = $yh
+$abstolerance[16] = 0.15
+$showanswer[16] = "$yhr"
+// e
+$answer[17] = $res
+$abstolerance[17] = 0.15
+$showanswer[17] = "$resr"
+if ($res > 0) {
+  $rsg = 0
+} else {
+  $rsg = 1
+}
+// residual meaning
+$questions[18] = array("The residual is positive, so the model underestimates the student&rsquo;s height.","The residual is negative, so the model overestimates the student&rsquo;s height.","The residual is positive, so the model overestimates the student&rsquo;s height.","The residual is negative, so the model underestimates the student&rsquo;s height.")
+$answer[18] = $rsg
+$noshuffle[18] = "all"
+// f
+$questions[19] = array("No. The data cover shoulder girths of about 85 to 135 cm, so predicting at 56 cm would be extrapolation; the linear relationship may not hold there.","Yes. The correlation is positive, so the model works for any shoulder girth.","Yes, as long as we round the prediction to the nearest centimeter.","No, because the intercept is not meaningful.")
+$answer[19] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Researchers studying anthropometry collected body measurements for 507 physically active individuals, including height and shoulder girth (over the deltoid muscles), both measured in centimeters. The mean shoulder girth is $xbar cm with a standard deviation of $sx cm. The mean height is $ybar cm with a standard deviation of $sy cm. The correlation between height and shoulder girth is $r.</p>
+
+<p>(a) Write the equation of the regression line for predicting height. Round the intercept and slope to four decimal places.</p>
+<p>predicted [AB0] = [AB1] + [AB2] &times; [AB3]</p>
+
+<p>(b) Interpret the slope and the intercept in this context by completing the sentences.</p>
+<p>For each additional [AB4], the model predicts [AB7] [AB5] [AB6], on average.</p>
+
+<p>When [AB8] is 0, the model predicts [AB9] to be [AB10].</p>
+
+<p>Is the intercept meaningful in this context?<br/>[AB11]</p>
+
+<p>(c) Calculate `R^2` of the regression line for predicting height from shoulder girth. Round to four decimal places.<br/>[AB12]</p>
+
+<p>Interpret `R^2` by completing the sentence (round the percent to two decimal places).</p>
+<p>About [AB13]% of the variability in [AB14] is explained by the model, that is, by [AB15].</p>
+
+<p>(d) A randomly selected student from your class has a shoulder girth of 100 cm. Predict the height (in cm) of this student using the model.<br/>[AB16]</p>
+
+<p>(e) The student from part (d) is 160 cm tall. Calculate the residual.<br/>[AB17]</p>
+
+<p>What does this residual mean?<br/>[AB18]</p>
+
+<p>(f) A one year old has a shoulder girth of 56 cm. Would it be appropriate to use this linear model to predict the height of this child?<br/>[AB19]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) First calculate the slope: `b_1 = r * s_y/s_x = $r * $sy/$sx = $b1r`. The regression line passes through `(bar(x), bar(y))`: `$ybar = b_0 + $b1r * $xbar`, so `b_0 = $b0r`.</p>
+<p>`hat(text{height}) = $b0r + $b1r * text{shoulder girth}`</p>
+
+<p>(b) Slope: for each additional centimeter of shoulder girth, the model predicts an increase of $b1r centimeters of height, on average. Intercept: when shoulder girth is 0 cm, the model predicts a height of $b0r cm. A shoulder girth of 0 cm is impossible, so the intercept serves only to adjust the height of the line and is meaningless by itself.</p>
+
+<p>(c) `R^2 = $r^2 = $r2r`. About $r2p% of the variability in height is explained by the model, that is, by shoulder girth.</p>
+
+<p>(d) `hat(text{height}) = $b0r + $b1r * 100 = $yhr` cm.</p>
+
+<p>(e) `e = y - hat(y) = 160 - $yhr = $resr` cm. A negative residual means that the model overestimated this student&rsquo;s height (a positive one would mean it underestimated).</p>
+
+<p>(f) No. Predicting the height of a child would require extrapolation. The data used to create the model are for people with shoulder girths of roughly 85 to 135 cm, and the linear model may no longer hold outside the range of the data.</p>

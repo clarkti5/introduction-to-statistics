@@ -1,0 +1,18 @@
+MyOpenMath TEXT SEGMENT (not a question): Guided Practice 1.7, loan50 questions
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD
+Add this as a text segment in the assessment, placed between
+Guided Practice 1.6 and Example 1.8 (see 00_assignment_setup.txt).
+Guided Practice 1.7 asks students to write their own questions, so it
+has no auto-graded version; it is shown here as a prompt with the
+book's example answers. (An essay version could replace it later.)
+
+=====================================================================
+TEXT SEGMENT HTML
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice 1.7 (not graded): think about it before reading the book&rsquo;s examples.</em></p>
+<p>Examine the variables in the <code>loan50</code> data set: <code>loan_amount</code> (amount of the loan, in US dollars), <code>interest_rate</code> (annual percentage), <code>term</code> (length of the loan in months), <code>grade</code> (A through G, the quality of the loan and its likelihood of being repaid), <code>state</code> (where the borrower resides), <code>total_income</code> (borrower&rsquo;s total income, in US dollars), and <code>homeownership</code> (own, mortgage, or rent). Create two questions about possible relationships between variables in <code>loan50</code> that are of interest to you.</p>
+<p><strong>The book&rsquo;s examples:</strong> (1) What is the relationship between loan amount and total income? (2) If someone&rsquo;s income is above the average, will their interest rate tend to be above or below the average?</p>
+<p><small>Guided Practice 1.7, OpenIntro Statistics Section 1.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>

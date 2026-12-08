@@ -1,0 +1,121 @@
+MyOpenMath question: Reading 6.2, Example 6.18, Mammogram study: test statistic, p-value and conclusion
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted (the Calculate and Conclude steps): Z,
+  the two-sided p-value, the decision, and the conclusion in context
+  (not shuffled).
+- Z within 0.01 (key -0.17). p-value within 0.002: the key uses
+  software with the given rounded values (0.8639); the book's 0.8650
+  (from Z = -0.17) is also accepted.
+- The Detailed Solution draws the shaded normal curve with the same
+  code as the Chapter 6 exercises.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Example 6.18, Mammogram study: test statistic, p-value and conclusion (OpenIntro Statistics 4e)
+$anstypes = "number,number,choices,choices"
+
+loadlibrary("stats")
+$z = -0.00012/0.0007
+$pv = 2*normalcdf(-abs($z),10)
+$dz = prettyreal($z,2,"")
+$dpv = prettyreal($pv,4,"")
+$az = abs($z)
+$zm = $az
+if ($zm > 3.5) {
+  $zm = 3.5
+}
+$nzm = -$zm
+$daz = prettyreal($az,2,"")
+$answer[0] = $z
+$abstolerance[0] = 0.01
+$showanswer[0] = "`(-0.00012 - 0)/0.00070 ~~ $dz`"
+$answer[1] = $pv
+$abstolerance[1] = 0.002
+$showanswer[1] = "$dpv"
+$questions[2] = array("Reject H₀","Do not reject H₀")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 1
+$questions[3] = array("The data do not provide strong evidence of a difference in breast cancer death rates; the observed difference is reasonably explained by chance.","The data provide strong evidence that mammograms reduce breast cancer deaths.","The data provide strong evidence that mammograms increase breast cancer deaths.","The data prove that mammograms and regular exams have exactly the same death rate.")
+$answer[3] = 0
+$noshuffle[3] = "all"
+
+$scurve = 'initPicture(-3.7,3.7,-0.117,0.71);'
+$sa12 = -9
+if ($sa12 < -3.5) {
+  $sa12 = -3.5
+}
+$sb12 = $nzm
+if ($sb12 > 3.5) {
+  $sb12 = 3.5
+}
+$sh12 = "[" . $sa12 . ",0]"
+for ($i=0..40) {
+  $sx12 = $sa12 + ($sb12 - $sa12)*$i/40
+  $sh12 .= ",[" . round($sx12,4) . "," . round(0.398942*exp(-$sx12*$sx12/2),4) . "]"
+}
+$sh12 .= ",[" . $sb12 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh12 . ']);'
+$sa12 = $zm
+if ($sa12 < -3.5) {
+  $sa12 = -3.5
+}
+$sb12 = 9
+if ($sb12 > 3.5) {
+  $sb12 = 3.5
+}
+$sh12 = "[" . $sa12 . ",0]"
+for ($i=0..40) {
+  $sx12 = $sa12 + ($sb12 - $sa12)*$i/40
+  $sh12 .= ",[" . round($sx12,4) . "," . round(0.398942*exp(-$sx12*$sx12/2),4) . "]"
+}
+$sh12 .= ",[" . $sb12 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh12 . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$scurve .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$scurve .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$scurve .= 'line([' . ($nzm) . ',0],[' . ($nzm) . ',0.45]);text([' . ($nzm) . ',0.45],"' . "-" . $daz . '","above");'
+$scurve .= 'line([' . ($zm) . ',0],[' . ($zm) . ',0.52]);text([' . ($zm) . ',0.52],"' . "" . $daz . '","above");'
+$scurve = showasciisvg($scurve,420,170,"Standard normal curve with both tails beyond -$daz and $daz shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>In the mammogram study (group 1 = mammogram, group 2 = control), we are testing `H_0: p_1 - p_2 = 0` against `H_A: p_1 - p_2 != 0`. Using the point estimate `hat(p)_1 - hat(p)_2 = -0.00012` and standard error `SE = 0.00070`, calculate a p-value for the hypothesis test and write a conclusion. Use `alpha = 0.05`. Round the test statistic to two decimal places and the p-value to four.</p>
+
+<p>Test statistic: `Z` = [AB0]</p>
+
+<p>p-value: [AB1]</p>
+
+<p>Decision: [AB2]</p>
+
+<p>Which conclusion is correct?<br/>[AB3]</p>
+
+<p><small>Example 6.18, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Just like in past tests, we first compute a test statistic and draw a picture:</p>
+<p>`Z = (text(point estimate) - text(null value))/(SE) = (-0.00012 - 0)/0.00070 ~~ $dz`</p>
+<p style="text-align:center;">$scurve</p>
+<p>Using software, the lower tail area is about 0.43; we double it to get the p-value, $dpv. Because this p-value is larger than 0.05, we do not reject the null hypothesis. That is, the difference in breast cancer death rates is reasonably explained by chance, and we do not observe benefits or harm from mammograms relative to a regular breast exam.</p>

@@ -1,0 +1,150 @@
+MyOpenMath question: Exercise 3.17, Burger preferences
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: (a) and the assumption for (d) multiple
+  choice, (b)-(e) probabilities rounded to four decimal places.
+- The counts are randomized near the book's counts (each at least 1),
+  so the sample size varies a little around 500. Set $usebook = 1 for
+  the book's table.
+- Part (d) tells students to use their unrounded answers from (b) and
+  (c), so the rounding is unambiguous.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.17 (OpenIntro Statistics 4e): Burger preferences
+$anstypes = "choices,number,number,number,choices,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $h00 = 5
+  $h01 = 6
+  $h10 = 162
+  $h11 = 181
+  $h20 = 10
+  $h21 = 12
+  $h30 = 27
+  $h31 = 27
+  $h40 = 5
+  $h41 = 1
+  $h50 = 26
+  $h51 = 20
+  $h60 = 13
+  $h61 = 5
+} else {
+  $h00 = rand(3,7)
+  $h01 = rand(4,8)
+  $h10 = rand(150,174)
+  $h11 = rand(169,193)
+  $h20 = rand(7,13)
+  $h21 = rand(9,15)
+  $h30 = rand(22,32)
+  $h31 = rand(22,32)
+  $h40 = rand(3,7)
+  $h41 = rand(1,3)
+  $h50 = rand(21,31)
+  $h51 = rand(15,25)
+  $h60 = rand(10,16)
+  $h61 = rand(2,8)
+}
+$tm = $h00+$h10+$h20+$h30+$h40+$h50+$h60
+$tf = $h01+$h11+$h21+$h31+$h41+$h51+$h61
+$n = $tm + $tf
+$t0 = $h00 + $h01
+$t1 = $h10 + $h11
+$t2 = $h20 + $h21
+$t3 = $h30 + $h31
+$t4 = $h40 + $h41
+$t5 = $h50 + $h51
+$t6 = $h60 + $h61
+$pb = $h10/$tm
+$pc = $h11/$tf
+$db = prettyreal($pb,4,"")
+$dc = prettyreal($pc,4,"")
+$dd = prettyreal($pb*$pc,4,"")
+$pe = ($tf + $h40)/$n
+$de = prettyreal($pe,4,"")
+
+// (a)
+$questions[0] = array("No. Some females like Five Guys Burgers best.","Yes. Being female and liking a burger place are different variables.","Yes. Only a few people like Five Guys Burgers best.","No. Every female likes Five Guys Burgers.")
+$answer[0] = 0
+// (b)
+$answer[1] = $h10/$tm
+$reqdecimals[1] = 4
+$showanswer[1] = "`$h10/$tm ~~ $db`"
+// (c)
+$answer[2] = $h11/$tf
+$reqdecimals[2] = 4
+$showanswer[2] = "`$h11/$tf ~~ $dc`"
+// (d)
+$answer[3] = ($h10/$tm)*($h11/$tf)
+$reqdecimals[3] = 4
+$showanswer[3] = "$dd"
+// (d) assumption
+$questions[4] = array("That dating choices are independent of hamburger preference","That men and women like the same restaurants","That everyone in Los Angeles likes In-N-Out best","That the couple eats out together")
+$answer[4] = 0
+// (e)
+$answer[5] = ($tf + $h40)/$n
+$reqdecimals[5] = 4
+$showanswer[5] = "`($tf + $h40)/$n ~~ $de`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A 2010 SurveyUSA poll asked $n Los Angeles residents, &ldquo;What is the best hamburger place in Southern California? Five Guys Burgers? In-N-Out Burger? Fat Burger? Tommy&rsquo;s Hamburgers? Umami Burger? Or somewhere else?&rdquo; The distribution of responses by gender is shown below.</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td></td><td></td><th colspan="2" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Gender</em></th><td></td></tr>
+<tr><td></td><td></td><th style="padding:2px 10px; text-align:right;">Male</th><th style="padding:2px 10px; text-align:right;">Female</th><th style="padding:2px 10px; text-align:right;">Total</th></tr>
+<tr style="border-top:1px solid #000;"><td rowspan="7" style="padding:2px 10px;"><em>Best hamburger place</em></td><td style="padding:2px 10px; text-align:left;">Five Guys Burgers</td><td style="padding:2px 10px; text-align:right;">$h00</td><td style="padding:2px 10px; text-align:right;">$h01</td><td style="padding:2px 10px; text-align:right;">$t0</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">In-N-Out Burger</td><td style="padding:2px 10px; text-align:right;">$h10</td><td style="padding:2px 10px; text-align:right;">$h11</td><td style="padding:2px 10px; text-align:right;">$t1</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Fat Burger</td><td style="padding:2px 10px; text-align:right;">$h20</td><td style="padding:2px 10px; text-align:right;">$h21</td><td style="padding:2px 10px; text-align:right;">$t2</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Tommy&rsquo;s Hamburgers</td><td style="padding:2px 10px; text-align:right;">$h30</td><td style="padding:2px 10px; text-align:right;">$h31</td><td style="padding:2px 10px; text-align:right;">$t3</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Umami Burger</td><td style="padding:2px 10px; text-align:right;">$h40</td><td style="padding:2px 10px; text-align:right;">$h41</td><td style="padding:2px 10px; text-align:right;">$t4</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Other</td><td style="padding:2px 10px; text-align:right;">$h50</td><td style="padding:2px 10px; text-align:right;">$h51</td><td style="padding:2px 10px; text-align:right;">$t5</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Not Sure</td><td style="padding:2px 10px; text-align:right;">$h60</td><td style="padding:2px 10px; text-align:right;">$h61</td><td style="padding:2px 10px; text-align:right;">$t6</td></tr>
+<tr style="border-top:1px solid #000;"><td></td><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">$tm</td><td style="padding:2px 10px; text-align:right;">$tf</td><td style="padding:2px 10px; text-align:right;">$n</td></tr>
+</table>
+
+<p>(a) Are being female and liking Five Guys Burgers mutually exclusive?<br/>[AB0]</p>
+
+<p>(b) What is the probability that a randomly chosen male likes In-N-Out the best? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) What is the probability that a randomly chosen female likes In-N-Out the best? Round to four decimal places.<br/>[AB2]</p>
+
+<p>(d) What is the probability that a man and a woman who are dating both like In-N-Out the best? Use your unrounded answers from (b) and (c). Round to four decimal places.<br/>[AB3]</p>
+
+<p>What assumption did you make in part (d)?<br/>[AB4]</p>
+
+<p>(e) What is the probability that a randomly chosen person likes Umami best or that person is female? Round to four decimal places.<br/>[AB5]</p>
+
+<p><small>Source: SurveyUSA, Results of SurveyUSA News Poll #17718, data collected on December 2, 2010. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) No. There are $h01 females who like Five Guys Burgers.</p>
+
+<p>(b) `$h10 / $tm ~~` $db.</p>
+
+<p>(c) `$h11 / $tf ~~` $dc.</p>
+
+<p>(d) Under the assumption of dating choices being independent of hamburger preference, which on the surface seems reasonable: $db &times; $dc &asymp; $dd.</p>
+
+<p>(e) (females + males who like Umami best) / total = `($tf + $h40)/$n ~~` $de.</p>

@@ -1,0 +1,80 @@
+MyOpenMath question: Exercise 5.29, Testing for food safety
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Six multiple-choice parts, equally weighted, with the reasoning built
+  into the choices.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.29 (OpenIntro Statistics 4e): Testing for food safety
+$anstypes = "choices,choices,choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("H<sub>0</sub>: The restaurant meets food safety and sanitation regulations. H<sub>A</sub>: The restaurant does not meet food safety and sanitation regulations.","H<sub>0</sub>: The restaurant does not meet the regulations. H<sub>A</sub>: The restaurant meets the regulations.","H<sub>0</sub>: The customer reports are true. H<sub>A</sub>: The customer reports are false.","H<sub>0</sub>: The restaurant&rsquo;s license is revoked. H<sub>A</sub>: The license is not revoked.")
+$answer[0] = 0
+// (b) Type 1
+$questions[1] = array("The inspector concludes that the restaurant does not meet the regulations and shuts it down when the restaurant is actually safe.","The inspector concludes that the restaurant meets the regulations and it stays open when it is actually not safe.","The inspector shuts down a restaurant that is actually unsafe.","The inspector does not visit the restaurant.")
+$answer[1] = 0
+// (c) Type 2
+$questions[2] = array("The inspector concludes that the restaurant meets the regulations and it stays open when it is actually not safe.","The inspector concludes that the restaurant does not meet the regulations and shuts it down when the restaurant is actually safe.","The inspector keeps open a restaurant that is actually safe.","The customers file false reports.")
+$answer[2] = 0
+// (d)
+$questions[3] = array("A Type 1 Error, since the restaurant gets shut down even though it meets the regulations.","A Type 2 Error, since the restaurant stays open.","Neither error affects the owner.","Both are equally problematic for the owner.")
+$answer[3] = 0
+// (e)
+$questions[4] = array("A Type 2 Error, since a restaurant deemed safe by the inspector is actually not.","A Type 1 Error, since a safe restaurant is shut down.","Neither error affects diners.","Both are equally problematic for diners.")
+$answer[4] = 0
+// (f)
+$questions[5] = array("Strong evidence. Diners would rather a restaurant that meets the regulations get shut down than a restaurant that doesn&rsquo;t meet the regulations stay open.","Very strong evidence, so that safe restaurants are never shut down.","Very strong evidence, since that makes Type 2 Errors less likely.","It makes no difference to diners.")
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A food safety inspector is called upon to investigate a restaurant with a few customer reports of poor sanitation practices. The food safety inspector uses a hypothesis testing framework to evaluate whether regulations are not being met. If he decides the restaurant is in gross violation, its license to serve food will be revoked.</p>
+
+<p>(a) Write the hypotheses in words.<br/>[AB0]</p>
+
+<p>(b) What is a Type 1 Error in this context?<br/>[AB1]</p>
+
+<p>(c) What is a Type 2 Error in this context?<br/>[AB2]</p>
+
+<p>(d) Which error is more problematic for the restaurant owner? Why?<br/>[AB3]</p>
+
+<p>(e) Which error is more problematic for the diners? Why?<br/>[AB4]</p>
+
+<p>(f) As a diner, would you prefer that the food safety inspector requires strong evidence or very strong evidence of health concerns before revoking a restaurant&rsquo;s license?<br/>[AB5]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `H_0`: The restaurant meets food safety and sanitation regulations. `H_A`: The restaurant does not meet food safety and sanitation regulations.</p>
+
+<p>(b) The food safety inspector concludes that the restaurant does not meet food safety and sanitation regulations and shuts down the restaurant when the restaurant is actually safe.</p>
+
+<p>(c) The food safety inspector concludes that the restaurant meets food safety and sanitation regulations and the restaurant stays open when the restaurant is actually not safe.</p>
+
+<p>(d) A Type 1 Error may be more problematic for the restaurant owner since his restaurant gets shut down even though it meets the food safety and sanitation regulations.</p>
+
+<p>(e) A Type 2 Error may be more problematic for diners since the restaurant deemed safe by the inspector is actually not.</p>
+
+<p>(f) Strong evidence. Diners would rather a restaurant that meet the regulations get shut down than a restaurant that doesn&rsquo;t meet the regulations not get shut down.</p>

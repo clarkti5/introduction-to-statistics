@@ -1,0 +1,83 @@
+MyOpenMath question: Exercise 1.42, Screens, teens, and psychological well-being
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) type of study, (b) explanatory
+  variables (select all that apply), (c) response variable,
+  (d) generalizing, (e) causation.
+- In (b), "number of hours of sleep per night" was written for this
+  question and is not part of the study.
+- Select-all parts give partial credit by default. Add
+  $scoremethod[1] = "allornothing" to the Common Control to remove it.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.42 (OpenIntro Statistics 4e): Screens, teens, and psychological well-being
+$anstypes = "choices,multans,choices,choices,choices"
+
+// (a)
+$questions[0] = array("Observational study","Experiment")
+$answer[0] = 0
+$noshuffle[0] = "all"
+
+// (b) select all that apply
+$questions[1] = array("Screen time","Child&rsquo;s sex","Child&rsquo;s age","Mother&rsquo;s education","Mother&rsquo;s ethnicity","Mother&rsquo;s psychological distress","Mother&rsquo;s employment","Psychological well-being score","Number of hours of sleep per night")
+$answers[1] = "0,1,2,3,4,5,6"
+$noshuffle[1] = "all"
+
+// (c)
+$questions[2] = array("Psychological well-being","Screen time","Mother&rsquo;s psychological distress","Child&rsquo;s age")
+$answer[2] = 0
+
+// (d)
+$questions[3] = array("Yes, since the data are nationally representative samples","No, since the study is observational","No, since only teenagers aged 12 to 15 were included","Yes, since the teenagers were randomly assigned to amounts of screen time")
+$answer[3] = 0
+
+// (e)
+$questions[4] = array("No, since the study was observational","Yes, since the sample is very large (n = 17,247)","Yes, since the data are nationally representative","No, since the study found little evidence of an effect")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In a study of three nationally representative large-scale data sets from Ireland, the United States, and the United Kingdom (n = 17,247), teenagers between the ages of 12 to 15 were asked to keep a diary of their screen time and answer questions about how they felt or acted. The answers to these questions were then used to compute a psychological well-being score. Additional data were collected and included in the analysis, such as each child&rsquo;s sex and age, and on the mother&rsquo;s education, ethnicity, psychological distress, and employment. The study concluded that there is little clear-cut evidence that screen time decreases adolescent well-being.</p>
+
+<p>(a) What type of study is this?<br/>[AB0]</p>
+
+<p>(b) Which of the following are explanatory variables? Select all that apply.<br/>[AB1]</p>
+
+<p>(c) What is the response variable?<br/>[AB2]</p>
+
+<p>(d) Can the results of the study be generalized to the population? Why?<br/>[AB3]</p>
+
+<p>(e) Can the results of the study be used to establish causal relationships?<br/>[AB4]</p>
+
+<p><small>Source: Orben, Amy, and AK Baukney-Przybylski. 2018. <em>Psychological Science</em>. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) This is an observational study.</p>
+
+<p>(b) The explanatory variables are screen time, child&rsquo;s sex and age and the mother&rsquo;s education, ethnicity, psychological distress, and employment.</p>
+
+<p>(c) The response variable is psychological well-being.</p>
+
+<p>(d) The results of the study can be generalized to the population since the data are a representative sample.</p>
+
+<p>(e) The results of the study cannot be used to establish causal relationships since the study was observational.</p>

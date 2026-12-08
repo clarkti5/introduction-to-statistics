@@ -1,0 +1,65 @@
+MyOpenMath question: Exercise 7.17, Paired or not? Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 multiple-choice parts, equally weighted, with the reasoning built in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.17 (OpenIntro Statistics 4e): Paired or not? Part I
+$anstypes = "choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("Paired: the same students at the beginning and the end of the semester, so a student&rsquo;s two scores are dependent.","Not paired: the tests are given at different times.","Not paired: the students are a random sample.","Paired: all test scores are paired.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("Not paired: the subjects were sampled randomly, so each man has no special correspondence with exactly one woman.","Paired: each man is matched with a woman.","Paired: salaries are always paired.","Not paired: the samples have the same size.")
+$answer[1] = 0
+// (c)
+$questions[2] = array("Paired: the same patients at the beginning and the end of the study, so a patient&rsquo;s two measurements are dependent.","Not paired: two years separate the measurements.","Not paired: Vitamin E changes the patients.","Paired: all medical data are paired.")
+$answer[2] = 0
+// (d)
+$questions[3] = array("Paired: the same subjects before and after, so a subject&rsquo;s two weights are dependent.","Not paired: the diet changes the weights.","Not paired: the subjects are different people.","Paired: weights are always paired.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In each of the following scenarios, determine if the data are paired.</p>
+
+<p>(a) Compare pre- (beginning of semester) and post-test (end of semester) scores of students.<br/>[AB0]</p>
+
+<p>(b) Assess gender-related salary gap by comparing salaries of randomly sampled men and women.<br/>[AB1]</p>
+
+<p>(c) Compare artery thicknesses at the beginning of a study and after 2 years of taking Vitamin E for the same group of patients.<br/>[AB2]</p>
+
+<p>(d) Assess effectiveness of a diet regimen by comparing the before and after weights of subjects.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Since it&rsquo;s the same students at the beginning and the end of the semester, there is a pairing between the datasets: for a given student, their beginning and end of semester grades are dependent.</p>
+
+<p>(b) Since the subjects were sampled randomly, each observation in the men&rsquo;s group does not have a special correspondence with exactly one observation in the other (women&rsquo;s) group.</p>
+
+<p>(c) Since it&rsquo;s the same subjects at the beginning and the end of the study, there is a pairing between the datasets: for a subject, their beginning and end of study artery thicknesses are dependent.</p>
+
+<p>(d) Since it&rsquo;s the same subjects at the beginning and the end of the study, there is a pairing between the datasets: for a subject, their before and after weights are dependent.</p>

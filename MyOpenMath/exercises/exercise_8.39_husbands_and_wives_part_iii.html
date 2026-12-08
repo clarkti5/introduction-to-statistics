@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 8.39: Husbands and wives, Part III</title>
+<meta name="exercise-number" content="8.39">
+<meta name="exercise-title" content="Husbands and wives, Part III">
+<meta name="exercise-label" content="husbands_wives_age_inf">
+<meta name="chapter" content="8">
+<meta name="section" content="Chapter 8 exercises">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="husbands_wives_age_inf" data-number="8.39">
+<p><span class="eoce-num">8.39</span> <strong class="eoce-title">Husbands and wives, Part III.</strong> Exercise <a class="xref" href="exercise_8.33_husbands_and_wives_part_ii.html">8.33</a> presents a scatterplot displaying the relationship between husbands’ and wives’ ages in a random sample of 170 married couples in Britain, where both partners’ ages are below 65 years. Given below is summary output of the least squares fit for predicting wife’s age from husband’s age.</p>
+<div class="center">
+<p><img alt='A scatterplot is shown with about 150 points. The horizontal axis is for "Hus, in inches" and takes values between 8 and 22 inches. The vertical axis is for "Volume, in cubic feet" and takes values between 8 and 80 cubic feet. About 15 points with circumferences smaller than 12 inches, volumes range from about 8 to 25 cubic feet. For the approximately ten points with circumferences between 12 and 16 feet, volumes range from 22 to 35 cubic feet. For the 6 points with circumferences larger than 16 inches, volumes range from 40 to 60 cubic feet, with one outlier with a circumference of 22 inches and a volume of about 80 cubic feet.' class="oi-figure" src="figures/husbands_wives_age.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">1.5740</td>
+<td style="text-align: right;">1.1501</td>
+<td style="text-align: right;">1.37</td>
+<td style="text-align: right;">0.1730</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">age_husband</td>
+<td style="text-align: right;">0.9112</td>
+<td style="text-align: right;">0.0259</td>
+<td style="text-align: right;">35.25</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="odd">
+<td colspan="5" style="text-align: right;"><span class="math inline">\(df = 168\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>We might wonder, is the age difference between husbands and wives consistent across ages? If this were the case, then the slope parameter would be <span class="math inline">\(\beta_1 = 1\)</span>. Use the information above to evaluate if there is strong evidence that the difference in husband and wife ages differs for different ages.</p></li>
+<li><p>Write the equation of the regression line for predicting wife’s age from husband’s age.</p></li>
+<li><p>Interpret the slope and intercept in context.</p></li>
+<li><p>Given that <span class="math inline">\(R^2 = 0.88\)</span>, what is the correlation of ages in this data set?</p></li>
+<li><p>You meet a married man from Britain who is 55 years old. What would you predict his wife’s age to be? How reliable is this prediction?</p></li>
+<li><p>You meet another married man from Britain who is 85 years old. Would it be wise to use the same linear model to predict his wife’s age? Explain.</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) The point estimate and standard error are <span class="math inline">\(b_1 = 0.9112\)</span> and <span class="math inline">\(SE = 0.0259\)</span>. We can compute a T-score: <span class="math inline">\(T = (0.9112 - 1)/0.0259 = -3.43\)</span>. Using <span class="math inline">\(df=168\)</span>, the p-value is about 0.001, which is less than <span class="math inline">\(\alpha = 0.05\)</span>. That is, the data provide strong evidence that the average difference between husbands’ and wives’ ages has actually changed over time. (b) <span class="math inline">\(\widehat{age}_W = 1.5740 + 0.9112 \times age_{H}\)</span>. (c) Slope: For each additional year in husband’s age, the model predicts an additional 0.9112 years in wife’s age. This means that wives’ ages tend to be lower for later ages, suggesting the average gap of husband and wife age is larger for older people. Intercept: Men who are 0 years old are expected to have wives who are on average 1.5740 years old. The intercept here is meaningless and serves only to adjust the height of the line. (d) <span class="math inline">\(R = \sqrt{0.88} = 0.94\)</span>. The regression of wives’ ages on husbands’ ages has a positive slope, so the correlation coefficient will be positive. (e) <span class="math inline">\(\widehat{age}_W = 1.5740 + 0.9112 \times 55 = 51.69\)</span>. Since <span class="math inline">\(R^2\)</span> is pretty high, the prediction based on this regression model is reliable. (f) No, we shouldn’t use the same model to predict an 85 year old man’s wife’s age. This would require extrapolation. The scatterplot from an earlier exercise shows that husbands in this data set are approximately 20 to 65 years old. The regression model may not be reasonable outside of this range.</p></div>
+<p class="meta">Exercise 8.39, from <a href="../../ch_regr_simple_linear/HTML/8-5-chapter-exercises.html#husbands_wives_age_inf">Chapter 8 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

@@ -1,0 +1,85 @@
+MyOpenMath question: Exercise 1.12, UN Votes
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload unvotes.png (it is in this folder),
+   set its variable name to:   unvotes
+   and its description to:
+   Six line plots, one per issue (arms control and disarmament, colonialism, economic development, human rights, nuclear weapons and materials, Palestinian conflict), showing the proportion of yes votes from 1946 to 2015 for Canada, Mexico, and the US.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Six drop-downs, equally weighted. The book asks students to list the
+  variables and then classify them. Here the four variables are mixed
+  with two that are not in the plot (population, number of UN members;
+  written for this question), and "Not used in this visualization" is
+  one of the options, so both steps are graded at once.
+- NOTE: the entry numbered 1.12 in os4_solutions.pdf answers a different
+  exercise (bar plot versus pie chart), so the Detailed Solution here was
+  written for this question rather than taken from the manual.
+- Year is graded as numerical, discrete. If you would also accept
+  continuous, change $answer[0] to "1 or 0".
+- The variable-type parts are drop-down menus that all share one list
+  of options ($vt in the Common Control). As in the 4th edition, there
+  is a single "Categorical" option, with no ordinal/not-ordinal split,
+  even where the solutions manual makes that distinction. Each drop-down is its own part,
+  so students get partial credit for each one they classify correctly.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.12 (OpenIntro Statistics 4e): UN Votes
+$anstypes = "choices,choices,choices,choices,choices,choices"
+
+// one drop-down per item
+$vt = array("Numerical, continuous","Numerical, discrete","Categorical","Not used in this visualization")
+for ($i=0..5) {
+  $questions[$i] = $vt
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 1   // discrete
+$answer[1] = 2   // categorical
+$answer[2] = 2   // categorical
+$answer[3] = 0   // continuous
+$answer[4] = 3   // not used
+$answer[5] = 3   // not used
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The visualization below shows voting patterns in the United States, Canada, and Mexico in the United Nations General Assembly on a variety of issues. Specifically, for a given year between 1946 and 2015, it displays the percentage of roll calls in which the country voted yes for each issue. This visualization was constructed based on a dataset where each observation is a country/year pair.</p>
+
+<p style="text-align:center;">$unvotes</p>
+
+<p>For each item below, decide whether it is a variable used in creating this visualization. If it is, indicate whether it is numerical or categorical. If numerical, identify it as continuous or discrete. (Some of the items are not used in this visualization.)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Item</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">Year</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">Country</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">Issue</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">Percent of roll calls in which the country voted yes</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">Population of the country</td><td style="padding:2px 10px;">[AB4]</td></tr>
+<tr><td style="padding:2px 10px;">Number of countries in the United Nations</td><td style="padding:2px 10px;">[AB5]</td></tr>
+</table>
+
+<p><small>Source: Robinson, David. 2017. <em>Unvotes: United Nations General Assembly Voting Data</em>. https://CRAN.R-project.org/package=unvotes. R package version 0.2.0. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>The variables used in creating this visualization are year, country, issue, and the percent of roll calls in which the country voted yes.</p>
+
+<p>Year: numerical, discrete (it takes whole-number values, 1946 to 2015). Country: categorical (US, Canada, Mexico). Issue: categorical (for example, arms control and disarmament, colonialism, human rights). Percent of roll calls voted yes: numerical, continuous.</p>
+
+<p>The population of each country and the number of countries in the United Nations are not shown in this visualization.</p>

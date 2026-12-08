@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 6.34: Barking deer</title>
+<meta name="exercise-number" content="6.34">
+<meta name="exercise-title" content="Barking deer">
+<meta name="exercise-label" content="barking_deer_chisq_GOF">
+<meta name="chapter" content="6">
+<meta name="section" content="6.3 Testing for goodness of fit using chi-square">
+<meta name="has-solution" content="false">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="false" data-label="barking_deer_chisq_GOF" data-number="6.34">
+<p><span class="eoce-num">6.34</span> <strong class="eoce-title">Barking deer.</strong> Microhabitat factors associated with forage and bed sites of barking deer in Hainan Island, China were examined. In this region woods make up 4.8% of the land, cultivated grass plot makes up 14.7%, and deciduous forests make up 39.6%. Of the 426 sites where the deer forage, 4 were categorized as woods, 16 as cultivated grassplot, and 61 as deciduous forests. The table below summarizes these data.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Woods</th>
+<th style="text-align: center;">Cultivated grassplot</th>
+<th style="text-align: center;">Deciduous forests</th>
+<th style="text-align: center;">Other</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">345</td>
+<td style="text-align: center;">426</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Write the hypotheses for testing if barking deer prefer to forage in certain habitats over others.</p></li>
+<li><p>What type of test can we use to answer this research question?</p></li>
+<li><p>Check if the assumptions and conditions required for this test are satisfied.</p></li>
+<li><p>Do these data provide convincing evidence that barking deer prefer to forage in certain habitats over others? Conduct an appropriate hypothesis test to answer this research question.</p></li>
+</ol>
+<p><span class="math inline">\(\:\)</span><br/>
+</p>
+<div class="center">
+<p><img alt="A photo of a barking deer, which has pronged horns and a reddish brown color, looking out through leaves and foliage." class="oi-figure" src="figures/barking_deer.jpg" style="width:19.6%"/><br/>
+<span> Photo by Shrikant Rao (<a href="https://www.openintro.org/redirect.php?go=textbook-flickr_shrikant_rao_barking_deer">http://flic.kr/p/4Xjdkk</a>) <a href="https://www.openintro.org/redirect.php?go=textbook-CC_BY_2">CC BY 2.0 license</a></span></p>
+</div>
+</div>
+<p class="source"><span class="source-label">Source:</span> Teng, Liwei, Zhensheng Liu, Yan-Ling SONG, and Zhigao Zeng. 2004.
+<span>“Forage and Bed Sites Characteristics of Indian Muntjac (Muntiacus
+Muntjak) in Hainan Island, China.”</span> <em>Ecological Research</em>
+19 (6): 675–81.</p>
+<p class="meta">Exercise 6.34, from <a href="../../ch_inference_for_props/HTML/6-3-testing-for-goodness-of-fit-using-chi-square.html#barking_deer_chisq_GOF">6.3 Testing for goodness of fit using chi-square</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

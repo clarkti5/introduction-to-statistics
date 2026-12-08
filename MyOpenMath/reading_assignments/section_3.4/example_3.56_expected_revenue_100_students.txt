@@ -1,0 +1,57 @@
+MyOpenMath question: Reading 3.4, Example 3.56, Expected revenue from 100 students
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted, in dollars (within 0.01).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.4: Example 3.56, Expected revenue from 100 students (OpenIntro Statistics 4e)
+$anstypes = "number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 7535
+$abstolerance[0] = 0.01
+$showanswer[0] = "&#36;137 &times; 55 = &#36;7,535"
+$answer[1] = 4250
+$abstolerance[1] = 0.01
+$showanswer[1] = "&#36;170 &times; 25 = &#36;4,250"
+$answer[2] = 11785
+$abstolerance[2] = 0.01
+$showanswer[2] = "&#36;7,535 + &#36;4,250 = &#36;11,785"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Two books are assigned for a statistics class: a textbook ($137) and its corresponding study guide ($33). The university bookstore determined 20% of enrolled students do not buy either book, 55% buy the textbook only, and 25% buy both books, and these percentages are relatively constant from one term to another.</p>
+<p>How much revenue should the bookstore expect from this class of 100 students? Give dollar amounts to two decimal places.</p>
+
+<p>Revenue from the students who buy only the textbook: $[AB0]</p>
+
+<p>Revenue from the students who buy both books: $[AB1]</p>
+
+<p>Total expected revenue: $[AB2]</p>
+
+<p><small>Example 3.56, OpenIntro Statistics Section 3.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>About 55 students will just buy a textbook, providing revenue of `$137 xx 55 = $7,535`. The roughly 25 students who buy both the textbook and the study guide would pay a total of `($137 + $33) xx 25 = $170 xx 25 = $4,250`. Thus, the bookstore should expect to generate about `$7,535 + $4,250 = $11,785` from these 100 students for this one class. However, there might be some sampling variability so the actual amount may differ by a little bit.</p>

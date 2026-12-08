@@ -1,0 +1,58 @@
+MyOpenMath question: Exercise 3.1, True or false
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three true/false drop-downs, equally weighted (shared list $tf).
+  The book asks students to explain; the Detailed Solution does.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.1 (OpenIntro Statistics 4e): True or false
+$anstypes = "choices,choices,choices"
+
+$tf = array("True","False")
+for ($i=0..2) {
+  $questions[$i] = $tf
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 1   // false
+$answer[1] = 1   // false
+$answer[2] = 0   // true
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine if the statements below are true or false.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Statement</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th></tr>
+<tr><td style="padding:2px 10px;">(a) If a fair coin is tossed many times and the last eight tosses are all heads, then the chance that the next toss will be heads is somewhat less than 50%.</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">(b) Drawing a face card (jack, queen, or king) and drawing a red card from a full deck of playing cards are mutually exclusive events.</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">(c) Drawing a face card and drawing an ace from a full deck of playing cards are mutually exclusive events.</td><td style="padding:2px 10px;">[AB2]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) False. These are independent trials.</p>
+
+<p>(b) False. There are red face cards.</p>
+
+<p>(c) True. A card cannot be both a face card and an ace.</p>

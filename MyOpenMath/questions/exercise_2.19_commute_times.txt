@@ -1,0 +1,66 @@
+MyOpenMath question: Exercise 2.19, Commute times
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload these 2 images (they are in this folder),
+   each with the variable name and description shown:
+   - commutehist.png
+     variable name:   commutehist
+     description:
+     A histogram of mean work travel time in minutes for US counties, from about 5 to 45. It is unimodal and roughly symmetric, centered near 22 to 25 minutes, with counts up to about 230 per bin and thin tails on both sides.
+   - commutemap.png
+     variable name:   commutemap
+     description:
+     A map of the contiguous United States with counties shaded by mean commute time, from 4 minutes (light) to more than 33 minutes (dark). Darker counties appear around large metropolitan areas and across much of the East; lighter counties are concentrated in the Great Plains and western Midwest (North Dakota, South Dakota, Nebraska).
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%. Two images are needed.
+- The manual notes that answers to (b) will vary; the correct option
+  follows the manual's description.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.19 (OpenIntro Statistics 4e): Commute times
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("Unimodal and symmetric, with a mean of about 25 minutes and a standard deviation of about 5 minutes, and no counties with unusually high or low mean travel times. A log transformation is not necessary.","Unimodal and strongly right skewed, with a mean of about 25 minutes. A log transformation is advisable to reduce the skew.","Bimodal, with peaks near 10 and 30 minutes. A log transformation is advisable to combine the two modes.","Unimodal and symmetric with a mean of about 25 minutes. A log transformation is advisable because the values are all positive.")
+$answer[0] = 0
+
+// (b)
+$questions[1] = array("There are pockets of longer travel times around big cities such as DC, southeastern New York, Chicago, Minneapolis, and Los Angeles, and a large section of shorter average commute times overlapping with farmland in the Midwest.","Commute times are about the same everywhere in the country; the map shows no geographic pattern.","Commute times are longest in the rural Midwest and shortest around big cities.","Commute times increase steadily from the East Coast to the West Coast.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The US census collects data on time it takes Americans to commute to work, among many other variables. The histogram below shows the distribution of average commute times in 3,142 US counties in 2010. Also shown below is a spatial intensity map of the same data.</p>
+
+<p style="text-align:center;">$commutehist</p>
+<p style="text-align:center;">$commutemap</p>
+
+<p>(a) Which of the following describes the numerical distribution, including whether a log transformation may be advisable for these data?<br/>[AB0]</p>
+
+<p>(b) Which of the following best describes the spatial distribution of commuting times shown in the map?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The distribution is unimodal and symmetric with a mean of about 25 minutes and a standard deviation of about 5 minutes. There does not appear to be any counties with unusually high or low mean travel times. Since the distribution is already unimodal and symmetric, a log transformation is not necessary.</p>
+
+<p>(b) Answers will vary. There are pockets of longer travel time around DC, Southeastern NY, Chicago, Minneapolis, Los Angeles, and many other big cities. There is also a large section of shorter average commute times that overlap with farmland in the Midwest. Many farmers&rsquo; homes are adjacent to their farmland, so their commute would be brief, which may explain why the average commute time for these counties is relatively low.</p>

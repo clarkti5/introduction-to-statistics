@@ -1,0 +1,64 @@
+MyOpenMath question: Reading 8.2, Example 8.16, Mario Kart: a two-level categorical predictor
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload marioKartNewUsed.png (it is in this folder),
+   set its variable name to:   mk
+   and its description to:
+   Total auction prices for Mario Kart (about $30 to $75), in two columns: used (x = 0) and new (x = 1). The line price-hat = 42.87 + 10.90 × cond_new is drawn; new games sell higher.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the meaning of each estimate (drop-downs)
+  and the predicted price of a new game (within 0.01; a small extension of
+  the book's answer).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.2: Example 8.16, Mario Kart: a two-level categorical predictor (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,number"
+
+loadlibrary("stats")
+$mkint = array("the average selling price of a used game","the average selling price of a new game","the difference in average price between new and used games")
+$questions[0] = $mkint
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = $mkint
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 2
+$answer[2] = 53.77
+$abstolerance[2] = 0.01
+$showanswer[2] = "42.87 + 10.90 = 53.77"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Ebay auctions of the video game Mario Kart record the total price and the condition of the game. The indicator variable cond_new is 1 when the game is new and 0 when it is used. The least squares model is `hat(price) = 42.87 + 10.90 xx` cond_new.</p>
+<p style="text-align:center;">$mk</p>
+<p>Interpret the two parameters estimated in the model.</p>
+<p>The intercept, &#36;42.87, is [AB0].</p>
+<p>The slope, &#36;10.90, is [AB1].</p>
+<p>What average price does the model give for a new game? &#36;[AB2]</p>
+
+<p><small>Example 8.16, OpenIntro Statistics Section 8.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The intercept is the estimated price when cond_new takes value 0, i.e. when the game is in used condition. That is, the average selling price of a used version of the game is &#36;42.87.</p>
+<p>The slope indicates that, on average, new games sell for about &#36;10.90 more than used games. (So the model&rsquo;s average for a new game is 42.87 + 10.90 = &#36;53.77.)</p>

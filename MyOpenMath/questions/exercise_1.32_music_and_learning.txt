@@ -1,0 +1,55 @@
+MyOpenMath question: Exercise 1.32, Music and learning
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%: (a) the best design,
+  (b) why random assignment matters.
+- The book asks students to outline a design. Here they choose the best
+  of four outlines; the three flawed outlines were written for this
+  question, not taken from the book. The manual notes that answers vary.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.32 (OpenIntro Statistics 4e): Music and learning
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("Recruit participants and randomly assign them to three groups: no music, instrumental music, and music with lyrics. Have each participant read the same passage to learn a new concept while listening to their assigned music, then take a short quiz. Compare the average number of correct answers across the three groups.","Let each participant choose whether to study with no music, instrumental music, or music with lyrics. Have them read the same passage and take a short quiz, then compare the average scores across the three groups.","Have every participant read a passage while listening to music with lyrics, then take a short quiz. Compare their average score to last year&rsquo;s class average.","Ask classmates whether they usually study with no music, instrumental music, or music with lyrics, and compare their grades in the course.")
+$answer[0] = 0
+
+// (b)
+$questions[1] = array("It balances other variables, such as prior knowledge or study habits, across the groups, so differences in quiz scores can be attributed to the music condition.","It guarantees that every group will have exactly the same average quiz score if music has no effect.","It makes the results generalizable to all students everywhere.","It keeps participants from knowing which kind of music they are listening to.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>You would like to conduct an experiment in class to see if students learn better if they study without any music, with music that has no lyrics (instrumental), or with music that has lyrics.</p>
+
+<p>(a) Which of the following is the best outline of a design for this study?<br/>[AB0]</p>
+
+<p>(b) Why is it important that participants are randomly assigned to the groups?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Recruit 30 friends and randomly assign them to three groups: no music, instrumental music, and music with lyrics. Have each participant read a passage to learn about a new concept, and then give them a short quiz assessing what they have learned. Compare the number of questions participants got correct on average across the three groups.</p>
+
+<p>(b) Random assignment balances other variables that might affect learning, such as prior knowledge or study habits, across the three groups. Then differences in quiz scores between the groups can be attributed to the music condition.</p>

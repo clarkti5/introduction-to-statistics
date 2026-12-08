@@ -1,0 +1,50 @@
+MyOpenMath question: Reading 6.4, Example 6.41, Diabetes treatments: hypotheses
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.4: Example 6.41, Diabetes treatments: hypotheses (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("H₀: there is no difference in the effectiveness of the three treatments. Hₐ: there is some difference in effectiveness between the three treatments.","H₀: rosi is the most effective. Hₐ: lifestyle is the most effective.","H₀: all three treatments fail. Hₐ: all three treatments succeed.","H₀: there is some difference. Hₐ: there is no difference.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>An experiment evaluated three treatments for Type 2 Diabetes in patients aged 10-17 who were being treated with metformin: continued treatment with metformin (<em>met</em>), metformin combined with rosiglitazone (<em>rosi</em>), or a <em>lifestyle</em> intervention program. Each patient&rsquo;s primary outcome was either lack of glycemic control (failure) or not (success).</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">Failure</th><th style="padding:0.2em 0.7em;">Success</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">lifestyle</td><td style="padding:0.2em 0.7em; text-align:center;">109</td><td style="padding:0.2em 0.7em; text-align:center;">125</td><td style="padding:0.2em 0.7em; text-align:center;">234</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">met</td><td style="padding:0.2em 0.7em; text-align:center;">120</td><td style="padding:0.2em 0.7em; text-align:center;">112</td><td style="padding:0.2em 0.7em; text-align:center;">232</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">rosi</td><td style="padding:0.2em 0.7em; text-align:center;">90</td><td style="padding:0.2em 0.7em; text-align:center;">143</td><td style="padding:0.2em 0.7em; text-align:center;">233</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">319</td><td style="padding:0.2em 0.7em; text-align:center;">380</td><td style="padding:0.2em 0.7em; text-align:center;">699</td></tr>
+</table><p>What are appropriate hypotheses for a test of whether the treatments differ in effectiveness?<br/>[AB0]</p>
+
+<p><small>Example 6.41, OpenIntro Statistics Section 6.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`H_0`: There is no difference in the effectiveness of the three treatments. `H_A`: There is some difference in effectiveness between the three treatments, e.g. perhaps the rosi treatment performed better than lifestyle.</p>

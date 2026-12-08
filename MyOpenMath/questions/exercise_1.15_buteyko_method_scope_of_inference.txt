@@ -1,0 +1,67 @@
+MyOpenMath question: Exercise 1.15, Buteyko method, scope of inference
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted: (a) the population of
+  interest, (a) the sample, (b) whether the results generalize, and
+  (b) whether they support a causal conclusion.
+- The book asks students to identify and comment. Here each is multiple
+  choice so it is graded automatically; the wrong answers were written
+  for this question, not taken from the book.
+- The book gives no separate source for this exercise; the citation is
+  the one for Exercise 1.4, which introduces the same study.
+- Nothing is randomized: the numbers describe a real study.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.15 (OpenIntro Statistics 4e): Buteyko method, scope of inference
+$anstypes = "choices,choices,choices,choices"
+
+// (a) population
+$questions[0] = array("All asthma patients aged 18-69 who rely on medication for asthma treatment","The 600 asthma patients in the study","All people who practice the Buteyko method","All asthma patients of any age")
+$answer[0] = 0
+
+// (a) sample
+$questions[1] = array("The 600 asthma patients aged 18-69 who rely on medication, recruited for the study","All asthma patients aged 18-69 who rely on medication for asthma treatment","The patients in the Buteyko group only","All people who practice the Buteyko method")
+$answer[1] = 0
+
+// (b) generalize
+$questions[2] = array("Only if the patients in the sample, who were likely not randomly sampled, can be considered representative of all asthma patients aged 18-69 who rely on medication","Yes, to all asthma patients of any age, because the sample is large","No, the results of an experiment can never be generalized","Yes, to everyone, because the patients were randomly assigned to groups")
+$answer[2] = 0
+
+// (b) causal
+$questions[3] = array("Yes, because the study is an experiment: patients were randomly assigned to the two groups","No, because the study is observational","No, because the patients were not randomly sampled","Yes, because the Buteyko group improved on average")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 1.4 introduces a study on using the Buteyko shallow breathing technique to reduce asthma symptoms and improve quality of life. As part of this study 600 asthma patients aged 18-69 who relied on medication for asthma treatment were recruited and randomly assigned to two groups: one practiced the Buteyko method and the other did not. Those in the Buteyko group experienced, on average, a significant reduction in asthma symptoms and an improvement in quality of life.</p>
+
+<p>(a) What is the population of interest in this study?<br/>[AB0]</p>
+<p>What is the sample in this study?<br/>[AB1]</p>
+
+<p>(b) Can the results of the study be generalized to the population?<br/>[AB2]</p>
+<p>Can the findings of the study be used to establish causal relationships?<br/>[AB3]</p>
+
+<p><small>Source: McGowan, J. 2003. &ldquo;Health Education: Does the Buteyko Institute Method make a difference?&rdquo; <em>Thorax</em> 58. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The population of interest is all asthma patients aged 18-69 who rely on medication for asthma treatment. The sample consists of 600 such patients.</p>
+
+<p>(b) If the patients in this sample, who are likely not randomly sampled, can be considered to be representative of all asthma patients aged 18-69 who rely on medication for asthma treatment, then the results are generalizable to the population defined above. Additionally, since the study is experimental, the findings can be used to establish causal relationships.</p>

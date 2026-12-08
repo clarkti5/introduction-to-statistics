@@ -1,0 +1,43 @@
+MyOpenMath question: Reading 5.3, Example 5.18, Should we reject H₀ without evidence?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Example 5.18, Should we reject H₀ without evidence? (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("No: we need strong evidence before rejecting H₀; without data pointing one way, rejecting it tells us nothing useful.","Yes: if we don't believe H₀, we should reject it.","Yes: H₀ is always false, so it should always be rejected.","No: H₀ can never be rejected.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A question from the book <em>Factfulness</em> by Hans Rosling, Anna Rosling R&ouml;nnlund, and Ola Rosling: &ldquo;How many of the world&rsquo;s 1 year old children today have been vaccinated against some disease: (a) 20%, (b) 50%, (c) 80%?&rdquo; Random guessing would give the correct answer 1-in-3 of the time. </p><p>The null hypothesis is that the proportion of college-educated adults who get the question right is the same as random guessing, 33.3%. It may seem impossible that the proportion is exactly 33.3%. If we don&rsquo;t believe the null hypothesis, should we simply reject it?<br/>[AB0]</p>
+
+<p><small>Example 5.18, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>No. While we may not buy into the notion that the proportion is exactly 33.3%, the hypothesis testing framework requires that there be strong evidence before we reject the null hypothesis and conclude something more interesting. After all, even if we don&rsquo;t believe the proportion is exactly 33.3%, that doesn&rsquo;t really tell us anything useful! We would still be stuck with the original question: do people do better or worse than random guessing? Without data that strongly points in one direction or the other, it is both uninteresting and pointless to reject `H_0`.</p>

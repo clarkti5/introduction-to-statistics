@@ -1,0 +1,112 @@
+MyOpenMath question: Exercise 3.12, School absences
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven parts, equally weighted: five probabilities rounded to four
+  decimal places, the assumption for (d) and (e), and whether it is
+  reasonable (multiple choice, the reasoning built in).
+- The percents are randomized (one day 20-30%, two days 10-20%, three or
+  more 22-32%). Set $usebook = 1 for the book's numbers (25%, 15%, 28%).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.12 (OpenIntro Statistics 4e): School absences
+$anstypes = "number,number,number,number,choices,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $p1 = 25
+  $p2 = 15
+  $p3 = 28
+} else {
+  $p1 = rand(20,30)
+  $p2 = rand(10,20)
+  $p3 = rand(22,32)
+}
+$p0 = 100 - $p1 - $p2 - $p3
+$a = $p0/100
+$d0 = prettyreal($a,2,"")
+$d01 = prettyreal(($p0+$p1)/100,2,"")
+$dc = prettyreal(1-$a,2,"")
+$dd = prettyreal($a^2,4,"")
+$de = prettyreal((1-$a)^2,4,"")
+
+// (a) no days
+$answer[0] = $a
+$reqdecimals[0] = 4
+$showanswer[0] = "$d0"
+// (b) at most one
+$answer[1] = ($p0+$p1)/100
+$reqdecimals[1] = 4
+$showanswer[1] = "$d01"
+// (c) at least one
+$answer[2] = 1-$a
+$reqdecimals[2] = 4
+$showanswer[2] = "$dc"
+// (d) neither kid misses
+$answer[3] = $a^2
+$reqdecimals[3] = 4
+$showanswer[3] = "$dd"
+// assumption for (d) and (e)
+$questions[4] = array("That whether one kid misses school is independent of whether the other does","That both kids miss the same number of days","That the two kids are the same age","That each kid misses at least one day")
+$answer[4] = 0
+// (e) both miss some
+$answer[5] = (1-$a)^2
+$reqdecimals[5] = 4
+$showanswer[5] = "$de"
+// (f)
+$questions[6] = array("No. Siblings live together, so if one gets sick it probably raises the chance that the other will too; their absences are probably not independent.","Yes. Each child is a randomly chosen student.","Yes. The percents come from a large study.","No. Siblings always miss exactly the same days.")
+$answer[6] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Data collected at elementary schools in DeKalb County, GA suggest that each year roughly $p1% of students miss exactly one day of school, $p2% miss 2 days, and $p3% miss 3 or more days due to sickness.</p>
+
+<p>(a) What is the probability that a student chosen at random doesn&rsquo;t miss any days of school due to sickness this year? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) What is the probability that a student chosen at random misses no more than one day? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) What is the probability that a student chosen at random misses at least one day? Round to four decimal places.<br/>[AB2]</p>
+
+<p>(d) If a parent has two kids at a DeKalb County elementary school, what is the probability that neither kid will miss any school? Round to four decimal places.<br/>[AB3]</p>
+
+<p>What assumption must you make to answer parts (d) and (e)?<br/>[AB4]</p>
+
+<p>(e) If a parent has two kids at a DeKalb County elementary school, what is the probability that both kids will miss some school, i.e. at least one day? Round to four decimal places.<br/>[AB5]</p>
+
+<p>(f) Do you think the assumption you made for parts (d) and (e) is reasonable?<br/>[AB6]</p>
+
+<p><small>Source: Mizan, S. S., D. G. Shendell, and G. G. Rhoads. 2011. <em>Journal of Asthma</em> 48 (3): 228&ndash;34. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) P(no misses) = 1 &minus; ($p1% + $p2% + $p3%) = $d0.</p>
+
+<p>(b) P(at most 1 miss) = P(no misses) + P(1 miss) = $d0 + 0.$p1 = $d01.</p>
+
+<p>(c) P(at least 1 miss) = 1 &minus; P(no misses) = 1 &minus; $d0 = $dc.</p>
+
+<p>(d) For parts (d) and (e) assume that whether or not one kid misses school is independent of the other. P(neither miss any) = P(no miss) &times; P(no miss) = `$d0^2 =` $dd.</p>
+
+<p>(e) P(both miss some) = P(at least 1 miss) &times; P(at least 1 miss) = `$dc^2 =` $de.</p>
+
+<p>(f) These kids are siblings, and if one gets sick it probably raises the chance that the other one will get sick as well. So whether or not one misses school due to sickness is probably not independent of the other.</p>

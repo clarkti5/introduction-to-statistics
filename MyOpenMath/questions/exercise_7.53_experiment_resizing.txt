@@ -1,0 +1,81 @@
+MyOpenMath question: Exercise 7.53, Experiment resizing
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts: (a) the standard error needed, (b) the original standard
+  error, (c) how many times bigger the experiment must be, and (d) the
+  percent of users in each arm of the new experiment.
+- Nothing is randomized: the exercise gives the ratio (1.97) in its text.
+- The manual uses 2.8 (0.84 + 1.96) and rounds: SE = 0.36%, 0.71%, ratio
+  1.97, factor 1.97^2 = 3.88, so 3.88% per arm. With software values the
+  ratio is 2.00 and the factor 4.00. The key accepts the factor from 3.85
+  to 4.05 and the percent per arm from 3.85% to 4.05%.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.53 (OpenIntro Statistics 4e): Experiment resizing
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$tot = invnormalcdf(0.8,8) + invnormalcdf(0.975,8)
+$se1 = 1/$tot
+$se0 = 1.4/1.96
+$dse1 = prettyreal($se1,4,"")
+$dse0 = prettyreal($se0,4,"")
+// (a)
+$answer[0] = $se1
+$abstolerance[0] = 0.01
+$showanswer[0] = "1.0/2.80 &asymp; $dse1%"
+// (b)
+$answer[1] = $se0
+$abstolerance[1] = 0.01
+$showanswer[1] = "1.4/1.96 &asymp; $dse0%"
+// (c)
+$answer[2] = 3.95
+$abstolerance[2] = 0.1
+$showanswer[2] = "1.97^2 &asymp; 3.88 (4.00 with unrounded values)"
+// (d)
+$answer[3] = 3.95
+$abstolerance[3] = 0.1
+$showanswer[3] = "3.88% (4% with unrounded values) of users in each arm"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>At a startup company running a new weather app, an engineering team generally runs experiments where a random sample of 1% of the app&rsquo;s visitors in the control group and another 1% were in the treatment group to test each new feature. The team&rsquo;s core goal is to increase a metric called <em>daily visitors</em>, which is essentially the number of visitors to the app each day. They track this metric in each experiment arm and as their core experiment metric. In their most recent experiment, the team tested including a new animation when the app started, and the number of daily visitors in this experiment stabilized at +1.2% with a 95% confidence interval of (&minus;0.2%, +2.6%). This means if this new app start animation was launched, the team thinks they might lose as many as 0.2% of daily visitors or gain as many as 2.6% more daily visitors. Suppose you are consulting as the team&rsquo;s data scientist, and after discussing with the team, you and they agree that they should run another experiment that is bigger. You also agree that this new experiment should be able to detect a gain in the daily visitors metric of 1.0% or more with 80% power. Now they turn to you and ask, &ldquo;How big of an experiment do we need to run to ensure we can detect this effect?&rdquo;</p>
+
+<p>(a) How small must the standard error be if the team is to be able to detect an effect of 1.0% with 80% power and a significance level of `alpha = 0.05`? You may safely assume the percent change in daily visitors metric follows a normal distribution. Give the answer in percent (e.g. 0.5 for 0.5%): [AB0]%</p>
+
+<p>(b) Consider the first experiment, where the point estimate was +1.2% and the 95% confidence interval was (&minus;0.2%, +2.6%). If that point estimate followed a normal distribution, what was the standard error of the estimate? [AB1]%</p>
+
+<p>(c) The ratio of the standard error from part (a) vs the standard error from part (b) should be 1.97. How much bigger of an experiment is needed to shrink a standard error by a factor of 1.97? [AB2] times bigger</p>
+
+<p>(d) Using your answer from part (c) and that the original experiment was a 1% vs 1% experiment, recommend an experiment size to the team: [AB3]% of users in each arm</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) We should set 1.0% equal to 2.8 standard errors (0.84 for 80% power plus 1.96 for the 5% significance level): `2.8 xx SE_(desired) = 1.0%`. This means the standard error should be about `SE ~~ 0.36%` (more precisely $dse1%) to achieve the desired statistical power.</p>
+
+<p>(b) The margin of error was `0.5 xx (2.6% - (-0.2%)) = 1.4%`, so the standard error in the experiment must have been `1.96 xx SE_(original) = 1.4% -> SE_(original) ~~ 0.71%`.</p>
+
+<p>(c) The standard error decreases with the square root of the sample size, so we should increase the sample size by a factor of `1.97^2 ~~ 3.88`.</p>
+
+<p>(d) The team should run an experiment 3.88 times larger, so they should have a random sample of 3.88% of their users in each of the experiment arms in the new experiment (about 4% with unrounded values).</p>

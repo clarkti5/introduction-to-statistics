@@ -1,0 +1,67 @@
+MyOpenMath question: Exercise 9.20, Logistic regression fact checking
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 multiple-choice parts, each a true/false statement with the reasoning
+  built into the choices.
+- Nothing is randomized: there are no numbers to vary.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.20 (OpenIntro Statistics 4e): Logistic regression fact checking
+$anstypes = "choices,choices,choices,choices"
+
+// a
+$questions[0] = array("False. The log-odds would change by the same amount, but these changes are not generally proportional to a change in probability.","True. Both values of `x_1` increased by 1, so both probabilities increase by the same amount.","True, because the coefficient of `x_1` is the same for both observations.","False. The probabilities would not change at all.")
+$answer[0] = 0
+// b
+$questions[1] = array("True. The model gives `hat(p) = e^(text{log-odds})/(1 + e^(text{log-odds}))`, which is always between 0 and 1.","False. Large coefficients can give probabilities above 1.","False. Negative coefficients can give negative probabilities.","True, but only when all of the predictors are indicator variables.")
+$answer[1] = 0
+// c
+$questions[2] = array("False. Independent observations is a condition for applying standard logistic regression methods; more advanced methods are needed when observations are not independent.","True. Independence only matters for linear regression.","True, as long as the sample is large.","False. The observations must also be nearly normal.")
+$answer[2] = 0
+// d
+$questions[3] = array("False. We typically use AIC.","True. Adjusted `R^2` is used for both linear and logistic regression.","False. We typically use the p-value of the intercept.","True, because logistic regression predicts probabilities.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine which of the following statements are true and false.</p>
+
+<p>(a) Suppose we consider the first two observations based on a logistic regression model, where the first variable in observation 1 takes a value of `x_1 = 6` and observation 2 has `x_1 = 4`. Suppose we realized we made an error for these two observations, and the first observation was actually `x_1 = 7` (instead of 6) and the second observation actually had `x_1 = 5` (instead of 4). Then the predicted probability from the logistic regression model would increase the same amount for each observation after we correct these variables.<br/>[AB0]</p>
+
+<p>(b) When using a logistic regression model, it is impossible for the model to predict a probability that is negative or a probability that is greater than 1.<br/>[AB1]</p>
+
+<p>(c) Because logistic regression predicts probabilities of outcomes, observations used to build a logistic regression model need not be independent.<br/>[AB2]</p>
+
+<p>(d) When fitting logistic regression, we typically complete model selection using adjusted `R^2`.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) False. The log-odds will change the same amount, but these changes are not generally proportional to a change in probability.</p>
+
+<p>(b) True.</p>
+
+<p>(c) False. Independent observations is a condition for applying standard logistic regression methods. More advanced methods are needed when observations are not independent.</p>
+
+<p>(d) False. We typically use AIC.</p>

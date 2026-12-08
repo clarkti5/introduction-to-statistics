@@ -1,0 +1,65 @@
+MyOpenMath question: Reading 6.4, Guided Practice 6.44, Diabetes treatments: evaluating the test
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: df (exact), the p-value (within 0.002),
+  the decision, and the conclusion.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.4: Guided Practice 6.44, Diabetes treatments: evaluating the test (OpenIntro Statistics 4e)
+$anstypes = "number,number,choices,choices"
+
+loadlibrary("stats")
+$answer[0] = 2
+$answer[1] = 0.0169
+$abstolerance[1] = 0.002
+$showanswer[1] = "0.0169 (the book: 0.017)"
+$questions[2] = array("Reject H₀","Do not reject H₀")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+$questions[3] = array("At least one of the treatments is more or less effective than the others at treating Type 2 Diabetes for glycemic control.","All three treatments are equally effective.","The rosi treatment is proven to be the best.","The data do not provide convincing evidence of any difference.")
+$answer[3] = 0
+$noshuffle[3] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>An experiment evaluated three treatments for Type 2 Diabetes in patients aged 10-17 who were being treated with metformin: continued treatment with metformin (<em>met</em>), metformin combined with rosiglitazone (<em>rosi</em>), or a <em>lifestyle</em> intervention program. Each patient&rsquo;s primary outcome was either lack of glycemic control (failure) or not (success).</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">Failure</th><th style="padding:0.2em 0.7em;">Success</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">lifestyle</td><td style="padding:0.2em 0.7em; text-align:center;">109</td><td style="padding:0.2em 0.7em; text-align:center;">125</td><td style="padding:0.2em 0.7em; text-align:center;">234</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">met</td><td style="padding:0.2em 0.7em; text-align:center;">120</td><td style="padding:0.2em 0.7em; text-align:center;">112</td><td style="padding:0.2em 0.7em; text-align:center;">232</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">rosi</td><td style="padding:0.2em 0.7em; text-align:center;">90</td><td style="padding:0.2em 0.7em; text-align:center;">143</td><td style="padding:0.2em 0.7em; text-align:center;">233</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">319</td><td style="padding:0.2em 0.7em; text-align:center;">380</td><td style="padding:0.2em 0.7em; text-align:center;">699</td></tr>
+</table><p>For a two-way table, the expected count for a cell is `(text(row total) xx text(column total))/(text(table total))`. The chi-square statistic is `X^2 = sum (O - E)^2/E` over all cells, with `df = (text(number of rows) - 1) xx (text(number of columns) - 1)`. Use software for chi-square areas.</p><p>The test statistic is `X^2 = 8.16`. Evaluate whether to reject the null hypothesis (no difference among the treatments) using a significance level of 0.05.</p>
+
+<p>Degrees of freedom: [AB0]</p>
+<p>p-value (four decimal places): [AB1]</p>
+<p>Decision: [AB2]</p>
+<p>Conclusion:<br/>[AB3]</p>
+
+<p><small>Guided Practice 6.44, OpenIntro Statistics Section 6.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Because there are 3 rows and 2 columns, the degrees of freedom for the test is `df = (3 - 1) xx (2 - 1) = 2`. Using a computer, we can identify the p-value as about 0.017. That is, we reject the null hypothesis because the p-value is less than 0.05, and we conclude that at least one of the treatments is more or less effective than the others at treating Type 2 Diabetes for glycemic control.</p>

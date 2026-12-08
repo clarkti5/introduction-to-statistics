@@ -1,0 +1,65 @@
+MyOpenMath question: Reading 2.1, Example 2.14, Describing the interest rate distribution
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload loan50IntRateHist.png (it is in this folder),
+   set its variable name to:   hist
+   and its description to:
+   Histogram of interest_rate for the 50 loans with bins of width 2.5%: counts 11, 15, 8, 4, 5, 4, 1, 1, 1 from 5% to 27.5%.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: the shape (drop-down), the interval
+  within one standard deviation of the mean (each bound within 0.01),
+  and the unusual cases (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.1: Example 2.14, Describing the interest rate distribution (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,choices"
+
+loadlibrary("stats")
+$questions[0] = array("unimodal and symmetric","unimodal and right skewed","unimodal and left skewed","bimodal")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+$answer[1] = 6.52
+$abstolerance[1] = 0.01
+$answer[2] = 16.62
+$abstolerance[2] = 0.01
+$questions[3] = array("a few loans with rates above 20%","a few loans with rates below 5%","no unusual cases")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The histogram shows the interest rates of the 50 loans in <code>loan50</code>. The mean is 11.57% and the standard deviation is 5.05%. A description of a distribution should include its center, variability, and shape, placed in context, and should note any especially unusual cases.</p>
+<p style="text-align:center;">$hist</p>
+
+<p>Shape: [AB0]</p>
+
+<p>Most rates fall within one standard deviation of the mean, that is, between [AB1]% and [AB2]%.</p>
+
+<p>Especially unusual cases: [AB3]</p>
+
+<p><small>Example 2.14, OpenIntro Statistics Section 2.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The distribution of interest rates is unimodal and skewed to the high end. Many of the rates fall near the mean at 11.57%, and most fall within one standard deviation (5.05%) of the mean, between `11.57 - 5.05 = 6.52`% and `11.57 + 5.05 = 16.62`%. There are a few exceptionally large interest rates in the sample that are above 20%.</p>

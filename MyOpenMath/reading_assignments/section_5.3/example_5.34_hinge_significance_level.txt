@@ -1,0 +1,51 @@
+MyOpenMath question: Reading 5.3, Example 5.34, Door hinges: change the significance level?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the level (drop-down) and the reason (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Example 5.34, Door hinges: change the significance level? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("0.05","0.01","0.10")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("Neither a Type 1 nor a Type 2 Error would be dangerous or much more expensive than the other.","A Type 1 Error would be dangerous.","A Type 2 Error would be dangerous.","The company should never change the significance level.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A car manufacturer is considering a new, higher quality machine that constructs vehicle door hinges. They will save money in the long run if the new machine produces flawed hinges less than 0.2% of the time, and lose money if the rate is more than 0.2%. The null hypothesis is that the rate of flawed hinges is 0.2%, and the alternative is that it is different than 0.2%.</p>
+
+<p>Which significance level seems reasonable? [AB0]</p>
+
+<p>Why?<br/>[AB1]</p>
+
+<p><small>Example 5.34, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The null hypothesis would be that the rate of flawed hinges is 0.2%, while the alternative is that the rate is different than 0.2%. This decision is just one of many that have a marginal impact on the car and company. A significance level of 0.05 seems reasonable since neither a Type 1 or Type 2 Error should be dangerous or (relatively) much more expensive.</p>

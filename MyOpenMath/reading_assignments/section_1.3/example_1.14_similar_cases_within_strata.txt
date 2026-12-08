@@ -1,0 +1,54 @@
+MyOpenMath question: Reading 1.3, Example 1.14, Why cases within a stratum should be similar
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the strata in the book's baseball
+  salary example (drop-down) and why similar cases within each stratum
+  help (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 1.3: Example 1.14, Why cases within a stratum should be similar (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("the 30 teams","the individual players","the salaries","the 120 players in the sample")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("Similar cases give more stable, precise estimates within each stratum, so the combined estimate for the whole population is more precise.","Similar cases make the sample a simple random sample.","Similar cases mean we only need to sample from one stratum.","Similar cases remove the need to sample randomly within each stratum.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>In <em>stratified sampling</em>, the population is divided into groups called strata, chosen so that similar cases are grouped together, and then a simple random sample is taken within each stratum. For example, to study the salaries of Major League Baseball players, where each player is on one of the league&rsquo;s 30 teams (and some teams have a lot more money than others), we might randomly sample 4 players from each team for a total of 120 players.</p>
+
+<p>In the baseball example, the strata are [AB0].</p>
+
+<p>Why would it be good for cases within each stratum to be very similar?<br/>[AB1]</p>
+
+<p><small>Example 1.14, OpenIntro Statistics Section 1.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>In the baseball salary example, the teams represent the strata.</p>
+<p>We might get a more stable estimate for the subpopulation in a stratum if the cases are very similar, leading to more precise estimates within each group. When we combine these estimates into a single estimate for the full population, that population estimate will tend to be more precise since each individual group estimate is itself more precise.</p>

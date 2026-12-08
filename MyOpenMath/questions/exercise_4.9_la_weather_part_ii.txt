@@ -1,0 +1,191 @@
+MyOpenMath question: Exercise 4.9, LA weather, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) the mean and standard deviation in
+   degC, rounded to two decimal places (accepted within 0.01); (b) a
+  probability rounded to four decimal places, accepted within 0.002;
+  (c) multiple choice with the reasoning built in; (d) the IQR, rounded
+  to two decimal places, accepted within 0.05.
+- So that part (c) still makes sense with random numbers, the Question
+  Text gives the Exercise 4.7 probability for the matching Fahrenheit
+  temperature (the Celsius temperature converted and rounded up).
+- The Detailed Solution has normal curves drawn from the student's own
+  numbers with showasciisvg (the region shaded, the cutoff marked, and
+  the axis labeled in the variable's own units), as in the solutions
+  manual.
+- Probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator. Each answer is accepted within a small
+  tolerance (stated below), so a student who uses a normal table or
+  rounds Z first is not marked wrong.
+- The numbers are randomized (mean 72-80 deg F, SD 3-6 deg F, the
+  Celsius temperature 2-4 degrees above the Celsius mean). Set
+  $usebook = 1 for the book's numbers (77, 5, 28 deg C, compared with
+  83 deg F).
+- With the book's numbers the key gives an IQR of 3.75; the solutions
+  manual's 3.73 comes from table Z-scores (+/-0.67).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.9 (OpenIntro Statistics 4e): LA weather, Part II
+$anstypes = "number,number,number,choices,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $mf = 77
+  $sf = 5
+  $c0 = 28
+} else {
+  $mf = rand(72,80)
+  $sf = rand(3,6)
+  $c0 = round(($mf - 32)*5/9,0) + rand(2,4)
+}
+$mc = ($mf - 32)*5/9
+$sc = $sf*5/9
+$dmc = prettyreal($mc,2,"")
+$dsc = prettyreal($sc,2,"")
+$zb = ($c0 - $mc)/$sc
+$pb = 1 - normalcdf($zb,8)
+$dzb = prettyreal($zb,2,"")
+$fb = prettyreal(normalcdf($zb,8),4,"")
+$qpb = prettyreal($pb,4,"")
+$cf = $c0*9/5 + 32
+$dcf = prettyreal($cf,1,"")
+$f0 = ceil($cf)
+$pf0 = 1 - normalcdf(($f0 - $mf)/$sf,8)
+$qpf0 = prettyreal($pf0,4,"")
+$z75 = invnormalcdf(0.75,6)
+$q1 = $mc - $z75*$sc
+$q3 = $mc + $z75*$sc
+$iqr = $q3 - $q1
+$dz75 = prettyreal($z75,4,"")
+$dq1 = prettyreal($q1,2,"")
+$dq3 = prettyreal($q3,2,"")
+$diqr = prettyreal($iqr,2,"")
+$ct0 = round($mc + (-2)*$sc,2)
+$ct1 = round($mc + (-1)*$sc,2)
+$ct2 = round($mc + (0)*$sc,2)
+$ct3 = round($mc + (1)*$sc,2)
+$ct4 = round($mc + (2)*$sc,2)
+
+// (a) mean in C
+$answer[0] = $mc
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dmc"
+// (a) SD in C
+$answer[1] = $sc
+$abstolerance[1] = 0.01
+$showanswer[1] = "$dsc"
+// (b) probability
+$answer[2] = $pb
+$abstolerance[2] = 0.002
+$showanswer[2] = "`($c0 - $dmc)/$dsc ~~ $dzb`; $qpb"
+// (c)
+$questions[3] = array("The answers are essentially the same, as expected: changing units does not change the Z-score. They differ at all only because $c0&deg; C is $dcf&deg; F, not exactly $f0&deg; F.","The answers are very different, because the Celsius scale has a smaller standard deviation.","The answers are different, because the normal model does not apply after converting units.","The Celsius answer is larger, because 0&deg; C is warmer than 0&deg; F.")
+$answer[3] = 0
+// (d) IQR in C
+$answer[4] = $iqr
+$abstolerance[4] = 0.05
+$showanswer[4] = "$diqr"
+
+$sb = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa27 = $zb
+if ($sa27 < -3.5) {
+  $sa27 = -3.5
+}
+$sb27 = 9
+if ($sb27 > 3.5) {
+  $sb27 = 3.5
+}
+$sh27 = "[" . $sa27 . ",0]"
+for ($i=0..40) {
+  $sx27 = $sa27 + ($sb27 - $sa27)*$i/40
+  $sh27 .= ",[" . round($sx27,4) . "," . round(0.398942*exp(-$sx27*$sx27/2),4) . "]"
+}
+$sh27 .= ",[" . $sb27 . ",0]"
+$sb .= 'stroke="none";fill="lightblue";path([' . $sh27 . ']);'
+$sb .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sb .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sb .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $ct0 . '","below");'
+$sb .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $ct1 . '","below");'
+$sb .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $ct2 . '","below");'
+$sb .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $ct3 . '","below");'
+$sb .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $ct4 . '","below");'
+$sb .= 'line([' . ($zb) . ',0],[' . ($zb) . ',0.45]);text([' . ($zb) . ',0.45],"' . "" . $c0 . '","above");'
+$sb = showasciisvg($sb,420,170,"Temperatures N($dmc, $dsc) in C, shaded above $c0")
+$sd = 'initPicture(-3.7,3.7,-0.117,0.71);'
+$sa28 = -$z75
+if ($sa28 < -3.5) {
+  $sa28 = -3.5
+}
+$sb28 = $z75
+if ($sb28 > 3.5) {
+  $sb28 = 3.5
+}
+$sh28 = "[" . $sa28 . ",0]"
+for ($i=0..40) {
+  $sx28 = $sa28 + ($sb28 - $sa28)*$i/40
+  $sh28 .= ",[" . round($sx28,4) . "," . round(0.398942*exp(-$sx28*$sx28/2),4) . "]"
+}
+$sh28 .= ",[" . $sb28 . ",0]"
+$sd .= 'stroke="none";fill="lightblue";path([' . $sh28 . ']);'
+$sd .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sd .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sd .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $ct0 . '","below");'
+$sd .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $ct1 . '","below");'
+$sd .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $ct2 . '","below");'
+$sd .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $ct3 . '","below");'
+$sd .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $ct4 . '","below");'
+$sd .= 'line([' . (-$z75) . ',0],[' . (-$z75) . ',0.45]);text([' . (-$z75) . ',0.45],"' . "Q1 = " . $dq1 . '","above");'
+$sd .= 'line([' . ($z75) . ',0],[' . ($z75) . ',0.52]);text([' . ($z75) . ',0.52],"' . "Q3 = " . $dq3 . '","above");'
+$sd = showasciisvg($sd,420,170,"Temperatures N($dmc, $dsc) in C, middle 50% shaded between $dq1 and $dq3")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 4.7 states that average daily high temperature in June in LA is $mf&deg; F with a standard deviation of $sf&deg; F, and it can be assumed that they to follow a normal distribution. We use the following equation to convert &deg; F (Fahrenheit) to &deg; C (Celsius):</p>
+<p style="text-align:center;">`C = (F - 32) xx 5/9`</p>
+
+<p>(a) Write the probability model for the distribution of temperature in &deg; C in June in LA. Round to two decimal places.</p>
+<p>N(&mu; = [AB0], &sigma; = [AB1])</p>
+
+<p>(b) What is the probability of observing a $c0&deg; C (which roughly corresponds to $f0&deg; F) temperature or higher in June in LA? Calculate using the &deg; C model from part (a). Round to four decimal places.<br/>[AB2]</p>
+
+<p>(c) Using the &deg; F model as in Exercise 4.7, the probability of a $f0&deg; F temperature or higher is $qpf0. Did you get the same answer or different answers in part (b) of this question? Are you surprised?<br/>[AB3]</p>
+
+<p>(d) Estimate the IQR of the temperatures (in &deg; C) in June in LA. Round to two decimal places.<br/>[AB4]&deg; C</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `mu_C = (mu_F - 32) xx 5/9 = ($mf - 32) xx 5/9 ~~ $dmc` and `sigma_C = sigma_F xx 5/9 = $sf xx 5/9 ~~ $dsc`. Temperatures in &deg; C &sim; N($dmc, $dsc).</p>
+
+<p>(b) Z = `($c0 - $dmc)/$dsc ~~ $dzb`. P(X &gt; $c0) = P(Z &gt; $dzb) = 1 &minus; $fb = $qpb.</p>
+<p style="text-align:center;">$sb</p>
+
+<p>(c) The answers are essentially the same, and this was expected. It doesn&rsquo;t matter which scale we use, &deg; F or &deg; C: once we standardize we get the same Z-scores. (The only reason they differ at all is that $c0&deg; C is $dcf&deg; F, not precisely $f0&deg; F.)</p>
+
+<p>(d) Since IQR = Q3 &minus; Q1, we first need to find Q3 and Q1 and take the difference between the two. Remember that Q3 is the `75^(th)` and Q1 is the `25^(th)` percentile of a distribution. The Z-scores are &plusmn;$dz75, so Q1 = $dmc &minus; $dz75 &times; $dsc &asymp; $dq1 and Q3 = $dmc + $dz75 &times; $dsc &asymp; $dq3. Then IQR = Q3 &minus; Q1 = 2 &times; $dz75 &times; $dsc &asymp; $diqr.</p>
+<p style="text-align:center;">$sd</p>
+
+<p><small>Probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

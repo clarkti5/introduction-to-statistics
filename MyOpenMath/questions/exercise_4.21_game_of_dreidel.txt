@@ -1,0 +1,93 @@
+MyOpenMath question: Exercise 4.21, Game of dreidel
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload dreidel.jpg (it is in this folder),
+   set its variable name to:   dreidel
+   and its description to:
+   Two wooden dreidels.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four binomial probabilities, equally weighted, rounded to four
+  decimal places.
+- The number of spins is randomized (3-5). Set $usebook = 1 for the
+  book's 3 spins.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.21 (OpenIntro Statistics 4e): Game of dreidel
+$anstypes = "number,number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $n = 3
+} else {
+  $n = rand(3,5)
+}
+$pa = 1 - 0.75^$n
+$pb = nCr($n,2)*(0.25)^(2)*(1-(0.25))^(($n)-(2))
+$pc = nCr($n,1)*(0.25)^(1)*(1-(0.25))^(($n)-(1))
+$pd = nCr($n,0)*(0.25)^(0)*(1-(0.25))^(($n)-(0)) + nCr($n,1)*(0.25)^(1)*(1-(0.25))^(($n)-(1)) + nCr($n,2)*(0.25)^(2)*(1-(0.25))^(($n)-(2))
+$n2 = $n - 2
+$n1 = $n - 1
+$dpa = prettyreal($pa,4,"")
+$dpb = prettyreal($pb,4,"")
+$dpc = prettyreal($pc,4,"")
+$dpd = prettyreal($pd,4,"")
+// (a) at least one nun
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`1 - 0.75^$n ~~ $dpa`"
+// (b) exactly 2 nuns
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "$dpb"
+// (c) exactly 1 hei
+$answer[2] = $pc
+$reqdecimals[2] = 4
+$showanswer[2] = "$dpc"
+// (d) at most 2 gimels
+$answer[3] = $pd
+$reqdecimals[3] = 4
+$showanswer[3] = "$dpd"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A dreidel is a four-sided spinning top with the Hebrew letters <em>nun</em>, <em>gimel</em>, <em>hei</em>, and <em>shin</em>, one on each side. Each side is equally likely to come up in a single spin of the dreidel. Suppose you spin a dreidel $n times. Round to four decimal places. Calculate the probability of getting:</p>
+
+<p style="text-align:center;">$dreidel<br/><small>Photo by Staccabees, cropped (http://flic.kr/p/7gLZTf), CC BY 2.0 license.</small></p>
+
+<p>(a) at least one <em>nun</em>?<br/>[AB0]</p>
+
+<p>(b) exactly 2 <em>nun</em>s?<br/>[AB1]</p>
+
+<p>(c) exactly 1 <em>hei</em>?<br/>[AB2]</p>
+
+<p>(d) at most 2 <em>gimel</em>s?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Each spin is a trial with p = 0.25 for any one letter, and the $n spins are independent, so the number of times a letter comes up is binomial with n = $n and p = 0.25.</p>
+
+<p>(a) P(at least one nun) = 1 &minus; P(no nuns) = `1 - 0.75^$n ~~` $dpa.</p>
+
+<p>(b) `P(X = 2) = (($n),(2)) 0.25^2 0.75^$n2 ~~` $dpb.</p>
+
+<p>(c) `P(X = 1) = (($n),(1)) 0.25^1 0.75^$n1 ~~` $dpc.</p>
+
+<p>(d) P(X &le; 2) = P(X = 0) + P(X = 1) + P(X = 2) &asymp; $dpd.</p>

@@ -1,0 +1,82 @@
+MyOpenMath question: Exercise 7.13, Car insurance savings
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Two parts: z* (within 0.01) and the sample size (rounded up; anything
+  from the value with the software z* to the value with the table z* is
+  accepted).
+- The SD (&#36;80-&#36;150), margin of error and confidence level are randomized.
+  Set $usebook = 1 for the book's (&#36;100, &#36;10, 95%).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.13 (OpenIntro Statistics 4e): Car insurance savings
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $sig = 100
+  $me = 10
+  $conf = 95
+} else {
+  $sig = 10*rand(8,15)
+  $me = randfrom(array(5,8,10,12,15))
+  $conf = randfrom(array(90,95,99))
+}
+$zt = 1.65
+if ($conf == 95) {
+  $zt = 1.96
+}
+if ($conf == 99) {
+  $zt = 2.58
+}
+$zs = invnormalcdf(1 - (1 - $conf/100)/2,8)
+$dzs = prettyreal($zs,4,"")
+$answer[0] = $zs
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dzs"
+$m1zs = invnormalcdf(1 - (1 - $conf/100)/2,8)
+$m1lo = ceil(($m1zs*$sig/$me)^2)
+$m1hi = ceil(($zt*$sig/$me)^2)
+if ($m1hi < $m1lo) {
+  $m1t = $m1lo
+  $m1lo = $m1hi
+  $m1hi = $m1t
+}
+$answer[1] = ($m1lo + $m1hi)/2
+$abstolerance[1] = ($m1hi - $m1lo)/2 + 0.5
+$dm1zs = prettyreal($m1zs,4,"")
+$showanswer[1] = "$m1lo (using z* = $dm1zs; $m1hi with z* = $zt)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A market researcher wants to evaluate car insurance savings at a competing company. Based on past studies he is assuming that the standard deviation of savings is &#36;$sig. He wants to collect data such that he can get a margin of error of no more than &#36;$me at a $conf% confidence level. How large of a sample should he collect? (Since the standard deviation is treated as known, use `z^**`.)</p>
+
+<p>Critical value: `z^**` = [AB0]</p>
+
+<p>Sample size: [AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`$me >= z^** xx $sig/sqrt(n) -> n >= (($dzs xx $sig)/$me)^2`, so he should survey at least $m1lo customers (rounding up). With `z^** = $zt`, this is $m1hi.</p>

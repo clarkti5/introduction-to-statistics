@@ -1,0 +1,109 @@
+MyOpenMath question: Exercise 3.36, European roulette
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) and (b) expected values and standard
+  deviations rounded to four decimal places, (c) multiple choice with
+  the reasoning built in.
+- The amount is randomized: one bet of $k versus k bets of $1, with k from
+  2 to 5. Set $usebook = 1 for the book's k = 3.
+- The solutions manual rounds SD(X) in (a) to 3; the exact value with
+  k = 3 is 2.9989.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.36 (OpenIntro Statistics 4e): European roulette
+$anstypes = "number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $k = 3
+} else {
+  $k = rand(2,5)
+}
+$e1 = 18/37 - 19/37
+$v1 = 1 - $e1*$e1
+$ea = $k*$e1
+$va = $k*$k*$v1
+$sda = sqrt($va)
+$eb = $k*$e1
+$vb = $k*$v1
+$sdb = sqrt($vb)
+$de1 = prettyreal($e1,4,"")
+$dv1 = prettyreal($v1,4,"")
+$dea = prettyreal($ea,4,"")
+$dva = prettyreal($va,4,"")
+$dsda = prettyreal($sda,4,"")
+$deb = prettyreal($eb,4,"")
+$dvb = prettyreal($vb,4,"")
+$dsdb = prettyreal($sdb,4,"")
+// (a) E
+$answer[0] = $ea
+$reqdecimals[0] = 4
+$showanswer[0] = "$dea"
+// (a) SD
+$answer[1] = $sda
+$reqdecimals[1] = 4
+$showanswer[1] = "$dsda"
+// (b) E
+$answer[2] = $eb
+$reqdecimals[2] = 4
+$showanswer[2] = "$deb"
+// (b) SD
+$answer[3] = $sdb
+$reqdecimals[3] = 4
+$showanswer[3] = "$dsdb"
+// (c)
+$questions[4] = array("The expected values are the same, but the standard deviation is larger for the single &#36;$k bet, so playing once with &#36;$k is riskier than playing $k times with &#36;1.","The single &#36;$k bet has a lower expected value, so it is the worse game.","Playing $k rounds is riskier, because you have more chances to lose.","The two games are the same in every way, so they are equally risky.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The game of European roulette involves spinning a wheel with 37 slots: 18 red, 18 black, and 1 green. A ball is spun onto the wheel and will eventually land in a slot, where each slot has an equal chance of capturing the ball. Gamblers can place bets on red or black. If the ball lands on their color, they double their money. If it lands on another color, they lose their money.</p>
+
+<p>(a) Suppose you play roulette and bet &#36;$k on a single round. What is the expected value and standard deviation of your total winnings? Round to four decimal places.</p>
+
+<p>Expected value = &#36;[AB0]</p>
+
+<p>Standard deviation = &#36;[AB1]</p>
+
+<p>(b) Suppose you bet &#36;1 in $k different rounds. What is the expected value and standard deviation of your total winnings? Round to four decimal places.</p>
+
+<p>Expected value = &#36;[AB2]</p>
+
+<p>Standard deviation = &#36;[AB3]</p>
+
+<p>(c) How do your answers to parts (a) and (b) compare? What does this say about the riskiness of the two games?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Let X indicate winnings: X = $k with probability 18/37 and X = &minus;$k with probability 19/37.</p>
+
+<p>E(X) = `$k xx 18/37 - $k xx 19/37 = -$k/37 ~~` $dea. V(X) = E(X<sup>2</sup>) &minus; E(X)<sup>2</sup> = `$k^2 - ($dea)^2 ~~` $dva, so SD(X) = `sqrt($dva) ~~` $dsda.</p>
+
+<p>(b) Let Y be the winnings in one &#36;1 round: E(Y) = `-1/37 ~~` $de1 and V(Y) = `1 - ($de1)^2 ~~` $dv1. For $k independent rounds:</p>
+
+<p>E(Y<sub>1</sub> + &hellip; + Y<sub>$k</sub>) = $k &times; E(Y) = $deb. V(Y<sub>1</sub> + &hellip; + Y<sub>$k</sub>) = $k &times; V(Y) = $dvb, so SD = `sqrt($dvb) ~~` $dsdb.</p>
+
+<p>(c) The expected values of the two games are the same, but the standard deviation is much higher for the first game, meaning that playing once with &#36;$k is riskier than playing $k times with &#36;1.</p>

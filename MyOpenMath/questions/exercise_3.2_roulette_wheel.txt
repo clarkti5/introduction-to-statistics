@@ -1,0 +1,68 @@
+MyOpenMath question: Exercise 3.2, Roulette wheel
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload roulettewheel.jpg (it is in this folder),
+   set its variable name to:   roulette
+   and its description to:
+   A roulette wheel with red, black and green numbered slots, and a ball resting in one slot.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: (a) and (b) probabilities rounded to
+  four decimal places, (c) multiple choice with the reasoning built in.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.2 (OpenIntro Statistics 4e): Roulette wheel
+$anstypes = "number,number,choices"
+
+// (a)
+$answer[0] = 18/38
+$reqdecimals[0] = 4
+$showanswer[0] = "`18/38 = 9/19 ~~ 0.4737`"
+// (b)
+$answer[1] = 18/38
+$reqdecimals[1] = 4
+$showanswer[1] = "`18/38 = 9/19 ~~ 0.4737`"
+
+// (c)
+$questions[2] = array("No. Theoretically the probability is 18/38 in both cases, but a fair wheel is very unlikely to land on red 300 times in a row, so the wheel in (b) may be rigged. We should be less confident of the answer to (b).","Yes. Each spin is independent, so the answers to (a) and (b) are equally certain.","No. After 300 reds, a black is due, so the probability of red in (b) is lower.","No. After 300 reds, the wheel is on a streak, so the probability of red in (b) is higher.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The game of roulette involves spinning a wheel with 38 slots: 18 red, 18 black, and 2 green. A ball is spun onto the wheel and will eventually land in a slot, where each slot has an equal chance of capturing the ball.</p>
+
+<p style="text-align:center;">$roulette<br/><small>Photo by H&aring;kan Dahlstr&ouml;m (<a href="http://flic.kr/p/93fEzp">http://flic.kr/p/93fEzp</a>), CC BY 2.0 license.</small></p>
+
+<p>(a) You watch a roulette wheel spin 3 consecutive times and the ball lands on a red slot each time. What is the probability that the ball will land on a red slot on the next spin? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) You watch a roulette wheel spin 300 consecutive times and the ball lands on a red slot each time. What is the probability that the ball will land on a red slot on the next spin? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) Are you equally confident of your answers to parts (a) and (b)? Why or why not?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) P(red on 4th spin) = `18/38 = 9/19 ~~ 0.4737`.</p>
+
+<p>(b) P(red on 301st spin) = `18/38 = 9/19 ~~ 0.4737`.</p>
+
+<p>(c) Theoretically this probability is also 18/38 in both cases, however it is very unlikely that a fair roulette wheel will land on a red 300 consecutive times. It is possible that the wheel in part (b) has been rigged, and hence the probability of red might be different than 18/38. We should be less confident of the answer to part (b).</p>

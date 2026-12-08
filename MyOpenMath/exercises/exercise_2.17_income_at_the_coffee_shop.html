@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 2.17: Income at the coffee shop</title>
+<meta name="exercise-number" content="2.17">
+<meta name="exercise-title" content="Income at the coffee shop">
+<meta name="exercise-label" content="income_coffee_shop">
+<meta name="chapter" content="2">
+<meta name="section" content="2.1 Examining numerical data">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="income_coffee_shop" data-number="2.17">
+<p><span class="eoce-num">2.17</span> <strong class="eoce-title">Income at the coffee shop.</strong> The first histogram below shows the distribution of the yearly incomes of 40 patrons at a college coffee shop. Suppose two new people walk into the coffee shop: one making $225,000 and the other $250,000. The second histogram shows the new income distribution. Summary statistics are also provided.<br/>
+<img alt="Two histograms are shown and are labeled 1 and 2. Plot 1 has a horizontal axis from $60,000 to $70,000. The bins, from left to right, generally rise steadily from frequencies of 2 to 3 at $60,000 to $62,000 and up to a peak of about 7 to 8 between $64,000 to $66,000. From here, the bin counts steadily decline down to about 2 for the last bin, $69,000 to $70,000. Plot (2) shows a histogram, with the horizontal axis running from about $60,000 to $260,000. The width of the bins are $1,000, like in the first plot, and the first 10 bins reflect those described in Plot (1). Two additional bins are shown at about $225,000 and $250,000, each with a bin height of 1." class="oi-figure" src="figures/income_coffee_shop.svg" style="width:57%"/></p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">(1)</th>
+<th style="text-align: right;">(2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">n</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Min.</td>
+<td style="text-align: right;">60,680</td>
+<td style="text-align: right;">60,680</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1st Qu.</td>
+<td style="text-align: right;">63,620</td>
+<td style="text-align: right;">63,710</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Median</td>
+<td style="text-align: right;">65,240</td>
+<td style="text-align: right;">65,350</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Mean</td>
+<td style="text-align: right;">65,090</td>
+<td style="text-align: right;">73,300</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3rd Qu.</td>
+<td style="text-align: right;">66,160</td>
+<td style="text-align: right;">66,540</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Max.</td>
+<td style="text-align: right;">69,890</td>
+<td style="text-align: right;">250,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">SD</td>
+<td style="text-align: right;">2,122</td>
+<td style="text-align: right;">37,321</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Would the mean or the median best represent what we might think of as a typical income for the 42 patrons at this coffee shop? What does this say about the robustness of the two measures?</p></li>
+<li><p>Would the standard deviation or the IQR best represent the amount of variability in the incomes of the 42 patrons at this coffee shop? What does this say about the robustness of the two measures?</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) The median is a much better measure of the typical amount earned by these 42 people. The mean is much higher than the income of 40 of the 42 people. This is because the mean is an arithmetic average and gets affected by the two extreme observations. The median does not get effected as much since it is robust to outliers. (b) The IQR is a much better measure of variability in the amounts earned by nearly all of the 42 people. The standard deviation gets affected greatly by the two high salaries, but the IQR is robust to these extreme observations.</p></div>
+<p class="meta">Exercise 2.17, from <a href="../../ch_summarizing_data/HTML/2-1-examining-numerical-data.html#income_coffee_shop">2.1 Examining numerical data</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

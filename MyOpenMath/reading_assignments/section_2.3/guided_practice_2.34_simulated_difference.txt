@@ -1,0 +1,62 @@
+MyOpenMath question: Reading 2.3, Guided Practice 2.34, One simulated difference
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the simulated difference (placebo minus
+  vaccine, four decimal places within 0.0001; the book gives 0.167) and
+  how it compares with 0.643 (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.3: Guided Practice 2.34, One simulated difference (OpenIntro Statistics 4e)
+$anstypes = "number,choices"
+
+loadlibrary("stats")
+$d = 4/6 - 7/14
+$dd = prettyreal($d,4,"")
+$answer[0] = $d
+$abstolerance[0] = 0.0001
+$showanswer[0] = "`4/6 - 7/14 ~~ $dd`"
+$questions[1] = array("much smaller","about the same","much larger")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>To see what differences chance alone produces, suppose the vaccine had no effect: the 11 patients who got infections would have been infected in either group. We write &ldquo;infection&rdquo; on 11 notecards and &ldquo;no infection&rdquo; on 9, shuffle, and deal 14 into a vaccine pile and 6 into a placebo pile. One such simulation gave:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">treatment (simulated)</th><th style="padding:0.2em 0.7em;">infection</th><th style="padding:0.2em 0.7em;">no infection</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">vaccine</td><td style="padding:0.2em 0.7em; text-align:center;">7</td><td style="padding:0.2em 0.7em; text-align:center;">7</td><td style="padding:0.2em 0.7em; text-align:center;">14</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">placebo</td><td style="padding:0.2em 0.7em; text-align:center;">4</td><td style="padding:0.2em 0.7em; text-align:center;">2</td><td style="padding:0.2em 0.7em; text-align:center;">6</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">11</td><td style="padding:0.2em 0.7em; text-align:center;">9</td><td style="padding:0.2em 0.7em; text-align:center;">20</td></tr>
+</table>
+
+<p>Difference in infection rates between the simulated groups (placebo minus vaccine): [AB0]</p>
+
+<p>Compared with the observed difference of 64.3% (0.643), this simulated difference is [AB1].</p>
+
+<p><small>Guided Practice 2.34, OpenIntro Statistics Section 2.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`4/6 - 7/14 ~~ $dd`, or about 16.7% in favor of the vaccine. This difference due to chance is much smaller than the difference observed in the actual groups.</p>

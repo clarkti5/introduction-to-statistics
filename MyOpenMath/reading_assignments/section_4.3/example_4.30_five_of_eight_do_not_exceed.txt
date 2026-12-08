@@ -1,0 +1,54 @@
+MyOpenMath question: Reading 4.3, Example 4.30, 5 of 8 do not exceed the deductible
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the binomial coefficient (exact) and the
+  probability (calculated; key 0.2541, book 0.254).
+- Probability boxes are "calculated": an exact expression (e.g. 0.3*0.7) or a
+  decimal rounded to four places, within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.3: Example 4.30, 5 of 8 do not exceed the deductible (OpenIntro Statistics 4e)
+$anstypes = "number,calculated"
+
+loadlibrary("stats")
+$answer[0] = 56
+$answer[1] = "56*0.7^5*0.3^3"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "56 &times; 0.7^5 &times; 0.3^3 &asymp; 0.2541"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The <em>binomial distribution</em> describes the number of successes `k` in `n` independent trials, each with the same probability of success `p`: `P(k) = ((n),(k)) p^k (1-p)^(n-k)`, where `((n),(k)) = (n!)/(k!(n-k)!)`. Its mean is `mu = np` and its standard deviation is `sigma = sqrt(np(1-p))`.</p><p>Recall that 70% of individuals will not exceed the insurance deductible. What is the probability that 3 of 8 randomly selected individuals will have exceeded the deductible, i.e. that 5 of 8 will not exceed it? Give probabilities to four decimal places (or as an exact expression such as 0.3*0.7).</p>
+
+<p>`((8),(5))` = [AB0]</p>
+
+<p>Probability: [AB1]</p>
+
+<p><small>Example 4.30, OpenIntro Statistics Section 4.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We check the conditions: the number of trials is fixed (`n = 8`), each trial outcome can be classified as a success or failure, the sample is random so the trials are independent, and the probability of a success is the same for each trial. There are `k = 5` successes in `n = 8` trials with `p = 0.7`:</p>
+<p>`((8),(5))(0.7)^5(0.3)^3 = (8!)/(5!3!)(0.7)^5(0.3)^3`, and `(8!)/(5!3!) = (8 xx 7 xx 6)/(3 xx 2 xx 1) = 56`.</p>
+<p>Using `(0.7)^5(0.3)^3 ~~ 0.00454`, the final probability is about `56 xx 0.00454 ~~ 0.2541`.</p>

@@ -1,0 +1,77 @@
+MyOpenMath question: Exercise 2.10, Mix-and-match
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload histboxmatch.png (it is in this folder),
+   set its variable name to:   mixmatch
+   and its description to:
+   Six plots: three histograms labeled (a), (b), (c) and three box plots labeled (1), (2), (3). Histogram (a): bell-shaped, centered at 60, ranging from about 50 to 70. Histogram (b): roughly flat from 0 to 100. Histogram (c): rises quickly to a peak near 1, then declines gradually, with a long tail out to about 6. Box plot (1): box from about 1 to 2, median about 1.4, many points above the upper whisker up to about 7. Box plot (2): box from about 58 to 62, median 60, whiskers about 52 to 68, a few points beyond. Box plot (3): box from about 25 to 75, median 50, whiskers 0 to 100.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Six drop-downs, equally weighted: for each histogram (a)-(c), its
+  shape and its matching box plot. All shape drop-downs share one list
+  ($shape) and all match drop-downs share another ($box).
+- The book asks students to describe each distribution; the Detailed
+  Solution gives the fuller descriptions.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.10 (OpenIntro Statistics 4e): Mix-and-match
+$anstypes = "choices,choices,choices,choices,choices,choices"
+
+$shape = array("Unimodal and symmetric","Uniform","Unimodal and right skewed","Unimodal and left skewed","Bimodal")
+$box = array("Box plot (1)","Box plot (2)","Box plot (3)")
+
+for ($i=0..5) {
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$questions[0] = $shape
+$questions[1] = $box
+$questions[2] = $shape
+$questions[3] = $box
+$questions[4] = $shape
+$questions[5] = $box
+$answer[0] = 0   // (a) symmetric
+$answer[1] = 1   // (a) box plot 2
+$answer[2] = 1   // (b) uniform
+$answer[3] = 2   // (b) box plot 3
+$answer[4] = 2   // (c) right skewed
+$answer[5] = 0   // (c) box plot 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Describe the distribution in the histograms below and match them to the box plots.</p>
+
+<p style="text-align:center;">$mixmatch</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Histogram</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Shape</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Matching box plot</th></tr>
+<tr><td style="padding:2px 10px;">(a)</td><td style="padding:2px 10px;">[AB0]</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">(b)</td><td style="padding:2px 10px;">[AB2]</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">(c)</td><td style="padding:2px 10px;">[AB4]</td><td style="padding:2px 10px;">[AB5]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The distribution is unimodal and symmetric, and about 95% of the data falls within about 7 units of the center, so the standard deviation will be about 3 or 4. This matches box plot (2).</p>
+
+<p>(b) The distribution is uniform and values range from 0 to 100. This matches box plot (3) which shows a symmetric distribution in this range. Also, each 25% chunk of the box plot has about the same width and there are no suspected outliers.</p>
+
+<p>(c) The distribution is unimodal and right skewed with a median between 1 and 2. 25th and 75th percentile are near 1 and 2, so the IQR is roughly 1. This matches box plot (1).</p>

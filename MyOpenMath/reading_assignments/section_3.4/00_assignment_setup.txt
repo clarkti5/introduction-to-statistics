@@ -1,0 +1,49 @@
+MyOpenMath Reading Assignment: Section 3.4, Random variables
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 3.54          Expected books sold
+  2. Guided Practice 3.55  Exactly 105 books?
+  3. Example 3.56          Expected revenue, 100 students
+  4. Example 3.57          Average revenue per student
+  5. Example 3.58          E(X), Var(X), SD of revenue
+  6. Guided Practice 3.59  Chemistry textbook revenue
+  7. Example 3.60          Weekly travel time equation
+  8. Example 3.61          Expected weekly commute
+  9. Guided Practice 3.62  Elena's net change equation
+ 10. Guided Practice 3.63  Elena's expected net gain
+ 11. Guided Practice 3.64  Exactly 90 minutes? $152?
+ 12. Example 3.65          Leonard's portfolio equation
+ 13. Guided Practice 3.66  Leonard's expected gain
+ 14. Guided Practice 3.67  Would a loss be surprising?
+ 15. Example 3.68          Variance/SD of the weekly commute
+ 16. Guided Practice 3.69  Is independence valid?
+ 17. Guided Practice 3.70  SD of Elena's net gain
+
+This section has 17 items, so here is a suggested CORE assignment of 10;
+the other 7 are quick multiple-choice or one-step items that work as
+extra reading/practice.
+
+  CORE:  Example 3.54, Example 3.56, Example 3.58, GP 3.59,
+         Example 3.61, GP 3.63, GP 3.66, Example 3.68, GP 3.69, GP 3.70
+  EXTRA: GP 3.55, Example 3.57, Example 3.60, GP 3.62, GP 3.64,
+         Example 3.65, GP 3.67
+
+Dollar amounts and standard deviations are to two decimal places.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 3.4 HTML page is hosted; locally it
+is ch_probability/HTML/3-4-random-variables.html)
+---------------------------------------------------------------------
+<p><strong>Reading 3.4: Random variables.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 3.4</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

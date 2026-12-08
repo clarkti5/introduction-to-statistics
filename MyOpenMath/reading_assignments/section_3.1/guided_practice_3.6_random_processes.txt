@@ -1,0 +1,49 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.6, Random processes and their outcomes
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part with five choices (the book's prompt asks
+  students to invent a process; here they recognize a process with its
+  complete list of outcomes, using the book's examples as the right
+  answer and incomplete lists as the wrong ones).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.6, Random processes and their outcomes (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("Whether the stock market goes up or down next week: up, down, or no_change","Rolling a die: 1, 2, 3, 4, or 5","Flipping a coin: heads","Whether someone gets sick in the next month: sick","Whether your roommate cleans her dishes tonight: cleans_dishes")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Random processes include rolling a die and flipping a coin. For instance, rolling a die is a random process with possible outcomes 1, 2, ..., 6.</p>
+
+<p>Which of the following is a random process listed with <em>all</em> of its possible outcomes?<br/>[AB0]</p>
+
+<p><small>Guided Practice 3.6, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Here are four examples of random processes. (i) Whether someone gets sick in the next month or not is an apparently random process with outcomes sick and not. (ii) We can generate a random process by randomly picking a person and measuring that person&rsquo;s height. The outcome of this process will be a positive number. (iii) Whether the stock market goes up or down next week is a seemingly random process with possible outcomes up, down, and no_change. (iv) Whether your roommate cleans her dishes tonight probably seems like a random process with possible outcomes cleans_dishes and leaves_dishes.</p>
+<p>The other choices leave out possible outcomes (a die can also land on 6; a coin can also land tails; someone may not get sick; your roommate may leave the dishes).</p>

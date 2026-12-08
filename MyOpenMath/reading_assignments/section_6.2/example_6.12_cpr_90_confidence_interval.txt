@@ -1,0 +1,118 @@
+MyOpenMath question: Reading 6.2, Example 6.12, CPR study: 90% confidence interval
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Eleven parts, equally weighted: the point estimate (symbol drop-down,
+  then its value), the standard error, z*, the bounds, the
+  fill-in-the-blank interpretation ("We are __% confident that
+  [drop-down] is between __ and __"), and what the interval says about
+  blood thinners (multiple choice).
+- Group 1 = treatment (blood thinner), group 2 = control, matching the
+  book's p_t - p_c.
+- SE within 0.0001, z* within 0.01, bounds within 0.0015 (slightly wider
+  than usual: the book rounds SE to 0.095 and gets (-0.026, 0.286); the
+  key, with software values, is (-0.0271, 0.2871)).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Example 6.12, CPR study: 90% confidence interval (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,number,number,number,number,choices,number,number,choices"
+
+loadlibrary("stats")
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$questions[0] = $sy
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+$p1 = 14/40
+$p2 = 11/50
+$diff = $p1 - $p2
+$se = sqrt($p1*(1-$p1)/40 + $p2*(1-$p2)/50)
+$zs = invnormalcdf(0.95,8)
+$lo = $diff - $zs*$se
+$hi = $diff + $zs*$se
+$dse = prettyreal($se,4,"")
+$dzs = prettyreal($zs,4,"")
+$dlo = prettyreal($lo,4,"")
+$dhi = prettyreal($hi,4,"")
+$answer[1] = $diff
+$abstolerance[1] = 0.0001
+$showanswer[1] = "`0.35 - 0.22 = 0.13`"
+$answer[2] = $se
+$abstolerance[2] = 0.0001
+$showanswer[2] = "$dse"
+$answer[3] = $zs
+$abstolerance[3] = 0.01
+$showanswer[3] = "$dzs"
+$answer[4] = $lo
+$abstolerance[4] = 0.0015
+$showanswer[4] = "$dlo"
+$answer[5] = $hi
+$abstolerance[5] = 0.0015
+$showanswer[5] = "$dhi"
+$answer[6] = 90
+$questions[7] = array("the difference in 24-hour survival rates (blood thinner minus no blood thinner) for all patients like those in the study","the difference in survival rates for the 90 patients in this study","the difference in sample proportions in a new study of the same size")
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = 0
+$answer[8] = $lo
+$abstolerance[8] = 0.0015
+$showanswer[8] = "$dlo"
+$answer[9] = $hi
+$abstolerance[9] = 0.0015
+$showanswer[9] = "$dhi"
+$questions[10] = array("Because 0 is in the interval, we do not have enough information to say whether blood thinners help or harm these patients.","Because the point estimate is positive, blood thinners improve survival for these patients.","Because 0 is in the interval, the data show that blood thinners have no effect on survival.","Because most of the interval is above 0, there is strong evidence that blood thinners improve survival.")
+$answer[10] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>We consider an experiment for patients who underwent cardiopulmonary resuscitation (CPR) for a heart attack and were subsequently admitted to a hospital. These patients were randomly divided into a treatment group, where they received a blood thinner, or the control group, where they did not receive a blood thinner. The outcome variable of interest was whether the patients survived for at least 24 hours.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th></th><th style="padding:0.2em 0.8em;">Survived</th><th style="padding:0.2em 0.8em;">Died</th><th style="padding:0.2em 0.8em;">Total</th></tr>
+<tr><td>Control</td><td style="text-align:center;">11</td><td style="text-align:center;">39</td><td style="text-align:center;">50</td></tr>
+<tr><td>Treatment</td><td style="text-align:center;">14</td><td style="text-align:center;">26</td><td style="text-align:center;">40</td></tr>
+<tr><td>Total</td><td style="text-align:center;">25</td><td style="text-align:center;">65</td><td style="text-align:center;">90</td></tr>
+</table>
+<p>Create and interpret a 90% confidence interval for the difference in survival rates in the CPR study. Let group 1 be the treatment group and group 2 be the control group. Round to four decimal places.</p>
+
+<p>Point estimate: [AB0] = [AB1]</p>
+
+<p>Standard error: `SE` = [AB2]</p>
+
+<p>Critical value: `z^**` = [AB3]</p>
+
+<p>Confidence interval: ( [AB4] , [AB5] )</p>
+
+<p>Interpretation: We are [AB6]% confident that [AB7] is between [AB8] and [AB9].</p>
+
+<p>What does the interval tell us about blood thinners?<br/>[AB10]</p>
+
+<p><small>Example 6.12, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We use `p_1` for the survival rate in the treatment group and `p_2` for the control group: `hat(p)_1 - hat(p)_2 = 14/40 - 11/50 = 0.35 - 0.22 = 0.13`.</p>
+<p>As with the one-sample proportion case, we use the sample estimates of each proportion in the standard error formula in the confidence interval context:</p>
+<p>`SE ~~ sqrt((0.35(1 - 0.35))/40 + (0.22(1 - 0.22))/50) ~~ $dse`</p>
+<p>For a 90% confidence interval, we use `z^** = $dzs`:</p>
+<p>`0.13 +- $dzs xx $dse -> ($dlo, $dhi)`</p>
+<p>We are 90% confident that blood thinners change the 24-hour survival rate by somewhere between $dlo and $dhi (about &minus;2.7 to +28.7 percentage points) for patients who are like those in the study. Because 0 is contained in the interval, we do not have enough information to say whether blood thinners help or harm heart attack patients who have been admitted after they have undergone CPR.</p>

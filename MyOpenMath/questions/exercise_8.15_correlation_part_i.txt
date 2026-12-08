@@ -1,0 +1,68 @@
+MyOpenMath question: Exercise 8.15, Correlation, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 3 number parts, each exactly 1.
+- Randomized: the age gaps (2-6 years younger, 1-4 years older) and the
+  fraction (half, one-third, two-thirds). Set $usebook = 1 for the book's
+  3, 2 and half. The answer is always 1: each is a perfect linear
+  relationship with a positive slope.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.15 (OpenIntro Statistics 4e): Correlation, Part I
+$anstypes = "number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $ya = 3
+  $yb = 2
+  $frac = "half"
+} else {
+  $ya = rand(2,6)
+  $yb = rand(1,4)
+  $frac = randfrom(array("half","one-third","two-thirds"))
+}
+// a
+$answer[0] = 1
+$showanswer[0] = "1"
+// b
+$answer[1] = 1
+$showanswer[1] = "1"
+// c
+$answer[2] = 1
+$showanswer[2] = "1"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>What would be the correlation between the ages of husbands and wives if men always married women who were</p>
+
+<p>(a) $ya years younger than themselves?<br/>[AB0]</p>
+
+<p>(b) $yb years older than themselves?<br/>[AB1]</p>
+
+<p>(c) $frac as old as themselves?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>In each part, we can write the husband&rsquo;s age as a linear function of the wife&rsquo;s age.</p>
+<p>(a) `text{age}_H = text{age}_W + $ya`. (b) `text{age}_H = text{age}_W - $yb`. (c) The wife is $frac as old as her husband, so the husband&rsquo;s age is a positive constant times the wife&rsquo;s age.</p>
+<p>Since the slopes are positive and these are perfect linear relationships, the correlation will be exactly 1 in all three parts. An alternative way to gain insight into this solution is to create a mock data set, e.g. 5 women aged 26, 27, 28, 29, and 30, then find the husband ages for each wife in each part and create a scatterplot.</p>

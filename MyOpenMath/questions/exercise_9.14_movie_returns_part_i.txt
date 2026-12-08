@@ -1,0 +1,88 @@
+MyOpenMath question: Exercise 9.14, Movie returns, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload movie_returns_conds.png (it is in this folder),
+   set its variable name to:   mv
+   and its description to:
+   Five diagnostic plots for the movie return-on-investment model. A histogram of the residuals (about -15 to 90), strongly right skewed with a long tail of large residuals. Residuals against fitted values, colored by genre: action, adventure, comedy and drama have fitted values near 3 with residuals mostly within 10 of 0, while horror movies have fitted values near 11 and residuals from about -10 to 90. Residuals by genre, showing far more spread for horror. Residuals against order of collection (0 to about 1,070), scattered around 0 with more large values later. Residuals against release year (2010 to 2018), scattered around 0 in every year.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 parts: four condition verdicts and an overall conclusion (multiple
+  choice).
+- Conditions: each of the four conditions for least squares (linearity with
+  release year, independence, nearly normal residuals, constant variability) is a
+  multiple-choice part with three verdicts in a fixed order (met / not met
+  or questionable / cannot check, so must assume), each with a reason. The
+  book asks students to check these visually without reporting them; the
+  key follows the scatterplot.
+- The key follows the manual: the residuals are right skewed, horror movies
+  show a different pattern than the other genres, and the residuals show a
+  random scatter over years and in order of data collection.
+- Note: the residuals against order of collection also look more spread out
+  for later observations; the manual calls this plot a random scatter, and
+  the key follows it (met).
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.14 (OpenIntro Statistics 4e): Movie returns, Part I
+$anstypes = "choices,choices,choices,choices,choices"
+
+// linearity (with release year)
+$questions[0] = array("Met: the residuals against release year are randomly scattered around 0, with no curved pattern.","Not met or questionable: the residuals against release year show a clear curve.","Cannot check, so we must assume it: we have no plot of the residuals against release year.")
+$answer[0] = 0
+$noshuffle[0] = "all"
+// independence
+$questions[1] = array("Met: the residuals against the order of data collection show a random scatter around 0.","Not met or questionable: the residuals against order of collection show a clear trend.","Cannot check, so we must assume it: we do not know how the movies were chosen.")
+$answer[1] = 0
+$noshuffle[1] = "all"
+// nearly normal residuals
+$questions[2] = array("Met: the histogram of residuals is roughly symmetric with no extreme outliers.","Not met or questionable: the residuals are strongly right skewed (skewed to the high end), with some very large residuals.","Cannot check, so we must assume it: we would need a normal probability plot.")
+$answer[2] = 1
+$noshuffle[2] = "all"
+// constant variability
+$questions[3] = array("Met: the residuals have about the same spread in every genre.","Not met or questionable: there is a clear pattern by genre: horror movies have much more variable residuals (and a very different pattern) than the other genres.","Cannot check, so we must assume it: we would need a histogram of the residuals.")
+$answer[3] = 1
+$noshuffle[3] = "all"
+$questions[4] = array("No. The residuals are right skewed and there is a clear pattern in the residuals for the various genres (horror movies look very different), so this model is not appropriate.","Yes. The residuals show a random scatter over the years and in order of data collection, so the model is appropriate.","Yes. With 1,070 movies, the conditions do not matter.","No, because release year is not a numerical variable.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A FiveThirtyEight.com article reports that "Horror movies get nowhere near as much draw at the box office as the big-time summer blockbusters or action/adventure movies &hellip; but there&rsquo;s a huge incentive for studios to continue pushing them out. The return-on-investment potential for horror movies is absurd." To investigate how the return-on-investment compares between genres and how this relationship has changed over time, an introductory statistics student fit a model predicting the ratio of gross revenue of movies from genre and release year for 1,070 movies released between 2000 and 2018. Using the plots given below, determine if this regression model is appropriate for these data.</p>
+
+<p style="text-align:center;">$mv</p>
+
+<p>For each condition for fitting a least squares line, choose the best assessment.</p>
+
+<p>Linearity:<br/>[AB0]</p>
+
+<p>Independent observations:<br/>[AB1]</p>
+
+<p>Nearly normal residuals:<br/>[AB2]</p>
+
+<p>Constant variability:<br/>[AB3]</p>
+
+<p>Overall, is this regression model appropriate for these data?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>The residuals are right skewed (skewed to the high end). Horror movies seem to show a much different pattern than the other genres. While the residual plots show a random scatter over years and in order of data collection, there is a clear pattern in residuals for various genres, which signals that this regression model is not appropriate for these data.</p>

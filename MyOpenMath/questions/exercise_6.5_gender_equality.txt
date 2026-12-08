@@ -1,0 +1,68 @@
+MyOpenMath question: Exercise 6.5, Gender equality
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 multiple-choice parts, equally weighted, each a true/false
+  statement with the reasoning built into the choices.
+- Nothing is randomized (the statements use the book's numbers).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.5 (OpenIntro Statistics 4e): Gender equality
+$anstypes = "choices,choices,choices,choices,choices"
+
+$questions[0] = array("False. A confidence interval estimates the population proportion, not the sample proportion (which is exactly 82%).","True. The interval is 82% &plusmn; 2%.","True. The interval describes the 1,390 people sampled.","False. The interval should be 78% to 86%.")
+$answer[0] = 0
+$questions[1] = array("True. The 95% confidence interval for the population proportion is 82% &plusmn; 2%.","False. The interval is about the sample.","False. We can only say this with 100% confidence.","True. Exactly 82% of all Americans agree.")
+$answer[1] = 0
+$questions[2] = array("True. That is the meaning of the 95% confidence level.","False. 95% of the intervals would include 82%.","False. Every interval would include the true proportion.","True. 95% of the sample proportions would be between 80% and 84%.")
+$answer[2] = 0
+$questions[3] = array("True. The margin of error has `sqrt(n)` in the denominator, so 4 times the sample size halves it.","False. Doubling the sample size halves the margin of error.","False. The margin of error does not depend on n.","True. Any larger sample halves the margin of error.")
+$answer[3] = 0
+$questions[4] = array("True. The 95% confidence interval (80% to 84%) lies entirely above 50%.","False. A confidence interval cannot be used to support a claim.","False. The interval includes 50%.","True. 82% of the sample agreed, which is all we need.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The General Social Survey asked a random sample of 1,390 Americans the following question: &ldquo;On the whole, do you think it should or should not be the government&rsquo;s responsibility to promote equality between men and women?&rdquo; 82% of the respondents said it &ldquo;should be&rdquo;. At a 95% confidence level, this sample has 2% margin of error. Based on this information, determine if the following statements are true or false, and choose the explanation for your reasoning.</p>
+
+<p>(a) We are 95% confident that between 80% and 84% of Americans in this sample think it&rsquo;s the government&rsquo;s responsibility to promote equality between men and women.<br/>[AB0]</p>
+
+<p>(b) We are 95% confident that between 80% and 84% of all Americans think it&rsquo;s the government&rsquo;s responsibility to promote equality between men and women.<br/>[AB1]</p>
+
+<p>(c) If we considered many random samples of 1,390 Americans, and we calculated 95% confidence intervals for each, 95% of these intervals would include the true population proportion of Americans who think it&rsquo;s the government&rsquo;s responsibility to promote equality between men and women.<br/>[AB2]</p>
+
+<p>(d) In order to decrease the margin of error to 1%, we would need to quadruple (multiply by 4) the sample size.<br/>[AB3]</p>
+
+<p>(e) Based on this confidence interval, there is sufficient evidence to conclude that a majority of Americans think it&rsquo;s the government&rsquo;s responsibility to promote equality between men and women.<br/>[AB4]</p>
+
+<p><small>Source: National Opinion Research Center, General Social Survey, 2018. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) False. A confidence interval is constructed to estimate the population proportion, not the sample proportion.</p>
+
+<p>(b) True. 95% CI: 82% &plusmn; 2%.</p>
+
+<p>(c) True. By the definition of the confidence level.</p>
+
+<p>(d) True. Quadrupling the sample size decreases the SE and ME by a factor of `1/sqrt(4)`.</p>
+
+<p>(e) True. The 95% CI is entirely above 50%.</p>

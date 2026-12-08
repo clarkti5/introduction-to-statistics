@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 9.21: Spam filtering, Part I</title>
+<meta name="exercise-number" content="9.21">
+<meta name="exercise-title" content="Spam filtering, Part I">
+<meta name="exercise-label" content="spam_filtering_model_sel">
+<meta name="chapter" content="9">
+<meta name="section" content="Chapter 9 exercises">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="spam_filtering_model_sel" data-number="9.21">
+<p><span class="eoce-num">9.21</span> <strong class="eoce-title">Spam filtering, Part I.</strong> Spam filters are built on principles similar to those used in logistic regression. We fit a probability that each message is spam or not spam. We have several email variables for this problem: <code>to_multiple</code>, <code>cc</code>, <code>attach</code>, <code>dollar</code>, <code>winner</code>, <code>inherit</code>, <code>password</code>, <code>format</code>, <code>re_subj</code>, <code>exclaim_subj</code>, and <code>sent_email</code>. We won’t describe what each variable means here for the sake of brevity, but each is either a numerical or indicator variable.</p>
+<ol class="parts" type="a">
+<li><p>For variable selection, we fit the full model, which includes all variables, and then we also fit each model where we’ve dropped exactly one of the variables. In each of these reduced models, the AIC value for the model is reported below. Based on these results, which variable, if any, should we drop as part of model selection? Explain.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable Dropped</th>
+<th style="text-align: center;">AIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None Dropped</td>
+<td style="text-align: center;">1863.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>to_multiple</code></td>
+<td style="text-align: center;">2023.50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cc</code></td>
+<td style="text-align: center;">1863.18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>attach</code></td>
+<td style="text-align: center;">1871.89</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>dollar</code></td>
+<td style="text-align: center;">1879.70</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>winner</code></td>
+<td style="text-align: center;">1885.03</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>inherit</code></td>
+<td style="text-align: center;">1865.55</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>password</code></td>
+<td style="text-align: center;">1879.31</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>format</code></td>
+<td style="text-align: center;">2008.85</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>re_subj</code></td>
+<td style="text-align: center;">1904.60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>exclaim_subj</code></td>
+<td style="text-align: center;">1862.76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sent_email</code></td>
+<td style="text-align: center;">1958.18</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>See the next page for part (b).</strong></p></li>
+<li><p>Consider the following model selection stage. Here again we’ve computed the AIC for each leave-one-variable-out model. Based on the results, which variable, if any, should we drop as part of model selection? Explain.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable Dropped</th>
+<th style="text-align: center;">AIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None Dropped</td>
+<td style="text-align: center;">1862.41</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>to_multiple</code></td>
+<td style="text-align: center;">2019.55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>attach</code></td>
+<td style="text-align: center;">1871.17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>dollar</code></td>
+<td style="text-align: center;">1877.73</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>winner</code></td>
+<td style="text-align: center;">1884.95</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>inherit</code></td>
+<td style="text-align: center;">1864.52</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>password</code></td>
+<td style="text-align: center;">1878.19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>format</code></td>
+<td style="text-align: center;">2007.45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>re_subj</code></td>
+<td style="text-align: center;">1902.94</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sent_email</code></td>
+<td style="text-align: center;">1957.56</td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) <code>exclaim_subj</code> should be removed, since it’s removal reduces AIC the most (and the resulting model has lower AIC than the None Dropped model). (b) Removing any variable will increase AIC, so we should not remove any variables from this set.</p></div>
+<p class="meta">Exercise 9.21, from <a href="../../ch_regr_mult_and_log/HTML/9-6-chapter-exercises.html#spam_filtering_model_sel">Chapter 9 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

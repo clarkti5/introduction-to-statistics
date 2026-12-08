@@ -1,0 +1,57 @@
+MyOpenMath question: Reading 7.3, Guided Practice 7.29, Two exam versions: conditions
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: independence (multiple choice) and outliers
+  (drop-down with the reasoning built in).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.3: Guided Practice 7.29, Two exam versions: conditions (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("The exams were shuffled, so the version was randomly assigned and independence within and between groups is satisfied.","The two groups have similar sizes.","Each group has at least 30 students.","The exams were graded by the same teacher.")
+$answer[0] = 0
+$questions[1] = array("No: the data are roughly symmetric and the min/max values show no outliers of concern","Yes: the minimum scores are outliers","Yes: the maximum scores of 100 are outliers")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A teacher gave two versions of an exam, A and B, shuffling the exams before handing them out so each student was randomly given a version. Summary statistics of the scores:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">Version</th><th style="padding:0.2em 0.7em;">`n`</th><th style="padding:0.2em 0.7em;">`bar(x)`</th><th style="padding:0.2em 0.7em;">`s`</th><th style="padding:0.2em 0.7em;">min</th><th style="padding:0.2em 0.7em;">max</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">A</td><td style="padding:0.2em 0.7em; text-align:center;">30</td><td style="padding:0.2em 0.7em; text-align:center;">79.4</td><td style="padding:0.2em 0.7em; text-align:center;">14</td><td style="padding:0.2em 0.7em; text-align:center;">45</td><td style="padding:0.2em 0.7em; text-align:center;">100</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">B</td><td style="padding:0.2em 0.7em; text-align:center;">27</td><td style="padding:0.2em 0.7em; text-align:center;">74.1</td><td style="padding:0.2em 0.7em; text-align:center;">20</td><td style="padding:0.2em 0.7em; text-align:center;">32</td><td style="padding:0.2em 0.7em; text-align:center;">100</td></tr>
+</table><p>To evaluate the hypotheses using the `t`-distribution, we must first verify conditions.</p>
+
+<p>Does it seem reasonable that the scores are independent?<br/>[AB0]</p>
+
+<p>Any concerns about outliers? [AB1]</p>
+
+<p><small>Guided Practice 7.29, OpenIntro Statistics Section 7.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Since the exams were shuffled, the &ldquo;treatment&rdquo; in this case was randomly assigned, so independence within and between groups is satisfied. (b) The summary statistics suggest the data are roughly symmetric about the mean, and the min/max values don&rsquo;t suggest any outliers of concern.</p>

@@ -1,0 +1,61 @@
+MyOpenMath question: Exercise 2.30, A new statistic
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three drop-downs, equally weighted, sharing one list of options
+  ($shape): symmetric, right skewed, left skewed.
+- NOTE: the solutions manual calls this ratio the "midrange" in its
+  answer; that is a slip, and the Detailed Solution says x-bar/median.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.30 (OpenIntro Statistics 4e): A new statistic
+$anstypes = "choices,choices,choices"
+
+$shape = array("Symmetric","Right skewed","Left skewed")
+for ($i=0..2) {
+  $questions[$i] = $shape
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 0   // symmetric
+$answer[1] = 2   // left skewed
+$answer[2] = 1   // right skewed
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The statistic `bar x / text(median)` can be used as a measure of skewness. Suppose we have a distribution where all observations are greater than 0, `x_i &gt; 0`. What is the expected shape of the distribution under the following conditions?</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Condition</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Expected shape</th></tr>
+<tr><td style="padding:2px 10px;">(a) `bar x / text(median) = 1`</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">(b) `bar x / text(median) &lt; 1`</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">(c) `bar x / text(median) &gt; 1`</td><td style="padding:2px 10px;">[AB2]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) If `bar x / text(median) = 1`, then `bar x = text(median)`. This is most likely to be the case for symmetric distributions.</p>
+
+<p>(b) If `bar x / text(median) &lt; 1`, then `bar x &lt; text(median)`. This is most likely to be the case for left skewed distributions, since the mean is affected (and pulled down) by the lower values more so than the median.</p>
+
+<p>(c) If `bar x / text(median) &gt; 1`, then `bar x &gt; text(median)`. This is most likely to be the case for right skewed distributions, since the mean is affected (and pulled up) by the higher values more so than the median.</p>

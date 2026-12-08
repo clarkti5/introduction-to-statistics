@@ -1,0 +1,69 @@
+MyOpenMath question: Reading 8.2, Example 8.13, What do the slope and intercept mean?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: the change in aid per $1,000 (within
+  0.01), less/more, causation, and the meaning and relevance of the
+  intercept (drop-downs).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.2: Example 8.13, What do the slope and intercept mean? (OpenIntro Statistics 4e)
+$anstypes = "number,choices,choices,choices,choices"
+
+loadlibrary("stats")
+$answer[0] = -43.1
+$abstolerance[0] = 0.01
+$showanswer[0] = "1,000 × (-0.0431) = -43.10"
+$questions[1] = array("less","more")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("No: the data are observational, so this is an association, not a causal effect","Yes: raising a family's income would cause aid to drop")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+$questions[3] = array("the average aid for a student whose family had no income","the average family income of a student with no aid","the slope of the line")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+$questions[4] = array("Yes: some Elmhurst students have a family income of &#36;0","No: no student could have a family income near &#36;0")
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The Elmhurst data: family income (`x`) and gift aid from the university (`y`) for a random sample of 50 freshman students at Elmhurst College.</p>
+<p>The intercept and slope estimates for the Elmhurst data are `b_0 = 24319` and `b_1 = -0.0431`. What do these numbers really mean?</p>
+
+<p>For each additional &#36;1,000 of family income, we would expect a student&rsquo;s aid to change on average by &#36;[AB0], i.e. [AB1] aid.</p>
+<p>Can we conclude that increasing a student&rsquo;s family income causes the aid to drop? [AB2]</p>
+<p>The intercept, &#36;24,319, describes [AB3].</p>
+<p>Is the intercept meaningful in this application? [AB4]</p>
+
+<p><small>Example 8.13, OpenIntro Statistics Section 8.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Interpreting the slope parameter is helpful in almost any application. For each additional &#36;1,000 of family income, we would expect a student to receive a net difference of &#36;1,000 &times; (&minus;0.0431) = &minus;&#36;43.10 in aid on average, i.e. &#36;43.10 less. Note that a higher family income corresponds to less aid because the coefficient of family income is negative in the model. We must be cautious in this interpretation: while there is a real association, we cannot interpret a causal connection between the variables because these data are observational. That is, increasing a student&rsquo;s family income may not cause the student&rsquo;s aid to drop. (It would be reasonable to contact the college and ask if the relationship is causal, i.e. if Elmhurst College&rsquo;s aid decisions are partially based on students&rsquo; family income.)</p>
+<p>The estimated intercept `b_0 = 24319` describes the average aid if a student&rsquo;s family had no income. The meaning of the intercept is relevant to this application since the family income for some students at Elmhurst is &#36;0. In other applications, the intercept may have little or no practical value if there are no observations where `x` is near zero.</p>

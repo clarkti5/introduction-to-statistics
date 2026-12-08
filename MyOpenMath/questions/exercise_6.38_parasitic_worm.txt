@@ -1,0 +1,351 @@
+MyOpenMath question: Exercise 6.38, Parasitic worm
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 14 parts, equally weighted.
+- Parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: the hypotheses in words (multiple choice);
+    Check: every expected count (a blank table; two decimal places,
+      accepted within 0.01), whether all are at least 5 (drop-down), and
+      independence (multiple choice);
+    Calculate: the degrees of freedom (exact), the chi-square statistic
+      and the p-value (no contributions, as agreed for Section 6.4);
+    Conclude: the decision (drop-down) and the conclusion in context
+      (multiple choice, not shuffled; since this is a randomized experiment, the causal conclusion is the correct one, and the distractor wrongly calls it an observational study).
+- Rounding: expected counts to two decimal places (accepted within
+  0.01); contributions and the chi-square statistic to two decimal
+  places; the p-value to four decimal places (accepted within 0.002).
+  The statistic is accepted within 0.05, so a student who adds rounded
+  contributions (or uses rounded expected counts) is not marked wrong.
+  Degrees of freedom are exact. p-values come from MyOpenMath's stats
+  library: 1 - chi2cdf(X2, df).
+- The Detailed Solution has a chi-square curve for the student's
+  degrees of freedom with the right tail beyond the statistic shaded,
+  drawn with showasciisvg; a statistic past the right edge is marked at
+  the edge, labeled "off the chart".
+- The table is randomized: each count moves by up to 10% from the book's count (the 2 moves by up to 1). Set $usebook = 1 for the book's table.
+- The book gives software output (X2 = 23.7, df = 2, p-value = 7.2e-6) and
+  asks students to use it; here students compute the test themselves,
+  since the table is randomized. With the book's numbers the key gives
+  X2 = 23.68 and p = 0.0000.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.38 (OpenIntro Statistics 4e): Parasitic worm
+$anstypes = "choices,number,number,number,number,number,number,choices,choices,number,number,number,choices,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $a1 = 52
+  $a2 = 2
+  $b1 = 31
+  $b2 = 24
+  $c1 = 42
+  $c2 = 14
+} else {
+  $a1 = 52 + rand(-5,5)
+  $a2 = 2 + rand(-1,1)
+  $b1 = 31 + rand(-3,3)
+  $b2 = 24 + rand(-2,2)
+  $c1 = 42 + rand(-4,4)
+  $c2 = 14 + rand(-1,1)
+}
+$wn = $a1 + $a2 + $b1 + $b2 + $c1 + $c2
+loadlibrary("stats")
+$cnt5 = array("Yes, all expected counts are at least 5","No, at least one expected count is less than 5")
+$decide = array("Reject H₀","Do not reject H₀")
+$tr0 = $a1 + $a2
+$tr1 = $b1 + $b2
+$tr2 = $c1 + $c2
+$tk0 = $a1 + $b1 + $c1
+$tk1 = $a2 + $b2 + $c2
+$tt = $tr0 + $tr1 + $tr2
+$te00 = $tr0*$tk0/$tt
+$tde00 = prettyreal($te00,2,"")
+$te01 = $tr0*$tk1/$tt
+$tde01 = prettyreal($te01,2,"")
+$te10 = $tr1*$tk0/$tt
+$tde10 = prettyreal($te10,2,"")
+$te11 = $tr1*$tk1/$tt
+$tde11 = prettyreal($te11,2,"")
+$te20 = $tr2*$tk0/$tt
+$tde20 = prettyreal($te20,2,"")
+$te21 = $tr2*$tk1/$tt
+$tde21 = prettyreal($te21,2,"")
+$tx2 = ($a1 - $te00)^2/$te00 + ($a2 - $te01)^2/$te01 + ($b1 - $te10)^2/$te10 + ($b2 - $te11)^2/$te11 + ($c1 - $te20)^2/$te20 + ($c2 - $te21)^2/$te21
+$tdx2 = prettyreal($tx2,2,"")
+$tpv = 1 - chi2cdf($tx2,2)
+$tdpv = prettyreal($tpv,4,"")
+$temin = $te00
+if ($te00 < $temin) {
+  $temin = $te00
+}
+if ($te01 < $temin) {
+  $temin = $te01
+}
+if ($te10 < $temin) {
+  $temin = $te10
+}
+if ($te11 < $temin) {
+  $temin = $te11
+}
+if ($te20 < $temin) {
+  $temin = $te20
+}
+if ($te21 < $temin) {
+  $temin = $te21
+}
+if ($temin < 5) {
+  $tc5 = 1
+} else {
+  $tc5 = 0
+}
+if ($tpv < 0.05) {
+  $treject = 0
+  $tconcl = 1
+  $tdec = "Since the p-value is less than `alpha = 0.05`, we reject `H_0`."
+} else {
+  $treject = 1
+  $tconcl = 0
+  $tdec = "Since the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+if ($tconcl == 0) {
+  $tctext = "The data do not provide convincing evidence of a difference in the performance of the treatments."
+}
+if ($tconcl == 1) {
+  $tctext = "The data provide strong evidence that some treatments are better or worse than others at clearing the parasite; since this was a randomized experiment, the treatment affects whether a patient is cleared."
+}
+// hypotheses
+$questions[0] = array("H<sub>0</sub>: Whether a patient is clear at year 2 is independent of the treatment (the three treatments have the same clearance rate). H<sub>A</sub>: There is some dependence of the patient outcome on the treatment.","H<sub>0</sub>: The patient outcome depends on the treatment. H<sub>A</sub>: The patient outcome is independent of the treatment.","H<sub>0</sub>: The three-drug treatment is the best. H<sub>A</sub>: It is not the best.","H<sub>0</sub>: The sample clearance rates of the three groups are equal. H<sub>A</sub>: They are not equal.")
+$answer[0] = 0
+// expected row 1, col 1
+$answer[1] = $te00
+$abstolerance[1] = 0.01
+$showanswer[1] = "`($tr0 xx $tk0)/$tt ~~ $tde00`"
+// expected row 1, col 2
+$answer[2] = $te01
+$abstolerance[2] = 0.01
+$showanswer[2] = "`($tr0 xx $tk1)/$tt ~~ $tde01`"
+// expected row 2, col 1
+$answer[3] = $te10
+$abstolerance[3] = 0.01
+$showanswer[3] = "`($tr1 xx $tk0)/$tt ~~ $tde10`"
+// expected row 2, col 2
+$answer[4] = $te11
+$abstolerance[4] = 0.01
+$showanswer[4] = "`($tr1 xx $tk1)/$tt ~~ $tde11`"
+// expected row 3, col 1
+$answer[5] = $te20
+$abstolerance[5] = 0.01
+$showanswer[5] = "`($tr2 xx $tk0)/$tt ~~ $tde20`"
+// expected row 3, col 2
+$answer[6] = $te21
+$abstolerance[6] = 0.01
+$showanswer[6] = "`($tr2 xx $tk1)/$tt ~~ $tde21`"
+// expected counts at least 5
+$questions[7] = $cnt5
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = $tc5
+// independence
+$questions[8] = array("The patients were randomly assigned to the treatments, so the observations are independent.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[8] = 0
+// df
+$answer[9] = 2
+$showanswer[9] = "(3 - 1)(2 - 1) = 2"
+// chi-square
+$answer[10] = $tx2
+$abstolerance[10] = 0.05
+$showanswer[10] = "$tdx2"
+// p-value
+$answer[11] = $tpv
+$abstolerance[11] = 0.002
+$showanswer[11] = "$tdpv"
+// decision
+$questions[12] = $decide
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = $treject
+// conclusion
+$questions[13] = array("The data do not provide convincing evidence of a difference in the performance of the treatments.","The data provide strong evidence that some treatments are better or worse than others at clearing the parasite; since this was a randomized experiment, the treatment affects whether a patient is cleared.","The data show an association, but since this is an observational study we cannot conclude that the treatment affects whether a patient is cleared.","The data prove that the three-drug treatment clears the parasite in every patient.")
+$answer[13] = $tconcl
+$noshuffle[13] = "all"
+// chi-square curve with df = 2, right tail beyond the statistic shaded
+$c2df = 2
+$c2R = round($c2df + 5*sqrt(2*$c2df),0)
+$c2g = 1
+$c2h = $c2df/2
+if ($c2df == 1) {
+  $c2g = 1.7724539
+}
+if ($c2df == 3) {
+  $c2g = 0.8862269
+}
+if ($c2df == 4) {
+  $c2g = 1
+}
+if ($c2df == 5) {
+  $c2g = 1.3293404
+}
+if ($c2df == 6) {
+  $c2g = 2
+}
+if ($c2df == 7) {
+  $c2g = 3.3233510
+}
+if ($c2df == 8) {
+  $c2g = 6
+}
+if ($c2df == 9) {
+  $c2g = 11.6317284
+}
+if ($c2df == 10) {
+  $c2g = 24
+}
+if ($c2df == 11) {
+  $c2g = 52.3427778
+}
+if ($c2df == 12) {
+  $c2g = 120
+}
+$c2c = 1/(2^$c2h*$c2g)
+$c2y0 = 0
+if ($c2df == 2) {
+  $c2y0 = 0.5
+}
+if ($c2df == 1) {
+  $c2y0 = 0.6
+}
+$c2ymax = $c2y0
+$c2pts = "[0," . $c2y0 . "]"
+for ($i=1..80) {
+  $c2x = $c2R*$i/80
+  $c2y = $c2c*$c2x^($c2h - 1)*exp(-$c2x/2)
+  if ($c2y > 0.6) {
+    $c2y = 0.6
+  }
+  if ($c2y > $c2ymax) {
+    $c2ymax = $c2y
+  }
+  $c2pts .= ",[" . round($c2x,4) . "," . round($c2y,5) . "]"
+}
+$c2s = $tx2
+$c2edge = 0
+if ($c2s > $c2R) {
+  $c2s = $c2R
+  $c2edge = 1
+}
+$c2sh = "[" . round($c2s,4) . ",0]"
+for ($i=0..40) {
+  $c2x = $c2s + ($c2R - $c2s)*$i/40
+  $c2y = $c2c*$c2x^($c2h - 1)*exp(-$c2x/2)
+  if ($c2y > 0.6) {
+    $c2y = 0.6
+  }
+  $c2sh .= ",[" . round($c2x,4) . "," . round($c2y,5) . "]"
+}
+$c2sh .= ",[" . $c2R . ",0]"
+$c2top = 1.3*$c2ymax
+$c2bot = -0.2*$c2ymax
+$c2mt = 1.12*$c2ymax
+$c2tk = -0.04*$c2ymax
+$c2lab = "χ² = " . $tdx2
+if ($c2edge == 1) {
+  $c2lab = $c2lab . " (off the chart)"
+}
+$c2an = "above"
+if ($c2s > 0.6*$c2R) {
+  $c2an = "left"
+}
+$tcurve = 'initPicture(' . (-0.03*$c2R) . ',' . (1.03*$c2R) . ',' . $c2bot . ',' . $c2top . ');'
+$tcurve .= 'stroke="none";fill="lightblue";path([' . $c2sh . ']);'
+$tcurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $c2pts . ']);strokewidth="1";line([0,0],[' . $c2R . ',0]);'
+$tcurve .= 'line([0,0],[0,' . $c2tk . ']);text([0,' . $c2tk . '],"0","below");'
+$tcurve .= 'line([' . $c2s . ',0],[' . $c2s . ',' . $c2mt . ']);text([' . $c2s . ',' . $c2mt . '],"' . $c2lab . '","' . $c2an . '");'
+$tcurve = showasciisvg($tcurve,420,170,"Chi-square curve with $c2df degrees of freedom; the right tail beyond the test statistic is shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Lymphatic filariasis is a disease caused by a parasitic worm. Complications of the disease can lead to extreme swelling and other complications. Here we consider results from a randomized experiment that compared three different drug treatment options to clear people of this parasite, which people are working to eliminate entirely. The results for the second year of the study are given below.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Clear at Year 2</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Not Clear at Year 2</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Three drugs</td><td style="padding:2px 10px; text-align:right;">$a1</td><td style="padding:2px 10px; text-align:right;">$a2</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Two drugs</td><td style="padding:2px 10px; text-align:right;">$b1</td><td style="padding:2px 10px; text-align:right;">$b2</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Two drugs annually</td><td style="padding:2px 10px; text-align:right;">$c1</td><td style="padding:2px 10px; text-align:right;">$c2</td></tr>
+</table>
+
+<p>Evaluate whether there is any difference in the performance of the treatments with a chi-square test, using a significance level of `alpha = 0.05`. Give expected counts and the test statistic to two decimal places, and the p-value to four decimal places.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:<br/>[AB0]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Expected counts under `H_0`:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Clear at Year 2</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Not Clear at Year 2</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Three drugs</td><td style="padding:2px 10px; text-align:right;">[AB1]</td><td style="padding:2px 10px; text-align:right;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Two drugs</td><td style="padding:2px 10px; text-align:right;">[AB3]</td><td style="padding:2px 10px; text-align:right;">[AB4]</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Two drugs annually</td><td style="padding:2px 10px; text-align:right;">[AB5]</td><td style="padding:2px 10px; text-align:right;">[AB6]</td></tr>
+</table>
+
+<p>Are the expected counts large enough? [AB7]</p>
+
+<p>Is the independence condition met?<br/>[AB8]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: `df` = [AB9]</p>
+
+<p>Test statistic: `X^2` = [AB10]</p>
+
+<p>p-value: [AB11]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB12]</p>
+
+<p>Which conclusion is correct?<br/>[AB13]</p>
+
+<p><small>Source: King, C., et al. 2018. A Trial of a Triple-Drug Treatment for Lymphatic Filariasis. New England Journal of Medicine 379: 1801&ndash;1810. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p><strong>Prepare.</strong> H<sub>0</sub>: Whether a patient is clear at year 2 is independent of the treatment (the three treatments have the same clearance rate). H<sub>A</sub>: There is some dependence of the patient outcome on the treatment.</p>
+
+<p><strong>Check.</strong> The patients were randomly assigned to the treatments, so the observations are independent. Sample size: each expected count is `E = ((row total) xx (column total))/(table total)`:</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="2" style="padding:2px 10px; border-bottom:1px solid #000;"><em>(observed, with expected counts in parentheses)</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Clear at Year 2</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Not Clear at Year 2</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Three drugs</td><td style="padding:2px 10px; text-align:right;">$a1 ($tde00)</td><td style="padding:2px 10px; text-align:right;">$a2 ($tde01)</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Two drugs</td><td style="padding:2px 10px; text-align:right;">$b1 ($tde10)</td><td style="padding:2px 10px; text-align:right;">$b2 ($tde11)</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Two drugs annually</td><td style="padding:2px 10px; text-align:right;">$c1 ($tde20)</td><td style="padding:2px 10px; text-align:right;">$c2 ($tde21)</td></tr>
+</table>
+<p>All expected counts are at least 5.</p>
+
+<p><strong>Calculate.</strong> `X^2 = sum ((O - E)^2)/E ~~ $tdx2`, `df = (3 - 1)(2 - 1) = 2`, and the p-value is P(`chi_2^2 > $tdx2`) &asymp; $tdpv.</p>
+<p style="text-align:center;">$tcurve</p>
+
+<p><strong>Conclude.</strong> $tdec $tctext</p>

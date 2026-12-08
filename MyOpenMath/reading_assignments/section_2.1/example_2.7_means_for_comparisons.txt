@@ -1,0 +1,65 @@
+MyOpenMath question: Reading 2.1, Example 2.7, Using means to make comparisons
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: the asthma attacks per patient for each
+  drug (within 0.0001), which drug has fewer per patient (drop-down),
+  and Emilio's hourly earnings (within 0.01).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.1: Example 2.7, Using means to make comparisons (OpenIntro Statistics 4e)
+$anstypes = "number,number,choices,number"
+
+loadlibrary("stats")
+$answer[0] = 0.4
+$abstolerance[0] = 0.0001
+$answer[1] = 0.3
+$abstolerance[1] = 0.0001
+$questions[2] = array("the new drug","the standard drug")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 1
+$answer[3] = 17.6
+$abstolerance[3] = 0.01
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The mean is useful because it allows us to rescale or standardize a metric into something more easily interpretable and comparable.</p>
+<p><strong>1.</strong> A trial of 1500 adults compares a new drug for asthma attacks with a standard drug:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">New drug</th><th style="padding:0.2em 0.7em;">Standard drug</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Number of patients</td><td style="padding:0.2em 0.7em; text-align:center;">500</td><td style="padding:0.2em 0.7em; text-align:center;">1000</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total asthma attacks</td><td style="padding:0.2em 0.7em; text-align:center;">200</td><td style="padding:0.2em 0.7em; text-align:center;">300</td></tr>
+</table>
+<p>Average asthma attacks per patient, new drug: [AB0]</p>
+<p>Average asthma attacks per patient, standard drug: [AB1]</p>
+<p>Which drug has the lower average number of attacks per patient? [AB2]</p>
+
+<p><strong>2.</strong> Emilio opened a food truck where he sells burritos. Over the last 3 months, he made $11,000 while working 625 hours. What were his average hourly earnings, in dollars? [AB3]</p>
+
+<p><small>Example 2.7, OpenIntro Statistics Section 2.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>1. Comparing the raw counts of 200 to 300 asthma attacks would make it appear that the new drug is better, but this is an artifact of the imbalanced group sizes. Instead, we should look at the average number of asthma attacks per patient in each group: new drug `200/500 = 0.4`, standard drug `300/1000 = 0.3`. The standard drug has a lower average number of asthma attacks per patient than the average in the treatment group.</p>
+<p>2. `($11000)/(625 text( hours)) = $17.60` per hour. By knowing his average hourly wage, Emilio now has put his earnings into a standard unit that is easier to compare with many other jobs that he might consider.</p>

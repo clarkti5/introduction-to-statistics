@@ -1,0 +1,28 @@
+MyOpenMath Reading Assignment: Section 9.2, Model selection
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 9.16          Which model is better?
+  2. Example 9.17          Backward elimination
+  3. Example 9.18          Forward selection
+  4. Guided Practice 9.19  Backward elimination with p-values
+
+All 4 items fit one reading assignment. Examples 9.17 and 9.18 walk
+through the book's adjusted R² tables one step at a time.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 9.2 HTML page is hosted; locally it
+is ch_regr_mult_and_log/HTML/9-2-model-selection.html)
+---------------------------------------------------------------------
+<p><strong>Reading 9.2: Model selection.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 9.2</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

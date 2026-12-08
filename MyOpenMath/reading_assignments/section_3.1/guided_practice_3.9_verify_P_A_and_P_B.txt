@@ -1,0 +1,59 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.9, Verifying P(A) and P(B) with the Addition Rule
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload disjointSets.png (it is in this folder),
+   set its variable name to:   events
+   and its description to:
+   Outcomes 1 to 6 from rolling a die. Event A circles 1 and 2; event D circles 2 and 3; event B circles 4 and 6. A and B share no outcomes.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted (calculated).
+- Probability boxes use the "calculated" answer type: students may enter
+  an exact fraction (e.g. 1/6) or a decimal rounded to four places
+  (0.1667); accepted within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.9, Verifying P(A) and P(B) with the Addition Rule (OpenIntro Statistics 4e)
+$anstypes = "calculated,calculated"
+
+loadlibrary("stats")
+$answer[0] = "1/3"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "1/6 + 1/6 = 2/6 = 1/3"
+$answer[1] = "1/3"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "1/6 + 1/6 = 2/6 = 1/3"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Consider rolling one fair die. Let `A = {1, 2}`, `B = {4, 6}`, and `D = {2, 3}`.</p>
+<p style="text-align:center;">$events</p>
+<p>Use the Addition Rule for disjoint outcomes. Enter each probability as a fraction (such as 1/6) or as a decimal rounded to four decimal places.</p>
+
+<p>`P(A) = P(1 text( or ) 2)` = [AB0]</p>
+
+<p>`P(B) = P(4 text( or ) 6)` = [AB1]</p>
+
+<p><small>Guided Practice 3.9, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `P(A) = P(1 text( or ) 2) = P(1) + P(2) = 1/6 + 1/6 = 2/6 = 1/3`. (b) Similarly, `P(B) = 1/6 + 1/6 = 1/3`.</p>

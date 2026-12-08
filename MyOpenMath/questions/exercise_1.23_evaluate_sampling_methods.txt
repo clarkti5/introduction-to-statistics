@@ -1,0 +1,58 @@
+MyOpenMath question: Exercise 1.23, Evaluate sampling methods
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three drop-downs, equally weighted, all sharing one list of options
+  ($rn in the Common Control): reasonable or not reasonable.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.23 (OpenIntro Statistics 4e): Evaluate sampling methods
+$anstypes = "choices,choices,choices"
+
+$rn = array("Reasonable","Not reasonable")
+for ($i=0..2) {
+  $questions[$i] = $rn
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = 0   // reasonable
+$answer[1] = 0   // reasonable
+$answer[2] = 1   // not reasonable
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A university wants to determine what fraction of its undergraduate student body support a new &#36;25 annual fee to improve the student union. For each proposed method below, indicate whether the method is reasonable or not.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Method</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;"></th></tr>
+<tr><td style="padding:2px 10px;">(a) Survey a simple random sample of 500 students.</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">(b) Stratify students by their field of study, then sample 10% of students from each stratum.</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">(c) Cluster students by their ages (e.g. 18 years old in one cluster, 19 years old in one cluster, etc.), then randomly sample three clusters and survey all students in those clusters.</td><td style="padding:2px 10px;">[AB2]</td></tr>
+</table>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Simple random sampling is okay. In fact, it&rsquo;s rare for simple random sampling to not be a reasonable sampling method!</p>
+
+<p>(b) The student opinions may vary by field of study, so the stratifying by this variable makes sense and would be reasonable.</p>
+
+<p>(c) Students of similar ages are probably going to have more similar opinions, and we want clusters to be diverse with respect to the outcome of interest, so this would not be a good approach. (Additional thought: the clusters in this case may also have very different numbers of people, which can also create unexpected sample sizes.)</p>

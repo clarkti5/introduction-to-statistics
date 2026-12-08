@@ -1,0 +1,54 @@
+MyOpenMath question: Reading 1.2, Guided Practice 1.4, Organizing the county data as a data matrix
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the number of rows and columns
+  (exact) and what each row represents (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 1.2: Guided Practice 1.4, Organizing the county data as a data matrix (OpenIntro Statistics 4e)
+$anstypes = "number,number,choices"
+
+loadlibrary("stats")
+$answer[0] = 3142
+$answer[1] = 11
+$questions[2] = array("a county","a state","a variable","a year")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>We consider data for 3,142 counties in the United States, which includes each county&rsquo;s name, the state where it resides, its population in 2017, how its population changed from 2010 to 2017, poverty rate, and six additional characteristics. How might these data be organized in a data matrix?</p>
+
+<p>Number of rows: [AB0]</p>
+
+<p>Number of columns: [AB1]</p>
+
+<p>Each row represents [AB2].</p>
+
+<p><small>Guided Practice 1.4, OpenIntro Statistics Section 1.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Each county may be viewed as a case, and there are eleven pieces of information recorded for each case. A table with 3,142 rows and 11 columns could hold these data, where each row represents a county and each column represents a particular piece of information.</p>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 3.11: Educational attainment of couples</title>
+<meta name="exercise-number" content="3.11">
+<meta name="exercise-title" content="Educational attainment of couples">
+<meta name="exercise-label" content="edu_attain_couples">
+<meta name="chapter" content="3">
+<meta name="section" content="3.1 Defining probability">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="edu_attain_couples" data-number="3.11">
+<p><span class="eoce-num">3.11</span> <strong class="eoce-title">Educational attainment of couples.</strong> The table below shows the distribution of education level attained by US residents by gender based on data collected in the 2010 American Community Survey.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;"><em>Gender</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Male</td>
+<td style="text-align: center;">Female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Less than 9th grade</td>
+<td style="text-align: center;">0.07</td>
+<td style="text-align: center;">0.13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">9th to 12th grade, no diploma</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.09</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Highest</em></td>
+<td style="text-align: left;">HS graduate (or equivalent)</td>
+<td style="text-align: center;">0.30</td>
+<td style="text-align: center;">0.20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>education</em></td>
+<td style="text-align: left;">Some college, no degree</td>
+<td style="text-align: center;">0.22</td>
+<td style="text-align: center;">0.24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>attained</em></td>
+<td style="text-align: left;">Associate’s degree</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0.08</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Bachelor’s degree</td>
+<td style="text-align: center;">0.16</td>
+<td style="text-align: center;">0.17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Graduate or professional degree</td>
+<td style="text-align: center;">0.09</td>
+<td style="text-align: center;">0.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What is the probability that a randomly chosen man has at least a Bachelor’s degree?</p></li>
+<li><p>What is the probability that a randomly chosen woman has at least a Bachelor’s degree?</p></li>
+<li><p>What is the probability that a man and a woman getting married both have at least a Bachelor’s degree? Note any assumptions you must make to answer this question.</p></li>
+<li><p>If you made an assumption in part (c), do you think it was reasonable? If you didn’t make an assumption, double check your earlier answer and then return to this part.</p></li>
+</ol>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> U.S. Census Bureau, 2010 American Community Survey 1-Year Estimates, <a href="https://www.openintro.org/redirect.php?go=textbook-acs_educational_2010">Educational Attainment</a>.</p>
+<h2>Solution</h2>
+<div class="solution"><p>(a) <span class="math inline">\(0.16 + 0.09 = 0.25\)</span>. (b) <span class="math inline">\(0.17 + 0.09 = 0.26\)</span>. (c) Assuming that the education level of the husband and wife are independent: <span class="math inline">\(0.25 \times 0.26 = 0.065\)</span>. You might also notice we actually made a second assumption: that the decision to get married is unrelated to education level. (d) The husband/wife independence assumption is probably not reasonable, because people often marry another person with a comparable level of education. We will leave it to you to think about whether the second assumption noted in part (c) is reasonable.</p></div>
+<p class="meta">Exercise 3.11, from <a href="../../ch_probability/HTML/3-1-defining-probability.html#edu_attain_couples">3.1 Defining probability</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

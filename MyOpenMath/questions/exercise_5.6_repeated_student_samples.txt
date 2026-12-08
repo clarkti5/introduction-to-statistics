@@ -1,0 +1,94 @@
+MyOpenMath question: Exercise 5.6, Repeated student samples
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a), (b), (d) and (e) multiple choice with
+  the reasoning built in; (c) the standard error (four decimal places,
+  accepted within 0.0001).
+- The proportion (10-20%), the sample size (30-48, always with fewer than 9 expected successes, so the success-failure condition fails and (b) is "right skewed," as with the book's numbers) and the larger sample size in (e) (80-120) are randomized. Set $usebook = 1 for the book's numbers (16%, 40, 90).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.6 (OpenIntro Statistics 4e): Repeated student samples
+$anstypes = "choices,choices,number,choices,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $p = 0.16
+  $n = 40
+  $n2 = 90
+} else {
+  {
+    $p = rand(10,20)/100
+    $n = rand(30,48)
+    $n2 = rand(80,120)
+  } where ($n*$p < 9)
+}
+$pp = round(100*$p,0)
+$se = sqrt($p*(1-$p)/$n)
+$dse = prettyreal($se,4,"")
+$dp = prettyreal($p,2,"")
+$np = round($n*$p,1)
+// (a)
+$questions[0] = array("Sampling distribution (of the sample proportion)","Population distribution","Normal distribution of the data","Binomial distribution of the population")
+$answer[0] = 0
+// (b)
+$questions[1] = array("Right skewed: the success-failure condition is not satisfied ($n &times; $dp = $np expected successes, fewer than 10), so the sample proportions pile up near 0 with a tail to the right.","Symmetric: with 1,000 samples, the distribution of sample proportions is always nearly normal.","Left skewed: most samples will have a sample proportion above p.","Uniform: every sample proportion is equally likely.")
+$answer[1] = 0
+// (c)
+$answer[2] = $se
+$abstolerance[2] = 0.0001
+$showanswer[2] = "`sqrt($dp(1 - $dp)/$n) ~~ $dse`"
+// (d)
+$questions[3] = array("The standard error (SE)","The standard deviation of the sample","The margin of error","The sample proportion")
+$answer[3] = 0
+// (e)
+$questions[4] = array("It will be less variable: the standard error is `sqrt(p(1-p)/n)`, so it shrinks as the number of observations per sample grows.","It will be more variable, since the number of samples is the same.","The variability will be the same, since there are still 1,000 samples.","The variability cannot be compared without knowing the true proportion.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Of all freshman at a large college, $pp% made the dean&rsquo;s list in the current year. As part of a class project, students randomly sample $n students and check if those students made the list. They repeat this 1,000 times and build a distribution of sample proportions. Round to four decimal places.</p>
+
+<p>(a) What is this distribution called?<br/>[AB0]</p>
+
+<p>(b) Would you expect the shape of this distribution to be symmetric, right skewed, or left skewed?<br/>[AB1]</p>
+
+<p>(c) Calculate the variability of this distribution.<br/>[AB2]</p>
+
+<p>(d) What is the formal name of the value you computed in (c)?<br/>[AB3]</p>
+
+<p>(e) Suppose the sample size changes to $n2 observations per sample, and they again collect 1,000 samples. They build a new distribution of sample proportions. How will the variability of this new distribution compare to the variability of the distribution when each sample contained $n observations?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Sampling distribution.</p>
+
+<p>(b) Since the proportion is p = $p and n = $n, the success-failure condition is not satisfied, with the expected number of successes being just $n &times; $p = $np. When we have too few expected successes, the sampling distribution of `hat(p)` is right-skewed.</p>
+
+<p>(c) The variability can still be calculated, even if we cannot model `hat(p)` using a normal distribution: `SE = sqrt((p(1 - p))/n) = sqrt(($p(1 - $p))/$n) ~~ $dse`.</p>
+
+<p>(d) Standard error.</p>
+
+<p>(e) When there are more observations in the sample, the point estimate tends to be less variable. This means the distribution will tend to be less variable when we have more observations per sample.</p>

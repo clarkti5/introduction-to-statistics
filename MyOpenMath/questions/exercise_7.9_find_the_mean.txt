@@ -1,0 +1,92 @@
+MyOpenMath question: Exercise 7.9, Find the mean
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts: df (exact), t* (within 0.01), and the two sample means that
+  give a p-value of 0.05 (four decimal places, within 0.01, so a t-table
+  value of t* is accepted).
+- The null value, SD and sample size are randomized. Set $usebook = 1
+  for the book's (60, 8, 20).
+- With the book's numbers the key gives t* = 2.0930 and 56.2559 or
+  63.7441 (the manual: 56.26 and 63.74).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.9 (OpenIntro Statistics 4e): Find the mean
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $mu0 = 60
+  $s = 8
+  $n = 20
+} else {
+  $mu0 = rand(40,80)
+  $s = rand(5,12)
+  $n = rand(15,30)
+}
+$df = $n - 1
+$ts = abs(invtcdf(0.975,$df,8))
+$se = $s/sqrt($n)
+$xl = $mu0 - $ts*$se
+$xh = $mu0 + $ts*$se
+$dts = prettyreal($ts,4,"")
+$dse = prettyreal($se,4,"")
+$dxl = prettyreal($xl,4,"")
+$dxh = prettyreal($xh,4,"")
+$answer[0] = $df
+$showanswer[0] = "$n - 1 = $df"
+$answer[1] = $ts
+$abstolerance[1] = 0.01
+$showanswer[1] = "$dts"
+// smaller mean
+$answer[2] = $xl
+$abstolerance[2] = 0.01
+$showanswer[2] = "$dxl"
+// larger mean
+$answer[3] = $xh
+$abstolerance[3] = 0.01
+$showanswer[3] = "$dxh"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>You are given the following hypotheses:</p>
+<p>`H_0: mu = $mu0`<br/>`H_A: mu != $mu0`</p>
+
+<p>We know that the sample standard deviation is $s and the sample size is $n. For what sample mean would the p-value be equal to 0.05? Assume that all conditions necessary for inference are satisfied. There are two such values; give both, to four decimal places.</p>
+
+<p>Degrees of freedom: `df` = [AB0]</p>
+
+<p>The T score that gives a two-sided p-value of 0.05: `t^**` = &plusmn;[AB1]</p>
+
+<p>The smaller sample mean: [AB2]</p>
+
+<p>The larger sample mean: [AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>For the single tails to each be 0.025 at `n - 1 = $df` degrees of freedom, the T score must equal either `-$dts` or `$dts`. With `SE = $s/sqrt($n) ~~ $dse`, either</p>
+<p>`-$dts = (bar(x) - $mu0)/$dse -> bar(x) ~~ $dxl` &nbsp; or &nbsp; `$dts = (bar(x) - $mu0)/$dse -> bar(x) ~~ $dxh`.</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>

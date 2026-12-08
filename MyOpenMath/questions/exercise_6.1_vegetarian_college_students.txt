@@ -1,0 +1,68 @@
+MyOpenMath question: Exercise 6.1, Vegetarian college students
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 multiple-choice parts, equally weighted, each a true/false
+  statement with the reasoning built into the choices.
+- Nothing is randomized (the statements use the book's numbers).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.1 (OpenIntro Statistics 4e): Vegetarian college students
+$anstypes = "choices,choices,choices,choices,choices"
+
+$questions[0] = array("False. The success-failure condition is not met: `60 xx 0.08 = 4.8` expected successes, fewer than 10. For proportions we check success-failure, not `n >= 30`.","True. Any sample of size at least 30 gives a nearly normal distribution.","True. The success-failure condition is met with 60 successes.","False. The sample size must be at least 100.")
+$answer[0] = 0
+$questions[1] = array("True. The success-failure condition is not met (`50 xx 0.08 = 4`), and since `hat(p)` is bounded below by 0 but can be much above 0.08, the distribution is right skewed.","False. With 50 students the distribution is symmetric.","False. It is left skewed, since most sample proportions are below 0.5.","True. Every distribution of sample proportions is right skewed.")
+$answer[1] = 0
+$questions[2] = array("False. `SE = sqrt(0.08(0.92)/125) ~~ 0.0243`, so 0.12 is only about 1.65 standard errors from 0.08, which would not be considered unusual.","True. 0.12 is 50% larger than 0.08.","True. 0.12 is more than 2 standard errors from 0.08.","False. No sample proportion is ever unusual.")
+$answer[2] = 0
+$questions[3] = array("True. `SE = sqrt(0.08(0.92)/250) ~~ 0.0172`, so 0.12 is about 2.33 standard errors from 0.08, which is often considered unusual.","False. The sample proportion is the same as in part (c), so it is just as usual.","False. Larger samples make every value less unusual.","True. Any sample with more than 10% vegetarians is unusual.")
+$answer[3] = 0
+$questions[4] = array("False. The standard error decreases by a factor of `1/sqrt(2)`, not 1/2; halving it would take 4 times the sample size.","True. Doubling n halves the standard error.","True. The standard error is proportional to 1/n.","False. The standard error does not depend on n.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose that 8% of college students are vegetarians. Determine if the following statements are true or false, and choose the explanation for your reasoning.</p>
+
+<p>(a) The distribution of the sample proportions of vegetarians in random samples of size 60 is approximately normal since `n >= 30`.<br/>[AB0]</p>
+
+<p>(b) The distribution of the sample proportions of vegetarian college students in random samples of size 50 is right skewed.<br/>[AB1]</p>
+
+<p>(c) A random sample of 125 college students where 12% are vegetarians would be considered unusual.<br/>[AB2]</p>
+
+<p>(d) A random sample of 250 college students where 12% are vegetarians would be considered unusual.<br/>[AB3]</p>
+
+<p>(e) The standard error would be reduced by one-half if we increased the sample size from 125 to 250.<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) False. Doesn&rsquo;t satisfy success-failure condition.</p>
+
+<p>(b) True. The success-failure condition is not satisfied. In most samples we would expect `hat(p)` to be close to 0.08, the true population proportion. While `hat(p)` can be much above 0.08, it is bound below by 0, suggesting it would take on a right skewed shape.</p>
+
+<p>(c) False. `SE_(hat(p)) = 0.0243`, and `hat(p) = 0.12` is only `(0.12 - 0.08)/0.0243 = 1.65` SEs away from the mean, which would not be considered unusual.</p>
+
+<p>(d) True. `hat(p) = 0.12` is 2.32 standard errors away from the mean, which is often considered unusual.</p>
+
+<p>(e) False. Decreases the SE by a factor of `1/sqrt(2)`.</p>

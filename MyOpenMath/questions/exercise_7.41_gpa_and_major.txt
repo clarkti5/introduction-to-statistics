@@ -1,0 +1,92 @@
+MyOpenMath question: Exercise 7.41, GPA and major
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload gpa_major.png (it is in this folder),
+   set its variable name to:   gpa
+   and its description to:
+   Side-by-side box plots of GPA for three groups of majors: Arts and Humanities, Natural Sciences and Social Sciences, all with boxes from about 3.3 to 3.8 and medians near 3.6 to 3.7.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 parts: the hypotheses (multiple choice), the decision and the conclusion
+  (from the output), and (c) the sample size (exact).
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.41 (OpenIntro Statistics 4e): GPA and major
+$anstypes = "choices,choices,choices,number"
+
+// hypotheses
+$questions[0] = array("H<sub>0</sub>: Average GPA is the same for all majors (μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>3</sub>). H<sub>A</sub>: At least one pair of means are different.","H<sub>0</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>3</sub>. H<sub>A</sub>: All 3 means are different from one another.","H<sub>0</sub>: x̄<sub>1</sub> = x̄<sub>2</sub> = &hellip; = x̄<sub>3</sub>. H<sub>A</sub>: At least one x̄<sub>i</sub> is different.","H<sub>0</sub>: μ<sub>1</sub> &ne; μ<sub>2</sub> &ne; &hellip; &ne; μ<sub>3</sub>. H<sub>A</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>3</sub>.")
+$answer[0] = 0
+$decide = array("Reject H₀","Do not reject H₀")
+if (0.8313 < 0.05) {
+  $reject = 0
+  $concl = 1
+} else {
+  $reject = 1
+  $concl = 0
+}
+// decision
+$questions[1] = $decide
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = $reject
+// conclusion
+$questions[2] = array("The data do not provide convincing evidence of a difference between the average GPAs across the three groups of majors.","The data provide convincing evidence that the average GPA varies across some (or all) groups of majors.","The data prove that all three groups of majors have exactly the same average GPA.","The data provide convincing evidence that Natural Sciences majors have the highest GPA.")
+$answer[2] = $concl
+$noshuffle[2] = "all"
+// (c) sample size
+$answer[3] = 198
+$showanswer[3] = "195 + 2 + 1 = 198"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Undergraduate students taking an introductory statistics course at Duke University conducted a survey about GPA and major. The side-by-side box plots show the distribution of GPA among three groups of majors. Also provided is the ANOVA output.</p>
+
+<p style="text-align:center;">$gpa</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Df</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sum Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Mean Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">F value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;F)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">major</td><td style="padding:2px 10px; text-align:right;">2</td><td style="padding:2px 10px; text-align:right;">0.03</td><td style="padding:2px 10px; text-align:right;">0.015</td><td style="padding:2px 10px; text-align:right;">0.185</td><td style="padding:2px 10px; text-align:right;">0.8313</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Residuals</td><td style="padding:2px 10px; text-align:right;">195</td><td style="padding:2px 10px; text-align:right;">15.77</td><td style="padding:2px 10px; text-align:right;">0.081</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td></tr>
+</table>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>(a) Hypotheses:<br/>[AB0]</p>
+
+<p>(b) What is the conclusion of the hypothesis test? Use `alpha = 0.05`.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB1]</p>
+
+<p>Which conclusion is correct?<br/>[AB2]</p>
+
+<p>(c) How many students answered these questions on the survey, i.e. what is the sample size? [AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `H_0`: Average GPA is the same for all majors: `mu_(AH) = mu_(NS) = mu_(SS)`. `H_A`: At least one pair of means are different.</p>
+
+<p>(b) Since the p-value (0.8313) is greater than 0.05, fail to reject `H_0`. The data do not provide convincing evidence of a difference between the average GPAs across three groups of majors.</p>
+
+<p>(c) The total degrees of freedom is 195 + 2 = 197, so the sample size is 197 + 1 = 198.</p>

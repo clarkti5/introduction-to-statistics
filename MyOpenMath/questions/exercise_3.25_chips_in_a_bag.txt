@@ -1,0 +1,92 @@
+MyOpenMath question: Exercise 3.25, Chips in a bag
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: (a)-(c) probabilities rounded to four
+  decimal places, (d) multiple choice with the reasoning built in.
+- The numbers of chips are randomized (red 3-7, blue 2-5, orange 1-4).
+  Set $usebook = 1 for the book's numbers (5, 3, 2).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.25 (OpenIntro Statistics 4e): Chips in a bag
+$anstypes = "number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $r = 5
+  $b = 3
+  $o = 2
+} else {
+  $r = rand(3,7)
+  $b = rand(2,5)
+  $o = rand(1,4)
+}
+$n = $r + $b + $o
+$n1 = $n - 1
+$b1 = $b - 1
+$pa = $b1/$n1
+$pb = $b/$n1
+$pc = $b*$b1/($n*$n1)
+$da = prettyreal($pa,4,"")
+$db = prettyreal($pb,4,"")
+$dc = prettyreal($pc,4,"")
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`$b1/$n1 ~~ $da`"
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "`$b/$n1 ~~ $db`"
+// (c)
+$answer[2] = $pc
+$reqdecimals[2] = 4
+$showanswer[2] = "`$b/$n * $b1/$n1 ~~ $dc`"
+// (d)
+$questions[3] = array("No. Without replacement, removing one chip changes the chips left in the bag, so the first draw changes the probabilities for the second draw.","Yes. Each chip in the bag is equally likely to be drawn.","Yes. The bag is the same bag for both draws.","No. The probability of a blue chip is less than 0.5.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Imagine you have a bag containing $r red, $b blue, and $o orange chips.</p>
+
+<p>(a) Suppose you draw a chip and it is blue. If drawing without replacement, what is the probability the next is also blue? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) Suppose you draw a chip and it is orange, and then you draw a second chip without replacement. What is the probability this second chip is blue? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) If drawing without replacement, what is the probability of drawing two blue chips in a row? Round to four decimal places.<br/>[AB2]</p>
+
+<p>(d) When drawing without replacement, are the draws independent?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>There are $n chips, $b of them blue.</p>
+
+<p>(a) After a blue chip is removed, $b1 of the $n1 remaining chips are blue: `$b1/$n1 ~~` $da.</p>
+
+<p>(b) After an orange chip is removed, $b of the $n1 remaining chips are blue: `$b/$n1 ~~` $db.</p>
+
+<p>(c) `$b/$n xx $b1/$n1 ~~` $dc.</p>
+
+<p>(d) No, e.g. in this exercise, removing one chip meaningfully changes the probability of what might be drawn next.</p>

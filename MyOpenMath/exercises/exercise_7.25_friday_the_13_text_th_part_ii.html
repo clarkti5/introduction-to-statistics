@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 7.25: Friday the 13 \(^{\text{th}}\) , Part II</title>
+<meta name="exercise-number" content="7.25">
+<meta name="exercise-title" content="Friday the 13 \(^{\text{th}}\) , Part II">
+<meta name="exercise-label" content="friday_13th_accident">
+<meta name="chapter" content="7">
+<meta name="section" content="7.3 Difference of two means">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="friday_13th_accident" data-number="7.25">
+<p><span class="eoce-num">7.25</span> <strong class="eoce-title">Friday the 13<span class="math inline">\(^{\text{th}}\)</span>, Part II.</strong> The Friday the <span class="math inline">\(13^{th}\)</span> study reported in Exercise <a class="xref" href="exercise_7.23_friday_the_13_text_th_part_i.html">7.23</a> also provides data on traffic accident related emergency room admissions. The distributions of these counts from Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and Friday the 13<span class="math inline">\(^{\text{th}}\)</span> are shown below for six such paired dates along with summary statistics. You may assume that conditions for inference are met.</p>
+<div class="center">
+<p><img alt='Three histograms are shown. The first histogram is for "Friday the 6th", which has values ranging across 3 to 12. The second histogram is for "Friday the 13th", which has values ranging from 4 to 14. The third histogram is for "Difference", with values ranging from -8 to positive 2.' class="oi-figure" src="figures/friday_13th_accident_hist.svg" style="width:90%"/><br/>
+<span class="math inline">\(\:\)</span><br/>
+</p>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">6<span class="math inline">\(^{\text{th}}\)</span></th>
+<th style="text-align: center;">13<span class="math inline">\(^{\text{th}}\)</span></th>
+<th style="text-align: center;">diff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">7.5</td>
+<td style="text-align: center;">10.83</td>
+<td style="text-align: center;">-3.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: center;">3.33</td>
+<td style="text-align: center;">3.6</td>
+<td style="text-align: center;">3.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Conduct a hypothesis test to evaluate if there is a difference between the average numbers of traffic accident related emergency room admissions between Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and Friday the 13<span class="math inline">\(^{\text{th}}\)</span>.</p></li>
+<li><p>Calculate a 95% confidence interval for the difference between the average numbers of traffic accident related emergency room admissions between Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and Friday the 13<span class="math inline">\(^{\text{th}}\)</span>.</p></li>
+<li><p>The conclusion of the original study states, “Friday 13th is unlucky for some. The risk of hospital admission as a result of a transport accident may be increased by as much as 52%. Staying at home is recommended.” Do you agree with this statement? Explain your reasoning.</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) <span class="math inline">\(H_0: \mu_{diff} = 0\)</span>. <span class="math inline">\(H_A: \mu_{diff} \ne 0\)</span>. <span class="math inline">\(T=-2.71\)</span>. <span class="math inline">\(df=5\)</span>. p-value <span class="math inline">\(= 0.042\)</span>. Since p-value <span class="math inline">\(&lt;\)</span> 0.05, reject <span class="math inline">\(H_0\)</span>. The data provide strong evidence that the average number of traffic accident related emergency room admissions are different between Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and Friday the 13<span class="math inline">\(^{\text{th}}\)</span>. Furthermore, the data indicate that the direction of that difference is that accidents are lower on Friday the <span class="math inline">\(6^{th}\)</span> relative to Friday the 13<span class="math inline">\(^{\text{th}}\)</span>.<br/>
+(b) (-6.49, -0.17).<br/>
+(c) This is an observational study, not an experiment, so we cannot so easily infer a causal intervention implied by this statement. It is true that there is a difference. However, for example, this does not mean that a responsible adult going out on Friday the <span class="math inline">\(13^{th}\)</span> has a higher chance of harm than on any other night.</p></div>
+<p class="meta">Exercise 7.25, from <a href="../../ch_inference_for_means/HTML/7-3-difference-of-two-means.html#friday_13th_accident">7.3 Difference of two means</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

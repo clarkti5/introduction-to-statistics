@@ -1,0 +1,48 @@
+MyOpenMath question: Exercise 4.15, Bernoulli, the mean
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One answer, a formula in p, graded by MyOpenMath as an algebraic
+  expression ($anstypes "numfunc", p between 0.01 and 0.99), so any
+  equivalent form is accepted.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.15 (OpenIntro Statistics 4e): Bernoulli, the mean
+$anstypes = "numfunc"
+
+$answer[0] = "p"
+$variables[0] = "p"
+$domain[0] = "0.01,0.99"
+$showanswer[0] = "`p`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Use the probability rules from Section 3.4 to derive the mean of a Bernoulli random variable, i.e. a random variable `X` that takes value 1 with probability `p` and value 0 with probability `1 - p`. That is, compute the expected value of a generic Bernoulli random variable.</p>
+
+<p>`mu = E[X] =` [AB0]</p>
+
+<p><small>Answer in terms of <code>p</code>; for a square root type <code>sqrt( )</code>.</small></p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>If `p` is the probability of a success, then the mean of a Bernoulli random variable `X` is given by</p>
+<p>`mu = E[X] = P(X = 0) xx 0 + P(X = 1) xx 1 = (1 - p) xx 0 + p xx 1 = 0 + p = p`</p>

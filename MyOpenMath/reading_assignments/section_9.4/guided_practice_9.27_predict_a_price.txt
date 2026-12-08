@@ -1,0 +1,52 @@
+MyOpenMath question: Reading 9.4, Guided Practice 9.27, Predicting a price
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: the three predictor values (exact) and the
+  prediction (within 0.01).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.4: Guided Practice 9.27, Predicting a price (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 0
+$answer[1] = 1
+$answer[2] = 2
+$answer[3] = 51.77
+$abstolerance[3] = 0.01
+$showanswer[3] = "36.05 + 1.12 + 7.30 × 2 = 51.77"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>mariokart</code> data set has 141 Ebay auctions of Mario Kart for the Nintendo Wii. Variables: <code>price</code> (final price plus shipping, &#36;), <code>cond_new</code> (1 if new, 0 if used), <code>stock_photo</code> (1 if the auction&rsquo;s main photo is a stock photo), <code>duration</code> (auction length in days, 1 to 10), and <code>wheels</code> (number of Wii wheels included).</p>
+<p>After eliminating the auction&rsquo;s duration, the reduced model is `hat(price) = 36.05 + 5.18 xx` cond_new `+ 1.12 xx` stock_photo `+ 7.30 xx` wheels.</p>
+<p>Predict the total price for a Mario Kart game that is used, uses a stock photo, and includes two wheels, put up for auction during the time period the data were collected.</p>
+<p>cond_new = [AB0], stock_photo = [AB1], wheels = [AB2]</p>
+<p>Predicted price: &#36;[AB3]</p>
+
+<p><small>Guided Practice 9.27, OpenIntro Statistics Section 9.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We would plug in 0 for cond_new, 1 for stock_photo, and 2 for wheels into the equation, which would return &#36;51.77, which is the total price we would expect for the auction.</p>

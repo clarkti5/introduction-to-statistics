@@ -1,0 +1,52 @@
+MyOpenMath question: Reading 1.3, Example 1.10, A sample picked by hand
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, both multiple choice: the risk of a
+  hand-picked sample, and how sampling randomly addresses it (from the
+  paragraph after the example).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 1.3: Example 1.10, A sample picked by hand (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("She might pick a disproportionate number of graduates from health-related fields, so the sample could be biased even if she doesn't intend it.","Her sample is guaranteed to represent all graduates, since she is a student herself.","Her sample would be too large to analyze.","Her sample would only include graduates who took more than 7 years to graduate.")
+$answer[0] = 0
+$questions[1] = array("Take a simple random sample, like drawing names in a raffle, so each graduate has an equal chance of being chosen.","Ask a student from a different major to pick the graduates instead.","Pick the graduates the researcher knows best.","Survey only the graduates who are easiest to reach.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>We would like to estimate the time to graduation for Duke undergraduates in the last 5 years by collecting a sample of graduates. Suppose we ask a student who happens to be majoring in nutrition to select several graduates for the study.</p>
+
+<p>What kind of students might she collect? Would her sample be representative of all graduates?<br/>[AB0]</p>
+
+<p>How can researchers reduce this problem?<br/>[AB1]</p>
+
+<p><small>Example 1.10, OpenIntro Statistics Section 1.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Perhaps she would pick a disproportionate number of graduates from health-related fields. Or perhaps her selection would be a good representation of the population. When selecting samples by hand, we run the risk of picking a biased sample, even if their bias isn&rsquo;t intended.</p>
+<p>Sampling randomly helps resolve this problem. The most basic random sample is called a simple random sample, which is equivalent to using a raffle to select cases: each case in the population has an equal chance of being included.</p>

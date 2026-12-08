@@ -1,0 +1,74 @@
+MyOpenMath question: Reading 6.2, Guided Practice 6.15, Mammogram study: hypotheses
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Six parts, equally weighted (the Prepare step only): H0 and HA, each
+  a symbol drop-down, a relation drop-down (= or ≠) and the null value.
+- Group 1 = mammogram, group 2 = control.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Guided Practice 6.15, Mammogram study: hypotheses (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,number,choices,choices,number"
+
+loadlibrary("stats")
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$rels = array("=","≠")
+$questions[0] = $sy
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$answer[2] = 0
+$questions[3] = $sy
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A 30-year study was conducted with nearly 90,000 female participants. During a 5-year screening period, each woman was randomized to one of two groups: in the first group, women received regular mammograms to screen for breast cancer, and in the second group, women received regular non-mammogram breast cancer exams. No intervention was made during the following 25 years of the study, and we consider death resulting from breast cancer over the full 30-year period.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th></th><th colspan="2" style="padding:0.2em 0.8em;">Death from breast cancer?</th></tr>
+<tr><th></th><th style="padding:0.2em 0.8em;">Yes</th><th style="padding:0.2em 0.8em;">No</th></tr>
+<tr><td>Mammogram</td><td style="text-align:center;">500</td><td style="text-align:center;">44,425</td></tr>
+<tr><td>Control</td><td style="text-align:center;">505</td><td style="text-align:center;">44,405</td></tr>
+</table>
+<p>Set up hypotheses to test whether there was a difference in breast cancer deaths in the mammogram and control groups. Let group 1 be the mammogram group and group 2 be the control group.</p>
+
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p><small>Guided Practice 6.15, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`H_0`: the breast cancer death rate for patients screened using mammograms is the same as the breast cancer death rate for patients in the control, `p_1 - p_2 = 0`.</p>
+<p>`H_A`: the breast cancer death rate for patients screened using mammograms is different than the breast cancer death rate for patients in the control, `p_1 - p_2 != 0`.</p>

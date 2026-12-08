@@ -1,0 +1,135 @@
+MyOpenMath question: Exercise 6.36, Full body scan, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the book's three expected counts, each
+  entered in a table of expected counts whose other six cells are
+  pre-filled.
+- The table is randomized: each count moves by up to 10% from the book's
+  count. Set $usebook = 1 for the book's table.
+- Expected counts are rounded to two decimal places and accepted within
+  0.01.
+- Two versions of this exercise: this file is the pre-filled (book) version; the
+  other is exercise_6.36_full_body_scan_part_ii_blank_table.txt,
+  where students fill in all nine cells.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.36 (OpenIntro Statistics 4e): Full body scan, Part II
+$anstypes = "number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $a1 = 264
+  $a2 = 299
+  $a3 = 351
+  $b1 = 38
+  $b2 = 55
+  $b3 = 77
+  $c1 = 16
+  $c2 = 15
+  $c3 = 22
+} else {
+  $a1 = 264 + rand(-26,26)
+  $a2 = 299 + rand(-29,29)
+  $a3 = 351 + rand(-35,35)
+  $b1 = 38 + rand(-3,3)
+  $b2 = 55 + rand(-5,5)
+  $b3 = 77 + rand(-7,7)
+  $c1 = 16 + rand(-1,1)
+  $c2 = 15 + rand(-1,1)
+  $c3 = 22 + rand(-2,2)
+}
+$t1 = $a1 + $b1 + $c1
+$t2 = $a2 + $b2 + $c2
+$t3 = $a3 + $b3 + $c3
+$ra = $a1 + $a2 + $a3
+$rb = $b1 + $b2 + $b3
+$rc = $c1 + $c2 + $c3
+$tt = $ra + $rb + $rc
+$stt = prettyint($tt)
+$Ea1 = $ra*$t1/$tt
+$dEa1 = prettyreal($Ea1,2,"")
+$Ea2 = $ra*$t2/$tt
+$dEa2 = prettyreal($Ea2,2,"")
+$Ea3 = $ra*$t3/$tt
+$dEa3 = prettyreal($Ea3,2,"")
+$Eb1 = $rb*$t1/$tt
+$dEb1 = prettyreal($Eb1,2,"")
+$Eb2 = $rb*$t2/$tt
+$dEb2 = prettyreal($Eb2,2,"")
+$Eb3 = $rb*$t3/$tt
+$dEb3 = prettyreal($Eb3,2,"")
+$Ec1 = $rc*$t1/$tt
+$dEc1 = prettyreal($Ec1,2,"")
+$Ec2 = $rc*$t2/$tt
+$dEc2 = prettyreal($Ec2,2,"")
+$Ec3 = $rc*$t3/$tt
+$dEc3 = prettyreal($Ec3,2,"")
+// (a) Republicans, should not
+$answer[0] = $Eb1
+$abstolerance[0] = 0.01
+$showanswer[0] = "`($rb xx $t1)/$tt ~~ $dEb1`"
+// (b) Democrats, should
+$answer[1] = $Ea2
+$abstolerance[1] = 0.01
+$showanswer[1] = "`($ra xx $t2)/$tt ~~ $dEa2`"
+// (c) Independents, don't know
+$answer[2] = $Ec3
+$abstolerance[2] = 0.01
+$showanswer[2] = "`($rc xx $t3)/$tt ~~ $dEc3`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The table below summarizes a data set we first encountered in Exercise 6.26 regarding views on full-body scans and political affiliation. The differences in each political group may be due to chance. Complete the following computations under the null hypothesis of independence between an individual&rsquo;s party affiliation and his support of full-body scans. It may be useful to first add on an extra column for row totals before proceeding with the computations. Round expected counts to two decimal places.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="3" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Party Affiliation</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Answer</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Republican</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Democrat</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Independent</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Should</td><td style="padding:2px 10px; text-align:right;">$a1</td><td style="padding:2px 10px; text-align:right;">$a2</td><td style="padding:2px 10px; text-align:right;">$a3</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Should not</td><td style="padding:2px 10px; text-align:right;">$b1</td><td style="padding:2px 10px; text-align:right;">$b2</td><td style="padding:2px 10px; text-align:right;">$b3</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Don&rsquo;t know/No answer</td><td style="padding:2px 10px; text-align:right;">$c1</td><td style="padding:2px 10px; text-align:right;">$c2</td><td style="padding:2px 10px; text-align:right;">$c3</td></tr>
+<tr style="border-top:1px solid #000;"><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">$t1</td><td style="padding:2px 10px; text-align:right;">$t2</td><td style="padding:2px 10px; text-align:right;">$t3</td></tr>
+</table>
+
+<p>Fill in the three missing expected counts: (a) how many Republicans would you expect to not support the use of full-body scans? (b) How many Democrats would you expect to support the use of full-body scans? (c) How many Independents would you expect to not know or not answer?</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="3" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Expected counts</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Answer</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Republican</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Democrat</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Independent</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Should</td><td style="padding:2px 10px; text-align:right;">$dEa1</td><td style="padding:2px 10px; text-align:right;">(b) [AB1]</td><td style="padding:2px 10px; text-align:right;">$dEa3</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Should not</td><td style="padding:2px 10px; text-align:right;">(a) [AB0]</td><td style="padding:2px 10px; text-align:right;">$dEb2</td><td style="padding:2px 10px; text-align:right;">$dEb3</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Don&rsquo;t know/No answer</td><td style="padding:2px 10px; text-align:right;">$dEc1</td><td style="padding:2px 10px; text-align:right;">$dEc2</td><td style="padding:2px 10px; text-align:right;">(c) [AB2]</td></tr>
+</table>
+
+<p><small>Source: Condon, S. 2010. CBS News. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>Under independence, each expected count is `E = ((row total) xx (column total))/(table total)`. The row totals are $ra, $rb and $rc, and the table total is $tt.</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="3" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Party Affiliation (observed, with expected counts in parentheses)</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Answer</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Republican</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Democrat</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Independent</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Should</td><td style="padding:2px 10px; text-align:right;">$a1 ($dEa1)</td><td style="padding:2px 10px; text-align:right;">$a2 ($dEa2)</td><td style="padding:2px 10px; text-align:right;">$a3 ($dEa3)</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Should not</td><td style="padding:2px 10px; text-align:right;">$b1 ($dEb1)</td><td style="padding:2px 10px; text-align:right;">$b2 ($dEb2)</td><td style="padding:2px 10px; text-align:right;">$b3 ($dEb3)</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Don&rsquo;t know/No answer</td><td style="padding:2px 10px; text-align:right;">$c1 ($dEc1)</td><td style="padding:2px 10px; text-align:right;">$c2 ($dEc2)</td><td style="padding:2px 10px; text-align:right;">$c3 ($dEc3)</td></tr>
+</table>
+
+<p>For example, the expected number of Republicans who do not support the scans is `E_(row 2, col 1) = ($rb xx $t1)/$tt ~~ $dEb1`; the expected number of Democrats who support them is `E_(row 1, col 2) = ($ra xx $t2)/$tt ~~ $dEa2`; and the expected number of Independents who don&rsquo;t know or did not answer is `E_(row 3, col 3) = ($rc xx $t3)/$tt ~~ $dEc3`.</p>

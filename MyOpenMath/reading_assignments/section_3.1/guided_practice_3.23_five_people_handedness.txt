@@ -1,0 +1,64 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.23, Handedness of five people
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted (calculated). The second answer,
+  0.0000059, rounds to 0.0000 at four decimal places, which is accepted
+  (your default), as is the exact expression 0.09^5.
+- Probability boxes use the "calculated" answer type: students may enter
+  an exact fraction (e.g. 1/6) or a decimal rounded to four places
+  (0.1667); accepted within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.23, Handedness of five people (OpenIntro Statistics 4e)
+$anstypes = "calculated,calculated,calculated"
+
+loadlibrary("stats")
+$answer[0] = "0.91^5"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "0.91^5 &asymp; 0.6240"
+$answer[1] = "0.09^5"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "0.09^5 &asymp; 0.0000 (0.0000059)"
+$answer[2] = "1-0.91^5"
+$abstolerance[2] = 0.00005
+$showanswer[2] = "1 - 0.6240 = 0.3760"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>About 9% of people are left-handed. Assume the proportion of people who are ambidextrous is nearly 0, so 91% are right-handed. People selected at random from the U.S. population can be treated as independent.</p>
+<p>Suppose 5 people are selected at random. Round to four decimal places (a probability may round to 0.0000).</p>
+
+<p>Probability that all are right-handed: [AB0]</p>
+
+<p>Probability that all are left-handed: [AB1]</p>
+
+<p>Probability that not all of the people are right-handed: [AB2]</p>
+
+<p><small>Guided Practice 3.23, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Since the people are independent, we apply the Multiplication Rule for independent processes: `P(text(all five RH)) = 0.91 xx 0.91 xx 0.91 xx 0.91 xx 0.91 ~~ 0.6240`.</p>
+<p>(b) Using the same reasoning, `0.09^5 ~~ 0.0000059`, which rounds to 0.0000.</p>
+<p>(c) Use the complement: `P(text(not all RH)) = 1 - P(text(all RH)) = 1 - 0.6240 = 0.3760`.</p>

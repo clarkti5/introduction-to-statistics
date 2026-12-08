@@ -1,0 +1,50 @@
+MyOpenMath question: Reading 5.2, Guided Practice 5.14, Ebola poll: what does 95% confident mean?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, both multiple choice.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.2: Guided Practice 5.14, Ebola poll: what does 95% confident mean? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("If we took many such samples and computed a 95% confidence interval from each, about 95% of those intervals would contain the true proportion of New York adults who supported the quarantine.","There is a 95% chance that 82% of New York adults supported the quarantine.","95% of New York adults supported the quarantine.","95% of the poll's respondents are in the interval.")
+$answer[0] = 0
+$questions[1] = array("Not necessarily: opinions may have changed since the public safety concern of October 2014, so a new poll would be needed.","Yes: confidence intervals never change.","Yes: the sample was random.","No: the interval was computed incorrectly.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>In New York City on October 23rd, 2014, a doctor who had recently been treating Ebola patients in Guinea was diagnosed with Ebola. Soon thereafter, a poll of 1,042 randomly sampled New York adults found that 82% favored a &ldquo;mandatory 21-day quarantine for anyone who has come in contact with an Ebola patient.&rdquo;</p><p>The 95% confidence interval for the proportion of New York adults who supported the quarantine was about (0.796, 0.844).</p>
+
+<p>What does &ldquo;95% confident&rdquo; mean in this context?<br/>[AB0]</p>
+
+<p>Is the confidence interval still valid for the opinions of New Yorkers today?<br/>[AB1]</p>
+
+<p><small>Guided Practice 5.14, OpenIntro Statistics Section 5.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) If we took many such samples and computed a 95% confidence interval for each, then about 95% of those intervals would contain the actual proportion of New York adults who supported a quarantine for anyone who has come into contact with an Ebola patient.</p>
+<p>(b) Not necessarily. The poll was taken at a time where there was a huge public safety concern. Now that people have had some time to step back, they may have changed their opinions. We would need to run a new poll if we wanted to get an estimate of the current proportion of New York adults who would support such a quarantine period.</p>

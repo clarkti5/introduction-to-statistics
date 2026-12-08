@@ -1,0 +1,57 @@
+MyOpenMath question: Reading 1.3, Guided Practice 1.13, Homeownership and multi-unit structures: a possible confounder
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload multiunitsVsOwnership.png (it is in this folder),
+   set its variable name to:   multiunit
+   and its description to:
+   Scatterplot of homeownership rate (vertical axis, percent) against percent of units in multi-unit structures (horizontal axis) for US counties, with Chattahoochee County, Georgia highlighted (39.4% multi-unit, 31.3% homeownership). Counties with more multi-unit structures tend to have lower homeownership.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, both multiple choice: a variable that
+  might explain the negative association (recognizing the book's
+  population density; the wrong answers are the two plotted variables
+  themselves and a constant), and why it could explain it.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 1.3: Guided Practice 1.13, Homeownership and multi-unit structures: a possible confounder (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Population density of the county","The percent of units in multi-unit structures","The homeownership rate","The year the data were collected (every county was measured in the same year)")
+$answer[0] = 0
+$questions[1] = array("Dense counties need more multi-unit housing, and high density can raise property values, making homeownership harder for many residents.","Dense counties have more people, so they automatically have higher homeownership.","Density only affects homeownership, not the number of multi-unit structures.","Density causes the scatterplot to have more points.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The scatterplot below shows a negative association between the homeownership rate and the percentage of multi-unit structures (such as apartments and condos) in US counties. However, it is unreasonable to conclude that there is a causal relationship between the two variables.</p>
+<p style="text-align:center;">$multiunit</p>
+
+<p>Which variable might explain the negative relationship?<br/>[AB0]</p>
+
+<p>How could that variable explain the relationship?<br/>[AB1]</p>
+
+<p><small>Guided Practice 1.13, OpenIntro Statistics Section 1.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Answers will vary. Population density may be important. If a county is very dense, then this may require a larger fraction of residents to live in multi-unit structures. Additionally, the high density may contribute to increases in property value, making homeownership infeasible for many residents.</p>
+<p>(The percent of multi-unit structures and the homeownership rate are the two variables in the plot, so neither can be the third variable that explains their relationship.)</p>

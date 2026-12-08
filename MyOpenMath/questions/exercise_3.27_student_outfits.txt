@@ -1,0 +1,65 @@
+MyOpenMath question: Exercise 3.27, Student outfits
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- One probability, rounded to four decimal places.
+- The class is randomized (jeans 5-8, shorts 3-5, skirts 6-9, leggings
+  3-6; the class size is their total). Set $usebook = 1 for the book's
+  numbers (24 students: 7, 4, 8, 5).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.27 (OpenIntro Statistics 4e): Student outfits
+$anstypes = "number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $j = 7
+  $sh = 4
+  $sk = 8
+  $L = 5
+} else {
+  $j = rand(5,8)
+  $sh = rand(3,5)
+  $sk = rand(6,9)
+  $L = rand(3,6)
+}
+$n = $j + $sh + $sk + $L
+$n1 = $n - 1
+$n2 = $n - 2
+$j1 = $j - 1
+$one = $L*$j*$j1/($n*$n1*$n2)
+$p = 3*$one
+$done = prettyreal($one,4,"")
+$dp = prettyreal($p,4,"")
+$answer[0] = $p
+$reqdecimals[0] = 4
+$showanswer[0] = "`3 * $L/$n * $j/$n1 * $j1/$n2 ~~ $dp`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In a classroom with $n students, $j students are wearing jeans, $sh are wearing shorts, $sk are wearing skirts, and the rest are wearing leggings. If we randomly select 3 students without replacement, what is the probability that one of the selected students is wearing leggings and the other two are wearing jeans? Note that these are mutually exclusive clothing options. Round to four decimal places.<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>There are $n &minus; $j &minus; $sh &minus; $sk = $L students wearing leggings.</p>
+
+<p>P(1st leggings, 2nd jeans, 3rd jeans) = `$L/$n xx $j/$n1 xx $j1/$n2` = $done (to four decimal places). However, the person with leggings could have come 2nd or 3rd, and these each have this same probability, so the answer is `3 xx $L/$n xx $j/$n1 xx $j1/$n2 ~~` $dp.</p>

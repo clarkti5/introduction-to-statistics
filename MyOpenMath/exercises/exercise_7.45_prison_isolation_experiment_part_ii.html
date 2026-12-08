@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 7.45: Prison isolation experiment, Part II</title>
+<meta name="exercise-number" content="7.45">
+<meta name="exercise-title" content="Prison isolation experiment, Part II">
+<meta name="exercise-label" content="prison_isolation_anova">
+<meta name="chapter" content="7">
+<meta name="section" content="7.5 Comparing many means with ANOVA">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="prison_isolation_anova" data-number="7.45">
+<p><span class="eoce-num">7.45</span> <strong class="eoce-title">Prison isolation experiment, Part II.</strong> Exercise <a class="xref" href="exercise_7.31_prison_isolation_experiment_part_i.html">7.31</a> introduced an experiment that was conducted with the goal of identifying a treatment that reduces subjects’ psychopathic deviant T scores, where this score measures a person’s need for control or his rebellion against control. In Exercise <a class="xref" href="exercise_7.31_prison_isolation_experiment_part_i.html">7.31</a> you evaluated the success of each treatment individually. An alternative analysis involves comparing the success of treatments. The relevant ANOVA output is given below, and we have checked for you that there are no meaningful differences in variability across the groups.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum Sq</th>
+<th style="text-align: right;">Mean Sq</th>
+<th style="text-align: right;">F value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span>F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">treatment</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">639.48</td>
+<td style="text-align: right;">319.74</td>
+<td style="text-align: right;">3.33</td>
+<td style="text-align: right;">0.0461</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residuals</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">3740.43</td>
+<td style="text-align: right;">95.91</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td colspan="6" style="text-align: right;"><span class="math inline">\(s_{pooled} = 9.793\)</span> on <span class="math inline">\(df=39\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>What are the hypotheses?</p></li>
+<li><p><span class="anchor" id="prison_isolation_anova_test_conclusion"></span> What is the conclusion of the test? Use a 5% significance level.</p></li>
+<li><p>If in part (<a class="xref" href="../../ch_inference_for_means/HTML/7-5-comparing-many-means-with-anova.html#prison_isolation_anova_test_conclusion">b</a>) you determined that the test is significant, conduct pairwise tests to determine which groups are different from each other. If you did not reject the null hypothesis in part (<a class="xref" href="../../ch_inference_for_means/HTML/7-5-comparing-many-means-with-anova.html#prison_isolation_anova_test_conclusion">b</a>), recheck your answer. Summary statistics for each group are provided below.</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Tr 1</th>
+<th style="text-align: right;">Tr 2</th>
+<th style="text-align: right;">Tr 3</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">6.21</td>
+<td style="text-align: right;">2.86</td>
+<td style="text-align: right;">-3.21</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">7.94</td>
+<td style="text-align: right;">8.57</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">n</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) <span class="math inline">\(H_0\)</span>: Average score difference is the same for all treatments. <span class="math inline">\(H_A\)</span>: At least one pair of means are different. (b) We should check conditions. If we look back to the earlier exercise, we will see that the patients were randomized, so independence is satisfied. There are some minor concerns about skew, especially with the third group, though this may be acceptable. The standard deviations across the groups are reasonably similar. Since the p-value is less than 0.05, reject <span class="math inline">\(H_0\)</span>. The data provide convincing evidence of a difference between the average reduction in score among treatments. (c) We determined that at least two means are different in part (b), so we now conduct <span class="math inline">\(K = 3\times2/2 = 3\)</span> pairwise <span class="math inline">\(t\)</span>-tests that each use <span class="math inline">\(\alpha = 0.05/3 
+ =  0.0167\)</span> for a significance level. Use the following hypotheses for each pairwise test. <span class="math inline">\(H_0\)</span>: The two means are equal. <span class="math inline">\(H_A\)</span>: The two means are different. The sample sizes are equal and we use the pooled SD, so we can compute <span class="math inline">\(SE = 3.7\)</span> with the pooled <span class="math inline">\(df = 39\)</span>. Looking at the largest difference, Trmt 1 vs Trmt 3: <span class="math inline">\(Z = \frac{6.21 - (-3.21)}{3.7} = 2.52\)</span> on <span class="math inline">\(df = 39\)</span> yields a p-value of 0.015. Because this is smaller than <span class="math inline">\(0.05 / 3 = 1.67\)</span>, we have strong evidence to that this particular pair of groups are different. When doing similar calculations for Trmt 1 vs 2 or 2 vs 3, we do not find any statistically significant difference. (Note that we get a different result if not using the pooled result.)</p></div>
+<p class="meta">Exercise 7.45, from <a href="../../ch_inference_for_means/HTML/7-5-comparing-many-means-with-anova.html#prison_isolation_anova">7.5 Comparing many means with ANOVA</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+MyOpenMath Reading Assignment: Section 8.1, Fitting a line, residuals, and correlation
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 8.1           Other predictors of head length
+  2. Example 8.2           Residual of the × point
+  3. Reading Check 8.1     Predictions and correlation
+  4. Guided Practice 8.3   Sign of a residual
+  5. Guided Practice 8.4   Residuals of + and triangle
+  6. Example 8.5           Patterns in residual plots
+  7. Guided Practice 8.6   Fitting curves by eye
+
+All 7 items fit one reading assignment. The Reading Check covers the
+prediction at 80 cm and the correlation subsection, which have no Guided
+Practice of their own; it can go anywhere after Example 8.2.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 8.1 HTML page is hosted; locally it
+is ch_regr_simple_linear/HTML/8-1-fitting-a-line-residuals-and-correlation.html)
+---------------------------------------------------------------------
+<p><strong>Reading 8.1: Fitting a line, residuals, and correlation.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 8.1</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

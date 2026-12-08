@@ -1,0 +1,49 @@
+MyOpenMath question: Reading 5.2, Guided Practice 5.16, Confidence intervals and future surveys
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: yes/no (drop-down) and the reason (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.2: Guided Practice 5.16, Confidence intervals and future surveys (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("No","Yes")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("A confidence interval gives plausible values for the population parameter, not for future point estimates.","The new survey's proportion will definitely be in the interval.","A new survey would have exactly the same proportion.","The interval only applies to the first 90% of respondents.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The 90% confidence interval for the solar energy survey is 87.1% to 90.4%. If we ran the survey again, can we say that we&rsquo;re 90% confident that the new survey&rsquo;s proportion will be between 87.1% and 90.4%? [AB0]</p>
+
+<p>Why?<br/>[AB1]</p>
+
+<p><small>Guided Practice 5.16, OpenIntro Statistics Section 5.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>No, a confidence interval only provides a range of plausible values for a parameter, not future point estimates.</p>

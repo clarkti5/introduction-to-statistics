@@ -1,0 +1,66 @@
+MyOpenMath question: Exercise 7.46, True / False: ANOVA, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 multiple-choice parts, equally weighted, with the reasoning built in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.46 (OpenIntro Statistics 4e): True / False: ANOVA, Part II
+$anstypes = "choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("False. We conclude that at least one pair of means are different.","True. Rejecting H<sub>0</sub> means all means differ.","True, as long as the groups are the same size.","False. We conclude that all the means are equal.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("True.","False. It is lower.","False. Rejecting H<sub>0</sub> says nothing about variability.","True, but only if the sample sizes are equal.")
+$answer[1] = 0
+// (c)
+$questions[2] = array("False. It is possible to reject the null hypothesis using ANOVA and then to not subsequently identify differences in the pairwise comparisons.","True. Rejecting H<sub>0</sub> guarantees a significant pair.","True, if we use the Bonferroni correction.","False. Pairwise analysis never finds a difference.")
+$answer[2] = 0
+// (d)
+$questions[3] = array("False. The Bonferroni correction divides alpha by the number of pairwise tests, `K = (4 xx 3)/2 = 6`, so `alpha^** = 0.05/6 ~~ 0.0083`.","True. We divide by the number of groups.","False. We should use 0.05 for each test.","False. We should use 0.05 &times; 4 = 0.20.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine if the following statements are true or false, and choose the explanation for your reasoning. If the null hypothesis that the means of four groups are all the same is rejected using ANOVA at a 5% significance level, then ...</p>
+
+<p>(a) we can then conclude that all the means are different from one another.<br/>[AB0]</p>
+
+<p>(b) the standardized variability between groups is higher than the standardized variability within groups.<br/>[AB1]</p>
+
+<p>(c) the pairwise analysis will identify at least one pair of means that are significantly different.<br/>[AB2]</p>
+
+<p>(d) the appropriate `alpha` to be used in pairwise comparisons is 0.05 / 4 = 0.0125 since there are four groups.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) False, we conclude that at least one pair of means are different.</p>
+
+<p>(b) True.</p>
+
+<p>(c) False, it is possible to reject the null hypothesis using ANOVA and then to not subsequently identify differences in the pairwise comparisons.</p>
+
+<p>(d) False, the Bonferroni correction requires dividing the original `alpha` by the number of pairwise tests to be conducted, not the number of groups. With 4 groups to start with, `k = 4`, the number of pairwise tests will be `K = (k(k - 1))/2 = (4 xx 3)/2 = 6`, and hence the new significance level will be `alpha^** = alpha/K = 0.05/6 ~~ 0.0083`.</p>

@@ -1,0 +1,123 @@
+MyOpenMath question: Exercise 1.2, Sinusitis and antibiotics, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML table is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, each worth 25%:
+  (a) number: percent with improvement in the treatment group
+  (b) number: percent with improvement in the control group
+  (c) multiple choice: which group had the higher percent
+  (d) multiple choice: another explanation for the difference
+      (The book asks this as an open question. It is multiple choice
+      here so it is graded automatically; the three wrong answers were
+      written for this question, not taken from the book.)
+- The counts are randomized for each student. As in the book, the
+  control (placebo) group always comes out slightly ahead, by between
+  0.5 and 5 percentage points, so the difference stays small enough to
+  plausibly be chance. Set $usebook = 1 to use the book's numbers
+  (66/85 and 65/81).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.2 (OpenIntro Statistics 4e): Sinusitis and antibiotics, Part I
+// $usebook = 1 uses the counts printed in the textbook; 0 randomizes them.
+$usebook = 0
+
+if ($usebook == 1) {
+  $nt = 85
+  $nc = 81
+  $t = 66
+  $c = 65
+} else {
+  {
+    $nt = rand(80,90)
+    $nc = rand(76,86)
+    $t = rand(60,70)
+    $c = rand(58,68)
+  } where ($c/$nc - $t/$nt >= 0.005 && $c/$nc - $t/$nt <= 0.05)
+}
+
+// table entries
+$tno = $nt - $t
+$cno = $nc - $c
+$yes = $t + $c
+$no = $tno + $cno
+$n = $nt + $nc
+
+// answers, as percents
+$pt = 100*$t/$nt
+$pc = 100*$c/$nc
+$ptd = round($pt,1)
+$pcd = round($pc,1)
+$tprop = round($t/$nt,3)
+$cprop = round($c/$nc,3)
+$gap = round($pc - $pt,1)
+
+$anstypes = "number,number,choices,choices"
+
+// (a) and (b)
+$answer[0] = $pt
+$reqdecimals[0] = 1
+$showanswer[0] = "`$t/$nt ~~ $tprop`, or about $ptd%"
+$answer[1] = $pc
+$reqdecimals[1] = 1
+$showanswer[1] = "`$c/$nc ~~ $cprop`, or about $pcd%"
+
+// (c)
+$questions[2] = array("The treatment (antibiotic) group","The control (placebo) group","Neither: the percents are the same")
+$answer[2] = 1
+$noshuffle[2] = "all"
+
+// (d)
+$questions[3] = array("The difference could be due to chance. Even if the two treatments worked equally well, randomly splitting the patients into two groups would usually not give exactly the same improvement rates, and this difference amounts to only a few patients.","Fewer patients improved with the antibiotic, so the antibiotic must make sinusitis symptoms worse.","The control group received no treatment at all, so the two groups cannot be compared.","The two groups have different sample sizes, so the percents cannot be compared.")
+$answer[3] = 0
+
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Researchers studying the effect of antibiotic treatment for acute sinusitis compared to symptomatic treatments randomly assigned $n adults diagnosed with acute sinusitis to one of two groups: treatment or control. Study participants received either a 10-day course of amoxicillin (an antibiotic) or a placebo similar in appearance and taste. The placebo consisted of symptomatic treatments such as acetaminophen, nasal decongestants, etc. At the end of the 10-day period, patients were asked if they experienced improvement in symptoms. The distribution of responses is summarized below.</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto; text-align:center;">
+<tr><td></td><td></td><th colspan="2" style="padding:2px 10px;"><em>Self-reported improvement<br/>in symptoms</em></th><td></td></tr>
+<tr><td></td><td></td><th style="border-top:1px solid #000; padding:2px 10px;">Yes</th><th style="border-top:1px solid #000; padding:2px 10px;">No</th><th style="padding:2px 10px;">Total</th></tr>
+<tr style="border-top:1px solid #000;"><td rowspan="2" style="padding:2px 10px;"><em>Group</em></td><td style="text-align:left; padding:2px 10px;">Treatment</td><td>$t</td><td>$tno</td><td>$nt</td></tr>
+<tr><td style="text-align:left; padding:2px 10px;">Control</td><td>$c</td><td>$cno</td><td>$nc</td></tr>
+<tr style="border-top:1px solid #000;"><td></td><td style="text-align:left; padding:2px 10px;">Total</td><td>$yes</td><td>$no</td><td>$n</td></tr>
+</table>
+
+<p>(a) What percent of patients in the treatment group experienced improvement in symptoms? Round to one decimal place.<br/>[AB0] %</p>
+
+<p>(b) What percent experienced improvement in symptoms in the control group? Round to one decimal place.<br/>[AB1] %</p>
+
+<p>(c) In which group did a higher percentage of patients experience improvement in symptoms?<br/>[AB2]</p>
+
+<p>(d) Your findings so far might suggest a real difference in effectiveness of antibiotic and placebo treatments for improving symptoms of sinusitis. However, this is not the only possible conclusion that can be drawn based on your findings so far. Which of the following is another possible explanation for the observed difference between the percentages of patients in the antibiotic and placebo treatment groups that experience improvement in symptoms of sinusitis?<br/>[AB3]</p>
+
+<p><small>Source: Garbutt, J. M., et al. 2012. &ldquo;Amoxicillin for Acute Rhinosinusitis: A Randomized Controlled Trial.&rdquo; <em>JAMA</em> 307 (7): 685&ndash;692. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) In the treatment group, $t of the $nt patients reported improvement in symptoms: `$t/$nt ~~ $tprop`, or about $ptd%.</p>
+
+<p>(b) In the control group, $c of the $nc patients reported improvement in symptoms: `$c/$nc ~~ $cprop`, or about $pcd%.</p>
+
+<p>(c) A higher percentage of patients in the control group reported improvement ($pcd% versus $ptd%), so at first glance the non-antibiotic treatment appears to be more effective for the treatment of sinusitis.</p>
+
+<p>(d) Even if the two treatments had the same effect on the improvement rates of sinusitis symptoms, we typically would not get exactly the same improvement rates in each group. The difference of $gap percentage points separates the groups by only a few successful treatments, so it seems like it could be due to just chance.</p>

@@ -1,0 +1,87 @@
+MyOpenMath question: Exercise 1.37, Chia seeds and weight loss
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Six multiple-choice parts, equally weighted: (a) through (d), and
+  two for (e) (causal statement; generalizing).
+- Where the book asks students to comment, the reason is built into the
+  options. The wrong answers were written for this question, not taken
+  from the book.
+- The manual calls the blocking variable "gender"; the option here says
+  "sex (men and women)," matching how the exercise describes it.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.37 (OpenIntro Statistics 4e): Chia seeds and weight loss
+$anstypes = "choices,choices,choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("Observational study","Experiment")
+$answer[0] = 1
+$noshuffle[0] = "all"
+
+// (b)
+$questions[1] = array("Experimental: 25 grams of chia seeds twice a day. Control: a placebo.","Experimental: a placebo. Control: 25 grams of chia seeds twice a day.","Experimental: the 38 men. Control: the 38 women.","Experimental: weight loss. Control: appetite.")
+$answer[1] = 0
+
+// (c)
+$questions[2] = array("Yes, the blocking variable is sex (men and women)","Yes, the blocking variable is weight loss","Yes, the blocking variable is appetite","No, blocking was not used")
+$answer[2] = 0
+
+// (d)
+$questions[3] = array("Yes, single-blind: the subjects did not know which treatment they received","Yes, double-blind: neither the subjects nor the researchers knew who received chia seeds","No, the subjects knew whether they were eating chia seeds")
+$answer[3] = 0
+
+// (e) causal
+$questions[4] = array("Yes, since this is an experiment","No, since the study is observational","No, since no significant difference was found","Yes, since the subjects volunteered")
+$answer[4] = 0
+
+// (e) generalize
+$questions[5] = array("No, since the sample is not random: the subjects volunteered","Yes, since the subjects were randomly assigned to groups","Yes, since both men and women were included","No, since the study is observational")
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Chia Pets &ndash; those terra-cotta figurines that sprout fuzzy green hair &ndash; made the chia plant a household name. But chia has gained an entirely new reputation as a diet supplement. In one 2009 study, a team of researchers recruited 38 men and divided them randomly into two groups: treatment or control. They also recruited 38 women, and they randomly placed half of these participants into the treatment group and the other half into the control group. One group was given 25 grams of chia seeds twice a day, and the other was given a placebo. The subjects volunteered to be a part of the study. After 12 weeks, the scientists found no significant difference between the groups in appetite or weight loss.</p>
+
+<p>(a) What type of study is this?<br/>[AB0]</p>
+
+<p>(b) What are the experimental and control treatments in this study?<br/>[AB1]</p>
+
+<p>(c) Has blocking been used in this study? If so, what is the blocking variable?<br/>[AB2]</p>
+
+<p>(d) Has blinding been used in this study?<br/>[AB3]</p>
+
+<p>(e) Can we make a causal statement based on this study?<br/>[AB4]</p>
+
+<p>Can we generalize the conclusion to the population at large?<br/>[AB5]</p>
+
+<p><small>Source: Nieman, D. C., E. J. Cayea, M. D. Austin, D. A. Henson, S. R. McAnulty, and F. Jin. 2009. <em>Nutrition Research</em> 29 (6): 414&ndash;18. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) This is an experiment.</p>
+
+<p>(b) The treatment is 25 grams of chia seeds twice a day and the control is a placebo.</p>
+
+<p>(c) Yes, the blocking variable is gender.</p>
+
+<p>(d) Yes, the study is single blind since the patients were blinded to the treatment they received.</p>
+
+<p>(e) Since this is an experiment, we can make a causal statement. However, since the sample is not random, the causal statement cannot be generalized to the population at large.</p>

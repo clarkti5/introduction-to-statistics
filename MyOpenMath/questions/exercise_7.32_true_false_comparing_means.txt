@@ -1,0 +1,59 @@
+MyOpenMath question: Exercise 7.32, True / False: comparing means
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 3 multiple-choice parts, equally weighted, with the reasoning built in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.32 (OpenIntro Statistics 4e): True / False: comparing means
+$anstypes = "choices,choices,choices"
+
+// (a)
+$questions[0] = array("False. To use a Z test, both sample sizes need to be above 30.","True. Only one sample needs to be at least 30.","True. The combined sample size is 60.","False. We can never use the normal model for means.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("True.","False. It becomes more skewed.","False. The t-distribution never changes shape.","False. Its tails become thicker.")
+$answer[1] = 0
+// (c)
+$questions[2] = array("False. We use the pooled standard deviation when the variability in the groups is about the same (constant), not when the sample sizes are equal.","True. Equal sample sizes are what pooling requires.","True. We always pool when comparing two means.","False. We never pool standard deviations.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine if the following statements are true or false, and choose the explanation for your reasoning.</p>
+
+<p>(a) When comparing means of two samples where `n_1 = 20` and `n_2 = 40`, we can use the normal model for the difference in means since `n_2 >= 30`.<br/>[AB0]</p>
+
+<p>(b) As the degrees of freedom increases, the t-distribution approaches normality.<br/>[AB1]</p>
+
+<p>(c) We use a pooled standard error for calculating the standard error of the difference between means when sample sizes of groups are equal to each other.<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) False, in order to be able to use a Z test both sample sizes need to be above 30.</p>
+
+<p>(b) True.</p>
+
+<p>(c) False, we use the pooled standard deviation when the variability in groups is constant.</p>

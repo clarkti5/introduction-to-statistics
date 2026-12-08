@@ -1,0 +1,72 @@
+MyOpenMath question: Reading 7.2, Example 7.18, UCLA vs. Amazon textbook prices: the test
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Six parts, equally weighted (Calculate and Conclude): SE (accepts 1.6274
+  and the book's 1.63), df, T, the two-sided p-value, the decision, and the
+  conclusion (not shuffled; the direction follows the sign of x̄_diff).
+- t-distribution conventions as in the Chapter 7 exercises: t* from software
+  (four decimal places, within 0.01, so a t-table value counts), SE to four
+  decimal places, T to two decimal places (within 0.01), two-sided p-values
+  to four decimal places (within 0.002).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.2: Example 7.18, UCLA vs. Amazon textbook prices: the test (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$answer[0] = 1.6287
+$abstolerance[0] = 0.0014
+$showanswer[0] = "13.42/sqrt(68) ≈ 1.6274"
+$answer[1] = 67
+$answer[2] = 2.2
+$abstolerance[2] = 0.01
+$showanswer[2] = "3.58/1.6274 ≈ 2.20"
+$answer[3] = 0.0313
+$abstolerance[3] = 0.002
+$showanswer[3] = "0.0313 (the book: 0.0312)"
+$questions[4] = array("Reject H₀","Do not reject H₀")
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+$questions[5] = array("The data do not provide strong evidence of a difference in average prices.","The data provide strong evidence of a difference; since the average difference (UCLA − Amazon) is positive, Amazon prices are, on average, lower than UCLA Bookstore prices.","The data provide strong evidence of a difference; since the average difference (UCLA − Amazon) is positive, Amazon prices are, on average, higher than UCLA Bookstore prices.","The data prove every book is cheaper on Amazon.")
+$answer[5] = 1
+$noshuffle[5] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>We sampled 201 UCLA courses; 68 of the required books could be found on Amazon. Each book has two prices, one at the UCLA Bookstore and one on Amazon, so the data are <em>paired</em>. We analyze the differences, diff = UCLA Bookstore price &minus; Amazon price. The 68 differences have mean `bar(x)_(diff) = 3.58` dollars and standard deviation `s_(diff) = 13.42` dollars; the books are a simple random sample.</p>
+<p>Use software (such as GeoGebra&rsquo;s probability calculator) for areas and cutoffs of the `t`-distribution.</p><p>Complete the test of `H_0: mu_(diff) = 0` against `H_A: mu_(diff) != 0` (conditions were checked in Example 7.17). Use `alpha = 0.05`. Round to four decimal places, except T (two).</p>
+
+<p>`SE_(bar(x)_(diff))` = [AB0]</p>
+<p>`df` = [AB1]</p>
+<p>`T` = [AB2]</p>
+<p>p-value: [AB3]</p>
+<p>Decision: [AB4]</p>
+<p>Conclusion:<br/>[AB5]</p>
+
+<p><small>Example 7.18, OpenIntro Statistics Section 7.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The standard error associated with `bar(x)_(diff)` uses the standard deviation of the differences (`s_(diff) = 13.42`) and the number of differences (`n_(diff) = 68`): `SE = 13.42/sqrt(68) ~~ 1.63`. The test statistic is the T-score of `bar(x)_(diff)` under the null condition that the actual mean difference is 0: `T = (3.58 - 0)/1.63 ~~ 2.20`. The degrees of freedom is `df = 68 - 1 = 67`. Using statistical software, we find the one-tail area of about 0.0156. Doubling this area gives the p-value: about 0.031. Because the p-value is less than 0.05, we reject the null hypothesis. Amazon prices are, on average, lower than the UCLA Bookstore prices for UCLA courses.</p>

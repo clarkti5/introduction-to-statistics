@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples</title>
+
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h1>Examples, one file each</h1>
+<h2>Chapter 1</h2>
+<ul>
+<li><a href="example_1.5_data_were_collected_about_students_statistics.html">Example 1.5</a> — Data were collected about students in a statistics course. Three variables were recorded for each student:…</li>
+<li><a href="example_1.8_example_examines_relationship_between_countys_population.html">Example 1.8</a> — This example examines the relationship between a county’s population change from 2010 to 2017 and median…</li>
+<li><a href="example_1.10_ask_student_who_happens_majoring_nutrition.html">Example 1.10</a> — Suppose we ask a student who happens to be majoring in nutrition to select several graduates for the…</li>
+<li><a href="example_1.14_why_good_cases_within_each_stratum.html">Example 1.14</a> — Why would it be good for cases within each stratum to be very similar?</li>
+<li><a href="example_1.15_interested_estimating_malaria_rate_densely_tropical.html">Example 1.15</a> — Suppose we are interested in estimating the malaria rate in a densely tropical portion of rural Indonesia.…</li>
+</ul>
+<h2>Chapter 2</h2>
+<ul>
+<li><a href="example_2.1_shows_plot_median_household_income_against.html">Example 2.1</a> — Figure 2.2 shows a plot of median household income against the poverty rate for 3,142 counties. What can…</li>
+<li><a href="example_2.6_average_interest_rate_across_all_loans.html">Example 2.6</a> — The average interest rate across all loans in the population can be estimated using the sample data. Based…</li>
+<li><a href="example_2.7_mean_useful_because_allows_us_rescale.html">Example 2.7</a> — The mean is useful because it allows us to rescale or standardize a metric into something more easily…</li>
+<li><a href="example_2.8_want_compute_average_income_per_person.html">Example 2.8</a> — Suppose we want to compute the average income per person in the US. To do so, we might first think to take…</li>
+<li><a href="example_2.11_reveals_only_one_prominent_mode_interest.html">Example 2.11</a> — Figure 2.6 reveals only one prominent mode in the interest rate. Is the distribution unimodal, bimodal, or…</li>
+<li><a href="example_2.14_describe_distribution_interest_rate_variable_using.html">Example 2.14</a> — Describe the distribution of the interest_rate variable using the histogram in Figure 2.6 . The…</li>
+<li><a href="example_2.18_median_iqr_did_not_change_under.html">Example 2.18</a> — The median and IQR did not change under the three scenarios in Figure 2.12 . Why might this be the case?</li>
+<li><a href="example_2.20_histogram_county_populations_shown_which_shows.html">Example 2.20</a> — Consider the histogram of county populations shown in Figure 2.13(a) , which shows extreme skew. What…</li>
+<li><a href="example_2.21_interesting_features_evident_poverty_unemployment_rate.html">Example 2.21</a> — What interesting features are evident in the poverty and unemployment_rate intensity maps?</li>
+<li><a href="example_2.25_data_scientists_use_statistics_filter_spam.html">Example 2.25</a> — Data scientists use statistics to filter spam from incoming email messages. By noting specific…</li>
+<li><a href="example_2.26_look_back_tables_there_any_obvious.html">Example 2.26</a> — Look back to Tables 2.20 and 2.21 . Are there any obvious scenarios where one might be more useful than…</li>
+<li><a href="example_2.27_examine_three_bar_plots_when_stacked.html">Example 2.27</a> — Examine the three bar plots in Figure 2.23 . When is the stacked, side-by-side, or standardized stacked…</li>
+<li><a href="example_2.30_your_professor_splits_students_class_into.html">Example 2.30</a> — Suppose your professor splits the students in class into two groups: students on the left and students on…</li>
+<li><a href="example_2.33_data_scientists_sometimes_called_upon_evaluate.html">Example 2.33</a> — Data scientists are sometimes called upon to evaluate the strength of evidence. When looking at the rates…</li>
+<li><a href="example_2.35_often_you_observe_difference_at_least.html">Example 2.35</a> — How often would you observe a difference of at least 64.3% (0.643) according to Figure 2.31 ? Often,…</li>
+</ul>
+<h2>Chapter 3</h2>
+<ul>
+<li><a href="example_3.1_die_singular_dice_cube_six_faces.html">Example 3.1</a> — A “die”, the singular of dice, is a cube with six faces numbered 1 , 2 , 3 , 4 , 5 , and 6 . What is the…</li>
+<li><a href="example_3.2_chance_getting_1_2_next_roll.html">Example 3.2</a> — What is the chance of getting a 1 or 2 in the next roll?</li>
+<li><a href="example_3.3_chance_getting_either_1_2_3.html">Example 3.3</a> — What is the chance of getting either 1 , 2 , 3 , 4 , 5 , or 6 on the next roll?</li>
+<li><a href="example_3.4_chance_not_rolling_2.html">Example 3.4</a> — What is the chance of not rolling a 2 ?</li>
+<li><a href="example_3.5_rolling_two_dice_time_first_die.html">Example 3.5</a> — Consider rolling two dice. If \(1/6\) of the time the first die is a 1 and \(1/6\) of those times the…</li>
+<li><a href="example_3.21_there_was_also_blue_die_independent.html">Example 3.21</a> — What if there was also a blue die independent of the other two? What is the probability of rolling the…</li>
+<li><a href="example_3.25_shuffle_up_deck_cards_draw_one.html">Example 3.25</a> — If we shuffle up a deck of cards and draw one, is the event that the card is a heart independent of the…</li>
+<li><a href="example_3.26_photo_actually_about_fashion_chance_ml.html">Example 3.26</a> — If a photo is actually about fashion, what is the chance the ML classifier correctly identified the photo…</li>
+<li><a href="example_3.27_sample_photo_from_data_set_learn.html">Example 3.27</a> — We sample a photo from the data set and learn the ML algorithm predicted this photo was not about fashion.…</li>
+<li><a href="example_3.34_smallpox_data_set_given_only_two.html">Example 3.34</a> — Consider the smallpox data set. Suppose we are given only two pieces of information: 96.08% of residents…</li>
+<li><a href="example_3.40_midterm_final_statistics_class_13_students.html">Example 3.40</a> — Consider the midterm and final for a statistics class. Suppose 13% of students earned an A on the midterm.…</li>
+<li><a href="example_3.42_canada_about_0_35_women_over.html">Example 3.42</a> — In Canada, about 0.35% of women over 40 will develop breast cancer in any given year. A common screening…</li>
+<li><a href="example_3.44_here_solve_same_problem_presented_except.html">Example 3.44</a> — Here we solve the same problem presented in Guided Practice 3.43 , except this time we use Bayes’ Theorem.</li>
+<li><a href="example_3.47_professors_sometimes_select_student_at_random.html">Example 3.47</a> — Professors sometimes select a student at random to answer a question. If each student has an equal chance…</li>
+<li><a href="example_3.48_professor_asks_3_questions_probability_you.html">Example 3.48</a> — If the professor asks 3 questions, what is the probability that you will not be selected? Assume that she…</li>
+<li><a href="example_3.50_professor_randomly_picks_without_regard_who.html">Example 3.50</a> — Suppose the professor randomly picks without regard to who she already selected, i.e. students can be…</li>
+<li><a href="example_3.54_two_books_assigned_statistics_class_textbook.html">Example 3.54</a> — Two books are assigned for a statistics class: a textbook and its corresponding study guide. The…</li>
+<li><a href="example_3.56_textbook_costs_137_study_guide_33.html">Example 3.56</a> — The textbook costs $137 and the study guide $33. How much revenue should the bookstore expect from this…</li>
+<li><a href="example_3.57_average_revenue_per_student_course.html">Example 3.57</a> — What is the average revenue per student for this course?</li>
+<li><a href="example_3.58_compute_expected_value_variance_standard_deviation.html">Example 3.58</a> — Compute the expected value, variance, and standard deviation of \(X\) , the revenue of a single statistics…</li>
+<li><a href="example_3.60_john_travels_work_five_days_week.html">Example 3.60</a> — John travels to work five days a week. We will use \(X_1\) to represent his travel time on Monday, \(X_2\)…</li>
+<li><a href="example_3.61_takes_john_average_18_minutes_each.html">Example 3.61</a> — It takes John an average of 18 minutes each day to commute to work. What would you expect his average…</li>
+<li><a href="example_3.65_leonard_has_invested_6000_caterpillar_inc.html">Example 3.65</a> — Leonard has invested $6000 in Caterpillar Inc (stock ticker: CAT) and $2000 in Exxon Mobil Corp (XOM). If…</li>
+<li><a href="example_3.68_johns_daily_commute_has_standard_deviation.html">Example 3.68</a> — Suppose John’s daily commute has a standard deviation of 4 minutes. What is the uncertainty in his total…</li>
+<li><a href="example_3.71_shows_few_different_hollow_histograms_heights.html">Example 3.71</a> — Figure 3.24 shows a few different hollow histograms for the heights of US adults. How does changing the…</li>
+<li><a href="example_3.72_proportion_sample_between_180_cm_185.html">Example 3.72</a> — What proportion of the sample is between 180 cm and 185 cm tall (about 5’11&quot; to 6’1&quot;)?</li>
+<li><a href="example_3.74_probability_randomly_selected_person_exactly_180.html">Example 3.74</a> — What is the probability that a randomly selected person is exactly 180 cm? Assume you can measure perfectly.</li>
+</ul>
+<h2>Chapter 4</h2>
+<ul>
+<li><a href="example_4.2_table_shows_mean_standard_deviation_total.html">Example 4.2</a> — Table 4.4 shows the mean and standard deviation for total scores on the SAT and ACT. The distribution of…</li>
+<li><a href="example_4.7_shannon_randomly_selected_sat_taker_nothing.html">Example 4.7</a> — Shannon is a randomly selected SAT taker, and nothing is known about Shannon’s SAT aptitude. What is the…</li>
+<li><a href="example_4.9_edward_earned_1030_his_sat_his.html">Example 4.9</a> — Edward earned a 1030 on his SAT. What is his percentile?</li>
+<li><a href="example_4.13_eriks_height_at_percentile_tall_he.html">Example 4.13</a> — Erik’s height is at the \(40^{th}\) percentile. How tall is he?</li>
+<li><a href="example_4.14_adult_male_height_at_percentile.html">Example 4.14</a> — What is the adult male height at the \(82^{nd}\) percentile?</li>
+<li><a href="example_4.17_probability_random_adult_male_between_59.html">Example 4.17</a> — What is the probability that a random adult male is between 5’9” and 6’2”?</li>
+<li><a href="example_4.22_working_at_insurance_company_need_find.html">Example 4.22</a> — Suppose we are working at the insurance company and need to find a case where the person did not exceed…</li>
+<li><a href="example_4.24_chance_find_first_success_within_first.html">Example 4.24</a> — What is the chance that we would find the first success within the first 3 cases?</li>
+<li><a href="example_4.26_car_insurer_has_determined_88_its.html">Example 4.26</a> — Suppose a car insurer has determined that 88% of its drivers will not exceed their deductible in a given…</li>
+<li><a href="example_4.28_insurance_agency_considering_random_sample_four.html">Example 4.28</a> — Suppose the insurance agency is considering a random sample of four individuals they insure. What is the…</li>
+<li><a href="example_4.30_probability_3_8_randomly_selected_individuals.html">Example 4.30</a> — What is the probability that 3 of 8 randomly selected individuals will have exceeded the insurance…</li>
+<li><a href="example_4.38_approximately_15_us_population_smokes_cigarettes.html">Example 4.38</a> — Approximately 15% of the US population smokes cigarettes. A local government believed their community had…</li>
+<li><a href="example_4.40_use_normal_approximation_estimate_probability_observing.html">Example 4.40</a> — How can we use the normal approximation to estimate the probability of observing 42 or fewer smokers in a…</li>
+<li><a href="example_4.42_each_day_high_school_football_coach.html">Example 4.42</a> — Each day a high school football coach tells his star kicker, Brian, that he can go home after he…</li>
+<li><a href="example_4.44_yesterdays_practice_took_brian_only_6.html">Example 4.44</a> — In yesterday’s practice, it took Brian only 6 tries to get his fourth field goal. Write out each of the…</li>
+<li><a href="example_4.46_show_using_formula_negative_binomial_distribution.html">Example 4.46</a> — Show using the formula for the negative binomial distribution that the probability Brian kicks his fourth…</li>
+<li><a href="example_4.50_there_about_8_million_individuals_new.html">Example 4.50</a> — There are about 8 million individuals in New York City. How many individuals might we expect to be…</li>
+</ul>
+<h2>Chapter 5</h2>
+<ul>
+<li><a href="example_5.1_used_much_smaller_sample_size_you.html">Example 5.1</a> — If we used a much smaller sample size of \(n = 50\) , would you guess that the standard error for…</li>
+<li><a href="example_5.2_earlier_estimated_mean_standard_error_using.html">Example 5.2</a> — Earlier we estimated the mean and standard error of \(\hat{p}\) using simulated data when \(p = 0.88{}\)…</li>
+<li><a href="example_5.3_compute_theoretical_mean_standard_error_when.html">Example 5.3</a> — Compute the theoretical mean and standard error of \(\hat{p}\) when \(p = 0.88{}\) and \(n = 1000{}\) ,…</li>
+<li><a href="example_5.4_estimate_frequently_sample_proportion_should_within.html">Example 5.4</a> — Estimate how frequently the sample proportion \(\hat{p}\) should be within 0.02 (2%) of the population…</li>
+<li><a href="example_5.7_one_interval_not_contain_imply_population.html">Example 5.7</a> — In Figure 5.6 , one interval does not contain \(p = 0.88{}\) . Does this imply that the population…</li>
+<li><a href="example_5.8_learned_about_pew_research_poll_where.html">Example 5.8</a> — In Section 5.1 we learned about a Pew Research poll where 88.7% of a random sample of 1000 American adults…</li>
+<li><a href="example_5.10_use_data_create_90_confidence_interval.html">Example 5.10</a> — Use the data in Example 5.8 to create a 90% confidence interval for the proportion of American adults that…</li>
+<li><a href="example_5.11_point_estimate_case_reasonable_use_normal.html">Example 5.11</a> — What is the point estimate in this case, and is it reasonable to use a normal distribution to model that…</li>
+<li><a href="example_5.12_estimate_standard_error_from_ebola_survey.html">Example 5.12</a> — Estimate the standard error of \(\hat{p} = 0.82{}\) from the Ebola survey.</li>
+<li><a href="example_5.13_construct_95_confidence_interval_proportion_new.html">Example 5.13</a> — Construct a 95% confidence interval for \(p\) , the proportion of New York adults who supported a…</li>
+<li><a href="example_5.18_may_seem_impossible_proportion_people_who.html">Example 5.18</a> — It may seem impossible that the proportion of people who get the correct answer is exactly 33.3%. If we…</li>
+<li><a href="example_5.20_check_whether_reasonable_construct_confidence_interval.html">Example 5.20</a> — Check whether it is reasonable to construct a confidence interval for \(p\) using the sample data, and if…</li>
+<li><a href="example_5.21_explain_why_cannot_conclude_college_educated.html">Example 5.21</a> — Explain why we cannot conclude that college-educated adults simply guessed on the infant vaccination question.</li>
+<li><a href="example_5.24_compute_95_confidence_interval_fraction_college.html">Example 5.24</a> — Compute a 95% confidence interval for the fraction of college-educated adults who answered the…</li>
+<li><a href="example_5.26_could_reduce_type_1_error_rate.html">Example 5.26</a> — How could we reduce the Type 1 Error rate in US courts? What influence would this have on the Type 2 Error…</li>
+<li><a href="example_5.28_pew_research_asked_random_sample_1000.html">Example 5.28</a> — Pew Research asked a random sample of 1000 American adults whether they supported the increased usage of…</li>
+<li><a href="example_5.29_pew_researchs_sample_show_37_american.html">Example 5.29</a> — Pew Research’s sample show that 37% of American adults support increased usage of coal. We now wonder,…</li>
+<li><a href="example_5.30_null_hypothesis_were_true_determine_chance.html">Example 5.30</a> — If the null hypothesis were true, determine the chance of finding \(\hat{p}\) at least as far into the…</li>
+<li><a href="example_5.31_should_evaluate_hypotheses_using_p_value.html">Example 5.31</a> — How should we evaluate the hypotheses using the p-value of \(4.4 \times 10^{-16}\) ? Use the standard…</li>
+<li><a href="example_5.33_simple_random_sample_1028_us_adults.html">Example 5.33</a> — A simple random sample of 1028 US adults in March 2013 show that 56% support nuclear arms reduction. Does…</li>
+<li><a href="example_5.34_car_manufacturer_considering_switching_new_higher.html">Example 5.34</a> — A car manufacturer is considering switching to a new, higher quality piece of equipment that constructs…</li>
+<li><a href="example_5.35_same_car_manufacturer_considering_slightly_more.html">Example 5.35</a> — The same car manufacturer is considering a slightly more expensive supplier for parts related to safety,…</li>
+<li><a href="example_5.37_encountered_example_where_doctors_were_interested.html">Example 5.37</a> — In Section 1.1 , we encountered an example where doctors were interested in determining whether stents…</li>
+<li><a href="example_5.38_why_cant_simply_run_one_sided.html">Example 5.38</a> — Why can’t we simply run a one-sided test that goes in the direction of the data?</li>
+</ul>
+<h2>Chapter 6</h2>
+<ul>
+<li><a href="example_6.1_simple_random_sample_826_payday_loan.html">Example 6.1</a> — A simple random sample of 826 payday loan borrowers was surveyed to better understand their interests…</li>
+<li><a href="example_6.3_construct_95_confidence_interval_proportion_payday.html">Example 6.3</a> — Construct a 95% confidence interval for \(p\) , the proportion of payday borrowers who support increased…</li>
+<li><a href="example_6.6_using_hypotheses_data_from_evaluate_whether.html">Example 6.6</a> — Using the hypotheses and data from Guided Practice 6.4 and 6.5 , evaluate whether the poll provides…</li>
+<li><a href="example_6.7_university_newspaper_conducting_survey_determine_fraction.html">Example 6.7</a> — A university newspaper is conducting a survey to determine what fraction of students support a $200 per…</li>
+<li><a href="example_6.9_sample_sizes_vary_widely_which_three.html">Example 6.9</a> — The sample sizes vary widely in Guided Practice 6.8 . Which of the three would you suggest using? What…</li>
+<li><a href="example_6.11_experiment_patients_who_underwent_cardiopulmonary_resuscitation.html">Example 6.11</a> — We consider an experiment for patients who underwent cardiopulmonary resuscitation (CPR) for a heart…</li>
+<li><a href="example_6.12_create_interpret_90_confidence_interval_difference.html">Example 6.12</a> — Create and interpret a 90% confidence interval of the difference for the survival rates in the CPR study.</li>
+<li><a href="example_6.16_reasonable_model_difference_proportions_using_normal.html">Example 6.16</a> — Is it reasonable to model the difference in proportions using a normal distribution in this study?</li>
+<li><a href="example_6.17_compute_point_estimate_difference_breast_cancer.html">Example 6.17</a> — Compute the point estimate of the difference in breast cancer death rates in the two groups, and use the…</li>
+<li><a href="example_6.18_using_point_estimate_standard_error_calculate.html">Example 6.18</a> — Using the point estimate \(\hat{p}_{mgm} - \hat{p}_{ctrl} = -0.00012\) and standard error \(SE = 0.00070\)…</li>
+<li><a href="example_6.20_quality_control_engineer_from_collects_sample.html">Example 6.20</a> — The quality control engineer from Guided Practice 6.19 collects a sample of blades, examining 1000 blades…</li>
+<li><a href="example_6.22_people_city_275_served_jury_individuals.html">Example 6.22</a> — Of the people in the city, 275 served on a jury. If the individuals are randomly selected to serve on a…</li>
+<li><a href="example_6.25_shows_chi_square_distribution_3_degrees.html">Example 6.25</a> — Figure 6.8(a) shows a chi-square distribution with 3 degrees of freedom and an upper shaded tail starting…</li>
+<li><a href="example_6.26_shows_upper_tail_chi_square_distribution.html">Example 6.26</a> — Figure 6.8(b) shows the upper tail of a chi-square distribution with 2 degrees of freedom. The bound for…</li>
+<li><a href="example_6.27_shows_upper_tail_chi_square_distribution.html">Example 6.27</a> — Figure 6.8(c) shows an upper tail for a chi-square distribution with 5 degrees of freedom and a cutoff of…</li>
+<li><a href="example_6.31_many_categories_were_there_juror_example.html">Example 6.31</a> — How many categories were there in the juror example? How many degrees of freedom should be associated with…</li>
+<li><a href="example_6.32_null_hypothesis_true_test_statistic_closely.html">Example 6.32</a> — If the null hypothesis is true, the test statistic \(X^2=5.89\) would be closely associated with a…</li>
+<li><a href="example_6.33_you_notice_any_unusually_large_deviations.html">Example 6.33</a> — Do you notice any unusually large deviations in the graph? Can you tell if these deviations are due to…</li>
+<li><a href="example_6.36_observed_counts_follow_geometric_model_then.html">Example 6.36</a> — If the observed counts follow the geometric model, then the chi-square test statistic \(X^2 = 4.61{}\)…</li>
+<li><a href="example_6.37_did_not_reject_null_hypothesis_trading.html">Example 6.37</a> — In Example 6.36 , we did not reject the null hypothesis that the trading days are independent during the…</li>
+<li><a href="example_6.38_from_experiment_compute_proportion_all_sellers.html">Example 6.38</a> — From the experiment, we can compute the proportion of all sellers who disclosed the freezing problem as…</li>
+<li><a href="example_6.40_find_p_value_draw_conclusion_about.html">Example 6.40</a> — Find the p-value and draw a conclusion about whether the question affects the sellers likelihood of…</li>
+<li><a href="example_6.41_summarizes_results_experiment_evaluating_three_treatments.html">Example 6.41</a> — Figure 6.17 summarizes the results of an experiment evaluating three treatments for Type 2 Diabetes in…</li>
+</ul>
+<h2>Chapter 7</h2>
+<ul>
+<li><a href="example_7.1_following_two_plots_come_from_simple.html">Example 7.1</a> — Consider the following two plots that come from simple random samples from different populations. Their…</li>
+<li><a href="example_7.2_proportion_distribution_18_degrees_freedom_falls.html">Example 7.2</a> — What proportion of the \(t\) -distribution with 18 degrees of freedom falls below -2.10?</li>
+<li><a href="example_7.3_distribution_20_degrees_freedom_shown_left.html">Example 7.3</a> — A \(t\) -distribution with 20 degrees of freedom is shown in the left panel of Figure 7.4 . Estimate the…</li>
+<li><a href="example_7.4_distribution_2_degrees_freedom_shown_right.html">Example 7.4</a> — A \(t\) -distribution with 2 degrees of freedom is shown in the right panel of Figure 7.4 . Estimate the…</li>
+<li><a href="example_7.6_independence_normality_conditions_satisfied_data_set.html">Example 7.6</a> — Are the independence and normality conditions satisfied for this data set?</li>
+<li><a href="example_7.7_using_summary_statistics_compute_standard_error.html">Example 7.7</a> — Using the summary statistics in Figure 7.6 , compute the standard error for the average mercury content in…</li>
+<li><a href="example_7.8_when_appropriate_degrees_freedom_find_degrees.html">Example 7.8</a> — When \(n = 19\) , what is the appropriate degrees of freedom? Find \(t^{\star}_{df}\) for this degrees of…</li>
+<li><a href="example_7.9_compute_interpret_95_confidence_interval_average.html">Example 7.9</a> — Compute and interpret the 95% confidence interval for the average mercury content in Risso’s dolphins.</li>
+<li><a href="example_7.11_estimate_standard_error_ppm_using_data.html">Example 7.11</a> — Estimate the standard error of \(\bar{x} = 0.287\) ppm using the data summaries in Guided Practice 7.10 .…</li>
+<li><a href="example_7.16_both_independence_normality_conditions_satisfied_proceed.html">Example 7.16</a> — With both the independence and normality conditions satisfied, we can proceed with a hypothesis test using…</li>
+<li><a href="example_7.17_set_up_hypothesis_test_determine_whether.html">Example 7.17</a> — Set up a hypothesis test to determine whether, on average, there is a difference between Amazon’s price…</li>
+<li><a href="example_7.18_complete_hypothesis_test_started.html">Example 7.18</a> — Complete the hypothesis test started in Example 7.17 .</li>
+<li><a href="example_7.21_distribution_used_make_inference_using_point.html">Example 7.21</a> — Can the \(t\) -distribution be used to make inference using the point estimate, \(\bar{x}_{esc} -…</li>
+<li><a href="example_7.22_calculate_95_confidence_interval_effect_escs.html">Example 7.22</a> — Calculate a 95% confidence interval for the effect of ESCs on the change in heart pumping capacity of…</li>
+<li><a href="example_7.23_set_up_appropriate_hypotheses_evaluate_whether.html">Example 7.23</a> — Set up appropriate hypotheses to evaluate whether there is a relationship between a mother smoking and…</li>
+<li><a href="example_7.25_complete_hypothesis_test_started_use_significance.html">Example 7.25</a> — Complete the hypothesis test started in Example 7.23 and Guided Practice 7.24 . Use a significance level…</li>
+<li><a href="example_7.30_identify_p_value_depicted_using_provide.html">Example 7.30</a> — Identify the p-value depicted in Figure 7.17 using \(df = 26\) , and provide a conclusion in the context…</li>
+<li><a href="example_7.31_pharmaceutical_company_has_developed_new_drug.html">Example 7.31</a> — Suppose a pharmaceutical company has developed a new drug for lowering blood pressure, and they are…</li>
+<li><a href="example_7.32_researchers_like_run_clinical_trial_patients.html">Example 7.32</a> — The researchers would like to run the clinical trial on patients with systolic blood pressures between 140…</li>
+<li><a href="example_7.33_null_distribution_look_like.html">Example 7.33</a> — What does the null distribution of \(\bar{x}_{trmt} - \bar{x}_{ctrl}\) look like?</li>
+<li><a href="example_7.34_values_reject_null_hypothesis.html">Example 7.34</a> — For what values of \(\bar{x}_{trmt} - \bar{x}_{ctrl}\) would we reject the null hypothesis?</li>
+<li><a href="example_7.35_decided_move_forward_100_patients_per.html">Example 7.35</a> — Suppose we decided to move forward with 100 patients per treatment group and the new drug reduces blood…</li>
+<li><a href="example_7.37_sample_size_will_lead_power_80.html">Example 7.37</a> — What sample size will lead to a power of 80%? Use \(\alpha = 0.05\) .</li>
+<li><a href="example_7.40_college_departments_commonly_run_multiple_lectures.html">Example 7.40</a> — College departments commonly run multiple lectures of the same introductory course each semester because…</li>
+<li><a href="example_7.41_examine_compare_groups_i_ii_iii.html">Example 7.41</a> — Examine Figure 7.19 . Compare groups I, II, and III. Can you visually determine if the differences in the…</li>
+<li><a href="example_7.43_player_positions_have_been_divided_into.html">Example 7.43</a> — The player positions have been divided into three groups: outfield ( OF ), infield ( IF ), and catcher ( C…</li>
+<li><a href="example_7.44_largest_difference_between_sample_means_between.html">Example 7.44</a> — The largest difference between the sample means is between the catcher and the outfielder positions.…</li>
+<li><a href="example_7.46_p_value_corresponding_shaded_area_equal.html">Example 7.46</a> — The p-value corresponding to the shaded area in Figure 7.24 is equal to about 0.0066. Does this provide…</li>
+<li><a href="example_7.47_discussed_three_statistics_lectures_all_taught.html">Example 7.47</a> — Example 7.40 discussed three statistics lectures, all taught during the same semester. Figure 7.27 shows…</li>
+<li><a href="example_7.49_you_found_strong_evidence_differences_average.html">Example 7.49</a> — In Guided Practice 7.48 , you found strong evidence of differences in the average midterm grades between…</li>
+</ul>
+<h2>Chapter 8</h2>
+<ul>
+<li><a href="example_8.1_other_variables_might_help_us_predict.html">Example 8.1</a> — What other variables might help us predict the head length of a possum besides its length?</li>
+<li><a href="example_8.2_linear_fit_shown_given_as_based.html">Example 8.2</a> — The linear fit shown in Figure 8.6 is given as \(\hat{y} = 41 + 0.59x\) . Based on this line, formally…</li>
+<li><a href="example_8.5_one_purpose_residual_plots_identify_characteristics.html">Example 8.5</a> — One purpose of residual plots is to identify characteristics or patterns still apparent in data after…</li>
+<li><a href="example_8.10_using_point_from_sample_means_slope.html">Example 8.10</a> — Using the point \((101780, 19940)\) from the sample means and the slope estimate \(b_1 = -0.0431\) from…</li>
+<li><a href="example_8.11_examine_second_third_fourth_columns_you.html">Example 8.11</a> — Examine the second, third, and fourth columns in Figure 8.14 . Can you guess what they represent? (If you…</li>
+<li><a href="example_8.12_high_school_senior_considering_elmhurst_college.html">Example 8.12</a> — Suppose a high school senior is considering Elmhurst College. Can she simply use the linear equation that…</li>
+<li><a href="example_8.13_intercept_slope_estimates_elmhurst_data_these.html">Example 8.13</a> — The intercept and slope estimates for the Elmhurst data are \(b_0 = \text{24,319}\) and \(b_1 = -0.0431\)…</li>
+<li><a href="example_8.14_use_model_widehat_aid_text_24.html">Example 8.14</a> — Use the model \(\widehat{aid}
+      = \text{24,319} - 0.0431 \times
+          \textit{family\_income}\) to…</li>
+<li><a href="example_8.16_interpret_two_parameters_estimated_model_price.html">Example 8.16</a> — Interpret the two parameters estimated in the model for the price of Mario Kart in eBay auctions.</li>
+<li><a href="example_8.17_there_six_plots_shown_along_least.html">Example 8.17</a> — There are six plots shown in Figure 8.18 along with the least squares line and residual plots. For each…</li>
+<li><a href="example_8.19_first_second_columns_represent.html">Example 8.19</a> — What do the first and second columns of Figure 8.20 represent?</li>
+<li><a href="example_8.20_use_table_determine_p_value_hypothesis.html">Example 8.20</a> — Use the table in Figure 8.20 to determine the p-value for the hypothesis test.</li>
+<li><a href="example_8.21_examine_which_relates_elmhurst_college_aid.html">Example 8.21</a> — Examine Figure 8.15 , which relates the Elmhurst College aid and student family income. How sure are you…</li>
+<li><a href="example_8.23_compute_95_confidence_interval_family_income.html">Example 8.23</a> — Compute the 95% confidence interval for the family_income coefficient using the regression output from…</li>
+</ul>
+<h2>Chapter 9</h2>
+<ul>
+<li><a href="example_9.1_interpret_coefficient_past_bankruptcy_variable_model.html">Example 9.1</a> — Interpret the coefficient for the past bankruptcy variable in the model. Is this coefficient significantly…</li>
+<li><a href="example_9.2_write_equation_regression_model.html">Example 9.2</a> — How would we write an equation for this regression model?</li>
+<li><a href="example_9.3_using_model_from_compute_average_interest.html">Example 9.3</a> — Using the model from Example 9.2 , compute the average interest rate for borrowers whose income source and…</li>
+<li><a href="example_9.4_using_model_from_compute_average_interest.html">Example 9.4</a> — Using the model from Example 9.2 , compute the average interest rate for borrowers whose income source is…</li>
+<li><a href="example_9.8_write_out_regression_model_using_point.html">Example 9.8</a> — Write out the regression model using the point estimates from Figure 9.5 . How many predictors are there…</li>
+<li><a href="example_9.10_compute_residual_first_observation_using_equation.html">Example 9.10</a> — Compute the residual of the first observation in Figure 9.1 using the equation identified in Guided…</li>
+<li><a href="example_9.11_estimated_coefficient_bankruptcy_standard_error_when.html">Example 9.11</a> — We estimated a coefficient for bankruptcy in Section 9.1.1 of \(b_4 = 0.74{}\) with a standard error of…</li>
+<li><a href="example_9.16_which_two_models_better.html">Example 9.16</a> — Which of the two models is better?</li>
+<li><a href="example_9.17_results_corresponding_full_model_loans_data.html">Example 9.17</a> — Results corresponding to the full model for the loans data are shown in Figure 9.6 . How should we proceed…</li>
+<li><a href="example_9.18_construct_model_loans_data_set_using.html">Example 9.18</a> — Construct a model for the loans data set using the forward selection strategy.</li>
+<li><a href="example_9.24_estimated_coefficient_cond_new_standard_error.html">Example 9.24</a> — We estimated a coefficient for cond_new in Section 9.20 of \(b_1 = 10.90\) with a standard error of…</li>
+<li><a href="example_9.25_results_corresponding_full_model_mariokart_data.html">Example 9.25</a> — Results corresponding to the full model for the mariokart data were shown in Figure 9.15 . For this model,…</li>
+<li><a href="example_9.29_start_by_fitting_model_single_predictor.html">Example 9.29</a> — We start by fitting a model with a single predictor: honors . This variable indicates whether the…</li>
+<li><a href="example_9.30_race_variable_had_taken_only_two.html">Example 9.30</a> — The race variable had taken only two levels: black and white . Based on the model results, was race a…</li>
+<li><a href="example_9.31_use_model_summarized_estimate_probability_receiving.html">Example 9.31</a> — Use the model summarized in Figure 9.24 to estimate the probability of receiving a callback for a job in…</li>
+<li><a href="example_9.32_compute_probability_callback_individual_name_commonly.html">Example 9.32</a> — Compute the probability of a callback for an individual with a name commonly inferred to be from a Black…</li>
+<li><a href="example_9.33_lets_sex_imbalanced_company_consists_20.html">Example 9.33</a> — Let’s consider a sex-imbalanced company that consists of 20% women and 80% men, 1 and we’ll suppose that…</li>
+</ul><p class="meta">172 files.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

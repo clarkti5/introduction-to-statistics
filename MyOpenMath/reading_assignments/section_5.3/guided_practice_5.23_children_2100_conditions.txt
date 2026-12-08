@@ -1,0 +1,54 @@
+MyOpenMath question: Reading 5.3, Guided Practice 5.23, Children in 2100: can we use a normal model?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: independence (multiple choice), the
+  success-failure counts using p̂ (exact), and the decision (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Guided Practice 5.23, Children in 2100: can we use a normal model? (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,choices"
+
+loadlibrary("stats")
+$questions[0] = array("The data are from a simple random sample, so the observations are independent.","The sample size is at least 30.","The sample proportion is close to 0.5.","The sample is large, so independence holds automatically.")
+$answer[0] = 0
+$answer[1] = 34
+$answer[2] = 194
+$questions[3] = array("Yes: both conditions hold, so p̂ can be modeled with a normal distribution","No: the success-failure condition fails")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A second question from <em>Factfulness</em>: &ldquo;There are 2 billion children in the world today aged 0-15 years old, how many children will there be in year 2100 according to the United Nations? (a) 4 billion, (b) 3 billion, (c) 2 billion.&rdquo; Random guessing would give the correct answer 1-in-3 of the time.</p><p>In a simple random sample of 228 college-educated adults, 34 (14.9%) selected the correct answer, 2 billion.</p><p>Can we model the sample proportion using a normal distribution and construct a confidence interval?</p>
+
+<p>Independence:<br/>[AB0]</p>
+<p>Success-failure (use `hat(p)`): successes [AB1], failures [AB2]</p>
+<p>[AB3]</p>
+
+<p><small>Guided Practice 5.23, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We check both conditions, which are satisfied, so it is reasonable to use a normal distribution for `hat(p)`: <strong>Independence.</strong> Since the data are from a simple random sample, the observations are independent. <strong>Success-failure.</strong> We&rsquo;ll use `hat(p)` in place of `p` to check: `n hat(p) = 34` and `n(1 - hat(p)) = 194`. Both are greater than 10, so the success-failure condition is satisfied.</p>

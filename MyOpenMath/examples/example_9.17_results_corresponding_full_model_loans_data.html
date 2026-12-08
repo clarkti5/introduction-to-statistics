@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 9.17</title>
+<meta name="example-number" content="9.17">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="9">
+<meta name="section" content="9.2 Model selection">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 9.17</h1>
+<div class="prompt"><p>Results corresponding to the <em>full model</em> for the <code>loans</code> data are shown in Figure <a class="xref" href="#loansFullModelModelSelectionSection">9.6</a>. How should we proceed under the backward elimination strategy?</p></div>
+<h2>Solution</h2>
+<div class="solution"><p><span class="anchor" id="loansBackwardElimEx"></span>Our baseline adjusted <span class="math inline">\(R^2\)</span> from the full model is <span class="math inline">\(R^2_{adj} = 0.25843\)</span>, and we need to determine whether dropping a predictor will improve the adjusted <span class="math inline">\(R^2\)</span>. To check, we fit models that each drop a different predictor, and we record the adjusted <span class="math inline">\(R^2\)</span>:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Exclude ...</td>
+<td style="text-align: left;"><code>income_ver</code></td>
+<td style="text-align: left;"><code>debt_to_income</code></td>
+<td style="text-align: left;"><code>credit_util</code></td>
+<td style="text-align: left;"><code>bankruptcy</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.22380\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.25468\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.19063\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.25787\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>term</code></td>
+<td style="text-align: left;"><code>issued</code></td>
+<td style="text-align: left;"><code>credit_checks</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.14581\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.25854\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.24689\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>The model without <code>issued</code> has the highest adjusted <span class="math inline">\(R^2\)</span> of 0.25854, higher than the adjusted <span class="math inline">\(R^2\)</span> for the full model. Because eliminating <code>issued</code> leads to a model with a higher adjusted <span class="math inline">\(R^2\)</span>, we drop <code>issued</code> from the model.</p>
+<p>Since we eliminated a predictor from the model in the first step, we see whether we should eliminate any additional predictors. Our baseline adjusted <span class="math inline">\(R^2\)</span> is now <span class="math inline">\(R^2_{adj} = 0.25854\)</span>. We now fit new models, which consider eliminating each of the remaining predictors in addition to <code>issued</code>:</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Exclude <code>issued</code> and ...</td>
+<td style="text-align: left;"><code>income_ver</code></td>
+<td style="text-align: left;"><code>debt_to_income</code></td>
+<td style="text-align: left;"><code>credit_util</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.22395\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.25479\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.19074\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>bankruptcy</code></td>
+<td style="text-align: left;"><code>term</code></td>
+<td style="text-align: left;"><code>credit_checks</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.25798\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.14592\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R^2_{adj} = 0.24701\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>None of these models lead to an improvement in adjusted <span class="math inline">\(R^2\)</span>, so we do not eliminate any of the remaining predictors. That is, after backward elimination, we are left with the model that keeps all predictors except <code>issued</code>, which we can summarize using the coefficients from Figure <a class="xref" href="#loansModelAllButIssued">9.7</a>: <span class="math display">\[\begin{aligned}
+  \widehat{rate} &amp;= \ 1.921
+      + 0.974 \times \texttt{income\_ver}_{\texttt{source\_only}}
+      + 2.535 \times \texttt{income\_ver}_{\texttt{verified}} \\
+    &amp;\qquad
+      + 0.021 \times \texttt{debt\_to\_income}
+      + 4.896 \times \texttt{credit\_util}
+      + 0.387 \times \texttt{bankruptcy} \\
+    &amp;\qquad
+      + 0.154 \times \texttt{term}
+      + 0.228 \times \texttt{credit\_check}
+  
+\end{aligned}\]</span></p></div>
+<h2>Referenced figures</h2>
+<figure id="loansFullModelModelSelectionSection">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">1.9251</td>
+<td style="text-align: right;">0.2102</td>
+<td style="text-align: right;">9.16</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">income_ver: <em>source_only</em></td>
+<td style="text-align: right;">0.9750</td>
+<td style="text-align: right;">0.0991</td>
+<td style="text-align: right;">9.83</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">income_ver: <em>verified</em></td>
+<td style="text-align: right;">2.5374</td>
+<td style="text-align: right;">0.1172</td>
+<td style="text-align: right;">21.65</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">debt_to_income</td>
+<td style="text-align: right;">0.0211</td>
+<td style="text-align: right;">0.0029</td>
+<td style="text-align: right;">7.18</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">credit_util</td>
+<td style="text-align: right;">4.8959</td>
+<td style="text-align: right;">0.1619</td>
+<td style="text-align: right;">30.24</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">bankruptcy</td>
+<td style="text-align: right;">0.3864</td>
+<td style="text-align: right;">0.1324</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">0.0035</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">term</td>
+<td style="text-align: right;">0.1537</td>
+<td style="text-align: right;">0.0039</td>
+<td style="text-align: right;">38.96</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">issued: <em>Jan2018</em></td>
+<td style="text-align: right;">0.0276</td>
+<td style="text-align: right;">0.1081</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.7981</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">issued: <em>Mar2018</em></td>
+<td style="text-align: right;">-0.0397</td>
+<td style="text-align: right;">0.1065</td>
+<td style="text-align: right;">-0.37</td>
+<td style="text-align: right;">0.7093</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">credit_checks</td>
+<td style="text-align: right;">0.2282</td>
+<td style="text-align: right;">0.0182</td>
+<td style="text-align: right;">12.51</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td colspan="3" style="text-align: left;"><span class="math inline">\(R_{adj}^2 = 0.25843\)</span></td>
+<td colspan="2" style="text-align: right;"><span class="math inline">\(df=9990\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<figcaption><span class="fig-num">Figure 9.6.</span> The fit for the full regression model, including the adjusted <span class="math inline">\(R^2\)</span>.</figcaption>
+</figure>
+<figure id="loansModelAllButIssued">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="even">
+<td style="text-align: right;"></td>
+<td style="text-align: right;">Estimate</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t value</td>
+<td style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">1.9213</td>
+<td style="text-align: right;">0.1982</td>
+<td style="text-align: right;">9.69</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">income_ver: <em>source_only</em></td>
+<td style="text-align: right;">0.9740</td>
+<td style="text-align: right;">0.0991</td>
+<td style="text-align: right;">9.83</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">income_ver: <em>verified</em></td>
+<td style="text-align: right;">2.5355</td>
+<td style="text-align: right;">0.1172</td>
+<td style="text-align: right;">21.64</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">debt_to_income</td>
+<td style="text-align: right;">0.0211</td>
+<td style="text-align: right;">0.0029</td>
+<td style="text-align: right;">7.19</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">credit_util</td>
+<td style="text-align: right;">4.8958</td>
+<td style="text-align: right;">0.1619</td>
+<td style="text-align: right;">30.25</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">bankruptcy</td>
+<td style="text-align: right;">0.3869</td>
+<td style="text-align: right;">0.1324</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">0.0035</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">term</td>
+<td style="text-align: right;">0.1537</td>
+<td style="text-align: right;">0.0039</td>
+<td style="text-align: right;">38.97</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">credit_checks</td>
+<td style="text-align: right;">0.2283</td>
+<td style="text-align: right;">0.0182</td>
+<td style="text-align: right;">12.51</td>
+<td style="text-align: right;"><span class="math inline">\(&lt;\)</span>0.0001</td>
+</tr>
+<tr class="odd">
+<td colspan="3" style="text-align: left;"><span class="math inline">\(R_{adj}^2 = 0.25854\)</span></td>
+<td colspan="2" style="text-align: right;"><span class="math inline">\(df=9992\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<figcaption><span class="fig-num">Figure 9.7.</span> The fit for the regression model after dropping the <code>issued</code> variable.</figcaption>
+</figure>
+<p class="meta">Example 9.17, from <a href="../../ch_regr_mult_and_log/HTML/9-2-model-selection.html">9.2 Model selection</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

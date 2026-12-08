@@ -1,0 +1,51 @@
+MyOpenMath question: Reading 5.3, Guided Practice 5.25, Type 1 and Type 2 Errors in court
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, multiple choice (the same four choices, not shuffled).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Guided Practice 5.25, Type 1 and Type 2 Errors in court (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("An innocent defendant is wrongly convicted.","A guilty defendant is not convicted.","A guilty defendant is correctly convicted.","An innocent defendant is correctly found not guilty.")
+$answer[0] = 0
+$noshuffle[0] = "all"
+$questions[1] = array("An innocent defendant is wrongly convicted.","A guilty defendant is not convicted.","A guilty defendant is correctly convicted.","An innocent defendant is correctly found not guilty.")
+$answer[1] = 1
+$noshuffle[1] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A US court considers two possible claims about a defendant: she is either innocent or guilty. The jury rejects innocence only if the evidence of guilt is beyond a reasonable doubt.</p><p>The defendant is either innocent (`H_0`) or guilty (`H_A`). A <em>Type 1 Error</em> is rejecting `H_0` when it is actually true; a <em>Type 2 Error</em> is failing to reject `H_0` when `H_A` is actually true.</p>
+
+<p>What does a Type 1 Error represent in this context?<br/>[AB0]</p>
+
+<p>What does a Type 2 Error represent?<br/>[AB1]</p>
+
+<p><small>Guided Practice 5.25, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>If the court makes a Type 1 Error, this means the defendant is innocent (`H_0` true) but wrongly convicted. Note that a Type 1 Error is only possible if we&rsquo;ve rejected the null hypothesis. A Type 2 Error means the court failed to reject `H_0` (i.e. failed to convict the person) when she was in fact guilty (`H_A` true). Note that a Type 2 Error is only possible if we have failed to reject the null hypothesis.</p>

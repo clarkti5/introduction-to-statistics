@@ -1,0 +1,99 @@
+MyOpenMath question: Exercise 1.44, Space launches
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Parts: (a)/(b) five drop-downs, one per item, (c) the response
+  variable (multiple choice) and the explanatory variables (select all
+  that apply, same four options). All parts are equally weighted.
+- The book asks students to list the variables and then classify them.
+  Here the three per-launch variables are mixed with two items that are
+  not (number of launches, a column total; cost of the launch, written
+  for this question), and "Not recorded for each launch" is one of the
+  options, so both steps are graded at once.
+- Year accepts either "Numerical, discrete" or "Categorical," as the
+  solutions manual allows both ($answer[0] = "1 or 2").
+- The variable-type parts are drop-down menus that all share one list
+  of options ($vt in the Common Control). As in the 4th edition, there
+  is a single "Categorical" option, with no ordinal/not-ordinal split,
+  even where the solutions manual makes that distinction. Each drop-down is its own part,
+  so students get partial credit for each one they classify correctly.
+- Select-all parts give partial credit by default. Add
+  $scoremethod[6] = "allornothing" to the Common Control to remove it.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.44 (OpenIntro Statistics 4e): Space launches
+$anstypes = "choices,choices,choices,choices,choices,choices,multans"
+
+$vt = array("Numerical, continuous","Numerical, discrete","Categorical","Not recorded for each launch")
+// (a) and (b): one drop-down per item
+for ($i=0..4) {
+  $questions[$i] = $vt
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[0] = "1 or 2"   // discrete or categorical
+$answer[1] = 2   // categorical
+$answer[2] = 2   // categorical
+$answer[3] = 3   // not per launch
+$answer[4] = 3   // not per launch
+
+$v = array("Whether the launch was a success or failure","Year","Launching agency","Number of launches")
+// (c) response, explanatory (select all)
+$questions[5] = $v
+$answer[5] = 0
+$questions[6] = $v
+$answers[6] = "1,2"
+$noshuffle[6] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The following summary table shows the number of space launches in the US by the type of launching agency and the outcome of the launch (success or failure).</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto; text-align:right;">
+<tr><th style="padding:2px 8px;"></th><th colspan="2" style="padding:2px 8px; border-left:1px solid #000;">1957 - 1999</th><th colspan="2" style="padding:2px 8px; border-left:1px solid #000;">2000 - 2018</th></tr>
+<tr style="border-bottom:1px solid #000;"><th style="padding:2px 8px;"></th><th style="padding:2px 8px;">Failure</th><th style="padding:2px 8px;">Success</th><th style="padding:2px 8px;">Failure</th><th style="padding:2px 8px;">Success</th></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Private</td><td style="padding:2px 8px; text-align:right;">13</td><td style="padding:2px 8px; text-align:right;">295</td><td style="padding:2px 8px; text-align:right;">10</td><td style="padding:2px 8px; text-align:right;">562</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">State</td><td style="padding:2px 8px; text-align:right;">281</td><td style="padding:2px 8px; text-align:right;">3751</td><td style="padding:2px 8px; text-align:right;">33</td><td style="padding:2px 8px; text-align:right;">711</td></tr>
+<tr><td style="padding:2px 8px; text-align:left;">Startup</td><td style="padding:2px 8px; text-align:right;">-</td><td style="padding:2px 8px; text-align:right;">-</td><td style="padding:2px 8px; text-align:right;">5</td><td style="padding:2px 8px; text-align:right;">65</td></tr>
+</table>
+
+<p>(a) and (b) For each item below, decide whether it is a variable that was collected on each launch in order to create the summary table above. If it is, state whether it is numerical or categorical. If numerical, state whether it is continuous or discrete. (Some of the items are not recorded for each launch.)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Item</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">Year</td><td style="padding:2px 10px;">[AB0]</td></tr>
+<tr><td style="padding:2px 10px;">Launching agency</td><td style="padding:2px 10px;">[AB1]</td></tr>
+<tr><td style="padding:2px 10px;">Whether the launch was a success or failure</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">Number of launches</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">Cost of the launch</td><td style="padding:2px 10px;">[AB4]</td></tr>
+</table>
+
+<p>(c) Suppose we wanted to study how the success rate of launches vary between launching agencies and over time. In this analysis, which variable would be the response variable?<br/>[AB5]</p>
+<p>Which variables would be the explanatory variables? Select all that apply.<br/>[AB6]</p>
+
+<p><small>Source: JSR Launch Vehicle Database, A comprehensive list of suborbital space launches, 2019 Feb 10 Edition. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) For each launch the following variables were collected: year, launching agency, whether the launch was a success or failure. The number of launches is a count computed from these variables, and the cost of the launch is not part of the table.</p>
+
+<p>(b) Year may be numerical (discrete) or categorical, with levels between 1957 and 1999 and between 2000 and 2018. Launching agency and whether the launch was a success or failure are both categorical variables.</p>
+
+<p>(c) The response variable would be whether the launch was a success or failure, and the explanatory variables would be year and launching agency.</p>

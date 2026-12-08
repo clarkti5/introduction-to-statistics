@@ -1,0 +1,231 @@
+MyOpenMath question: Exercise 7.39, Coffee, depression, and physical activity
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Parts in the Prepare-Check-Calculate-Conclude steps (see the list in
+  the Question Text).
+- ANOVA conditions follow the solutions manual's three verdicts: met,
+  questionable (not clearly met), or cannot be checked from the
+  information given (so we must assume it to proceed). Each condition is
+  its own multiple-choice part with the reasoning built in, followed by a
+  select-all part: which conditions must we assume (or accept with a
+  caveat) to proceed? Constant variance is judged from the box plots when
+  the exercise has them, as in the manual.
+- p-values for F come from MyOpenMath's stats library (fcdf); the control
+  code first checks which tail fcdf returns, so it works either way. F is
+  rounded to two decimal places (accepted within 0.01, or within 0.05
+  where students compute it from rounded table entries).
+- Fifteen parts: hypotheses; three conditions and the select-all
+  (independence must be assumed); the seven blank cells of the ANOVA
+  table (df exact; sums of squares and mean squares within 1; F within
+  0.05); the decision and conclusion (one distractor makes a causal
+  claim; the data are observational).
+- Nothing is randomized: the table's values come from the study.
+- The manual divides by 50,624 instead of 50,734, giving MSE = 505; the
+  key gives MSE = 503.90 and F = 5.21 (the manual: 5.2). Both are
+  accepted.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.39 (OpenIntro Statistics 4e): Coffee, depression, and physical activity
+$anstypes = "choices,choices,choices,choices,multans,number,number,number,number,number,number,number,choices,choices"
+
+// hypotheses
+$questions[0] = array("H<sub>0</sub>: The mean MET is the same for each group (μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>5</sub>). H<sub>A</sub>: At least one pair of means is different.","H<sub>0</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>5</sub>. H<sub>A</sub>: All 5 means are different from one another.","H<sub>0</sub>: x̄<sub>1</sub> = x̄<sub>2</sub> = &hellip; = x̄<sub>5</sub>. H<sub>A</sub>: At least one x̄<sub>i</sub> is different.","H<sub>0</sub>: μ<sub>1</sub> &ne; μ<sub>2</sub> &ne; &hellip; &ne; μ<sub>5</sub>. H<sub>A</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>5</sub>.")
+$answer[0] = 0
+// independence
+$questions[1] = array("We cannot check it: we have no information on how the data were collected, so to proceed we must assume the subjects in each group are independent.","Met: the sample is huge, so independence holds automatically.","Met: the women were randomly assigned to coffee levels.","Not met: women who drink coffee are related.")
+$answer[1] = 0
+// normality
+$questions[2] = array("Met: the data are bounded below by 0 and the SDs are larger than the means, indicating very strong skew; but since the sample sizes are extremely large, even extreme skew is acceptable.","Not met: the data are strongly skewed, so ANOVA cannot be used.","Met: MET values are always normally distributed.","We cannot check it, so we must assume it.")
+$answer[2] = 0
+// constant variance
+$questions[3] = array("Met: the standard deviations are pretty consistent across groups (21.1 to 25.5).","Not met: the standard deviations are not all equal.","Questionable: the means differ, so the variances must too.","We cannot check it without the raw data.")
+$answer[3] = 0
+// which conditions must be assumed (or accepted with a caveat)
+$questions[4] = array("Independence","Approximately normal data within each group","Constant variance across groups","None of them: all three conditions are reasonably met")
+$answers[4] = "0"
+$noshuffle[4] = "all"
+$ssg = 25575327 - 25564819
+$msg = $ssg/4
+$mse = 25564819/50734
+$F = $msg/$mse
+$dmse = prettyreal($mse,2,"")
+$dF = prettyreal($F,2,"")
+$answer[5] = 4
+$showanswer[5] = "5 - 1 = 4"
+$answer[6] = 50734
+$showanswer[6] = "50,739 - 5 = 50,734"
+$answer[7] = 50738
+$showanswer[7] = "50,739 - 1 = 50,738"
+$answer[8] = $ssg
+$abstolerance[8] = 1
+$showanswer[8] = "25,575,327 - 25,564,819 = 10,508"
+$answer[9] = $msg
+$abstolerance[9] = 1
+$showanswer[9] = "10,508/4 = 2,627"
+$answer[10] = $F
+$abstolerance[10] = 0.05
+$showanswer[10] = "2,627/$dmse &asymp; $dF"
+$answer[11] = $mse
+$abstolerance[11] = 1.5
+$showanswer[11] = "25,564,819/50,734 &asymp; $dmse"
+$decide = array("Reject H₀","Do not reject H₀")
+if (0.0003 < 0.05) {
+  $reject = 0
+  $concl = 1
+} else {
+  $reject = 1
+  $concl = 0
+}
+// decision
+$questions[12] = $decide
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = $reject
+// conclusion
+$questions[13] = array("The data do not provide convincing evidence that the average MET differs across coffee consumption levels.","The data provide convincing evidence that the average MET differs between at least one pair of groups.","The data provide convincing evidence that drinking more coffee causes women to exercise less.","The data provide convincing evidence that all five groups have different average MET.")
+$answer[13] = $concl
+$noshuffle[13] = "all"
+$fck = fcdf(3,1,10,10)
+$fleft = 1
+if ($fck < 0.5) {
+  $fleft = 0
+}
+$f2a = 4
+$f2b = 50734
+$f2s = $F
+$f2R = 5
+if ($f2s > 4) {
+  $f2R = $f2s + 1.5
+}
+if ($f2R > 12) {
+  $f2R = 12
+}
+$f2edge = 0
+if ($f2s > $f2R) {
+  $f2s = $f2R
+  $f2edge = 1
+}
+$f2ymax = 0
+$f2pts = "[0,0]"
+for ($i=1..90) {
+  $f2x = $f2R*$i/90
+  $f2y = $f2x^($f2a/2 - 1)*(1 + $f2a*$f2x/$f2b)^(-($f2a + $f2b)/2)
+  if ($f2y > $f2ymax) {
+    $f2ymax = $f2y
+  }
+  $f2pts .= ",[" . round($f2x,4) . "," . $f2y . "]"
+}
+$f2sh = "[" . $f2s . ",0]"
+for ($i=0..40) {
+  $f2x = $f2s + ($f2R - $f2s)*$i/40
+  $f2y = $f2x^($f2a/2 - 1)*(1 + $f2a*$f2x/$f2b)^(-($f2a + $f2b)/2)
+  $f2sh .= ",[" . round($f2x,4) . "," . $f2y . "]"
+}
+$f2sh .= ",[" . $f2R . ",0]"
+$f2top = 1.3*$f2ymax
+$f2bot = -0.2*$f2ymax
+$f2mt = 1.12*$f2ymax
+$f2tk = -0.04*$f2ymax
+$f2lab = "F = " . $dF
+if ($f2edge == 1) {
+  $f2lab = $f2lab . " (off the chart)"
+}
+$f2an = "above"
+if ($f2s > 0.6*$f2R) {
+  $f2an = "left"
+}
+$scurve = 'initPicture(' . (-0.03*$f2R) . ',' . (1.03*$f2R) . ',' . $f2bot . ',' . $f2top . ');'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $f2sh . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $f2pts . ']);strokewidth="1";line([0,0],[' . $f2R . ',0]);'
+$scurve .= 'line([0,0],[0,' . $f2tk . ']);text([0,' . $f2tk . '],"0","below");'
+$scurve .= 'line([' . $f2s . ',0],[' . $f2s . ',' . $f2mt . ']);text([' . $f2s . ',' . $f2mt . '],"' . $f2lab . '","' . $f2an . '");'
+$scurve = showasciisvg($scurve,420,170,"F curve with $f2a and $f2b degrees of freedom; the upper tail beyond the F statistic is shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Caffeine is the world&rsquo;s most widely used stimulant, with approximately 80% consumed in the form of coffee. Participants in a study investigating the relationship between coffee consumption and exercise were asked to report the number of hours they spent per week on moderate (e.g., brisk walking) and vigorous (e.g., strenuous sports and jogging) exercise. Based on these data the researchers estimated the total hours of metabolic equivalent tasks (MET) per week, a value always greater than 0. The table below gives summary statistics of MET for women in this study based on the amount of coffee consumed.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="6" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Caffeinated coffee consumption</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">&le; 1 cup/week</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">2-6 cups/week</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">1 cup/day</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">2-3 cups/day</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">&ge; 4 cups/day</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Total</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Mean</td><td style="padding:2px 10px; text-align:right;">18.7</td><td style="padding:2px 10px; text-align:right;">19.6</td><td style="padding:2px 10px; text-align:right;">19.3</td><td style="padding:2px 10px; text-align:right;">18.9</td><td style="padding:2px 10px; text-align:right;">17.5</td><td style="padding:2px 10px; text-align:right;"></td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">SD</td><td style="padding:2px 10px; text-align:right;">21.1</td><td style="padding:2px 10px; text-align:right;">25.5</td><td style="padding:2px 10px; text-align:right;">22.5</td><td style="padding:2px 10px; text-align:right;">22.0</td><td style="padding:2px 10px; text-align:right;">22.0</td><td style="padding:2px 10px; text-align:right;"></td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">n</td><td style="padding:2px 10px; text-align:right;">12,215</td><td style="padding:2px 10px; text-align:right;">6,617</td><td style="padding:2px 10px; text-align:right;">17,234</td><td style="padding:2px 10px; text-align:right;">12,290</td><td style="padding:2px 10px; text-align:right;">2,383</td><td style="padding:2px 10px; text-align:right;">50,739</td></tr>
+</table>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>(a) Hypotheses for evaluating if the average physical activity level varies among the different levels of coffee consumption:<br/>[AB0]</p>
+
+<p>(b) Check conditions and describe any assumptions you must make to proceed with the test.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Independence:<br/>[AB1]</p>
+
+<p>Approximately normal data within each group:<br/>[AB2]</p>
+
+<p>Constant variance across groups:<br/>[AB3]</p>
+
+<p>To proceed with the test, which conditions must we assume (or accept with a caveat)? Select all that apply.<br/>[AB4]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>(c) Below is part of the output associated with this test. Fill in the empty cells (round to two decimal places).</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Df</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sum Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Mean Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">F value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;F)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">coffee</td><td style="padding:2px 10px; text-align:right;">[AB5]</td><td style="padding:2px 10px; text-align:right;">[AB8]</td><td style="padding:2px 10px; text-align:right;">[AB9]</td><td style="padding:2px 10px; text-align:right;">[AB10]</td><td style="padding:2px 10px; text-align:right;">0.0003</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Residuals</td><td style="padding:2px 10px; text-align:right;">[AB6]</td><td style="padding:2px 10px; text-align:right;">25,564,819</td><td style="padding:2px 10px; text-align:right;">[AB11]</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">[AB7]</td><td style="padding:2px 10px; text-align:right;">25,575,327</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td></tr>
+</table>
+
+<p>(d) What is the conclusion of the test? Use `alpha = 0.05`.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB12]</p>
+
+<p>Which conclusion is correct?<br/>[AB13]</p>
+
+<p><small>Source: Lucas, M., et al. 2011. Coffee, caffeine, and risk of depression among women. Archives of Internal Medicine 171 (17): 1571. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `H_0`: The mean MET for each group is equal to each other, `mu_1 = mu_2 = cdots = mu_5`. `H_A`: At least one pair of means is different.</p>
+
+<p>(b) The conditions that need to be satisfied for ANOVA are:</p>
+<ol><li>Independence: We don&rsquo;t have any information on how the data were collected, so we cannot assess independence. To proceed, we must assume the subjects in each group are independent.</li>
+<li>Approximately normal: The data are bound below by zero and the standard deviations are larger than the means, indicating very strong skew. However, since the sample sizes are extremely large, even extreme skew is acceptable.</li>
+<li>Constant variance: This condition appears to be met, standard deviations are pretty consistent across groups.</li></ol>
+<p>In order to proceed with the test we will need to assume independence.</p>
+
+<p>(c)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Df</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sum Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Mean Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">F value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;F)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">coffee</td><td style="padding:2px 10px; text-align:right;">5 &minus; 1 = 4</td><td style="padding:2px 10px; text-align:right;">25,575,327 &minus; 25,564,819 = 10,508</td><td style="padding:2px 10px; text-align:right;">10,508/4 = 2,627</td><td style="padding:2px 10px; text-align:right;">2,627/$dmse = $dF</td><td style="padding:2px 10px; text-align:right;">0.0003</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Residuals</td><td style="padding:2px 10px; text-align:right;">50,739 &minus; 5 = 50,734</td><td style="padding:2px 10px; text-align:right;">25,564,819</td><td style="padding:2px 10px; text-align:right;">25,564,819/50,734 = $dmse</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">50,739 &minus; 1 = 50,738</td><td style="padding:2px 10px; text-align:right;">25,575,327</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td></tr>
+</table>
+<p style="text-align:center;">$scurve</p>
+
+<p>(d) Since the p-value is low, reject `H_0`. The data provide convincing evidence that the average MET differs between at least one pair of groups. (The data are observational, so this does not show that coffee causes any difference.)</p>

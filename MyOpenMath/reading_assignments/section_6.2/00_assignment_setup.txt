@@ -1,0 +1,37 @@
+MyOpenMath Reading Assignment: Section 6.2, Difference of two proportions
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order; 6 Examples, 5 Guided Practices)
+  1. Example 6.11          CPR study: checking conditions             (3 tries)
+  2. Example 6.12          CPR study: 90% confidence interval         (3 tries)
+  3. Guided Practice 6.13  Fish oil: 95% confidence interval          (3 tries)
+  4. Guided Practice 6.14  Mammogram: experiment or observational?    (3 tries)
+  5. Guided Practice 6.15  Mammogram: hypotheses                      (3 tries)
+  6. Example 6.16          Mammogram: conditions with pooled p-hat    (3 tries)
+  7. Example 6.17          Mammogram: point estimate and pooled SE    (3 tries)
+  8. Example 6.18          Mammogram: Z, p-value, conclusion          (3 tries)
+  9. Guided Practice 6.19  Quadcopter: hypotheses, null value 0.03    (3 tries)
+ 10. Example 6.20          Quadcopter: test with a nonzero null       (3 tries)
+ 11. Guided Practice 6.21  Why the squared SEs add (needs Sec. 3.4)   (3 tries)
+
+At 11 items this section can be assigned whole; 6.21 is the easiest to
+drop or make optional.
+
+ASSESSMENT SETTINGS
+- Show answers after the last try on each question, with the Detailed
+  Solution shown alongside the answer (each Detailed Solution is the
+  book's worked solution or answer).
+- 3 tries per question for both Examples and Guided Practices; the
+  solution or answer appears after the third try. (Adjust point values
+  so Examples stay "credit for trying.")
+- No randomization: every question uses the book's numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 6.2 HTML page is hosted; locally it
+is ch_inference_for_props/HTML/6-2-difference-of-two-proportions.html)
+---------------------------------------------------------------------
+<p><strong>Reading 6.2: Difference of two proportions.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 6.2</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding. You get three tries on each question, and then the book's solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for normal probabilities and critical values.</p>
+---------------------------------------------------------------------

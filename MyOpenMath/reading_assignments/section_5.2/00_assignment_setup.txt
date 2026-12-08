@@ -1,0 +1,37 @@
+MyOpenMath Reading Assignment: Section 5.2, Confidence intervals for a proportion
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Guided Practice 5.6   Wider or narrower?
+  2. Example 5.7           One interval misses p
+  3. Example 5.8           Solar: 95% CI
+  4. Guided Practice 5.9   Within 2.58 SDs
+  5. Example 5.10          Solar: 90% CI
+  6. Example 5.11          Ebola: point estimate and conditions
+  7. Example 5.12          Ebola: SE
+  8. Example 5.13          Ebola: 95% CI
+  9. Guided Practice 5.14  Ebola: what 95% confident means
+ 10. Guided Practice 5.15  Wind turbines: 99% CI
+ 11. Guided Practice 5.16  CIs and future surveys
+
+All 11 items fit one reading assignment. Confidence intervals follow the
+Chapter 5-6 exercise conventions (z* from software, SE to four decimal
+places, the fill-in interpretation).
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 5.2 HTML page is hosted; locally it
+is ch_foundations_for_inf/HTML/5-2-confidence-intervals-for-a-proportion.html)
+---------------------------------------------------------------------
+<p><strong>Reading 5.2: Confidence intervals for a proportion.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 5.2</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

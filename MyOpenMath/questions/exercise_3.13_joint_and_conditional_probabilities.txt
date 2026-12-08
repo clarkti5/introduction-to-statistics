@@ -1,0 +1,103 @@
+MyOpenMath question: Exercise 3.13, Joint and conditional probabilities
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: (a) and (c) multiple choice with the
+  reasoning built in, (b) three probabilities and (d) one probability,
+  rounded to four decimal places.
+- P(A), P(B) and the given P(A and B) are randomized (P(A) 0.2-0.4,
+  P(B) 0.5-0.8, P(A and B) at least 0.03 away from P(A)P(B), so (c) is
+  always "not independent"). Set $usebook = 1 for the book's numbers.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.13 (OpenIntro Statistics 4e): Joint and conditional probabilities
+$anstypes = "choices,number,number,number,choices,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $pa = 0.3
+  $pb = 0.7
+  $pab = 0.1
+} else {
+  {
+    $pa = rand(2,4)/10
+    $pb = rand(5,8)/10
+    $pab = rand(5,18)/100
+  } where (abs($pab - $pa*$pb) >= 0.03 && $pab <= $pa)
+}
+$dprod = prettyreal($pa*$pb,4,"")
+$dor = prettyreal($pa+$pb-$pa*$pb,4,"")
+$dpab = prettyreal($pab,2,"")
+$dd = prettyreal($pab/$pb,4,"")
+
+// (a)
+$questions[0] = array("No, unless we also know that A and B are independent","Yes, P(A and B) = P(A) &times; P(B) always","Yes, P(A and B) = P(A) + P(B)","No, it can never be computed")
+$answer[0] = 0
+// (b-i)
+$answer[1] = $pa*$pb
+$reqdecimals[1] = 4
+$showanswer[1] = "$dprod"
+// (b-ii)
+$answer[2] = $pa+$pb-$pa*$pb
+$reqdecimals[2] = 4
+$showanswer[2] = "$dor"
+// (b-iii)
+$answer[3] = $pa
+$reqdecimals[3] = 4
+$showanswer[3] = "$pa"
+// (c)
+$questions[4] = array("No, because the given P(A and B) does not equal P(A) &times; P(B)","Yes, because P(A) and P(B) are both between 0 and 1","Yes, because P(A and B) is less than P(A)","No, because P(A) + P(B) is not 1")
+$answer[4] = 0
+// (d)
+$answer[5] = $pab/$pb
+$reqdecimals[5] = 4
+$showanswer[5] = "`$dpab / $pb ~~ $dd`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>P(A) = $pa, P(B) = $pb</p>
+
+<p>(a) Can you compute P(A and B) if you only know P(A) and P(B)?<br/>[AB0]</p>
+
+<p>(b) Assuming that events A and B arise from independent random processes, answer the following. Round to four decimal places.</p>
+
+<p>(i) What is P(A and B)?<br/>[AB1]</p>
+
+<p>(ii) What is P(A or B)?<br/>[AB2]</p>
+
+<p>(iii) What is P(A | B)?<br/>[AB3]</p>
+
+<p>(c) If we are given that P(A and B) = $dpab, are the random variables giving rise to events A and B independent?<br/>[AB4]</p>
+
+<p>(d) If we are given that P(A and B) = $dpab, what is P(A | B)? Round to four decimal places.<br/>[AB5]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) No, but we could if A and B are independent.</p>
+
+<p>(b) (i) P(A and B) = $pa &times; $pb = $dprod. (ii) P(A or B) = $pa + $pb &minus; $dprod = $dor. (iii) P(A | B) = P(A) = $pa.</p>
+
+<p>(c) No, because $dpab &ne; $dprod, where $dprod was the value computed under independence in part (b).</p>
+
+<p>(d) P(A | B) = P(A and B) / P(B) = `$dpab / $pb ~~` $dd.</p>

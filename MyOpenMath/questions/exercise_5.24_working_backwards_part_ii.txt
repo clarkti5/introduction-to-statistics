@@ -1,0 +1,91 @@
+MyOpenMath question: Exercise 5.24, Working backwards, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: the positive Z-score for this p-value
+  (two decimal places, accepted within 0.01), the standard error (four
+  decimal places, accepted within 0.0001), and both sample proportions
+  that give this p-value (smaller and larger; four decimal places,
+  accepted within 0.002). The book accepts either one; the question asks
+  for both.
+- The null value (0.85-0.95) and the sample size (1,000-2,000) are randomized. Set $usebook = 1 for the book's numbers (0.9, 1,429).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.24 (OpenIntro Statistics 4e): Working backwards, Part II
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $p0 = 0.9
+  $n = 1429
+} else {
+  $p0 = rand(85,95)/100
+  $n = rand(1000,2000)
+}
+$pv = 0.01
+$zs = invnormalcdf(1 - $pv/2,8)
+$se = sqrt($p0*(1-$p0)/$n)
+$lo = $p0 - $zs*$se
+$hi = $p0 + $zs*$se
+$dzs = prettyreal($zs,2,"")
+$dzs4 = prettyreal($zs,4,"")
+$dse = prettyreal($se,4,"")
+$dlo = prettyreal($lo,4,"")
+$dhi = prettyreal($hi,4,"")
+$sn = prettyint($n)
+// |Z| for this p-value
+$answer[0] = $zs
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dzs (more precisely $dzs4)"
+// SE (uses p0)
+$answer[1] = $se
+$abstolerance[1] = 0.0001
+$showanswer[1] = "`sqrt($p0(1 - $p0)/$n) ~~ $dse`"
+// smaller p-hat
+$answer[2] = $lo
+$abstolerance[2] = 0.002
+$showanswer[2] = "`$p0 - $dzs4 xx $dse ~~ $dlo`"
+// larger p-hat
+$answer[3] = $hi
+$abstolerance[3] = 0.002
+$showanswer[3] = "`$p0 + $dzs4 xx $dse ~~ $dhi`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>You are given the following hypotheses:</p>
+<p style="margin-left:2em;">`H_0: p = $p0`<br/>`H_A: p != $p0`</p>
+<p>We know the sample size is $sn. For what sample proportion would the p-value be equal to 0.01? Assume that all conditions necessary for inference are satisfied. Round the Z-score to two decimal places and the other answers to four decimal places.</p>
+
+<p>What positive Z-score gives a two-sided p-value of 0.01? Z = [AB0]</p>
+
+<p>Standard error: `SE` = [AB1]</p>
+
+<p>There are two sample proportions that give this p-value. Smaller: `hat(p)` = [AB2] &nbsp;&nbsp; Larger: `hat(p)` = [AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>If the p-value is 0.01, the test statistic would be either Z = &minus;$dzs or Z = $dzs (more precisely $dzs4). The standard error, using the null value, is `SE = sqrt(($p0(1 - $p0))/$n) ~~ $dse`.</p>
+
+<p>Set up the test statistic formula and solve for `hat(p)`: `$dzs4 = (hat(p) - $p0)/$dse -> hat(p) ~~ $dhi`. Alternatively, if Z = &minus;$dzs4 was used: `hat(p) ~~ $dlo`.</p>
+<p><small>The solutions manual uses Z = 2.58 and rounds to 0.92 and 0.88; with four decimal places the answers are about 0.9205 and 0.8795.</small></p>

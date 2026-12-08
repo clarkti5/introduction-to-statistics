@@ -1,0 +1,31 @@
+MyOpenMath Reading Assignment: Section 2.2, Considering categorical data
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Guided Practice 2.23  Interpreting 0.451 and 0.802
+  2. Guided Practice 2.24  Interpreting 0.122 and 0.135
+  3. Example 2.25          Spam: row or column proportions?
+  4. Example 2.26          Row or column for the loans table?
+  5. Example 2.27          Which bar plot when?
+  6. Guided Practice 2.28  Comparing county incomes across groups
+  7. Guided Practice 2.29  Box plots vs. hollow histograms
+
+Guided Practice 2.28: the book's printed answer gives medians that don't
+match its own figure; the key follows the figure (see that file).
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 2.2 HTML page is hosted; locally it
+is ch_summarizing_data/HTML/2-2-considering-categorical-data.html)
+---------------------------------------------------------------------
+<p><strong>Reading 2.2: Considering categorical data.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 2.2</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

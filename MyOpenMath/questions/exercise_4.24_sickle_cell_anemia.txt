@@ -1,0 +1,100 @@
+MyOpenMath question: Exercise 4.24, Sickle cell anemia
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four probabilities, equally weighted, rounded to four decimal places.
+- Binomial, geometric, negative binomial and Poisson probabilities are
+  exact, rounded to four decimal places (strict, as in Chapter 3).
+- The number of children (3-5) and the child in (d) (2nd to the last
+  child) are randomized; the genetic probabilities stay as in the book.
+  Set $usebook = 1 for the book's numbers (3 children, 3rd).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.24 (OpenIntro Statistics 4e): Sickle cell anemia
+$anstypes = "number,number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $n = 3
+  $j = 3
+} else {
+  $n = rand(3,5)
+  $j = rand(2,$n)
+}
+$pa = nCr($n,2)*(0.25)^(2)*(1-(0.25))^(($n)-(2))
+$pb = 0.75^$n
+$pc = 1 - 0.75^$n
+$j1 = $j - 1
+$pd = 0.75^$j1*0.25
+$n2 = $n - 2
+$dpa = prettyreal($pa,4,"")
+$dpb = prettyreal($pb,4,"")
+$dpc = prettyreal($pc,4,"")
+$dpd = prettyreal($pd,4,"")
+if ($j == 2) {
+  $ord = "2nd"
+}
+if ($j == 3) {
+  $ord = "3rd"
+}
+if ($j >= 4) {
+  $ord = $j . "th"
+}
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "$dpa"
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "$dpb"
+// (c)
+$answer[2] = $pc
+$reqdecimals[2] = 4
+$showanswer[2] = "$dpc"
+// (d)
+$answer[3] = $pd
+$reqdecimals[3] = 4
+$showanswer[3] = "$dpd"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Sickle cell anemia is a genetic blood disorder where red blood cells lose their flexibility and assume an abnormal, rigid, &ldquo;sickle&rdquo; shape, which results in a risk of various complications. If both parents are carriers of the disease, then a child has a 25% chance of having the disease, 50% chance of being a carrier, and 25% chance of neither having the disease nor being a carrier. If two parents who are carriers of the disease have $n children, what is the probability that the following happen? Round to four decimal places.</p>
+
+<p>(a) two will have the disease?<br/>[AB0]</p>
+
+<p>(b) none will have the disease?<br/>[AB1]</p>
+
+<p>(c) at least one will neither have the disease nor be a carrier?<br/>[AB2]</p>
+
+<p>(d) the first child with the disease will be the $ord child?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Using the binomial distribution with n = $n and p = 0.25: `P(X = 2) = (($n),(2)) 0.25^2 0.75^$n2 ~~` $dpa.</p>
+
+<p>(b) `P(X = 0) = 0.75^$n ~~` $dpb.</p>
+
+<p>(c) Using the binomial distribution with n = $n and p = 0.25 (neither): P(X &ge; 1) = 1 &minus; P(X = 0) = `1 - 0.75^$n ~~` $dpc.</p>
+
+<p>(d) Let X be the trial at which the first success (disease) occurs. Using a geometric distribution with p = 0.25: `P(X = $j) = 0.75^$j1 xx 0.25 ~~` $dpd.</p>

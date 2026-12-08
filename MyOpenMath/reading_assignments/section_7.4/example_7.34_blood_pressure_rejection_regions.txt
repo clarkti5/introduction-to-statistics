@@ -1,0 +1,50 @@
+MyOpenMath question: Reading 7.4, Example 7.34, A blood pressure trial: rejection regions
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the boundaries (accepts ±3.3262, from the
+  unrounded SE and z*, through the book's ±3.332).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.4: Example 7.34, A blood pressure trial: rejection regions (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = -3.3291
+$abstolerance[0] = 0.003
+$showanswer[0] = "-1.96 × 1.70 ≈ -3.332"
+$answer[1] = 3.3291
+$abstolerance[1] = 0.003
+$showanswer[1] = "1.96 × 1.70 ≈ 3.332"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A pharmaceutical company has developed a new drug for lowering blood pressure and is preparing a clinical trial. They recruit people who are taking a particular standard blood pressure medication; people in the control group will continue to take their current medication. Previous studies suggest the standard deviation of patients&rsquo; systolic blood pressures will be about 12 mmHg, with a roughly symmetric distribution.</p><p>The null distribution of `bar(x)_(trmt) - bar(x)_(ctrl)` is approximately normal with mean 0 and standard error about 1.70. For `alpha = 0.05`, we would reject `H_0` if the difference is in the lower 2.5% or upper 2.5% tail. Find the boundaries of the rejection regions (three decimal places).</p>
+
+<p>Reject `H_0` if the difference is smaller than [AB0] or larger than [AB1].</p>
+
+<p><small>Example 7.34, OpenIntro Statistics Section 7.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Lower 2.5%: for the normal model, this is 1.96 standard errors below 0, so any difference smaller than `-1.96 xx 1.70 = -3.332` mmHg. Upper 2.5%: any difference larger than `1.96 xx 1.70 = 3.332` mmHg.</p>

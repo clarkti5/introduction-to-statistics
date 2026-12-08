@@ -1,0 +1,48 @@
+MyOpenMath question: Exercise 2.23, Views on the DREAM Act
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload dreamact.png (it is in this folder),
+   set its variable name to:   dream
+   and its description to:
+   A mosaic plot with columns Conservative, Moderate and Liberal (Liberal the narrowest) and rows Support, Not support and Not sure. About half of conservatives and moderates support the DREAM Act and somewhat under half do not; about two-thirds of liberals support it. A thin Not sure band appears in each column.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice part. The reasoning is built into the options.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.23 (OpenIntro Statistics 4e): Views on the DREAM Act
+$anstypes = "choices"
+
+$questions[0] = array("No. The vertical locations at which the ideological groups break into the Support, Not support, and Not sure categories differ, so the likelihood of supporting the DREAM Act varies by political ideology.","Yes. Each ideology group has respondents in all three response categories.","Yes. The widths of the columns differ, so the groups are different sizes but have the same views.","No. There are fewer liberals than conservatives or moderates in the sample.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A random sample of registered voters from Tampa, FL were asked if they support the DREAM Act, a proposed law which would provide a path to citizenship for people brought illegally to the US as children. The survey also collected information on the political ideology of the respondents.</p>
+
+<p style="text-align:center;">$dream</p>
+
+<p>Based on the mosaic plot shown above, do views on the DREAM Act and political ideology appear to be independent?<br/>[AB0]</p>
+
+<p><small>Source: SurveyUSA, News Poll #18927, data collected Jan 27-29, 2012. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The vertical locations at which the ideological groups break into the Yes, No, and Not Sure categories differ, which indicates that likelihood of supporting the DREAM act varies by political ideology. This suggests that the two variables may be dependent.</p>

@@ -1,0 +1,35 @@
+MyOpenMath Reading Assignment: Section 7.4, Power calculations for a difference of means
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 7.31          Blood pressure trial: hypotheses
+  2. Example 7.32          SE with 100 per group
+  3. Example 7.33          The null distribution
+  4. Example 7.34          Rejection regions
+  5. Example 7.35          Power with 100 per group
+  6. Guided Practice 7.36  Power with 500 per group
+  7. Example 7.37          Sample size for 80% power
+  8. Guided Practice 7.38  Separation for 90% power, alpha 0.01
+  9. Guided Practice 7.39  What should the power be?
+
+All 9 items fit one reading assignment; they build one running example.
+Where the book rounds SE, z*, or Z, answers accept the range from the
+book's value to the unrounded software value.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 7.4 HTML page is hosted; locally it
+is ch_inference_for_means/HTML/7-4-power-calculations-for-a-difference-of-means.html)
+---------------------------------------------------------------------
+<p><strong>Reading 7.4: Power calculations for a difference of means.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 7.4</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

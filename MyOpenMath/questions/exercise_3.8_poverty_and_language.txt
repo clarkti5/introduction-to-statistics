@@ -1,0 +1,134 @@
+MyOpenMath question: Exercise 3.8, Poverty and language
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: (a) and (f) multiple choice with the
+  reasoning built in, (b)-(e) percents rounded to two decimal places.
+- The book's part (b) asks students to draw a Venn diagram. Here (b)
+  asks for the one region the other parts don't cover; the Venn diagram,
+  drawn from the student's own numbers with showasciisvg, is in the
+  Detailed Solution, with the regions also listed in text.
+- The percents are randomized to one decimal place (poverty 12.0-17.0%,
+  foreign language 18.0-23.0%, both 3.0-5.5%), and a where condition
+  keeps the product at least 0.8 points away from P(both), so (f) is
+  always "dependent." Set $usebook = 1 for the book's numbers.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.8 (OpenIntro Statistics 4e): Poverty and language
+$anstypes = "choices,number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $pa = 14.6
+  $pb = 20.7
+  $pb2 = 4.2
+} else {
+  {
+    $pa = rand(120,170)/10
+    $pb = rand(180,230)/10
+    $pb2 = rand(30,55)/10
+  } where (abs($pa*$pb/100 - $pb2) >= 0.8)
+}
+
+// regions (percents)
+$aonly = $pa - $pb2
+$bonly = $pb - $pb2
+$union = $pa + $pb - $pb2
+$neither = 100 - $union
+$prod = $pa*$pb/100
+$daonly = prettyreal($aonly,1,"")
+$dboth = prettyreal($pb2,1,"")
+$dbonly = prettyreal($bonly,1,"")
+$dneither = prettyreal($neither,1,"")
+$dunion = prettyreal($union,1,"")
+$dprod = prettyreal($prod,2,"")
+
+// (a) disjoint?
+$questions[0] = array("No. Some people are in both groups, so the events can happen at the same time.","Yes. A person cannot be in both groups.","Yes. The two percents add to less than 100%.","No. The two percents are different.")
+$answer[0] = 0
+// (b) Foreign language only, percent
+$answer[1] = $bonly
+$reqdecimals[1] = 2
+$showanswer[1] = "$dbonly"
+// (c) Below poverty line only, percent
+$answer[2] = $aonly
+$reqdecimals[2] = 2
+$showanswer[2] = "$daonly"
+// (d) either, percent
+$answer[3] = $union
+$reqdecimals[3] = 2
+$showanswer[3] = "$dunion"
+// (e) neither, percent
+$answer[4] = $neither
+$reqdecimals[4] = 2
+$showanswer[4] = "$dneither"
+// (f) independent?
+$questions[5] = array("No. P(Below poverty line) &times; P(Foreign language) does not equal P(both), so the events are dependent.","Yes. P(Below poverty line) &times; P(Foreign language) equals P(both).","Yes. The survey respondents were randomly sampled.","No. The events are disjoint, so they must be dependent.")
+$answer[5] = 0
+
+// Venn diagram for the Detailed Solution, drawn from this student's numbers
+$venn = 'initPicture(0,100,0,62);'
+$venn .= 'rect([2,2],[98,60]);circle([39,29],22);circle([61,29],22);'
+$venn .= 'text([30,56],"Below poverty line");text([70,56],"Foreign language");'
+$venn .= 'text([28,29],"' . "$daonly%" . '");'
+$venn .= 'text([50,29],"' . "$dboth%" . '");'
+$venn .= 'text([72,29],"' . "$dbonly%" . '");'
+$venn .= 'text([82,6],"' . "Neither: $dneither%" . '");'
+$vennalt = "Venn diagram with overlapping circles Below poverty line and Foreign language. Below poverty line only: $daonly%. Both: $dboth%. Foreign language only: $dbonly%. Neither: $dneither%."
+$venn = showasciisvg($venn,420,260,$vennalt)
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The American Community Survey is an ongoing survey that provides data every year to give communities the current information they need to plan investments and services. The 2010 American Community Survey estimates that $pa% of Americans live below the poverty line, $pb% speak a language other than English (foreign language) at home, and $pb2% fall into both categories.</p>
+
+<p>(a) Are living below the poverty line and speaking a foreign language at home disjoint?<br/>[AB0]</p>
+
+<p>(b) What percent of Americans speak a foreign language at home but do not live below the poverty line? Round to two decimal places.<br/>[AB1] %</p>
+
+<p>(c) What percent of Americans live below the poverty line and only speak English at home? Round to two decimal places.<br/>[AB2] %</p>
+
+<p>(d) What percent of Americans live below the poverty line or speak a foreign language at home? Round to two decimal places.<br/>[AB3] %</p>
+
+<p>(e) What percent of Americans live above the poverty line and only speak English at home? Round to two decimal places.<br/>[AB4] %</p>
+
+<p>(f) Is the event that someone lives below the poverty line independent of the event that the person speaks a foreign language at home?<br/>[AB5]</p>
+
+<p><small>Source: U.S. Census Bureau, 2010 American Community Survey 1-Year Estimates, Characteristics of People by Language Spoken at Home. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) No, there are people who are both living below the poverty line and speak a language other than English at home.</p>
+
+<p>The Venn diagram below summarizes the variables and their probabilities.</p>
+<p style="text-align:center;">$venn</p>
+<p>Below poverty line only: $daonly%. Both: $dboth%. Foreign language only: $dbonly%. Neither: $dneither%.</p>
+
+<p>(b) Since $pb% speak a foreign language at home and $pb2% are also below the poverty line, the other $dbonly% are not.</p>
+
+<p>(c) Each person living below the poverty line either speaks only English at home or doesn&rsquo;t. Since $pa% of Americans live below the poverty line and $pb2% also speak a foreign language at home, the other $daonly% only speak English at home.</p>
+
+<p>(d) Using the General Addition Rule: P(below PL or speak FL) = P(below PL) + P(speak FL) &minus; P(both) = $pa% + $pb% &minus; $pb2% = $dunion%.</p>
+
+<p>(e) P(neither below PL nor speak FL) = 100% &minus; $dunion% = $dneither%.</p>
+
+<p>(f) P(below PL) &times; P(speak FL) = $dprod%, which does not equal P(below PL and speak FL) = $pb2%, therefore the events are dependent.</p>

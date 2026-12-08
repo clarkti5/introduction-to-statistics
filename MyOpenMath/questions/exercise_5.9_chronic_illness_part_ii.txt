@@ -1,0 +1,62 @@
+MyOpenMath question: Exercise 5.9, Chronic illness, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted, each a true/false
+  statement with the reasoning built into the choices.
+- Nothing is randomized (the parts refer to the numbers in the book).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.9 (OpenIntro Statistics 4e): Chronic illness, Part II
+$anstypes = "choices,choices,choices,choices"
+
+$questions[0] = array("False. Confidence intervals provide a range of plausible values, and sometimes the truth is missed: a 95% confidence interval misses about 5% of the time.","True. A 95% confidence interval always contains the true value.","True. The interval was built from a large, random sample.","False. The interval is about the sample, so it cannot contain the population value.")
+$answer[0] = 0
+$questions[1] = array("True. About 95% of 95% confidence intervals capture the true population value, so about 950 of the 1,000 intervals would contain it.","False. Each interval contains the true value with certainty, so all 1,000 would.","False. About 950 of the intervals would contain the sample proportion of 45%, not the true value.","True. About 950 of the 1,000 sample proportions would be 45%.")
+$answer[1] = 0
+$questions[2] = array("True. The 95% confidence interval from Exercise 5.7 (about 42.6% to 47.4%) does not include 50%, so a test of p = 0.5 at the 0.05 level would reject the null hypothesis.","False. The interval includes 50%.","False. A confidence interval cannot be used to evaluate a hypothesis.","True. The point estimate, 45%, is below 50%, which is all that is needed.")
+$answer[2] = 0
+$questions[3] = array("False. The standard error describes the uncertainty in the overall estimate from natural fluctuations due to randomness, not the uncertainty in individuals&rsquo; responses.","True. The standard error is the percent of respondents who were unsure.","True. The standard error measures how many people gave uncertain answers.","False. Only 0.6% of people were uncertain, half the standard error.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In 2013, the Pew Research Foundation reported that &ldquo;45% of U.S. adults report that they live with one or more chronic conditions&rdquo;, and the standard error for this estimate is 1.2%. Identify each of the following statements as true or false, and choose the explanation that justifies your answer.</p>
+
+<p>(a) We can say with certainty that the confidence interval from Exercise 5.7 contains the true percentage of U.S. adults who suffer from a chronic illness.<br/>[AB0]</p>
+
+<p>(b) If we repeated this study 1,000 times and constructed a 95% confidence interval for each study, then approximately 950 of those confidence intervals would contain the true fraction of U.S. adults who suffer from chronic illnesses.<br/>[AB1]</p>
+
+<p>(c) The poll provides statistically significant evidence (at the `alpha = 0.05` level) that the percentage of U.S. adults who suffer from chronic illnesses is below 50%.<br/>[AB2]</p>
+
+<p>(d) Since the standard error is 1.2%, only 1.2% of people in the study communicated uncertainty about their answer.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) False. Confidence intervals provide a range of plausible values, and sometimes the truth is missed. A 95% confidence interval &ldquo;misses&rdquo; about 5% of the time.</p>
+
+<p>(b) True. Notice that the description focuses on the true population value.</p>
+
+<p>(c) True. If we examine the 95% confidence interval computed in Exercise 5.7, we can see that 50% is not included in this interval. This means that in a hypothesis test, we would reject the null hypothesis that the proportion is 0.5.</p>
+
+<p>(d) False. The standard error describes the uncertainty in the overall estimate from natural fluctuations due to randomness, not the uncertainty corresponding to individuals&rsquo; responses.</p>

@@ -1,0 +1,139 @@
+MyOpenMath question: Exercise 4.19, Underage drinking, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: (a) the mean and standard deviation
+  (rounded to two decimal places); (b) the Z-score (accepted within 0.01)
+  and multiple choice with the reasoning built in; (c) the probability
+  (four decimal places); (d) multiple choice.
+- The normal-approximation answer accepts anything from the smallest to
+  the largest of: the normal approximation without the continuity
+  correction, with the 0.5 correction, and the exact binomial probability (what GeoGebra gives) (plus 0.002 either
+  side).
+- The percent (60-80%), the sample size (40-60) and the count in (b)
+  (the first whole number at least 2.8 standard deviations above the
+  mean, so (b) is always "surprised") are randomized. Set $usebook = 1
+  for the book's numbers (70%, 50, 45).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.19 (OpenIntro Statistics 4e): Underage drinking, Part II
+$anstypes = "number,number,number,choices,number,choices"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $pp = 70
+  $n = 50
+} else {
+  $pp = rand(60,80)
+  $n = rand(40,60)
+}
+$p = $pp/100
+$mu = $n*$p
+$sd = sqrt($n*$p*(1-$p))
+if ($usebook == 1) {
+  $x = 45
+} else {
+  $x = ceil($mu + 2.8*$sd)
+}
+$z = ($x - $mu)/$sd
+$zc = ($x - 0.5 - $mu)/$sd
+$pn = 1 - normalcdf($z,8)
+$pc = 1 - normalcdf($zc,8)
+$x1 = $x - 1
+$cdf = 0
+for ($i=0..$x1) {
+  $cdf = $cdf + nCr($n,$i)*($p)^$i*(1-($p))^($n-$i)
+}
+$pe = 1 - $cdf
+$dmu = prettyreal($mu,2,"")
+$dsd = prettyreal($sd,2,"")
+$dz = prettyreal($z,2,"")
+$dzc = prettyreal($zc,2,"")
+$dpn = prettyreal($pn,4,"")
+$dpc = prettyreal($pc,4,"")
+$dpe = prettyreal($pe,4,"")
+// (a) mean
+$answer[0] = $mu
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dmu"
+// (a) SD
+$answer[1] = $sd
+$abstolerance[1] = 0.01
+$showanswer[1] = "$dsd"
+// (b) Z
+$answer[2] = $z
+$abstolerance[2] = 0.01
+$showanswer[2] = "`($x - $dmu)/$dsd ~~ $dz`"
+// (b)
+$questions[3] = array("Yes. $x is more than 2 standard deviations above the mean (Z = $dz), so it would be an unusual observation.","No. $x is less than 2 standard deviations from the mean, so it would not be unusual.","No. Any number of people between 0 and $n is possible, so nothing is surprising.","Yes. $x is more than half of the sample.")
+$answer[3] = 0
+// (c) P(X >= x)
+$lo4 = $pn
+$hi4 = $pn
+if ($pc < $lo4) {
+  $lo4 = $pc
+}
+if ($pc > $hi4) {
+  $hi4 = $pc
+}
+if ($pe < $lo4) {
+  $lo4 = $pe
+}
+if ($pe > $hi4) {
+  $hi4 = $pe
+}
+$answer[4] = ($lo4 + $hi4)/2
+$abstolerance[4] = ($hi4 - $lo4)/2 + 0.002
+$showanswer[4] = "$dpn (normal approximation); $dpc (with the 0.5 correction); $dpe (exact binomial)"
+// (d)
+$questions[5] = array("The probability is very small, which agrees with (b): observing $x or more would be unusual.","The probability is large, which contradicts (b).","The probability is small, so (b) must have been wrong.","The two parts are unrelated, since one uses a Z-score and the other a probability.")
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>We learned in Exercise 4.17 that about $pp% of 18-20 year olds consumed alcoholic beverages in any given year. We now consider a random sample of $n 18-20 year olds.</p>
+
+<p>(a) How many people would you expect to have consumed alcoholic beverages? And with what standard deviation? Round to two decimal places.</p>
+<p>Mean = [AB0] &nbsp;&nbsp; Standard deviation = [AB1]</p>
+
+<p>(b) Would you be surprised if there were $x or more people who have consumed alcoholic beverages? First find the Z-score of $x. Round Z-scores to two decimal places.</p>
+<p>Z = [AB2]</p>
+<p>[AB3]</p>
+
+<p>(c) What is the probability that $x or more people in this sample have consumed alcoholic beverages? Round to four decimal places.<br/>[AB4]</p>
+
+<p>(d) How does this probability relate to your answer to part (b)?<br/>[AB5]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Binomial with n = $n and p = $p: `mu = np = $n xx $p = $dmu`, `sigma = sqrt(np(1-p)) = sqrt($n xx $p xx (1 - $p)) ~~ $dsd`.</p>
+
+<p>(b) `Z = ($x - $dmu)/$dsd ~~ $dz`. $x is more than 2 standard deviations above the mean, so we can assume that it is an unusual observation. Therefore yes, we would be surprised.</p>
+
+<p>(c) Since np and n(1 &minus; p) are both at least 10, we can use the normal approximation, N($dmu, $dsd): P(X &ge; $x) = P(Z &gt; $dz) &asymp; $dpn. With the 0.5 correction, P(Z &gt; $dzc) &asymp; $dpc. (The exact binomial probability is $dpe.)</p>
+
+<p>(d) This probability is very small, which is consistent with (b): it would be unusual to observe $x or more 18-20 year olds who have consumed alcohol in a random sample of $n.</p>
+
+<p><small>Normal probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

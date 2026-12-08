@@ -1,0 +1,72 @@
+MyOpenMath question: Exercise 3.4, Backgammon
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: (a) and (b) probabilities rounded to
+  four decimal places, (c) multiple choice. The book asks students to
+  show the rolls are equally likely; (a) and (b) compute both.
+- NOTE: the exact probability is 1/1296 = 0.000772, which rounds to
+  0.0008 at four decimal places.
+- The friend's doubles are randomized (each 1 to 5). The book's text and
+  the manual disagree on them (two 3s twice vs. 1s then 3s); either way
+  the answer is the same.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.4 (OpenIntro Statistics 4e): Backgammon
+$anstypes = "number,number,choices"
+
+$f1 = rand(1,5)
+$f2 = rand(1,5)
+
+// (a) your rolls
+$answer[0] = (1/36)^2
+$reqdecimals[0] = 4
+$showanswer[0] = "`(1/6 xx 1/6) xx (1/6 xx 1/6) = 1/1296 ~~ 0.0008`"
+// (b) your friend's rolls
+$answer[1] = (1/36)^2
+$reqdecimals[1] = 4
+$showanswer[1] = "`(1/6 xx 1/6) xx (1/6 xx 1/6) = 1/1296 ~~ 0.0008`"
+
+// (c)
+$questions[2] = array("They are equally likely: each sequence of two specific double rolls has probability 1/1296.","Your rolls are less likely, because 6 is the highest number on a die.","Your rolls are less likely, because rolling the same double twice in a row is unusual.","Your friend&rsquo;s rolls are less likely, because his two doubles were different numbers.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Backgammon is a board game for two players in which the playing pieces are moved according to the roll of two dice. Players win by removing all of their pieces from the board, so it is usually good to roll high numbers. You are playing backgammon with a friend and you roll two 6s in your first roll and two 6s in your second roll. Your friend rolls two {$f1}s in his first roll and two {$f2}s in his second roll. Your friend claims that you are cheating, because rolling double 6s twice in a row is very unlikely.</p>
+
+<p>(a) What is the probability of your two rolls (double 6s, then double 6s)? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) What is the probability of your friend&rsquo;s two rolls (double {$f1}s, then double {$f2}s)? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) How do the two probabilities compare?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) P(your rolls) = P(six and six on the first roll) &times; P(six and six on the second roll) = `(1/6 xx 1/6) xx (1/6 xx 1/6) = 1/1296 ~~ 0.0008`.</p>
+
+<p>(b) P(friend&rsquo;s rolls) = P($f1 and $f1 on the first roll) &times; P($f2 and $f2 on the second roll) = `(1/6 xx 1/6) xx (1/6 xx 1/6) = 1/1296 ~~ 0.0008`.</p>
+
+<p>(c) Both outcomes have equal probability.</p>

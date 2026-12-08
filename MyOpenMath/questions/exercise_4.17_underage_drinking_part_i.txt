@@ -1,0 +1,100 @@
+MyOpenMath question: Exercise 4.17, Underage drinking, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) multiple choice with the reasoning
+  built in; (b)-(e) binomial probabilities rounded to four decimal places.
+- Binomial, geometric, negative binomial and Poisson probabilities are
+  exact, rounded to four decimal places (strict, as in Chapter 3).
+- The percent is randomized (60.0-80.0%), and so is the number in (b)
+  (4-8 of 10; (c) asks about the complementary count, as in the book).
+  Set $usebook = 1 for the book's numbers (69.7%, 6).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.17 (OpenIntro Statistics 4e): Underage drinking, Part I
+$anstypes = "choices,number,number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $pp = 69.7
+  $k = 6
+} else {
+  $pp = rand(600,800)/10
+  $k = rand(4,8)
+}
+$p = $pp/100
+$q = 1 - $p
+$k2 = 10 - $k
+$pb = nCr(10,$k)*($p)^($k)*(1-($p))^((10)-($k))
+$pd = nCr(5,0)*($p)^(0)*(1-($p))^((5)-(0)) + nCr(5,1)*($p)^(1)*(1-($p))^((5)-(1)) + nCr(5,2)*($p)^(2)*(1-($p))^((5)-(2))
+$pe = 1 - $q^5
+$dpb = prettyreal($pb,4,"")
+$dpd = prettyreal($pd,4,"")
+$dpe = prettyreal($pe,4,"")
+$dq5 = prettyreal($q^5,4,"")
+// (a)
+$questions[0] = array("Yes. The trials are independent (a random sample), the number of trials is fixed (n = 10), each trial has two outcomes (consumed alcohol or not), and the probability of a success is the same for each trial (p = $p).","No. The probability of a success is not 0.5, so the binomial distribution cannot be used.","No. The people in the sample are not independent, since they are all the same age group.","Yes, but only because the sample size is at least 30.")
+$answer[0] = 0
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "`((10),($k)) ($p)^$k ($q)^$k2 ~~ $dpb`"
+// (c) the complement count
+$answer[2] = $pb
+$reqdecimals[2] = 4
+$showanswer[2] = "$dpb (same as (b))"
+// (d) at most 2 of 5
+$answer[3] = $pd
+$reqdecimals[3] = 4
+$showanswer[3] = "$dpd"
+// (e) at least 1 of 5
+$answer[4] = $pe
+$reqdecimals[4] = 4
+$showanswer[4] = "`1 - $q^5 ~~ $dpe`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Data collected by the Substance Abuse and Mental Health Services Administration (SAMSHA) suggests that $pp% of 18-20 year olds consumed alcoholic beverages in any given year. Round to four decimal places.</p>
+
+<p>(a) Suppose a random sample of ten 18-20 year olds is taken. Is the use of the binomial distribution appropriate for calculating the probability that exactly $k consumed alcoholic beverages?<br/>[AB0]</p>
+
+<p>(b) Calculate the probability that exactly $k out of 10 randomly sampled 18-20 year olds consumed an alcoholic drink.<br/>[AB1]</p>
+
+<p>(c) What is the probability that exactly $k2 out of ten 18-20 year olds have not consumed an alcoholic beverage?<br/>[AB2]</p>
+
+<p>(d) What is the probability that at most 2 out of 5 randomly sampled 18-20 year olds have consumed alcoholic beverages?<br/>[AB3]</p>
+
+<p>(e) What is the probability that at least 1 out of 5 randomly sampled 18-20 year olds have consumed alcoholic beverages?<br/>[AB4]</p>
+
+<p><small>Source: SAMHSA, Office of Applied Studies, National Survey on Drug Use and Health, 2007 and 2008. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Binomial conditions are met: (1) Independent trials: In a random sample, whether or not one 18-20 year old has consumed alcohol does not depend on whether or not another one has. (2) Fixed number of trials: n = 10. (3) Only two outcomes at each trial: Consumed or did not consume alcohol. (4) Probability of a success is the same for each trial: p = $p.</p>
+
+<p>(b) `P(X = $k) = ((10),($k)) ($p)^$k ($q)^$k2 ~~` $dpb.</p>
+
+<p>(c) Exactly $k2 who have not consumed alcohol is the same as exactly $k who have, so the probability is again $dpb.</p>
+
+<p>(d) With n = 5: P(X &le; 2) = P(X = 0) + P(X = 1) + P(X = 2) &asymp; $dpd.</p>
+
+<p>(e) P(X &ge; 1) = 1 &minus; P(X = 0) = `1 - $q^5 ~~` $dpe.</p>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 6.41: Shipping holiday gifts</title>
+<meta name="exercise-number" content="6.41">
+<meta name="exercise-title" content="Shipping holiday gifts">
+<meta name="exercise-label" content="ship_gifts_chisq_indep_conditions">
+<meta name="chapter" content="6">
+<meta name="section" content="Chapter 6 exercises">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="ship_gifts_chisq_indep_conditions" data-number="6.41">
+<p><span class="eoce-num">6.41</span> <strong class="eoce-title">Shipping holiday gifts.</strong> A local news survey asked 500 randomly sampled Los Angeles residents which shipping carrier they prefer to use for shipping holiday gifts. The table below shows the distribution of responses by age group as well as the expected counts for each cell (shown in parentheses).</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="6" style="text-align: center;"><em>Age</em></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td colspan="2" style="text-align: center;">18-34</td>
+<td colspan="2" style="text-align: center;">35-54</td>
+<td colspan="2" style="text-align: center;">55+</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="odd">
+<td rowspan="5" style="text-align: left;"><em>Shipping Method</em></td>
+<td style="text-align: left;">USPS</td>
+<td style="text-align: center;">72</td>
+<td style="text-align: center;"><span style="color: #569bbd">(81)</span></td>
+<td style="text-align: center;">97</td>
+<td style="text-align: center;"><span style="color: #569bbd">(102)</span></td>
+<td style="text-align: center;">76</td>
+<td style="text-align: center;"><span style="color: #569bbd">(62)</span></td>
+<td style="text-align: center;">245</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UPS</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;"><span style="color: #569bbd">(53)</span></td>
+<td style="text-align: center;">76</td>
+<td style="text-align: center;"><span style="color: #569bbd">(68)</span></td>
+<td style="text-align: center;">34</td>
+<td style="text-align: center;"><span style="color: #569bbd">(41)</span></td>
+<td style="text-align: center;">162</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FedEx</td>
+<td style="text-align: center;">31</td>
+<td style="text-align: center;"><span style="color: #569bbd">(21)</span></td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;"><span style="color: #569bbd">(27)</span></td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;"><span style="color: #569bbd">(16)</span></td>
+<td style="text-align: center;">64</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Something else</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"><span style="color: #569bbd">(5)</span></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><span style="color: #569bbd">(7)</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span style="color: #569bbd">(4)</span></td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Not sure</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span style="color: #569bbd">(5)</span></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><span style="color: #569bbd">(5)</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span style="color: #569bbd">(3)</span></td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Total</td>
+<td colspan="2" style="text-align: center;">165</td>
+<td colspan="2" style="text-align: center;">209</td>
+<td colspan="2" style="text-align: center;">126</td>
+<td style="text-align: center;">500</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>State the null and alternative hypotheses for testing for independence of age and preferred shipping method for holiday gifts among Los Angeles residents.</p></li>
+<li><p>Are the conditions for inference using a chi-square test satisfied?</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) <span class="math inline">\(H_0\)</span>: The age of Los Angeles residents is independent of shipping carrier preference variable. <span class="math inline">\(H_A\)</span>: The age of Los Angeles residents is associated with the shipping carrier preference variable. (b) The conditions are not satisfied since some expected counts are below 5.</p></div>
+<p class="meta">Exercise 6.41, from <a href="../../ch_inference_for_props/HTML/6-5-chapter-exercises.html#ship_gifts_chisq_indep_conditions">Chapter 6 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

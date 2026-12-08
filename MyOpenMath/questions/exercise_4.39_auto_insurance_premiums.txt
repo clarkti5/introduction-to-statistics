@@ -1,0 +1,125 @@
+MyOpenMath question: Exercise 4.39, Auto insurance premiums
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: (a) the Z-score (rounded to two decimal
+  places, accepted within 0.01); (b) the mean and the cutoff, read from
+  the problem (exact); (c) the standard deviation, rounded to two
+  decimal places, accepted within 1% (a table Z-score changes it by
+  about that much).
+- Normal probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator, and are accepted within a small tolerance so
+  that a student who uses a normal table or rounds Z first is not marked
+  wrong.
+- The numbers are randomized (mean $1,400-$1,900 in steps of $10, the top
+  10-30%, the cutoff $100-$300 above the mean). Set $usebook = 1 for the
+  book's numbers ($1,650, 25%, $1,800).
+- With the book's numbers the key gives $222.39; the book's $223.88
+  comes from the table Z-score 0.67.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.39 (OpenIntro Statistics 4e): Auto insurance premiums
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $m = 1650
+  $t = 25
+  $c = 1800
+} else {
+  $m = 10*rand(140,190)
+  $t = rand(10,30)
+  $c = $m + 10*rand(10,30)
+}
+$tp = 100 - $t
+$z = invnormalcdf($tp/100,6)
+$sd = ($c - $m)/$z
+$sm = prettyint($m)
+$sc = prettyint($c)
+$dz = prettyreal($z,2,"")
+$dsd = prettyreal($sd,2,"")
+$dz4 = prettyreal($z,4,"")
+$s0 = round($m - 2*$sd,0)
+$s1 = round($m - $sd,0)
+$s3 = round($m + $sd,0)
+$s4 = round($m + 2*$sd,0)
+// (a)
+$answer[0] = $z
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dz4"
+// (b) mean
+$answer[1] = $m
+// (b) cutoff
+$answer[2] = $c
+// (c) SD
+$answer[3] = $sd
+$reltolerance[3] = 0.01
+$showanswer[3] = "$dsd"
+$s = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa5 = $z
+if ($sa5 < -3.5) {
+  $sa5 = -3.5
+}
+$sb5 = 9
+if ($sb5 > 3.5) {
+  $sb5 = 3.5
+}
+$sh5 = "[" . $sa5 . ",0]"
+for ($i=0..40) {
+  $sx5 = $sa5 + ($sb5 - $sa5)*$i/40
+  $sh5 .= ",[" . round($sx5,4) . "," . round(0.398942*exp(-$sx5*$sx5/2),4) . "]"
+}
+$sh5 .= ",[" . $sb5 . ",0]"
+$s .= 'stroke="none";fill="lightblue";path([' . $sh5 . ']);'
+$s .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$s .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$s .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $s0 . '","below");'
+$s .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $s1 . '","below");'
+$s .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $m . '","below");'
+$s .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $s3 . '","below");'
+$s .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $s4 . '","below");'
+$s .= 'line([' . ($z) . ',0],[' . ($z) . ',0.45]);text([' . ($z) . ',0.45],"' . "" . $c . '","above");'
+$s = showasciisvg($s,420,170,"Premiums N($m, $dsd), the top $t% shaded above $c")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose a newspaper article states that the distribution of auto insurance premiums for residents of California is approximately normal with a mean of &#36;$sm. The article also states that $t% of California residents pay more than &#36;$sc.</p>
+
+<p>(a) What is the Z-score that corresponds to the top $t% (or the `$tp^(th)` percentile) of the standard normal distribution? Round Z-scores to two decimal places.<br/>[AB0]</p>
+
+<p>(b) What is the mean insurance cost? What is the cutoff for the `$tp^(th)` percentile?</p>
+<p>Mean = &#36;[AB1] &nbsp;&nbsp; Cutoff = &#36;[AB2]</p>
+
+<p>(c) Identify the standard deviation of insurance premiums in California. Round to two decimal places.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Z = $dz4 (software: the value with $tp% of the area below it).</p>
+
+<p>(b) `mu = $m` dollars, x = &#36;$sc.</p>
+
+<p>(c) `$dz4 = ($c - $m)/sigma`, so `sigma = ($c - $m)/$dz4 ~~` &#36;$dsd.</p>
+<p style="text-align:center;">$s</p>
+
+<p><small>Normal probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

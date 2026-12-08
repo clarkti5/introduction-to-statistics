@@ -1,0 +1,183 @@
+MyOpenMath question: Reading 3.2, Guided Practice 3.43, The parking garage: a tree with three primary branches
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- The tree is graded on a fill-in tree in the Question Text, built as an
+  HTML table with the branch lines drawn as cell borders, as in Exercise
+  3.19 (here with three primary branches): two drop-downs choose the variable for each level of branches
+  (the same two options, not shuffled), then a box on each branch and a
+  box for each joint probability. Branch and joint probabilities within
+  0.0001.
+- The Detailed Solution draws the tree with showasciisvg ($tree), followed
+  by the same tree as a table.
+- Then P(full) and P(sporting event | full), within 0.0001 (keys 0.25
+  and 0.56, as in the book). Twenty parts in all.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Guided Practice 3.43, The parking garage: a tree with three primary branches (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,number,number,number,number,number,number,number,number,number,number,number,number,number,number,number,number,number"
+
+loadlibrary("stats")
+$tvars = array("Event?","Garage")
+$questions[0] = $tvars
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$questions[1] = $tvars
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[0] = 0
+$answer[1] = 1
+$tp0 = 0.35
+$answer[2] = $tp0
+$abstolerance[2] = 0.0001
+$showanswer[2] = "0.35"
+$tc00 = 0.25
+$answer[5] = $tc00
+$abstolerance[5] = 0.0001
+$showanswer[5] = "0.25"
+$tj00 = $tp0*$tc00
+$dtj00 = prettyreal($tj00,4,"")
+$answer[11] = $tj00
+$abstolerance[11] = 0.0001
+$showanswer[11] = "0.35 &times; 0.25 = $dtj00"
+$tc01 = 0.75
+$answer[6] = $tc01
+$abstolerance[6] = 0.0001
+$showanswer[6] = "0.75"
+$tj01 = $tp0*$tc01
+$dtj01 = prettyreal($tj01,4,"")
+$answer[12] = $tj01
+$abstolerance[12] = 0.0001
+$showanswer[12] = "0.35 &times; 0.75 = $dtj01"
+$tp1 = 0.2
+$answer[3] = $tp1
+$abstolerance[3] = 0.0001
+$showanswer[3] = "0.2"
+$tc10 = 0.7
+$answer[7] = $tc10
+$abstolerance[7] = 0.0001
+$showanswer[7] = "0.7"
+$tj10 = $tp1*$tc10
+$dtj10 = prettyreal($tj10,4,"")
+$answer[13] = $tj10
+$abstolerance[13] = 0.0001
+$showanswer[13] = "0.2 &times; 0.7 = $dtj10"
+$tc11 = 0.3
+$answer[8] = $tc11
+$abstolerance[8] = 0.0001
+$showanswer[8] = "0.3"
+$tj11 = $tp1*$tc11
+$dtj11 = prettyreal($tj11,4,"")
+$answer[14] = $tj11
+$abstolerance[14] = 0.0001
+$showanswer[14] = "0.2 &times; 0.3 = $dtj11"
+$tp2 = 0.45
+$answer[4] = $tp2
+$abstolerance[4] = 0.0001
+$showanswer[4] = "0.45"
+$tc20 = 0.05
+$answer[9] = $tc20
+$abstolerance[9] = 0.0001
+$showanswer[9] = "0.05"
+$tj20 = $tp2*$tc20
+$dtj20 = prettyreal($tj20,4,"")
+$answer[15] = $tj20
+$abstolerance[15] = 0.0001
+$showanswer[15] = "0.45 &times; 0.05 = $dtj20"
+$tc21 = 0.95
+$answer[10] = $tc21
+$abstolerance[10] = 0.0001
+$showanswer[10] = "0.95"
+$tj21 = $tp2*$tc21
+$dtj21 = prettyreal($tj21,4,"")
+$answer[16] = $tj21
+$abstolerance[16] = 0.0001
+$showanswer[16] = "0.45 &times; 0.95 = $dtj21"
+$tree = 'initPicture(0,100,0,94);'
+$tree .= 'line([3,47.4],[30,75.4]);line([3,47.4],[30,47.4]);line([3,47.4],[30,19.4]);'
+$tree .= 'line([31,75.4],[58,83.8]);line([31,75.4],[58,67.0]);line([31,47.4],[58,55.8]);line([31,47.4],[58,39.0]);line([31,19.4],[58,27.8]);line([31,19.4],[58,11.0]);'
+$tree .= 'text([15,91],"Event?");text([45,91],"Garage");'
+$tree .= 'text([15,61.4],"Academic, 0.35","above");'
+$tree .= 'text([42,79.6],"Full, 0.25","above");'
+$tree .= 'text([59,83.8],"' . "0.35 * 0.25 = $dtj00" . '","right");'
+$tree .= 'text([42,71.2],"Not full, 0.75","below");'
+$tree .= 'text([59,67.0],"' . "0.35 * 0.75 = $dtj01" . '","right");'
+$tree .= 'text([15,47.4],"Sporting, 0.2","below");'
+$tree .= 'text([42,51.6],"Full, 0.7","above");'
+$tree .= 'text([59,55.8],"' . "0.2 * 0.7 = $dtj10" . '","right");'
+$tree .= 'text([42,43.2],"Not full, 0.3","below");'
+$tree .= 'text([59,39.0],"' . "0.2 * 0.3 = $dtj11" . '","right");'
+$tree .= 'text([15,33.4],"None, 0.45","below");'
+$tree .= 'text([42,23.6],"Full, 0.05","above");'
+$tree .= 'text([59,27.8],"' . "0.45 * 0.05 = $dtj20" . '","right");'
+$tree .= 'text([42,15.2],"Not full, 0.95","below");'
+$tree .= 'text([59,11.0],"' . "0.45 * 0.95 = $dtj21" . '","right");'
+$treealt = "Tree diagram. First branch, Event?: Academic 0.35; Sporting 0.2; None 0.45. Second branch, Garage: after Academic, Full 0.25 (joint $dtj00) and Not full 0.75 (joint $dtj01); after Sporting, Full 0.7 (joint $dtj10) and Not full 0.3 (joint $dtj11); after None, Full 0.05 (joint $dtj20) and Not full 0.95 (joint $dtj21)."
+$tree = showasciisvg($tree,560,470,$treealt)
+$answer[17] = $tj00+$tj10+$tj20
+$abstolerance[17] = 0.0001
+$showanswer[17] = "0.0875 + 0.14 + 0.0225 = 0.25"
+$answer[18] = $tj10/($tj00+$tj10+$tj20)
+$abstolerance[18] = 0.0001
+$showanswer[18] = "0.14/0.25 = 0.56"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Jose visits campus every Thursday evening. However, some days the parking garage is full, often due to college events. There are academic events on 35% of evenings, sporting events on 20% of evenings, and no events on 45% of evenings. When there is an academic event, the garage fills up about 25% of the time, and it fills up 70% of evenings with sporting events. On evenings when there are no events, it only fills up about 5% of the time. If Jose comes to campus and finds the garage full, what is the probability that there is a sporting event?</p>
+<p>Organize this information into a tree diagram. Choose the variable for each level of branches, then enter the probability on each branch and the joint probability at the end of each path. Round to four decimal places.</p>
+<table style="border-collapse:collapse; margin:0.75em 0;">
+<tr><td></td><td></td><th style="padding:0 6px 6px 6px; text-align:left; font-weight:normal;">[AB0]</th><th style="padding:0 6px 6px 6px; text-align:left; font-weight:normal;">[AB1]</th><th style="padding:0 6px 6px 6px; text-align:left;">Joint probability</th></tr>
+<tr><td rowspan="12" style="padding:0 4px; vertical-align:middle;">&#9679;</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Full, [AB5]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB11]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Academic, [AB2]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">Not full, [AB6]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB12]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Full, [AB7]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB13]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0; border-bottom:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">Sporting, [AB3]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">Not full, [AB8]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB14]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Full, [AB9]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB15]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">None, [AB4]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">Not full, [AB10]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB16]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+</table>
+
+<p>Probability the garage is full: [AB17]</p>
+
+<p>Probability there is a sporting event, given the garage is full: [AB18]</p>
+
+<p><small>Guided Practice 3.43, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>A tree diagram of this scenario:</p>
+<p style="text-align:center;">$tree</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Event?</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Garage</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Joint probability</th></tr>
+<tr><td style="padding:2px 10px;">Academic (0.35)</td><td style="padding:2px 10px;">Full (0.25)</td><td style="padding:2px 10px;">0.35 &times; 0.25 = $dtj00</td></tr>
+<tr><td style="padding:2px 10px;">Academic (0.35)</td><td style="padding:2px 10px;">Not full (0.75)</td><td style="padding:2px 10px;">0.35 &times; 0.75 = $dtj01</td></tr>
+<tr><td style="padding:2px 10px;">Sporting (0.2)</td><td style="padding:2px 10px;">Full (0.7)</td><td style="padding:2px 10px;">0.2 &times; 0.7 = $dtj10</td></tr>
+<tr><td style="padding:2px 10px;">Sporting (0.2)</td><td style="padding:2px 10px;">Not full (0.3)</td><td style="padding:2px 10px;">0.2 &times; 0.3 = $dtj11</td></tr>
+<tr><td style="padding:2px 10px;">None (0.45)</td><td style="padding:2px 10px;">Full (0.05)</td><td style="padding:2px 10px;">0.45 &times; 0.05 = $dtj20</td></tr>
+<tr><td style="padding:2px 10px;">None (0.45)</td><td style="padding:2px 10px;">Not full (0.95)</td><td style="padding:2px 10px;">0.45 &times; 0.95 = $dtj21</td></tr>
+</table>
+<p>We identify two probabilities from the tree diagram. (1) The probability that there is a sporting event and the garage is full: 0.14. (2) The probability the garage is full: `0.0875 + 0.14 + 0.0225 = 0.25`. Then the solution is the ratio of these probabilities: `0.14/0.25 = 0.56`. If the garage is full, there is a 56% probability that there is a sporting event.</p>

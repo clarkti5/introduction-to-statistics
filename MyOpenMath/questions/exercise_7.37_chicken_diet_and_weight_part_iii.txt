@@ -1,0 +1,213 @@
+MyOpenMath question: Exercise 7.37, Chicken diet and weight, Part III
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload chick_wts_box.png (it is in this folder),
+   set its variable name to:   chick
+   and its description to:
+   Side-by-side box plots of weight in grams for six feed types, each spanning about 150 grams, centered at about 325 for casein, 150 for horsebean, 225 for linseed, 275 for meatmeal, 250 for soybean, and 325 for sunflower.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Parts in the Prepare-Check-Calculate-Conclude steps (see the list in
+  the Question Text).
+- ANOVA conditions follow the solutions manual's three verdicts: met,
+  questionable (not clearly met), or cannot be checked from the
+  information given (so we must assume it to proceed). Each condition is
+  its own multiple-choice part with the reasoning built in, followed by a
+  select-all part: which conditions must we assume (or accept with a
+  caveat) to proceed? Constant variance is judged from the box plots when
+  the exercise has them, as in the manual.
+- p-values for F come from MyOpenMath's stats library (fcdf); the control
+  code first checks which tail fcdf returns, so it works either way. F is
+  rounded to two decimal places (accepted within 0.01, or within 0.05
+  where students compute it from rounded table entries).
+- Eleven parts: hypotheses; three conditions and the select-all (the
+  manual finds all three met, so the answer is "None of them"); df for
+  groups and residuals, F and the p-value (read from the output); the
+  decision and conclusion.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.37 (OpenIntro Statistics 4e): Chicken diet and weight, Part III
+$anstypes = "choices,choices,choices,choices,multans,number,number,number,number,choices,choices"
+
+$pv = 0
+// hypotheses
+$questions[0] = array("H<sub>0</sub>: The average weight is the same for all six feed types (μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>6</sub>). H<sub>A</sub>: The average weight varies across some (or all) groups.","H<sub>0</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>6</sub>. H<sub>A</sub>: All 6 means are different from one another.","H<sub>0</sub>: x̄<sub>1</sub> = x̄<sub>2</sub> = &hellip; = x̄<sub>6</sub>. H<sub>A</sub>: At least one x̄<sub>i</sub> is different.","H<sub>0</sub>: μ<sub>1</sub> &ne; μ<sub>2</sub> &ne; &hellip; &ne; μ<sub>6</sub>. H<sub>A</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>6</sub>.")
+$answer[0] = 0
+// independence
+$questions[1] = array("Met: chicks were randomly assigned to feed types (presumably kept separate from one another), so independence is reasonable.","We cannot check it, so we must assume it.","Met: the total sample size is 71, so independence holds automatically.","Not met: all the chicks came from the same farm.")
+$answer[1] = 0
+// normality
+$questions[2] = array("Met: the distributions of weights within each feed type appear fairly symmetric, with the possible exception of the sunflower group.","Not met: the samples are smaller than 30, so ANOVA cannot be used.","We cannot check it without histograms.","Met: the means are all different.")
+$answer[2] = 0
+// constant variance
+$questions[3] = array("Met: based on the box plots, the variability looks reasonably similar across the feed types (the SDs range from about 39 to 65).","Not met: the standard deviations are not all equal.","Questionable: casein has the largest mean, so it must have the most variability.","We cannot check it without the raw data.")
+$answer[3] = 0
+// which conditions must be assumed (or accepted with a caveat)
+$questions[4] = array("Independence","Approximately normal data within each group","Constant variance across groups","None of them: all three conditions are reasonably met")
+$answers[4] = "3"
+$noshuffle[4] = "all"
+$answer[5] = 5
+$answer[6] = 65
+$answer[7] = 15.36
+$abstolerance[7] = 0.01
+$showanswer[7] = "15.36"
+$answer[8] = 0
+$abstolerance[8] = 0.002
+$showanswer[8] = "0.0000"
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < 0.05) {
+  $reject = 0
+  $concl = 1
+} else {
+  $reject = 1
+  $concl = 0
+}
+// decision
+$questions[9] = $decide
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = $reject
+// conclusion
+$questions[10] = array("The data do not provide convincing evidence that the average weight of chicks varies across the feed groups.","The data provide convincing evidence that the average weight of chicks varies across some (or all) feed supplement groups.","The data provide convincing evidence that all six feed types produce different average weights.","The data prove that casein is the best feed.")
+$answer[10] = $concl
+$noshuffle[10] = "all"
+$fck = fcdf(3,1,10,10)
+$fleft = 1
+if ($fck < 0.5) {
+  $fleft = 0
+}
+$f1a = 5
+$f1b = 65
+$f1s = 15.36
+$f1R = 5
+if ($f1s > 4) {
+  $f1R = $f1s + 1.5
+}
+if ($f1R > 12) {
+  $f1R = 12
+}
+$f1edge = 0
+if ($f1s > $f1R) {
+  $f1s = $f1R
+  $f1edge = 1
+}
+$f1ymax = 0
+$f1pts = "[0,0]"
+for ($i=1..90) {
+  $f1x = $f1R*$i/90
+  $f1y = $f1x^($f1a/2 - 1)*(1 + $f1a*$f1x/$f1b)^(-($f1a + $f1b)/2)
+  if ($f1y > $f1ymax) {
+    $f1ymax = $f1y
+  }
+  $f1pts .= ",[" . round($f1x,4) . "," . $f1y . "]"
+}
+$f1sh = "[" . $f1s . ",0]"
+for ($i=0..40) {
+  $f1x = $f1s + ($f1R - $f1s)*$i/40
+  $f1y = $f1x^($f1a/2 - 1)*(1 + $f1a*$f1x/$f1b)^(-($f1a + $f1b)/2)
+  $f1sh .= ",[" . round($f1x,4) . "," . $f1y . "]"
+}
+$f1sh .= ",[" . $f1R . ",0]"
+$f1top = 1.3*$f1ymax
+$f1bot = -0.2*$f1ymax
+$f1mt = 1.12*$f1ymax
+$f1tk = -0.04*$f1ymax
+$f1lab = "F = 15.36"
+if ($f1edge == 1) {
+  $f1lab = $f1lab . " (off the chart)"
+}
+$f1an = "above"
+if ($f1s > 0.6*$f1R) {
+  $f1an = "left"
+}
+$scurve = 'initPicture(' . (-0.03*$f1R) . ',' . (1.03*$f1R) . ',' . $f1bot . ',' . $f1top . ');'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $f1sh . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $f1pts . ']);strokewidth="1";line([0,0],[' . $f1R . ',0]);'
+$scurve .= 'line([0,0],[0,' . $f1tk . ']);text([0,' . $f1tk . '],"0","below");'
+$scurve .= 'line([' . $f1s . ',0],[' . $f1s . ',' . $f1mt . ']);text([' . $f1s . ',' . $f1mt . '],"' . $f1lab . '","' . $f1an . '");'
+$scurve = showasciisvg($scurve,420,170,"F curve with $f1a and $f1b degrees of freedom; the upper tail beyond the F statistic is shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In Exercises 7.27 and 7.29 we compared the effects of two types of feed at a time. A better analysis would first consider all feed types at once: casein, horsebean, linseed, meat meal, soybean, and sunflower. The ANOVA output below can be used to test for differences between the average weights of chicks on different diets.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Df</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sum Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Mean Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">F value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;F)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">feed</td><td style="padding:2px 10px; text-align:right;">5</td><td style="padding:2px 10px; text-align:right;">231,129.16</td><td style="padding:2px 10px; text-align:right;">46,225.83</td><td style="padding:2px 10px; text-align:right;">15.36</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Residuals</td><td style="padding:2px 10px; text-align:right;">65</td><td style="padding:2px 10px; text-align:right;">195,556.02</td><td style="padding:2px 10px; text-align:right;">3,008.55</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td></tr>
+</table>
+
+<p>Conduct a hypothesis test to determine if these data provide convincing evidence that the average weight of chicks varies across some (or all) groups, using `alpha = 0.05`. Make sure to check relevant conditions. Figures and summary statistics are shown below.</p>
+
+<p style="text-align:center;">$chick</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Mean</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">SD</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">n</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">casein</td><td style="padding:2px 10px; text-align:right;">323.58</td><td style="padding:2px 10px; text-align:right;">64.43</td><td style="padding:2px 10px; text-align:right;">12</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">horsebean</td><td style="padding:2px 10px; text-align:right;">160.20</td><td style="padding:2px 10px; text-align:right;">38.63</td><td style="padding:2px 10px; text-align:right;">10</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">linseed</td><td style="padding:2px 10px; text-align:right;">218.75</td><td style="padding:2px 10px; text-align:right;">52.24</td><td style="padding:2px 10px; text-align:right;">12</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">meatmeal</td><td style="padding:2px 10px; text-align:right;">276.91</td><td style="padding:2px 10px; text-align:right;">64.90</td><td style="padding:2px 10px; text-align:right;">11</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">soybean</td><td style="padding:2px 10px; text-align:right;">246.43</td><td style="padding:2px 10px; text-align:right;">54.13</td><td style="padding:2px 10px; text-align:right;">14</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">sunflower</td><td style="padding:2px 10px; text-align:right;">328.92</td><td style="padding:2px 10px; text-align:right;">48.84</td><td style="padding:2px 10px; text-align:right;">12</td></tr>
+</table>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:<br/>[AB0]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Independence:<br/>[AB1]</p>
+
+<p>Approximately normal data within each group:<br/>[AB2]</p>
+
+<p>Constant variance across groups:<br/>[AB3]</p>
+
+<p>To proceed with the test, which conditions must we assume (or accept with a caveat)? Select all that apply.<br/>[AB4]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: groups [AB5] &nbsp; residuals [AB6]</p>
+
+<p>F statistic: [AB7]</p>
+
+<p>p-value: [AB8]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB9]</p>
+
+<p>Which conclusion is correct?<br/>[AB10]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p><strong>Prepare.</strong> `H_0: mu_1 = mu_2 = cdots = mu_6`. `H_A`: The average weight varies across some (or all) groups.</p>
+
+<p><strong>Check.</strong></p>
+<ol><li>Independence: Chicks are randomly assigned to feed types (presumably kept separate from one another), therefore independence of observations is reasonable.</li>
+<li>Approximately normal: The distributions of weights within each feed type appear to be fairly symmetric, with the possible exception of the sunflower group.</li>
+<li>Constant variance: Based on the side-by-side box plots, the constant variance assumption appears to be reasonable.</li></ol>
+
+<p><strong>Calculate.</strong> `F_(5,65) = 15.36` and the p-value is approximately 0.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> With such a small p-value, we reject `H_0`. The data provide convincing evidence that the average weight of chicks varies across some (or all) feed supplement groups.</p>

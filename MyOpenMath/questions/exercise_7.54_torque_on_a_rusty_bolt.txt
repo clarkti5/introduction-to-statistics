@@ -1,0 +1,131 @@
+MyOpenMath question: Exercise 7.54, Torque on a rusty bolt
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload torque_on_rusty_bolt_dot_plot.png (it is in this folder),
+   set its variable name to:   torque
+   and its description to:
+   Dot plot of the torque required to loosen a rusty bolt, in foot-pounds, for eight options with 2 to 4 bolts each: Heat about 82 and 98; Liquid Wrench about 85 to 114; the others mostly between about 105 and 142.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven parts: (a) whether ANOVA is reasonable (multiple choice), (b) the
+  hypotheses, decision and conclusion (from the output), (c) the pair
+  most likely to differ (multiple choice), (d) the Bonferroni level
+  (0.05/28, within 0.0001) and which pairs remain significant (multiple
+  choice).
+- Nothing is randomized: the exercise has a figure of the data.
+- The manual's (c) answer is "none vs Liquid Wrench" (p = 0.0017), the
+  only p-value below 0.05/28 = 0.0018. For (a) the key's answer is a
+  judgment: the groups are tiny (2 to 4 bolts), so normality cannot be
+  checked well and the conclusions should be treated with caution.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.54 (OpenIntro Statistics 4e): Torque on a rusty bolt
+$anstypes = "choices,choices,choices,choices,choices,number,choices"
+
+// (a)
+$questions[0] = array("It is questionable: with only 2 to 4 bolts per group, we cannot check the normality condition, and the variability may differ across groups; we can proceed only with caution.","Yes: there are 30 bolts in all, so the conditions are automatically met.","No: ANOVA requires at least 30 observations in each group.","Yes: the data are torque measurements, which are always normal.")
+$answer[0] = 0
+// (b) hypotheses
+$questions[1] = array("H<sub>0</sub>: The average torque required is the same for all eight options (μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>8</sub>). H<sub>A</sub>: At least one option has a different average torque.","H<sub>0</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>8</sub>. H<sub>A</sub>: All 8 means are different from one another.","H<sub>0</sub>: x̄<sub>1</sub> = x̄<sub>2</sub> = &hellip; = x̄<sub>8</sub>. H<sub>A</sub>: At least one x̄<sub>i</sub> is different.","H<sub>0</sub>: μ<sub>1</sub> &ne; μ<sub>2</sub> &ne; &hellip; &ne; μ<sub>8</sub>. H<sub>A</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>8</sub>.")
+$answer[1] = 0
+$decide = array("Reject H₀","Do not reject H₀")
+if (0.0056 < 0.05) {
+  $reject = 0
+  $concl = 1
+} else {
+  $reject = 1
+  $concl = 0
+}
+// decision
+$questions[2] = $decide
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = $reject
+// conclusion
+$questions[3] = array("The data do not provide convincing evidence that the average torque required differs across the treatments.","The data provide convincing evidence that the average torque required to loosen a rusty bolt differs for some (or all) of the treatments.","The data provide convincing evidence that all eight treatments require different average torque.","The data prove that heat is the best way to loosen a rusty bolt.")
+$answer[3] = $concl
+$noshuffle[3] = "all"
+// (c)
+$questions[4] = array("Liquid Wrench vs none (p = 0.0017, the smallest p-value).","Heat vs none (p = 0.0020).","PB Blaster vs WD-40 (p = 0.9286).","AeroKroil vs Liquid Wrench (p = 0.0025).")
+$answer[4] = 0
+// (d) Bonferroni level
+$answer[5] = 0.05/28
+$abstolerance[5] = 0.0001
+$showanswer[5] = "0.05/28 &asymp; 0.0018"
+// (d)
+$questions[6] = array("Only Liquid Wrench vs none (0.0017 is below 0.0018); since Liquid Wrench required less torque on average, it helped compared with doing nothing, though we cannot say it was better than the other methods.","None of them.","Every p-value below 0.05.","Heat vs none and Liquid Wrench vs none.")
+$answer[6] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Project Farm is a YouTube channel that routinely compares different products. In one episode, the channel evaluated different options for loosening rusty bolts. Eight options were evaluated, including a control group where no treatment was given (&ldquo;none&rdquo; in the graph), to determine which was most effective. For all treatments, there were four bolts tested, except for a treatment of heat with a blow torch, where only two data points were collected. The results are shown in the figure below:</p>
+
+<p style="text-align:center;">$torque</p>
+
+<p>(a) Do you think it is reasonable to apply ANOVA in this case?<br/>[AB0]</p>
+
+<p>(b) Regardless of your answer in part (a), describe hypotheses for ANOVA in this context, and use the table below to carry out the test, using `alpha = 0.05`.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Df</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Sum Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Mean Sq</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">F value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;F)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">treatment</td><td style="padding:2px 10px; text-align:right;">7</td><td style="padding:2px 10px; text-align:right;">3603.43</td><td style="padding:2px 10px; text-align:right;">514.78</td><td style="padding:2px 10px; text-align:right;">4.03</td><td style="padding:2px 10px; text-align:right;">0.0056</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Residuals</td><td style="padding:2px 10px; text-align:right;">22</td><td style="padding:2px 10px; text-align:right;">2812.80</td><td style="padding:2px 10px; text-align:right;">127.85</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td></tr>
+</table>
+
+<p>Hypotheses:<br/>[AB1]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB2]</p>
+
+<p>Which conclusion is correct?<br/>[AB3]</p>
+
+<p>(c) The table below are p-values for pairwise t-tests comparing each of the different groups. These p-values have not been corrected for multiple comparisons. Which pair of groups appears most likely to represent a difference?</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0; font-size:0.9em;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">AeroKroil</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Heat</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Liquid Wrench</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">none</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">PB Blaster</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Royal Purple</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">WD-40</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Acetone/ATF</td><td style="padding:2px 10px; text-align:right;">0.2026</td><td style="padding:2px 10px; text-align:right;">0.0308</td><td style="padding:2px 10px; text-align:right;">0.0476</td><td style="padding:2px 10px; text-align:right;">0.1542</td><td style="padding:2px 10px; text-align:right;">0.3294</td><td style="padding:2px 10px; text-align:right;">0.5222</td><td style="padding:2px 10px; text-align:right;">0.3744</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">AeroKroil</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;">0.0027</td><td style="padding:2px 10px; text-align:right;">0.0025</td><td style="padding:2px 10px; text-align:right;">0.8723</td><td style="padding:2px 10px; text-align:right;">0.7551</td><td style="padding:2px 10px; text-align:right;">0.5143</td><td style="padding:2px 10px; text-align:right;">0.6883</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Heat</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;">0.5580</td><td style="padding:2px 10px; text-align:right;">0.0020</td><td style="padding:2px 10px; text-align:right;">0.0050</td><td style="padding:2px 10px; text-align:right;">0.0096</td><td style="padding:2px 10px; text-align:right;">0.0059</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Liquid Wrench</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;">0.0017</td><td style="padding:2px 10px; text-align:right;">0.0053</td><td style="padding:2px 10px; text-align:right;">0.0117</td><td style="padding:2px 10px; text-align:right;">0.0065</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">none</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;">0.6371</td><td style="padding:2px 10px; text-align:right;">0.4180</td><td style="padding:2px 10px; text-align:right;">0.5751</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">PB Blaster</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;">0.7318</td><td style="padding:2px 10px; text-align:right;">0.9286</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Royal Purple</td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;"></td><td style="padding:2px 10px; text-align:right;">0.8000</td></tr>
+</table>
+
+<p>[AB4]</p>
+
+<p>(d) There are 28 p-values shown in the table in part (c). Determine if any of them are statistically significant after correcting for multiple comparisons.</p>
+
+<p>Bonferroni significance level (four decimal places): [AB5]</p>
+
+<p>Which are significant?<br/>[AB6]</p>
+
+<p><small>Source: Project Farm on YouTube, youtu.be/xUEob2oAKVs, April 16, 2018. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) With only 2 to 4 observations per group, we cannot meaningfully check the normality condition, and the variability may differ between groups, so ANOVA should be applied with caution.</p>
+
+<p>(b) `H_0`: The average torque required is the same for all eight options. `H_A`: At least one option has a different average. Since the p-value (0.0056) is less than 0.05, we reject `H_0`: the data provide convincing evidence that the average torque differs for some (or all) of the options.</p>
+
+<p>(c) Liquid Wrench vs none has the smallest p-value (0.0017).</p>
+
+<p>(d) We&rsquo;ll use a Bonferroni correction with `alpha = 0.05`, so we&rsquo;re looking for any p-values less than `0.05/28 ~~ 0.00179`. Only one difference is statistically significant when using a Bonferroni correction: none vs Liquid Wrench. If we look at the plot of the data, we can also see the sample mean for Liquid Wrench was less than that of &ldquo;none&rdquo;. That is, since we&rsquo;ve inferred there&rsquo;s a difference and the sample means show Liquid Wrench required less torque on average, we can conclude that Liquid Wrench did in fact help reduce the torque required vs doing nothing. That said, we cannot confidently say Liquid Wrench was any better than any of the other methods.</p>

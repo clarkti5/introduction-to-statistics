@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 6.7</title>
+<meta name="example-number" content="6.7">
+<meta name="example-label" content="">
+<meta name="has-answer" content="true">
+<meta name="chapter" content="6">
+<meta name="section" content="6.1 Inference for a single proportion">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+h1 { font-size: 1.4rem; border-bottom: 3px solid #b03a2e; padding-bottom: 0.3rem; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+figure { margin: 1.25rem 0; }
+figcaption { font-size: 0.9rem; color: #59636e; text-align: left; max-width: 38rem; margin: 0.4rem auto 0; }
+.fig-num { font-weight: bold; color: #2a5d8f; }
+figure .subfig { display: inline-block; vertical-align: top; margin: 0 1%; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+.prompt { border-left: 4px solid #2a5d8f; background: #fafcfe; padding: 0.5rem 1rem; }
+.solution { padding: 0 0.25rem; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Example 6.7</h1>
+<div class="prompt"><p>A university newspaper is conducting a survey to determine what fraction of students support a $200 per year increase in fees to pay for a new football stadium. How big of a sample is required to ensure the margin of error is smaller than 0.04 using a 95% confidence level?</p></div>
+<h2>Solution</h2>
+<div class="solution"><p>The margin of error for a sample proportion is <span class="math display">\[\begin{aligned}
+  z^{\star} \sqrt{\frac{p (1 - p)}{n}}
+  
+\end{aligned}\]</span> Our goal is to find the smallest sample size <span class="math inline">\(n\)</span> so that this margin of error is smaller than <span class="math inline">\(0.04\)</span>. For a 95% confidence level, the value <span class="math inline">\(z^{\star}\)</span> corresponds to 1.96: <span class="math display">\[\begin{aligned}
+  1.96\times \sqrt{\frac{p(1-p)}{n}} \ &lt; \ 0.04
+  
+\end{aligned}\]</span> There are two unknowns in the equation: <span class="math inline">\(p\)</span> and <span class="math inline">\(n\)</span>. If we have an estimate of <span class="math inline">\(p\)</span>, perhaps from a prior survey, we could enter in that value and solve for <span class="math inline">\(n\)</span>. If we have no such estimate, we must use some other value for <span class="math inline">\(p\)</span>. It turns out that the margin of error is largest when <span class="math inline">\(p\)</span> is 0.5, so we typically use this <em>worst case value</em> if no estimate of the proportion is available: <span class="math display">\[\begin{aligned}
+    1.96\times \sqrt{\frac{0.5(1-0.5)}{n}} &amp;\ &lt; \ 0.04 \\
+    1.96^2\times \frac{0.5(1-0.5)}{n} &amp;\ &lt; \ 0.04^2 \\
+    1.96^2\times \frac{0.5(1-0.5)}{0.04^2} &amp;\ &lt; \ n \\
+    600.25 &amp;\ &lt; \  n
+  
+\end{aligned}\]</span> We would need over 600.25 participants, which means we need 601 participants or more, to ensure the sample proportion is within 0.04 of the true proportion with 95% confidence.</p></div>
+<p class="meta">Example 6.7, from <a href="../../ch_inference_for_props/HTML/6-1-inference-for-a-single-proportion.html">6.1 Inference for a single proportion</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

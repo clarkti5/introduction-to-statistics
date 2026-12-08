@@ -1,0 +1,95 @@
+MyOpenMath question: Exercise 1.3, Air pollution and birth outcomes, study components
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Parts: (a) research question, (b) who the subjects are and how many,
+  (c) eight drop-downs classifying each item. Parts (a), (b) and the count
+  are worth twice as much as each drop-down ($answeights).
+- The book asks students to name the variables themselves. Here the five
+  real variables are mixed with three items that were not part of the
+  study (mother's age, birth weight, cigarettes per day; written for this
+  question), and "Not a variable in this study" is one of the options.
+- The variable-type parts are drop-down menus that all share one list
+  of options ($vt in the Common Control). As in the 4th edition, there
+  is a single "Categorical" option, with no ordinal/not-ordinal split,
+  even where the solutions manual makes that distinction. Each drop-down is its own part,
+  so students get partial credit for each one they classify correctly.
+- Nothing is randomized: the numbers describe a real study.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.3 (OpenIntro Statistics 4e): Air pollution and birth outcomes, study components
+$anstypes = "choices,choices,number,choices,choices,choices,choices,choices,choices,choices,choices"
+$answeights = array(2,2,2,1,1,1,1,1,1,1,1)
+
+// (a) research question
+$questions[0] = array("Is there an association between air pollution exposure during pregnancy and preterm births?","What were the average levels of carbon monoxide, nitrogen dioxide, ozone, and PM10 in Southern California?","Do air-quality-monitoring stations measure air pollution accurately?","Did air pollution levels in Southern California go down between 1989 and 1993?")
+$answer[0] = 0
+
+// (b) subjects, and how many
+$questions[1] = array("Births in Southern California between 1989 and 1993","Air-quality-monitoring stations in Southern California","Cities in Southern California","Days between 1989 and 1993 on which air pollution was measured")
+$answer[1] = 0
+$answer[2] = 143196
+
+// (c) variable types, one drop-down per item
+$vt = array("Numerical, continuous","Numerical, discrete","Categorical","Not a variable in this study")
+for ($i=3..10) {
+  $questions[$i] = $vt
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[3] = 0   // continuous
+$answer[4] = 0   // continuous
+$answer[5] = 0   // continuous
+$answer[6] = 0   // continuous
+$answer[7] = 0   // continuous
+$answer[8] = 3   // not in this study
+$answer[9] = 3   // not in this study
+$answer[10] = 3   // not in this study
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Researchers collected data to examine the relationship between air pollutants and preterm births in Southern California. During the study air pollution levels were measured by air quality monitoring stations. Specifically, levels of carbon monoxide were recorded in parts per million, nitrogen dioxide and ozone in parts per hundred million, and coarse particulate matter (PM<sub>10</sub>) in &mu;g/m<sup>3</sup>. Length of gestation data were collected on 143,196 births between the years 1989 and 1993, and air pollution exposure during gestation was calculated for each birth. The analysis suggested that increased ambient PM<sub>10</sub> and, to a lesser degree, CO concentrations may be associated with the occurrence of preterm births.</p>
+
+<p>(a) Identify the main research question of the study.<br/>[AB0]</p>
+
+<p>(b) Who are the subjects in this study?<br/>[AB1]</p>
+<p>How many subjects are included? Enter the number without commas.<br/>[AB2]</p>
+
+<p>(c) For each item below, decide whether it is a variable in this study. If it is, identify it as numerical or categorical. If numerical, state whether it is continuous or discrete. (Some of the items are not variables in this study.)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Item</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">Carbon monoxide (CO) level, in parts per million</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">Nitrogen dioxide level, in parts per hundred million</td><td style="padding:2px 10px;">[AB4]</td></tr>
+<tr><td style="padding:2px 10px;">Ozone level, in parts per hundred million</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">Coarse particulate matter (PM<sub>10</sub>) level, in &mu;g/m<sup>3</sup></td><td style="padding:2px 10px;">[AB6]</td></tr>
+<tr><td style="padding:2px 10px;">Length of gestation</td><td style="padding:2px 10px;">[AB7]</td></tr>
+<tr><td style="padding:2px 10px;">Mother's age</td><td style="padding:2px 10px;">[AB8]</td></tr>
+<tr><td style="padding:2px 10px;">Baby's birth weight</td><td style="padding:2px 10px;">[AB9]</td></tr>
+<tr><td style="padding:2px 10px;">Number of cigarettes the mother smoked per day</td><td style="padding:2px 10px;">[AB10]</td></tr>
+</table>
+
+<p><small>Source: Ritz, B., F. Yu, G. Chapa, and S. Fruin. 2000. <em>Epidemiology</em> 11 (5): 502&ndash;11. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The research question is &ldquo;Is there an association between air pollution exposure and preterm births?&rdquo;</p>
+
+<p>(b) The cases are the 143,196 births in Southern California between 1989 and 1993.</p>
+
+<p>(c) The variables are the measurements of carbon monoxide (CO), nitrogen dioxide, ozone, and particulate matter less than 10 &mu;m (PM<sub>10</sub>) collected at air-quality-monitoring stations, as well as length of gestation. All of these variables are continuous numerical variables. The mother's age, the baby's birth weight, and the mother's smoking are not described as part of this study.</p>

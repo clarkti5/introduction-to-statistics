@@ -1,0 +1,55 @@
+MyOpenMath question: Reading 6.3, Guided Practice 6.23, Expected numbers of Hispanic and other jurors
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted (two decimal places, within 0.01).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.3: Guided Practice 6.23, Expected numbers of Hispanic and other jurors (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = 33
+$abstolerance[0] = 0.01
+$showanswer[0] = "0.12 × 275 = 33"
+$answer[1] = 24.75
+$abstolerance[1] = 0.01
+$showanswer[1] = "0.09 × 275 = 24.75"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A city&rsquo;s 275 jurors are compared with the racial make-up of its registered voters, to evaluate whether jurors are randomly selected:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">Race</th><th style="padding:0.2em 0.7em;">White</th><th style="padding:0.2em 0.7em;">Black</th><th style="padding:0.2em 0.7em;">Hispanic</th><th style="padding:0.2em 0.7em;">Other</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Representation in juries</td><td style="padding:0.2em 0.7em; text-align:center;">205</td><td style="padding:0.2em 0.7em; text-align:center;">26</td><td style="padding:0.2em 0.7em; text-align:center;">25</td><td style="padding:0.2em 0.7em; text-align:center;">19</td><td style="padding:0.2em 0.7em; text-align:center;">275</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Registered voters</td><td style="padding:0.2em 0.7em; text-align:center;">0.72</td><td style="padding:0.2em 0.7em; text-align:center;">0.07</td><td style="padding:0.2em 0.7em; text-align:center;">0.12</td><td style="padding:0.2em 0.7em; text-align:center;">0.09</td><td style="padding:0.2em 0.7em; text-align:center;">1.00</td></tr>
+</table><p>Twelve percent of the population is Hispanic and 9% represent other races. How many of the 275 jurors would we expect to be Hispanic or from another race? Round to two decimal places.</p>
+
+<p>Hispanic: [AB0]</p>
+<p>Other: [AB1]</p>
+
+<p><small>Guided Practice 6.23, OpenIntro Statistics Section 6.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Hispanic: `0.12 xx 275 = 33`. Other: `0.09 xx 275 = 24.75`. Together with the White (198) and Black (19.25) expected counts, these add to 275.</p>

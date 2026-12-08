@@ -1,0 +1,90 @@
+MyOpenMath question: Reading 3.4, Guided Practice 3.59, Revenue from a chemistry student
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: (a) the proportion who buy neither book;
+  (b) the probability distribution of Y, as the probability for each of
+  the three revenue values (within 0.0001); (c) E(Y) within 0.01; and
+  (d) the SD within 0.01 (key $69.28, as in the book).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.4: Guided Practice 3.59, Revenue from a chemistry student (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number,number,number"
+
+loadlibrary("stats")
+$mu = 0*0.15 + 159*0.25 + 200*0.60
+$v = (0-$mu)^2*0.15 + (159-$mu)^2*0.25 + (200-$mu)^2*0.60
+$sd = sqrt($v)
+$dv = prettyreal($v,2,"")
+$dsd = prettyreal($sd,2,"")
+$answer[0] = 0.15
+$abstolerance[0] = 0.0001
+$showanswer[0] = "1 - 0.25 - 0.60 = 0.15"
+$answer[1] = 0.15
+$abstolerance[1] = 0.0001
+$showanswer[1] = "0.15"
+$answer[2] = 0.25
+$abstolerance[2] = 0.0001
+$showanswer[2] = "0.25"
+$answer[3] = 0.6
+$abstolerance[3] = 0.0001
+$showanswer[3] = "0.60"
+$answer[4] = $mu
+$abstolerance[4] = 0.01
+$showanswer[4] = "159.75"
+$answer[5] = $sd
+$abstolerance[5] = 0.01
+$showanswer[5] = "$dsd"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The bookstore also offers a chemistry textbook for $159 and a book supplement for $41. From past experience, they know about 25% of chemistry students just buy the textbook while 60% buy both the textbook and supplement. Assume no students buy the supplement without the textbook. Let `Y` represent the revenue from a single student.</p>
+<p>If `X` takes outcomes `x_1, ..., x_k` with probabilities `P(X = x_1), ..., P(X = x_k)`, then</p>
+<p style="text-align:center;">`mu = E(X) = sum_(i=1)^k x_i P(X = x_i)` &nbsp;&nbsp; and &nbsp;&nbsp; `sigma^2 = Var(X) = sum_(i=1)^k (x_i - mu)^2 P(X = x_i)`</p>
+<p>and the standard deviation is `sigma = sqrt(sigma^2)`.</p>
+<p>(a) What proportion of students don&rsquo;t buy either book? [AB0]</p>
+
+<p>(b) Complete the probability distribution of `Y`:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`y_i`</td><td style="padding:0.2em 0.7em; text-align:center;">$0 (no book)</td><td style="padding:0.2em 0.7em; text-align:center;">$159 (textbook)</td><td style="padding:0.2em 0.7em; text-align:center;">$200 (both)</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`P(Y = y_i)`</td><td style="padding:0.2em 0.7em; text-align:center;">[AB1]</td><td style="padding:0.2em 0.7em; text-align:center;">[AB2]</td><td style="padding:0.2em 0.7em; text-align:center;">[AB3]</td></tr>
+</table>
+
+<p>(c) Expected revenue from a single chemistry student, in dollars (two decimal places): [AB4]</p>
+
+<p>(d) Standard deviation of the revenue from a single student, in dollars (two decimal places): [AB5]</p>
+
+<p><small>Guided Practice 3.59, OpenIntro Statistics Section 3.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) 100% &minus; 25% &minus; 60% = 15% of students do not buy any books for the class. Part (b) is represented by the first two lines in the table below. The expectation for part (c) is given as the total on the line `y_i xx P(Y = y_i)`. The result of part (d) is the square root of the variance listed in the total on the last line: `sigma = sqrt(Var(Y)) ~~ $69.28`.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">`i` (scenario)</th><th style="padding:0.2em 0.7em;">1 (noBook)</th><th style="padding:0.2em 0.7em;">2 (textbook)</th><th style="padding:0.2em 0.7em;">3 (both)</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`y_i`</td><td style="padding:0.2em 0.7em; text-align:center;">0.00</td><td style="padding:0.2em 0.7em; text-align:center;">159.00</td><td style="padding:0.2em 0.7em; text-align:center;">200.00</td><td style="padding:0.2em 0.7em; text-align:center;"></td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`P(Y = y_i)`</td><td style="padding:0.2em 0.7em; text-align:center;">0.15</td><td style="padding:0.2em 0.7em; text-align:center;">0.25</td><td style="padding:0.2em 0.7em; text-align:center;">0.60</td><td style="padding:0.2em 0.7em; text-align:center;"></td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`y_i xx P(Y = y_i)`</td><td style="padding:0.2em 0.7em; text-align:center;">0.00</td><td style="padding:0.2em 0.7em; text-align:center;">39.75</td><td style="padding:0.2em 0.7em; text-align:center;">120.00</td><td style="padding:0.2em 0.7em; text-align:center;">`E(Y) = 159.75`</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`y_i - E(Y)`</td><td style="padding:0.2em 0.7em; text-align:center;">&minus;159.75</td><td style="padding:0.2em 0.7em; text-align:center;">&minus;0.75</td><td style="padding:0.2em 0.7em; text-align:center;">40.25</td><td style="padding:0.2em 0.7em; text-align:center;"></td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`(y_i - E(Y))^2`</td><td style="padding:0.2em 0.7em; text-align:center;">25520.06</td><td style="padding:0.2em 0.7em; text-align:center;">0.56</td><td style="padding:0.2em 0.7em; text-align:center;">1620.06</td><td style="padding:0.2em 0.7em; text-align:center;"></td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`(y_i - E(Y))^2 xx P(Y)`</td><td style="padding:0.2em 0.7em; text-align:center;">3828.0</td><td style="padding:0.2em 0.7em; text-align:center;">0.1</td><td style="padding:0.2em 0.7em; text-align:center;">972.0</td><td style="padding:0.2em 0.7em; text-align:center;">`Var(Y) ~~ 4800`</td></tr>
+</table>

@@ -1,0 +1,166 @@
+MyOpenMath question: Exercise 8.26, Cats, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload cat_body_heart.png (it is in this folder),
+   set its variable name to:   cat
+   and its description to:
+   Scatterplot of heart weight (about 5 to 20 grams) against body weight (2 to 4 kg) for 144 cats, with a moderately strong upward linear trend: cats under 2.5 kg mostly have hearts of 7 to 11 grams, and cats over 3.5 kg mostly have hearts of 12 to 17 grams.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 16 parts: (a) the linear model; (b) the intercept sentence and whether it
+  is meaningful; (c) the slope sentence; (d) the R² sentence; (e) the
+  correlation, sqrt(0.6466) = 0.8041 (positive, since the slope is positive).
+- Interpretations are fill-in sentences (as for confidence intervals), so
+  no answer choice reveals a number from another part: the slope sentence
+  has drop-downs for the units of each variable and a box for the slope;
+  the intercept sentence has drop-downs for the two variables and a box for
+  the intercept, followed by a multiple-choice part on whether the
+  intercept is meaningful; the R² sentence has a box for the percent and
+  drop-downs for the two variables. The percent accepts answers within 0.5
+  (so a whole-number percent counts).
+- Nothing is randomized: the exercise has a scatterplot of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.26 (OpenIntro Statistics 4e): Cats, Part I
+$anstypes = "choices,number,number,choices,choices,choices,number,choices,choices,number,choices,choices,number,choices,choices,number"
+
+$u1 = array("kilogram of body weight","gram of heart weight")
+$u2 = array("kilograms of body weight","grams of heart weight")
+$vars = array("heart weight (g)","body weight (kg)")
+// response
+$questions[0] = $vars
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// intercept b0
+$answer[1] = -0.357
+$abstolerance[1] = 0.0005
+$showanswer[1] = "-0.357"
+// slope b1
+$answer[2] = 4.034
+$abstolerance[2] = 0.0005
+$showanswer[2] = "4.034"
+// explanatory
+$questions[3] = $vars
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+// intercept sentence: explanatory
+$questions[4] = $vars
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// intercept sentence: response
+$questions[5] = $vars
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 0
+// intercept sentence: value
+$answer[6] = -0.357
+$abstolerance[6] = 0.0005
+$showanswer[6] = "-0.357"
+// is the intercept meaningful?
+$questions[7] = array("No. A cat with a body weight of 0 kg (and a negative heart weight) is impossible, so the intercept only adjusts the height of the line.","Yes. It is the average heart weight of the cats in the study.","Yes. It shows that a cat&rsquo;s heart loses 0.357 grams for each kilogram of body weight.","No, because the intercept is not statistically significant.")
+$answer[7] = 0
+$incdec = array("an increase of","a decrease of")
+$sdir = 0
+if (4.034 < 0) {
+  $sdir = 1
+}
+// slope sentence: explanatory unit
+$questions[8] = $u1
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 0
+// slope sentence: increase or decrease
+$questions[11] = $incdec
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = $sdir
+// slope sentence: value (absolute)
+$answer[9] = abs(4.034)
+$abstolerance[9] = 0.0005
+$showanswer[9] = "4.034"
+// slope sentence: response unit
+$questions[10] = $u2
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = 1
+// R^2 sentence: percent
+$answer[12] = 64.66
+$abstolerance[12] = 0.5
+$showanswer[12] = "64.66"
+// R^2 sentence: response
+$questions[13] = $vars
+$displayformat[13] = "select"
+$noshuffle[13] = "all"
+$answer[13] = 0
+// R^2 sentence: explanatory
+$questions[14] = $vars
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = 1
+// e
+$answer[15] = sqrt(0.6466)
+$abstolerance[15] = 0.0005
+$showanswer[15] = "0.8041"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The following regression output is for predicting the heart weight (in g) of cats from their body weight (in kg). The coefficients are estimated using a dataset of 144 domestic cats.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">-0.357</td><td style="padding:2px 10px; text-align:right;">0.692</td><td style="padding:2px 10px; text-align:right;">-0.515</td><td style="padding:2px 10px; text-align:right;">0.607</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">body wt</td><td style="padding:2px 10px; text-align:right;">4.034</td><td style="padding:2px 10px; text-align:right;">0.250</td><td style="padding:2px 10px; text-align:right;">16.119</td><td style="padding:2px 10px; text-align:right;">0.000</td></tr>
+</table>
+<p>`s = 1.452`, &nbsp; `R^2 = 64.66%`, &nbsp; `R_(adj)^2 = 64.41%`</p>
+
+<p style="text-align:center;">$cat</p>
+
+<p>(a) Write out the linear model.</p>
+<p>predicted [AB0] = [AB1] + [AB2] &times; [AB3]</p>
+
+<p>(b) Interpret the intercept by completing the sentence.</p>
+<p>When [AB4] is 0, the model predicts [AB5] to be [AB6].</p>
+
+<p>Is the intercept meaningful in this context?<br/>[AB7]</p>
+
+<p>(c) Interpret the slope by completing the sentence.</p>
+<p>For each additional [AB8], the model predicts [AB11] [AB9] [AB10], on average.</p>
+
+<p>(d) Interpret `R^2` by completing the sentence.</p>
+<p>About [AB12]% of the variability in [AB13] is explained by the model, that is, by [AB14].</p>
+
+<p>(e) Calculate the correlation coefficient. Round to four decimal places.<br/>[AB15]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) `hat(text{heart wt}) = -0.357 + 4.034 * text{body wt}`</p>
+
+<p>(b) When body weight is 0 kg, the model predicts a heart weight of &minus;0.357 grams. This is obviously not a meaningful value; it just serves to adjust the height of the regression line.</p>
+
+<p>(c) For each additional kilogram of body weight, the model predicts an increase of 4.034 grams of heart weight, on average.</p>
+
+<p>(d) About 64.66% of the variability in the weights of cats&rsquo; hearts is explained by the model, that is, by body weight.</p>
+
+<p>(e) The slope is positive, so the correlation is positive: `r = sqrt(0.6466) = 0.8041`.</p>

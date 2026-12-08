@@ -1,0 +1,46 @@
+MyOpenMath question: Reading 4.3, Guided Practice 4.29, Brittany is the only one
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (calculated).
+- Probability boxes are "calculated": an exact expression (e.g. 0.3*0.7) or a
+  decimal rounded to four places, within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.3: Guided Practice 4.29, Brittany is the only one (OpenIntro Statistics 4e)
+$anstypes = "calculated"
+
+loadlibrary("stats")
+$answer[0] = "0.7^3*0.3"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "(0.7)(0.3)(0.7)(0.7) = 0.1029"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>An insurance agency is considering a random sample of four individuals it insures: Ariana (`A`), Brittany (`B`), Carlton (`C`), and Damian (`D`). Each person independently does <em>not</em> exceed the deductible with probability 0.7, and exceeds it with probability 0.3.</p><p>Find the probability that Brittany is the only one to exceed the deductible, and check that it equals `(0.7)^3(0.3)^1`. Give probabilities to four decimal places (or as an exact expression such as 0.3*0.7). [AB0]</p>
+
+<p><small>Guided Practice 4.29, OpenIntro Statistics Section 4.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`P(A = text(not), B = text(exceed), C = text(not), D = text(not)) = (0.7)(0.3)(0.7)(0.7) = (0.7)^3(0.3)^1 ~~ 0.1029`.</p>

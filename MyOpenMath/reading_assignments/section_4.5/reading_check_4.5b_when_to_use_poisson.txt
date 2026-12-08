@@ -1,0 +1,53 @@
+MyOpenMath question: Reading 4.5, Reading Check 4.5b, When a Poisson model is reasonable
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, both multiple choice, from the section's
+  guidelines: which situation fits a Poisson model (number of events,
+  large population, independent events), and how to handle a rate that
+  changes over time (the weddings discussion).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.5: Reading Check 4.5b, When a Poisson model is reasonable (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("The number of people in a large state who are struck by lightning each day","The number of heads in 10 flips of a coin","The heights of adult men in a large city","The number of shoppers who arrive at a store each hour, when nearly all shoppers arrive in carloads of 2 to 4 people")
+$answer[0] = 0
+$questions[1] = array("Allow a different rate for different times, such as a higher rate on weekends than on weekdays.","It cannot be used, because a Poisson model requires the same rate every day.","Use a normal distribution instead, because the number of weddings is large.","Count only weekday weddings, so the rate is constant.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef6ee; border-left:4px solid #3a7d44; padding:0.4em 0.8em;"><em>Reading check: questions on the section text. You get three tries; then the answer is shown.</em></p>
+
+<p>The section gives simple guidelines: a random variable may follow a Poisson distribution if we are looking for the number of events, the population that generates such events is large, and the events occur independently of each other.</p>
+
+<p>Which situation is best modeled with a Poisson distribution?<br/>[AB0]</p>
+
+<p>Weddings are much more common on Saturdays and Sundays, so wedding days are not really independent of the day of the week. According to the section, how could a Poisson model still be used for the number of weddings per day?<br/>[AB1]</p>
+
+<p><small>Reading check written for OpenIntro Statistics Section 4.5, using the section&rsquo;s text and numbers. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The number of lightning strikes on people each day is a count of events in a large population, and the strikes happen independently, so a Poisson model is reasonable. The coin flips have a fixed number of trials (binomial), heights are not counts of events, and shoppers arriving in carloads are not independent of each other.</p>
+<p>Even when events are not really independent &ndash; for instance, Saturdays and Sundays are especially popular for weddings &ndash; a Poisson model may sometimes still be reasonable if we allow it to have a different rate for different times. In the wedding example, the rate would be modeled as higher on weekends than on weekdays.</p>

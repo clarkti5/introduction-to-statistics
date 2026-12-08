@@ -1,0 +1,52 @@
+MyOpenMath question: Reading 3.5, Example 3.72, Proportion between 180 cm and 185 cm
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload usHeightsHist180185.png (it is in this folder),
+   set its variable name to:   heights
+   and its description to:
+   Hollow histogram of US adult heights (cm) with bins of width 2.5 cm; the two bins from 180 to 185 cm are shaded.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (within 0.0001; key 0.1172, as in the book).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.5: Example 3.72, Proportion between 180 cm and 185 cm (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = 0.1172
+$abstolerance[0] = 0.0001
+$showanswer[0] = "(195307 + 156239)/3000000 &asymp; 0.1172"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The histogram shows the heights of a sample of 3,000,000 US adults. The two shaded bins, from 180 cm to 185 cm, have counts of 195,307 and 156,239 people.</p>
+<p style="text-align:center;">$heights</p>
+
+<p>What proportion of the sample is between 180 cm and 185 cm tall (about 5&prime;11&Prime; to 6&prime;1&Prime;)? Round to four decimal places. [AB0]</p>
+
+<p><small>Example 3.72, OpenIntro Statistics Section 3.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We can add up the heights of the bins in the range 180 cm to 185 cm and divide by the sample size:</p>
+<p>`(195307 + 156239)/3000000 ~~ 0.1172`</p>
+<p>This fraction is the same as the proportion of the histogram&rsquo;s area that falls in the range 180 to 185 cm.</p>

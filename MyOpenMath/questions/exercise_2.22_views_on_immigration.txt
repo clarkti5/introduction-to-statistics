@@ -1,0 +1,154 @@
+MyOpenMath question: Exercise 2.22, Views on immigration
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven parts, equally weighted: (a)-(c) one percent each, (d) three
+  percents, (e) multiple choice (independence, with the reason built in;
+  the wrong answers were written for this question).
+- Percents are Number answers rounded to one decimal place
+  ($reqdecimals). The book's answers are whole percents.
+- The counts are randomized for each student, within ranges around the
+  book's counts. A where condition keeps the book's pattern: the percent
+  favoring citizenship is at least 8 points higher for moderates than
+  for conservatives, and 8 points higher again for liberals, so (e) is
+  always "dependent." Set $usebook = 1 to use the book's numbers.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.22 (OpenIntro Statistics 4e): Views on immigration
+$anstypes = "number,number,number,number,number,number,choices"
+
+// $usebook = 1 uses the counts printed in the textbook; 0 randomizes them.
+$usebook = 0
+
+// counts: a = conservative, b = moderate, d = liberal;
+// rows 1-4 = citizenship, guest worker, leave the country, not sure
+if ($usebook == 1) {
+  $a1 = 57
+  $a2 = 121
+  $a3 = 179
+  $a4 = 15
+  $b1 = 120
+  $b2 = 113
+  $b3 = 126
+  $b4 = 4
+  $d1 = 101
+  $d2 = 28
+  $d3 = 45
+  $d4 = 1
+} else {
+  {
+    $a1 = rand(45,70)
+    $a2 = rand(105,135)
+    $a3 = rand(160,195)
+    $a4 = rand(8,20)
+    $b1 = rand(105,135)
+    $b2 = rand(100,125)
+    $b3 = rand(110,140)
+    $b4 = rand(2,8)
+    $d1 = rand(85,115)
+    $d2 = rand(20,35)
+    $d3 = rand(35,55)
+    $d4 = rand(0,3)
+  } where ($a1/($a1+$a2+$a3+$a4) + 0.08 < $b1/($b1+$b2+$b3+$b4) && $b1/($b1+$b2+$b3+$b4) + 0.08 < $d1/($d1+$d2+$d3+$d4))
+}
+
+// totals
+$ta = $a1 + $a2 + $a3 + $a4
+$tb = $b1 + $b2 + $b3 + $b4
+$td = $d1 + $d2 + $d3 + $d4
+$r1 = $a1 + $b1 + $d1
+$r2 = $a2 + $b2 + $d2
+$r3 = $a3 + $b3 + $d3
+$r4 = $a4 + $b4 + $d4
+$n = $ta + $tb + $td
+
+// answers, as percents rounded to one decimal place for display
+$pa = round(100*$ta/$n,1)
+$pr1 = round(100*$r1/$n,1)
+$pa1n = round(100*$a1/$n,1)
+$pa1 = round(100*$a1/$ta,1)
+$pb1 = round(100*$b1/$tb,1)
+$pd1 = round(100*$d1/$td,1)
+
+$answer[0] = 100*$ta/$n
+$reqdecimals[0] = 1
+$showanswer[0] = "`$ta/$n`, or about $pa%"
+$answer[1] = 100*$r1/$n
+$reqdecimals[1] = 1
+$showanswer[1] = "`$r1/$n`, or about $pr1%"
+$answer[2] = 100*$a1/$n
+$reqdecimals[2] = 1
+$showanswer[2] = "`$a1/$n`, or about $pa1n%"
+$answer[3] = 100*$a1/$ta
+$reqdecimals[3] = 1
+$showanswer[3] = "`$a1/$ta`, or about $pa1%"
+$answer[4] = 100*$b1/$tb
+$reqdecimals[4] = 1
+$showanswer[4] = "`$b1/$tb`, or about $pb1%"
+$answer[5] = 100*$d1/$td
+$reqdecimals[5] = 1
+$showanswer[5] = "`$d1/$td`, or about $pd1%"
+
+// (e)
+$questions[6] = array("No. The percent in favor of the citizenship option differs substantially across conservatives, moderates and liberals, so the two variables appear to be dependent.","Yes. Each ideology group includes people with every view on immigration.","Yes. The voters were randomly sampled, so the variables must be independent.","No. More conservatives than liberals were surveyed, so the variables are dependent.")
+$answer[6] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A random sample of $n registered voters from Tampa, FL were asked if they thought workers who have illegally entered the US should be (i) allowed to keep their jobs and apply for US citizenship, (ii) allowed to keep their jobs as temporary guest workers but not allowed to apply for US citizenship, or (iii) lose their jobs and have to leave the country. The results of the survey by political ideology are shown below.</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><td></td><td></td><th colspan="3" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Political ideology</em></th><td></td></tr>
+<tr><td></td><td></td><th style="padding:2px 10px; text-align:right;">Conservative</th><th style="padding:2px 10px; text-align:right;">Moderate</th><th style="padding:2px 10px; text-align:right;">Liberal</th><th style="padding:2px 10px; text-align:right;">Total</th></tr>
+<tr style="border-top:1px solid #000;"><td rowspan="4" style="padding:2px 10px;"><em>Response</em></td><td style="padding:2px 10px; text-align:left;">(i) Apply for citizenship</td><td style="padding:2px 10px; text-align:right;">$a1</td><td style="padding:2px 10px; text-align:right;">$b1</td><td style="padding:2px 10px; text-align:right;">$d1</td><td style="padding:2px 10px; text-align:right;">$r1</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(ii) Guest worker</td><td style="padding:2px 10px; text-align:right;">$a2</td><td style="padding:2px 10px; text-align:right;">$b2</td><td style="padding:2px 10px; text-align:right;">$d2</td><td style="padding:2px 10px; text-align:right;">$r2</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(iii) Leave the country</td><td style="padding:2px 10px; text-align:right;">$a3</td><td style="padding:2px 10px; text-align:right;">$b3</td><td style="padding:2px 10px; text-align:right;">$d3</td><td style="padding:2px 10px; text-align:right;">$r3</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(iv) Not sure</td><td style="padding:2px 10px; text-align:right;">$a4</td><td style="padding:2px 10px; text-align:right;">$b4</td><td style="padding:2px 10px; text-align:right;">$d4</td><td style="padding:2px 10px; text-align:right;">$r4</td></tr>
+<tr style="border-top:1px solid #000;"><td></td><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">$ta</td><td style="padding:2px 10px; text-align:right;">$tb</td><td style="padding:2px 10px; text-align:right;">$td</td><td style="padding:2px 10px; text-align:right;">$n</td></tr>
+</table>
+
+<p>(a) What percent of these Tampa, FL voters identify themselves as conservatives? Round to one decimal place.<br/>[AB0] %</p>
+
+<p>(b) What percent of these Tampa, FL voters are in favor of the citizenship option? Round to one decimal place.<br/>[AB1] %</p>
+
+<p>(c) What percent of these Tampa, FL voters identify themselves as conservatives and are in favor of the citizenship option? Round to one decimal place.<br/>[AB2] %</p>
+
+<p>(d) What percent of these Tampa, FL voters who identify themselves as conservatives are also in favor of the citizenship option? Round to one decimal place.<br/>[AB3] %</p>
+
+<p>What percent of moderates share this view? Round to one decimal place.<br/>[AB4] %</p>
+
+<p>What percent of liberals share this view? Round to one decimal place.<br/>[AB5] %</p>
+
+<p>(e) Do political ideology and views on immigration appear to be independent?<br/>[AB6]</p>
+
+<p><small>Source: SurveyUSA, News Poll #18927, data collected Jan 27-29, 2012. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) `$ta/$n ~~` $pa%</p>
+
+<p>(b) `$r1/$n ~~` $pr1%</p>
+
+<p>(c) `$a1/$n ~~` $pa1n%</p>
+
+<p>(d) Conservatives: `$a1/$ta ~~` $pa1%. Moderates: `$b1/$tb ~~` $pb1%. Liberals: `$d1/$td ~~` $pd1%.</p>
+
+<p>(e) The percentages of Tampa, FL conservatives, moderates, and liberals who are in favor of illegal immigrants working in the US staying and applying for citizenship are quite different from one another. Therefore, the two variables appear to be dependent.</p>

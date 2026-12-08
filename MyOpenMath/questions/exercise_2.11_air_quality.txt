@@ -1,0 +1,93 @@
+MyOpenMath question: Exercise 2.11, Air quality
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload airquality.png (it is in this folder),
+   set its variable name to:   aqi
+   and its description to:
+   A relative frequency histogram of daily AQI, with bins of width 5 from 5 to 65. Approximate relative frequencies: 5-10: 0.02; 10-15: 0.055; 15-20: 0.2; 20-25: 0.065; 25-30: 0.2; 30-35: 0.155; 35-40: 0.065; 40-45: 0.045; 45-50: 0.065; 50-55: 0.075; 55-60: 0.035; 60-65: 0.02.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Six parts, equally weighted: (a) median estimate, (b) mean vs.
+  median, (c) Q1, Q3 and IQR estimates, (d) unusual days.
+- The estimates are graded as ranges, using MyOpenMath's interval form
+  of $answer (a range overrides any tolerance):
+    median  [25, 32]   (the median falls in the 25-30 bin; the book
+                        says "about 30")
+    Q1      [15, 20]   (the book: between 15 and 20)
+    Q3      [35, 40]   (the book: between 35 and 40)
+    IQR     [15, 25]   (the book: about 20)
+  Widen or narrow any of these to taste.
+- Parts (b) and (d) are multiple choice with the reason built in.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.11 (OpenIntro Statistics 4e): Air quality
+$anstypes = "number,choices,number,number,number,choices"
+
+// (a) median, graded as a range
+$answer[0] = "[25,32]"
+$showanswer[0] = "About 30"
+
+// (b)
+$questions[1] = array("Higher, since the distribution is right skewed","Lower, since the distribution is right skewed","About the same, since the distribution is symmetric","Lower, since most days have an AQI below 30")
+$answer[1] = 0
+
+// (c) Q1, Q3, IQR, graded as ranges
+$answer[2] = "[15,20]"
+$showanswer[2] = "Between 15 and 20"
+$answer[3] = "[35,40]"
+$showanswer[3] = "Between 35 and 40"
+$answer[4] = "[15,25]"
+$showanswer[4] = "About 20"
+
+// (d)
+$questions[5] = array("No. With Q1 about 17.5, Q3 about 37.5 and IQR about 20, the fences are about -12.5 and 67.5. The lowest AQI is not lower than 5 and the highest is not higher than 65, so all days are within the fences.","Yes. The days with an AQI above 60 are unusually high, since they are far from the median.","Yes. The days with an AQI below 10 are unusually low, since very few days fall in that range.","No. An AQI can only be unusual if it is above 300.")
+$answer[5] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Daily air quality is measured by the air quality index (AQI) reported by the Environmental Protection Agency. This index reports the pollution level and what associated health effects might be a concern. The index is calculated for five major air pollutants regulated by the Clean Air Act and takes values from 0 to 300, where a higher value indicates lower air quality. AQI was reported for a sample of 91 days in 2011 in Durham, NC. The relative frequency histogram below shows the distribution of the AQI values on these days.</p>
+
+<p style="text-align:center;">$aqi</p>
+
+<p>(a) Estimate the median AQI value of this sample.<br/>[AB0]</p>
+
+<p>(b) Would you expect the mean AQI value of this sample to be higher or lower than the median?<br/>[AB1]</p>
+
+<p>(c) Estimate Q1, Q3, and IQR for the distribution.</p>
+
+<p>Q1:<br/>[AB2]</p>
+
+<p>Q3:<br/>[AB3]</p>
+
+<p>IQR:<br/>[AB4]</p>
+
+<p>(d) Would any of the days in this sample be considered to have an unusually low or high AQI?<br/>[AB5]</p>
+
+<p><small>Source: US Environmental Protection Agency, AirData, 2011. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The median is the 50% of the distribution, which is about 30.</p>
+
+<p>(b) Since the distribution is right skewed the mean is higher than the median.</p>
+
+<p>(c) Q1: between 15 and 20. Q3: between 35 and 40. IQR: about 20.</p>
+
+<p>(d) Values that are considered to be unusually low or high lie more than 1.5 &times; IQR away from the quartiles. Upper fence: Q3 + 1.5 &times; IQR = `37.5 + 1.5 xx 20 = 67.5`. Lower fence: Q1 &minus; 1.5 &times; IQR = `17.5 - 1.5 xx 20 = -12.5`. The lowest AQI recorded is not lower than 5 and the highest AQI recorded is not higher than 65, which are both within the fences. Therefore none of the days in this sample would be considered to have an unusually low or high AQI.</p>

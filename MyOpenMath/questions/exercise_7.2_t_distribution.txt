@@ -1,0 +1,73 @@
+MyOpenMath question: Exercise 7.2, t-distribution
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload t_distribution.png (it is in this folder),
+   set its variable name to:   tdist
+   and its description to:
+   Three symmetric bell-shaped curves centered at 0, labeled solid, dashed and dotted. The solid curve has the highest peak and the thinnest tails; the dotted curve has the lowest peak and the thickest tails; the dashed curve is in between.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: a drop-down for each curve (standard
+  normal, t with 5 df, t with 1 df) and the reasoning (multiple choice).
+- Nothing is randomized: the exercise is a figure.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.2 (OpenIntro Statistics 4e): t-distribution
+$anstypes = "choices,choices,choices,choices"
+
+$curves = array("the standard normal (z) distribution","the t-distribution with 5 degrees of freedom","the t-distribution with 1 degree of freedom")
+// solid
+$questions[0] = $curves
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// dashed
+$questions[1] = $curves
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 1
+// dotted
+$questions[2] = $curves
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 2
+// reasoning
+$questions[3] = array("As the degrees of freedom increase, the t-distribution approaches the normal distribution; the fewer the degrees of freedom, the thicker the tails (and the lower the peak).","The fewer the degrees of freedom, the taller and narrower the peak.","The t-distribution with more degrees of freedom has thicker tails.","All three curves have the same tails; only their centers differ.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The figure below shows three unimodal and symmetric curves: the standard normal (z) distribution, the t-distribution with 5 degrees of freedom, and the t-distribution with 1 degree of freedom. Determine which is which, and explain your reasoning.</p>
+
+<p style="text-align:center;">$tdist</p>
+
+<p>Solid: [AB0]</p>
+
+<p>Dashed: [AB1]</p>
+
+<p>Dotted: [AB2]</p>
+
+<p>Reasoning:<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>The solid line is the standard normal distribution, the dashed line is the t-distribution with 5 degrees of freedom, and the dotted line is the t-distribution with 1 degree of freedom. As the degrees of freedom increase, the t-distribution approaches the normal distribution. Another valid justification is that the lower the degrees of freedom, the thicker the tails.</p>

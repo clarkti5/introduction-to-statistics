@@ -1,0 +1,115 @@
+MyOpenMath question: Exercise 4.40, SAT scores
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- One probability, rounded to four decimal places, accepted within
+  0.002.
+- Normal probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator, and are accepted within a small tolerance so
+  that a student who uses a normal table or rounds Z first is not marked
+  wrong.
+- The numbers are randomized (mean 1,000-1,150 and SD 180-220 in steps of
+  10, the certificate cutoff 200-300 above the mean, and the score asked
+  about 100-200 above that). Set $usebook = 1 for the book's numbers
+  (1,100, 200, 1,350, 1,500).
+- With the book's numbers the key gives 0.2153; the solutions manual's
+  0.216 comes from table values.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.40 (OpenIntro Statistics 4e): SAT scores
+$anstypes = "number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $m = 1100
+  $s = 200
+  $a = 1350
+  $b = 1500
+} else {
+  $m = 10*rand(100,115)
+  $s = 10*rand(18,22)
+  $a = $m + 10*rand(20,30)
+  $b = $a + 10*rand(10,20)
+}
+$za = ($a - $m)/$s
+$zb = ($b - $m)/$s
+$pa = 1 - normalcdf($za,8)
+$pb = 1 - normalcdf($zb,8)
+$ans = $pb/$pa
+$dza = prettyreal($za,2,"")
+$dzb = prettyreal($zb,2,"")
+$dpa = prettyreal($pa,4,"")
+$dpb = prettyreal($pb,4,"")
+$dans = prettyreal($ans,4,"")
+$tt0 = round($m + (-2)*$s,0)
+$tt1 = round($m + (-1)*$s,0)
+$tt2 = round($m + (0)*$s,0)
+$tt3 = round($m + (1)*$s,0)
+$tt4 = round($m + (2)*$s,0)
+$answer[0] = $ans
+$abstolerance[0] = 0.002
+$showanswer[0] = "`$dpb / $dpa ~~ $dans`"
+$s = 'initPicture(-3.7,3.7,-0.117,0.71);'
+$sa6 = $za
+if ($sa6 < -3.5) {
+  $sa6 = -3.5
+}
+$sb6 = 9
+if ($sb6 > 3.5) {
+  $sb6 = 3.5
+}
+$sh6 = "[" . $sa6 . ",0]"
+for ($i=0..40) {
+  $sx6 = $sa6 + ($sb6 - $sa6)*$i/40
+  $sh6 .= ",[" . round($sx6,4) . "," . round(0.398942*exp(-$sx6*$sx6/2),4) . "]"
+}
+$sh6 .= ",[" . $sb6 . ",0]"
+$s .= 'stroke="none";fill="lightblue";path([' . $sh6 . ']);'
+$s .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$s .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$s .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $tt0 . '","below");'
+$s .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $tt1 . '","below");'
+$s .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $tt2 . '","below");'
+$s .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $tt3 . '","below");'
+$s .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $tt4 . '","below");'
+$s .= 'line([' . ($za) . ',0],[' . ($za) . ',0.45]);text([' . ($za) . ',0.45],"' . "" . $a . '","above");'
+$s .= 'line([' . ($zb) . ',0],[' . ($zb) . ',0.52]);text([' . ($zb) . ',0.52],"' . "" . $b . '","above");'
+$s = showasciisvg($s,420,170,"SAT N($m, $s), shaded above $a, with $b marked")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>SAT scores (out of 1600) are distributed normally with a mean of $m and a standard deviation of $s. Suppose a school council awards a certificate of excellence to all students who score at least $a on the SAT, and suppose we pick one of the recognized students at random. What is the probability this student&rsquo;s score will be at least $b? (The material covered in Section 3.2 on conditional probability would be useful for this question.) Round to four decimal places.<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>P(X &gt; $b | X &gt; $a) = P(X &gt; $b and X &gt; $a) / P(X &gt; $a) = P(X &gt; $b) / P(X &gt; $a), since every score above $b is also above $a.</p>
+
+<p>P(X &gt; $b) = P(Z &gt; `($b - $m)/$s`) = P(Z &gt; $dzb) = $dpb. P(X &gt; $a) = P(Z &gt; $dza) = $dpa.</p>
+
+<p>P(X &gt; $b | X &gt; $a) = `$dpb / $dpa ~~` $dans.</p>
+<p style="text-align:center;">$s</p>
+<p>The shaded region is the recognized students (above $a); the question asks what fraction of that region lies above $b.</p>
+
+<p><small>Normal probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

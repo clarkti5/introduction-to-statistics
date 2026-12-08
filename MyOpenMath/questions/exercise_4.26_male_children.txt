@@ -1,0 +1,92 @@
+MyOpenMath question: Exercise 4.26, Male children
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) the binomial probability; (b) a
+  select-all of the eight orderings of three children (the three with
+  exactly two boys are correct), the probability of one such ordering,
+  and the sum (all rounded to four decimal places); (c) multiple choice
+  with the reasoning built in. The book's "confirm that your answers
+  match" is answered by (a) and (b) having the same value.
+- The probability of a boy is randomized (0.50-0.53). Set $usebook = 1
+  for the book's 0.51.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.26 (OpenIntro Statistics 4e): Male children
+$anstypes = "number,multans,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $p = 0.51
+} else {
+  $p = rand(50,53)/100
+}
+$q = 1 - $p
+$one = $p*$p*$q
+$pa = 3*$one
+$done = prettyreal($one,4,"")
+$dpa = prettyreal($pa,4,"")
+$sone = prettyreal($one,5,"")
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`((3),(2)) $p^2 xx $q ~~ $dpa`"
+// (b) orderings with exactly 2 boys
+$questions[1] = array("BBB","BBG","BGB","GBB","BGG","GBG","GGB","GGG")
+$answers[1] = "1,2,3"
+$noshuffle[1] = "all"
+// (b) one ordering
+$answer[2] = $one
+$reqdecimals[2] = 4
+$showanswer[2] = "$done"
+// (b) sum
+$answer[3] = $pa
+$reqdecimals[3] = 4
+$showanswer[3] = "$dpa"
+// (c)
+$questions[4] = array("With 8 kids there are `((8),(3)) = 56` orderings with 3 boys; writing them all out is tedious and it is easy to miss some, while the binomial formula counts them for us.","The addition rule does not work for more than 3 children.","With 8 kids the outcomes are no longer disjoint, so they cannot be added.","With 8 kids the probability of a boy changes from child to child.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>While it is often assumed that the probabilities of having a boy or a girl are the same, the actual probability of having a boy is slightly higher at $p. Suppose a couple plans to have 3 kids. Round to four decimal places.</p>
+
+<p>(a) Use the binomial model to calculate the probability that two of them will be boys.<br/>[AB0]</p>
+
+<p>(b) Write out all possible orderings of 3 children, 2 of whom are boys: select every ordering with exactly 2 boys (B = boy, G = girl, in birth order).</p>
+<p>[AB1]</p>
+<p>What is the probability of any one of these orderings? [AB2]</p>
+<p>Use the addition rule for disjoint outcomes to calculate the probability from part (a) again. [AB3]</p>
+<p>Confirm that your answers from parts (a) and (b) match.</p>
+
+<p>(c) If we wanted to calculate the probability that a couple who plans to have 8 kids will have 3 boys, why would the approach from part (b) be more tedious than the approach from part (a)?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Binomial distribution with n = 3 and p = $p: `P(X = 2) = ((3),(2)) $p^2 xx $q = 3 xx $p^2 xx $q ~~` $dpa.</p>
+
+<p>(b) The orderings are BBG, BGB and GBB. P(B, B, G) = $p &times; $p &times; $q &asymp; $sone, and likewise P(B, G, B) and P(G, B, B). P(2 out of 3 children are boys) = 3 &times; $sone &asymp; $dpa, which matches (a).</p>
+
+<p>(c) There are now `((8),(3)) = 56` scenarios. It would be tedious to write them all out, and if we didn&rsquo;t know how many scenarios there are we might actually miss some of them. Using the binomial model to calculate this probability is a much more efficient approach.</p>

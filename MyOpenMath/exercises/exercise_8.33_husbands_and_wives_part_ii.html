@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 8.33: Husbands and wives, Part II</title>
+<meta name="exercise-number" content="8.33">
+<meta name="exercise-title" content="Husbands and wives, Part II">
+<meta name="exercise-label" content="husbands_wives_height_inf">
+<meta name="chapter" content="8">
+<meta name="section" content="8.4 Inference for linear regression">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="husbands_wives_height_inf" data-number="8.33">
+<p><span class="eoce-num">8.33</span> <strong class="eoce-title">Husbands and wives, Part II.</strong> The scatterplot below summarizes husbands’ and wives’ heights in a random sample of 170 married couples in Britain, where both partners’ ages are below 65 years. Summary output of the least squares fit for predicting wife’s height from husband’s height is also provided in the table.</p>
+<div class="center">
+<p><img alt="A scatterplot is shown with around 200 points. The horizontal axis is for &quot;Husband's height, in inches&quot; and takes values between 60 and 75 inches. The vertical axis is for &quot;Wife's height, in inches&quot; and takes values between 55 and 70 inches. For the approximately fifteen husband heights smaller than 65 inches, wife heights are mostly between 59 and 65 inches. For the approximately 100 husband heights between 65 and 70 inches, wife heights are mostly between 59 and 66 inches. For the approximately 30 husband heights taller than 70 inches, wife heights are mostly between 62 and 67 inches." class="oi-figure" src="figures/husbands_wives_height_inf_2s.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">43.5755</td>
+<td style="text-align: right;">4.6842</td>
+<td style="text-align: right;">9.30</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">height_husband</td>
+<td style="text-align: right;">0.2863</td>
+<td style="text-align: right;">0.0686</td>
+<td style="text-align: right;">4.17</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Is there strong evidence that taller men marry taller women? State the hypotheses and include any information used to conduct the test.</p></li>
+<li><p>Write the equation of the regression line for predicting wife’s height from husband’s height.</p></li>
+<li><p>Interpret the slope and intercept in the context of the application.</p></li>
+<li><p>Given that <span class="math inline">\(R^2 = 0.09\)</span>, what is the correlation of heights in this data set?</p></li>
+<li><p>You meet a married man from Britain who is 5’9" (69 inches). What would you predict his wife’s height to be? How reliable is this prediction?</p></li>
+<li><p>You meet another married man from Britain who is 6’7" (79 inches). Would it be wise to use the same linear model to predict his wife’s height? Why or why not?</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\beta_1 = 0\)</span>. <span class="math inline">\(H_A\)</span>: <span class="math inline">\(\beta_1 \neq 0\)</span>. The p-value, as reported in the table, is incredibly small and is smaller than 0.05, so we reject <span class="math inline">\(H_0\)</span>. The data provide convincing evidence that wives’ and husbands’ heights are positively correlated.<br/>
+(b) <span class="math inline">\(\widehat{height}_{W} = 43.5755 + 0.2863 \times height_{H}\)</span>.<br/>
+(c) Slope: For each additional inch in husband’s height, the average wife’s height is expected to be an additional 0.2863 inches on average. Intercept: Men who are 0 inches tall are expected to have wives who are, on average, 43.5755 inches tall. The intercept here is meaningless, and it serves only to adjust the height of the line.<br/>
+(d) The slope is positive, so <span class="math inline">\(r\)</span> must also be positive. <span class="math inline">\(r = \sqrt{0.09} = 0.30\)</span>.<br/>
+(e) 63.33. Since <span class="math inline">\(R^2\)</span> is low, the prediction based on this regression model is not very reliable.<br/>
+(f) No, we should avoid extrapolating.</p></div>
+<p class="meta">Exercise 8.33, from <a href="../../ch_regr_simple_linear/HTML/8-4-inference-for-linear-regression.html#husbands_wives_height_inf">8.4 Inference for linear regression</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

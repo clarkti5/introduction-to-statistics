@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 4.17: Underage drinking, Part I</title>
+<meta name="exercise-number" content="4.17">
+<meta name="exercise-title" content="Underage drinking, Part I">
+<meta name="exercise-label" content="underage_drinking_intro">
+<meta name="chapter" content="4">
+<meta name="section" content="4.3 Binomial distribution">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="underage_drinking_intro" data-number="4.17">
+<p><span class="eoce-num">4.17</span> <strong class="eoce-title">Underage drinking, Part I.</strong> Data collected by the Substance Abuse and Mental Health Services Administration (SAMSHA) suggests that 69.7% of 18-20 year olds consumed alcoholic beverages in any given year.</p>
+<ol class="parts" type="a">
+<li><p>Suppose a random sample of ten 18-20 year olds is taken. Is the use of the binomial distribution appropriate for calculating the probability that exactly six consumed alcoholic beverages? Explain.</p></li>
+<li><p>Calculate the probability that exactly 6 out of 10 randomly sampled 18- 20 year olds consumed an alcoholic drink.</p></li>
+<li><p>What is the probability that exactly four out of ten 18-20 year olds have <em>not</em> consumed an alcoholic beverage?</p></li>
+<li><p>What is the probability that at most 2 out of 5 randomly sampled 18-20 year olds have consumed alcoholic beverages?</p></li>
+<li><p>What is the probability that at least 1 out of 5 randomly sampled 18-20 year olds have consumed alcoholic beverages?</p></li>
+</ol>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> SAMHSA, Office of Applied Studies, <a href="https://www.openintro.org/redirect.php?go=textbook-SAMHSA_2007_8">National Survey on Drug Use and Health, 2007 and 2008</a>.</p>
+<h2>Solution</h2>
+<div class="solution"><p>(a) Binomial conditions are met: (1) Independent trials: In a random sample, whether or not one 18-20 year old has consumed alcohol does not depend on whether or not another one has. (2) Fixed number of trials: <span class="math inline">\(n = 10\)</span>. (3) Only two outcomes at each trial: Consumed or did not consume alcohol. (4) Probability of a success is the same for each trial: <span class="math inline">\(p = 0.697\)</span>. (b) 0.203. (c) 0.203. (d) 0.167. (e) 0.997.</p></div>
+<p class="meta">Exercise 4.17, from <a href="../../ch_distributions/HTML/4-3-binomial-distribution.html#underage_drinking_intro">4.3 Binomial distribution</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

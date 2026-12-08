@@ -1,0 +1,67 @@
+MyOpenMath question: Reading 8.1, Example 8.5, Patterns in residual plots
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload sampleLinesAndResPlots.png (it is in this folder),
+   set its variable name to:   resplots
+   and its description to:
+   Three scatterplots with fitted lines (top row) and their residual plots (bottom row). Left: a strong downward linear trend; residuals scattered randomly around 0. Middle: a strong downward trend with some curvature; residuals form a clear curved (arch) pattern. Right: very weak upward trend; residuals scattered randomly around 0.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: a drop-down per data set and a comment on
+  the third (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 8.1: Example 8.5, Patterns in residual plots (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("No obvious pattern: residuals scattered randomly around 0","A curved pattern: a straight line should not be used")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("No obvious pattern: residuals scattered randomly around 0","A curved pattern: a straight line should not be used")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 1
+$questions[2] = array("No obvious pattern: residuals scattered randomly around 0","A curved pattern: a straight line should not be used")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+$questions[3] = array("It is reasonable to fit a line, but it is unclear whether the slope is really different from zero.","The data should not be modeled with a line because of the curvature.","The slope is clearly far from zero.","The residuals show the variability is increasing.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>One purpose of residual plots is to identify characteristics or patterns still apparent in data after fitting a model. The figure shows three scatterplots with linear models in the first row and residual plots in the second row.</p>
+<p style="text-align:center;">$resplots</p>
+<p>Can you identify any patterns remaining in the residuals?</p>
+<p>First data set (left): [AB0]</p>
+<p>Second data set (middle): [AB1]</p>
+<p>Third data set (right): [AB2]</p>
+<p>What else is true of the third data set?<br/>[AB3]</p>
+
+<p><small>Example 8.5, OpenIntro Statistics Section 8.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>In the first data set (first column), the residuals show no obvious patterns. The residuals appear to be scattered randomly around the dashed line that represents 0.</p>
+<p>The second data set shows a pattern in the residuals. There is some curvature in the scatterplot, which is more obvious in the residual plot. We should not use a straight line to model these data. Instead, a more advanced technique should be used.</p>
+<p>The last plot shows very little upwards trend, and the residuals also show no obvious patterns. It is reasonable to try to fit a linear model to the data. However, it is unclear whether there is statistically significant evidence that the slope parameter is different from zero. The point estimate of the slope parameter, labeled `b_1`, is not zero, but we might wonder if this could just be due to chance. We will address this sort of scenario in Section 8.4.</p>

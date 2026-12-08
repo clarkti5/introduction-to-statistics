@@ -1,0 +1,232 @@
+MyOpenMath question: Exercise 4.36, Speeding on the I-5, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: (a), (b) and (d) percents rounded to two
+  decimal places (accepted within 0.2 percentage points); (c) a speed
+  rounded to two decimal places (accepted within 0.1).
+- Normal probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator, and are accepted within a small tolerance so
+  that a student who uses a normal table or rounds Z first is not marked
+  wrong.
+- The Detailed Solution has a shaded normal curve for each part, drawn
+  from the student's own numbers.
+- The numbers are randomized (mean 70.0-75.0, SD 4.00-5.50, the speeds in
+  (a)/(b) 5-9 above and 10-14 below the mean, the fastest 3-10%, the
+  speed limit 1-4 below the mean). Set $usebook = 1 for the book's
+  numbers (72.6, 4.78; 80 and 60; 5%; 70).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.36 (OpenIntro Statistics 4e): Speeding on the I-5, Part I
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $m = 72.6
+  $s = 4.78
+  $u = 80
+  $l = 60
+  $f = 5
+  $lim = 70
+} else {
+  $m = rand(700,750)/10
+  $s = rand(400,550)/100
+  $u = round($m,0) + rand(5,9)
+  $l = round($m,0) - rand(10,14)
+  $f = rand(3,10)
+  $lim = round($m,0) - rand(1,4)
+}
+$zu = ($u - $m)/$s
+$zl = ($l - $m)/$s
+$zlim = ($lim - $m)/$s
+$fp = 100 - $f
+$zf = invnormalcdf($fp/100,6)
+$xf = $m + $zf*$s
+$pa = normalcdf($zu,8)
+$pb = $pa - normalcdf($zl,8)
+$pd = 1 - normalcdf($zlim,8)
+$dzu = prettyreal($zu,2,"")
+$dzl = prettyreal($zl,2,"")
+$dzlim = prettyreal($zlim,2,"")
+$dxf = prettyreal($xf,2,"")
+$dpa2 = prettyreal(100*$pa,2,"")
+$dpb2 = prettyreal(100*$pb,2,"")
+$dpd2 = prettyreal(100*$pd,2,"")
+$dpa = prettyreal($pa,4,"")
+$dpb = prettyreal($pb,4,"")
+$dpd = prettyreal($pd,4,"")
+$dfl = prettyreal(normalcdf($zl,8),4,"")
+$dflim = prettyreal(normalcdf($zlim,8),4,"")
+$dzf4 = prettyreal($zf,4,"")
+$st0 = round($m + (-2)*$s,1)
+$st1 = round($m + (-1)*$s,1)
+$st2 = round($m + (0)*$s,1)
+$st3 = round($m + (1)*$s,1)
+$st4 = round($m + (2)*$s,1)
+// (a)
+$answer[0] = 100*$pa
+$abstolerance[0] = 0.2
+$showanswer[0] = "$dpa2"
+// (b)
+$answer[1] = 100*$pb
+$abstolerance[1] = 0.2
+$showanswer[1] = "$dpb2"
+// (c)
+$answer[2] = $xf
+$abstolerance[2] = 0.1
+$showanswer[2] = "$dxf"
+// (d)
+$answer[3] = 100*$pd
+$abstolerance[3] = 0.2
+$showanswer[3] = "$dpd2"
+$sa = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa1 = -9
+if ($sa1 < -3.5) {
+  $sa1 = -3.5
+}
+$sb1 = $zu
+if ($sb1 > 3.5) {
+  $sb1 = 3.5
+}
+$sh1 = "[" . $sa1 . ",0]"
+for ($i=0..40) {
+  $sx1 = $sa1 + ($sb1 - $sa1)*$i/40
+  $sh1 .= ",[" . round($sx1,4) . "," . round(0.398942*exp(-$sx1*$sx1/2),4) . "]"
+}
+$sh1 .= ",[" . $sb1 . ",0]"
+$sa .= 'stroke="none";fill="lightblue";path([' . $sh1 . ']);'
+$sa .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sa .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sa .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $st0 . '","below");'
+$sa .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $st1 . '","below");'
+$sa .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $st2 . '","below");'
+$sa .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $st3 . '","below");'
+$sa .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $st4 . '","below");'
+$sa .= 'line([' . ($zu) . ',0],[' . ($zu) . ',0.45]);text([' . ($zu) . ',0.45],"' . "" . $u . '","above");'
+$sa = showasciisvg($sa,420,170,"Speeds N($m, $s), shaded below $u")
+$sb = 'initPicture(-3.7,3.7,-0.117,0.71);'
+$sa2 = $zl
+if ($sa2 < -3.5) {
+  $sa2 = -3.5
+}
+$sb2 = $zu
+if ($sb2 > 3.5) {
+  $sb2 = 3.5
+}
+$sh2 = "[" . $sa2 . ",0]"
+for ($i=0..40) {
+  $sx2 = $sa2 + ($sb2 - $sa2)*$i/40
+  $sh2 .= ",[" . round($sx2,4) . "," . round(0.398942*exp(-$sx2*$sx2/2),4) . "]"
+}
+$sh2 .= ",[" . $sb2 . ",0]"
+$sb .= 'stroke="none";fill="lightblue";path([' . $sh2 . ']);'
+$sb .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sb .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sb .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $st0 . '","below");'
+$sb .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $st1 . '","below");'
+$sb .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $st2 . '","below");'
+$sb .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $st3 . '","below");'
+$sb .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $st4 . '","below");'
+$sb .= 'line([' . ($zl) . ',0],[' . ($zl) . ',0.45]);text([' . ($zl) . ',0.45],"' . "" . $l . '","above");'
+$sb .= 'line([' . ($zu) . ',0],[' . ($zu) . ',0.52]);text([' . ($zu) . ',0.52],"' . "" . $u . '","above");'
+$sb = showasciisvg($sb,420,170,"Speeds N($m, $s), shaded between $l and $u")
+$sc = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa3 = $zf
+if ($sa3 < -3.5) {
+  $sa3 = -3.5
+}
+$sb3 = 9
+if ($sb3 > 3.5) {
+  $sb3 = 3.5
+}
+$sh3 = "[" . $sa3 . ",0]"
+for ($i=0..40) {
+  $sx3 = $sa3 + ($sb3 - $sa3)*$i/40
+  $sh3 .= ",[" . round($sx3,4) . "," . round(0.398942*exp(-$sx3*$sx3/2),4) . "]"
+}
+$sh3 .= ",[" . $sb3 . ",0]"
+$sc .= 'stroke="none";fill="lightblue";path([' . $sh3 . ']);'
+$sc .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sc .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sc .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $st0 . '","below");'
+$sc .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $st1 . '","below");'
+$sc .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $st2 . '","below");'
+$sc .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $st3 . '","below");'
+$sc .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $st4 . '","below");'
+$sc .= 'line([' . ($zf) . ',0],[' . ($zf) . ',0.45]);text([' . ($zf) . ',0.45],"' . "" . $dxf . '","above");'
+$sc = showasciisvg($sc,420,170,"Speeds N($m, $s), the fastest $f% shaded above $dxf")
+$sd = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa4 = $zlim
+if ($sa4 < -3.5) {
+  $sa4 = -3.5
+}
+$sb4 = 9
+if ($sb4 > 3.5) {
+  $sb4 = 3.5
+}
+$sh4 = "[" . $sa4 . ",0]"
+for ($i=0..40) {
+  $sx4 = $sa4 + ($sb4 - $sa4)*$i/40
+  $sh4 .= ",[" . round($sx4,4) . "," . round(0.398942*exp(-$sx4*$sx4/2),4) . "]"
+}
+$sh4 .= ",[" . $sb4 . ",0]"
+$sd .= 'stroke="none";fill="lightblue";path([' . $sh4 . ']);'
+$sd .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sd .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sd .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $st0 . '","below");'
+$sd .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $st1 . '","below");'
+$sd .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $st2 . '","below");'
+$sd .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $st3 . '","below");'
+$sd .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $st4 . '","below");'
+$sd .= 'line([' . ($zlim) . ',0],[' . ($zlim) . ',0.45]);text([' . ($zlim) . ',0.45],"' . "" . $lim . '","above");'
+$sd = showasciisvg($sd,420,170,"Speeds N($m, $s), shaded above $lim")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The distribution of passenger vehicle speeds traveling on the Interstate 5 Freeway (I-5) in California is nearly normal with a mean of $m miles/hour and a standard deviation of $s miles/hour. Round to two decimal places.</p>
+
+<p>(a) What percent of passenger vehicles travel slower than $u miles/hour?<br/>[AB0]%</p>
+
+<p>(b) What percent of passenger vehicles travel between $l and $u miles/hour?<br/>[AB1]%</p>
+
+<p>(c) How fast do the fastest $f% of passenger vehicles travel?<br/>[AB2] miles/hour or faster</p>
+
+<p>(d) The speed limit on this stretch of the I-5 is $lim miles/hour. Approximate what percentage of the passenger vehicles travel above the speed limit on this stretch of the I-5.<br/>[AB3]%</p>
+
+<p><small>Source: Johnson, S., and D. Murray. 2010. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Let X represent the speeds of the cars traveling on this stretch of the I-5. Then `X ~ N(mu = $m, sigma = $s)`. P(X &lt; $u) = P(Z &lt; `($u - $m)/$s`) = P(Z &lt; $dzu) = $dpa, so $dpa2%.</p>
+<p style="text-align:center;">$sa</p>
+
+<p>(b) P($l &lt; X &lt; $u) = P(Z &lt; $dzu) &minus; P(Z &lt; $dzl) = $dpa &minus; $dfl = $dpb, so $dpb2%.</p>
+<p style="text-align:center;">$sb</p>
+
+<p>(c) The fastest $f% of cars travel in the `$fp^(th)` percentile and above. The Z-score corresponding to the `$fp^(th)` percentile is $dzf4, so x = $dzf4 &times; $s + $m &asymp; $dxf miles/hour.</p>
+<p style="text-align:center;">$sc</p>
+
+<p>(d) P(X &gt; $lim) = 1 &minus; P(Z &lt; $dzlim) = 1 &minus; $dflim = $dpd, so $dpd2%.</p>
+<p style="text-align:center;">$sd</p>
+
+<p><small>Normal probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

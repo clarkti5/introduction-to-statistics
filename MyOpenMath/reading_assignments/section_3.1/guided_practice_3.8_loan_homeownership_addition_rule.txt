@@ -1,0 +1,64 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.8, Homeownership and the Addition Rule
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: disjoint or not (drop-down), and three
+  proportions to four decimal places (within 0.0001; the last within
+  0.0002 so the book's 0.479 + 0.135 = 0.614 is also accepted).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.8, Homeownership and the Addition Rule (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,number"
+
+loadlibrary("stats")
+$questions[0] = array("Yes, each loan is in only one level of homeownership","No, a loan can be in more than one level")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$answer[1] = 0.4789
+$abstolerance[1] = 0.0001
+$showanswer[1] = "4789/10000 = 0.4789"
+$answer[2] = 0.1353
+$abstolerance[2] = 0.0001
+$showanswer[2] = "1353/10000 = 0.1353"
+$answer[3] = 0.6142
+$abstolerance[3] = 0.0002
+$showanswer[3] = "0.4789 + 0.1353 = 0.6142"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>In the <code>loans</code> data set from Chapter 2, the <code>homeownership</code> variable describes whether the borrower rents, has a mortgage, or owns her property. Of the 10,000 borrowers, 3858 rented, 4789 had a mortgage, and 1353 owned their home. Round to four decimal places.</p>
+
+<p>Are the outcomes rent, mortgage, and own disjoint? [AB0]</p>
+
+<p>Proportion of loans with value mortgage: [AB1]</p>
+
+<p>Proportion of loans with value own: [AB2]</p>
+
+<p>Use the Addition Rule for disjoint outcomes: probability a randomly selected loan is for someone who has a mortgage or owns her home: [AB3]</p>
+
+<p><small>Guided Practice 3.8, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Yes. Each loan is categorized in only one level of homeownership. (b) Mortgage: `4789/10000 = 0.4789`. Own: `1353/10000 = 0.1353`. (c) `P(text(mortgage or own)) = P(text(mortgage)) + P(text(own)) = 0.4789 + 0.1353 = 0.6142`. (The book rounds to 0.479 + 0.135 = 0.614.)</p>

@@ -1,0 +1,69 @@
+MyOpenMath question: Reading 6.2, Guided Practice 6.19, Quadcopter blades: hypotheses with a nonzero null value
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Six parts, equally weighted (the Prepare step only): H0 and HA, each
+  a symbol drop-down, a relation drop-down (= or ≠) and the null value
+  (0.03 here, not 0).
+- Group 1 = the new (higher-quality) blades, group 2 = the current
+  (standard-quality) blades. Two-sided, as in the book and your course.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Guided Practice 6.19, Quadcopter blades: hypotheses with a nonzero null value (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,number,choices,choices,number"
+
+loadlibrary("stats")
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$rels = array("=","≠")
+$questions[0] = $sy
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$answer[2] = 0.03
+$questions[3] = $sy
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+$answer[5] = 0.03
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A quadcopter company is considering a new manufacturer for rotor blades. The new manufacturer would be more expensive, but they claim their higher-quality blades are more reliable, with 3% more blades passing inspection than their competitor. Set up appropriate hypotheses for the test. Let group 1 be the new manufacturer&rsquo;s higher-quality blades and group 2 be the current, standard-quality blades. Write the null value as a proportion (not a percent).</p>
+
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p><small>Guided Practice 6.19, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`H_0`: The higher-quality blades will pass inspection 3% more frequently than the standard-quality blades: `p_1 - p_2 = 0.03`.</p>
+<p>`H_A`: The higher-quality blades will pass inspection some amount different than 3% more often than the standard-quality blades: `p_1 - p_2 != 0.03`.</p>

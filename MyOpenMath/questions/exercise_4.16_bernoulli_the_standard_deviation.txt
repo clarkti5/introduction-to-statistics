@@ -1,0 +1,56 @@
+MyOpenMath question: Exercise 4.16, Bernoulli, the standard deviation
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two answers, equally weighted: the variance and the standard
+  deviation, as formulas in p, graded by MyOpenMath as algebraic
+  expressions ($anstypes "numfunc", p between 0.01 and 0.99), so any
+  equivalent form is accepted (for example p(1-p) or p-p^2).
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.16 (OpenIntro Statistics 4e): Bernoulli, the standard deviation
+$anstypes = "numfunc,numfunc"
+
+$answer[0] = "p(1-p)"
+$answer[1] = "sqrt(p(1-p))"
+$variables[0] = "p"
+$variables[1] = "p"
+$domain[0] = "0.01,0.99"
+$domain[1] = "0.01,0.99"
+$showanswer[0] = "`p(1-p)`"
+$showanswer[1] = "`sqrt(p(1-p))`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Use the probability rules from Section 3.4 to derive the standard deviation of a Bernoulli random variable, i.e. a random variable `X` that takes value 1 with probability `p` and value 0 with probability `1 - p`. That is, compute the square root of the variance of a generic Bernoulli random variable.</p>
+
+<p>Variance: `sigma^2 =` [AB0]</p>
+<p>Standard deviation: `sigma =` [AB1]</p>
+
+<p><small>Answer in terms of <code>p</code>; for a square root type <code>sqrt( )</code>.</small></p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>Letting `X` be Bernoulli with a probability of success `p`, the variance can be computed:</p>
+<p>`sigma^2 = P(X = 0)(0 - p)^2 + P(X = 1)(1 - p)^2 = (1 - p)p^2 + p(1 - p)^2 = p(1 - p)(p + 1 - p) = p(1 - p)`</p>
+<p>The standard deviation is `sigma = sqrt(p(1 - p))`.</p>

@@ -1,0 +1,57 @@
+MyOpenMath question: Reading 2.2, Guided Practice 2.29, Which plot is most useful for what?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload countyIncomeSplitByPopGain.png (it is in this folder),
+   set its variable name to:   incsplit
+   and its description to:
+   Left: side-by-side box plots of county median household income for counties with a population gain (median about $53k) and no gain (median about $45k). Right: hollow histograms of the same two groups; both are unimodal and right skewed, with the gain group shifted to the right.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted (drop-downs; the book says answers will
+  vary and gives a use for each plot).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.2: Guided Practice 2.29, Which plot is most useful for what? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("the side-by-side box plots","the hollow histograms")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("the side-by-side box plots","the hollow histograms")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p style="text-align:center;">$incsplit</p>
+
+<p>Comparing centers and spreads across the groups is easiest with [AB0].</p>
+
+<p>Seeing distribution shape, skew, and potential anomalies is easiest with [AB1].</p>
+
+<p><small>Guided Practice 2.29, OpenIntro Statistics Section 2.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Answers will vary. The side-by-side box plots are especially useful for comparing centers and spreads, while the hollow histograms are more useful for seeing distribution shape, skew, and potential anomalies.</p>

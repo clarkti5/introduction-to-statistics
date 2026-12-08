@@ -1,0 +1,32 @@
+MyOpenMath Reading Assignment: Section 4.4, Negative binomial distribution
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 4.42          Many attempts if p is small?
+  2. Guided Practice 4.43  Guess the number of attempts
+  3. Example 4.44          Sequences of six kicks
+  4. Guided Practice 4.45  Probability of one sequence
+  5. Example 4.46          Fourth success on the sixth kick
+  6. Guided Practice 4.47  Are kicks independent?
+  7. Guided Practice 4.48  Fourth success within 5 attempts
+  8. Guided Practice 4.49  Binomial or negative binomial?
+
+Probability boxes accept an exact expression or a four-decimal value.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 4.4 HTML page is hosted; locally it
+is ch_distributions/HTML/4-4-negative-binomial-distribution.html)
+---------------------------------------------------------------------
+<p><strong>Reading 4.4: Negative binomial distribution.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 4.4</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

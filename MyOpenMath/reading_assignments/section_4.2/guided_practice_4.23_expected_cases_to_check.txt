@@ -1,0 +1,44 @@
+MyOpenMath question: Reading 4.2, Guided Practice 4.23, How many cases to check?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (within 0.005, so 1.43 or 10/7 to the hundredths).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.2: Guided Practice 4.23, How many cases to check? (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = 1/0.7
+$abstolerance[0] = 0.005
+$showanswer[0] = "1/0.7 &asymp; 1.43"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>An insurance company is drawing people at random to find a case where the person did not exceed her (or his) deductible; call this a <em>success</em>. The probability a person will not exceed her deductible is 0.7.</p><p>If the probability of a success in one trial is `p`, the trials are independent, and we count the trials until the first success, the number of trials follows a <em>geometric distribution</em>: the probability the first success is on the `n`th trial is `(1 - p)^(n-1) p`, with mean `mu = 1/p` and standard deviation `sigma = sqrt((1 - p)/p^2)`.</p><p>How many cases should we expect to check to find the first success? Round to two decimal places. [AB0]</p>
+
+<p><small>Guided Practice 4.23, OpenIntro Statistics Section 4.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We would expect to see about `1/0.7 ~~ 1.43` individuals to find the first success.</p>

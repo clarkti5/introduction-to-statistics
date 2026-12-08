@@ -1,0 +1,42 @@
+MyOpenMath question: Exercise 7.10, t* vs. z*
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice part with the reasoning built in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.10 (OpenIntro Statistics 4e): t* vs. z*
+$anstypes = "choices"
+
+$questions[0] = array("The interval is wider. This makes sense: with a small sample and an unknown population standard deviation, we should be less precise than if we knew the population standard deviation.","The interval is narrower, since the t-distribution is more accurate.","The width is unchanged, since only the center depends on the critical value.","The interval is wider, because the sample mean is farther from the population mean.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>For a given confidence level, `t^**_(df)` is larger than `z^**`. How does `t^**_(df)` being slightly larger than `z^**` affect the width of the confidence interval?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>With a larger critical value, the confidence interval ends up being wider. This makes intuitive sense as when we have a small sample size and the population standard deviation is unknown, we should have a wider interval than if we knew the population standard deviation, or if we had a large enough sample size.</p>

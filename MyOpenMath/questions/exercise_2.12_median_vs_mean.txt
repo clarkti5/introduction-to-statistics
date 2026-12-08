@@ -1,0 +1,60 @@
+MyOpenMath question: Exercise 2.12, Median vs. mean
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload medianvsmean.png (it is in this folder),
+   set its variable name to:   hist400
+   and its description to:
+   A histogram with the horizontal axis from 40 to 100 and bins of width 5. Approximate counts: 40-45: 2; 45-50: 4; 50-55: 2; 55-60: 10; 60-65: 20; 65-70: 25; 70-75: 50; 75-80: 75; 80-85: 70; 85-90: 85; 90-95: 45; 95-100: 10.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two parts, each worth 50%: (a) the median estimate, graded as the
+  range [77.5, 85] with MyOpenMath's interval form of $answer (the
+  solutions manual says "around 80"; the 200th observation falls in the
+  80-85 bin); (b) whether the mean is higher or lower.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.12 (OpenIntro Statistics 4e): Median vs. mean
+$anstypes = "number,choices"
+
+// (a) median, graded as a range
+$answer[0] = "[77.5,85]"
+$showanswer[0] = "Around 80"
+
+// (b)
+$questions[1] = array("Lower, since the distribution is left skewed","Higher, since the distribution is left skewed","About the same, since the distribution is symmetric")
+$answer[1] = 0
+$noshuffle[1] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The histogram below shows 400 observations.</p>
+
+<p style="text-align:center;">$hist400</p>
+
+<p>(a) Estimate the median.<br/>[AB0]</p>
+
+<p>(b) Would you expect the mean to be higher or lower than the median?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Median is around 80.</p>
+
+<p>(b) We would expect the mean to be slightly lower since the distribution is left skewed.</p>

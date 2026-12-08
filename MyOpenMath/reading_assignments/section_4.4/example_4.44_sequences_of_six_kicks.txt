@@ -1,0 +1,66 @@
+MyOpenMath question: Reading 4.4, Example 4.44, The possible sequences of six kicks
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: what the last kick must be (drop-down) and
+  how many sequences are possible (exact). The book asks students to write
+  out the sequences; the Detailed Solution lists all ten.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.4: Example 4.44, The possible sequences of six kicks (OpenIntro Statistics 4e)
+$anstypes = "choices,number"
+
+loadlibrary("stats")
+$questions[0] = array("a success","a failure","either one")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$answer[1] = 10
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Each day a high school football coach tells his star kicker, Brian, that he can go home after he successfully kicks four 35 yard field goals. Suppose each kick is successful with probability `p`, independently of the others.</p><p>In yesterday&rsquo;s practice, it took Brian only 6 tries to get his fourth field goal. Think about the possible sequences of successes (S) and failures (F).</p>
+
+<p>The sixth (last) kick must have been [AB0].</p>
+
+<p>How many different sequences of six kicks are possible? [AB1]</p>
+
+<p><small>Example 4.44, OpenIntro Statistics Section 4.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Because it took Brian six tries to get the fourth success, we know the last kick must have been a success. That leaves three successful kicks and two unsuccessful kicks (failures) that make up the first five attempts. There are ten possible sequences of these first five kicks:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">Sequence</th><th style="padding:0.2em 0.7em;">1</th><th style="padding:0.2em 0.7em;">2</th><th style="padding:0.2em 0.7em;">3</th><th style="padding:0.2em 0.7em;">4</th><th style="padding:0.2em 0.7em;">5</th><th style="padding:0.2em 0.7em;">6</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">1</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">2</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">3</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">4</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">5</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">6</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">7</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">8</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">9</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">10</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">S</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">F</td><td style="padding:0.2em 0.7em; text-align:center;">S</td></tr>
+</table>
+<p>If Brian achieved his fourth success (`k = 4`) on his sixth attempt (`n = 6`), then his order of successes and failures must be one of these ten possible sequences.</p>

@@ -1,0 +1,73 @@
+MyOpenMath question: Exercise 1.16, Stealers, scope of inference
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted: (a) the population of
+  interest, (a) the sample, (b) whether the results generalize, and
+  (b) whether they support a causal conclusion.
+- The book asks students to identify and comment. Here each is multiple
+  choice so it is graded automatically; the wrong answers were written
+  for this question, not taken from the book.
+- The book gives no separate source for this exercise; the citation is
+  the one for Exercise 1.6, which introduces the same study.
+- Nothing is randomized: the numbers describe a real study.
+- For the population, the solutions manual says the population of
+  interest is likely all people, but that because the sample is only UC
+  Berkeley undergraduates the target population is limited to them.
+  The correct option is UC Berkeley undergraduates; "all people" is not
+  offered, to avoid two defensible answers.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.16 (OpenIntro Statistics 4e): Stealers, scope of inference
+$anstypes = "choices,choices,choices,choices"
+
+// (a) population
+$questions[0] = array("UC Berkeley undergraduates","The 129 students in the study","Children in a nearby laboratory","All people who identify as upper-class")
+$answer[0] = 0
+
+// (a) sample
+$questions[1] = array("The 129 UC Berkeley undergraduates in the study","All UC Berkeley undergraduates","The students who took candy","The children in the nearby laboratory")
+$answer[1] = 0
+
+// (b) generalize
+$questions[2] = array("Possibly to UC Berkeley undergraduates, if the students in the sample are representative of them; generalizing to all people is unlikely to be justified","Yes, to all people, because upper-class participants took more candy","Yes, to all college students, because the students were randomly sampled","No, because candy is not a real measure of behavior")
+$answer[2] = 0
+
+// (b) causal
+$questions[3] = array("No, because the study is observational: participants were not randomly assigned to lower and upper class groups","Yes, because the study is an experiment","Yes, because the participants reported the number of candies themselves","No, because the sample size is less than 200")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 1.6 introduces a study on the relationship between socio-economic class and unethical behavior. As part of this study 129 University of California Berkeley undergraduates were asked to identify themselves as having low or high social-class by comparing themselves to others with the most (least) money, most (least) education, and most (least) respected jobs. They were also presented with a jar of individually wrapped candies and informed that the candies were for children in a nearby laboratory, but that they could take some if they wanted. After completing some unrelated tasks, participants reported the number of candies they had taken. It was found that those who were identified as upper-class took more candy than others.</p>
+
+<p>(a) What is the population of interest in this study?<br/>[AB0]</p>
+<p>What is the sample in this study?<br/>[AB1]</p>
+
+<p>(b) Can the results of the study be generalized to the population?<br/>[AB2]</p>
+<p>Can the findings of the study be used to establish causal relationships?<br/>[AB3]</p>
+
+<p><small>Source: Piff, P. K., D. M. Stancato, S. C&ocirc;t&eacute;, R. Mendoza-Denton, and D. Keltner. 2012. &ldquo;Higher Social Class Predicts Increased Unethical Behavior.&rdquo; <em>Proceedings of the National Academy of Sciences</em>. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The population of interest is likely all people, however since the sample only consists of 129 UC Berkeley undergraduates, the target population is limited to UC Berkeley undergraduates. The sample is the 129 UC Berkeley undergraduates in the study.</p>
+
+<p>(b) If the students in this sample, who are likely not randomly sampled, can be considered to be representative of UC Berkeley undergraduates, then the results are generalizable to the UC Berkeley undergraduate population. If students from this school can be considered to be representative of all college students, or all people, we could potentially generalize to these populations as well. However the latter (being representative of all people) is quite unlikely. Additionally, since the study is observational (participants were not randomly assigned to lower and upper class groups), the findings cannot be used to establish causal relationships.</p>

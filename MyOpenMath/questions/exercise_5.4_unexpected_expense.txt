@@ -1,0 +1,118 @@
+MyOpenMath question: Exercise 5.4, Unexpected expense
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Eight parts, equally weighted: (a), (b), (d), (f) and the second half of
+  (g) are multiple choice with the reasoning built in; (c) the point
+  estimate (four decimal places); (e) and (g) standard errors (four
+  decimal places, accepted within 0.0001).
+- The sample is randomized (600-900 adults, 38-45% saying they could not cover the expense; 50% is then always more than 2 standard errors away, so (f) is always "surprised"). Set $usebook = 1 for the book's numbers (765, 322).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.4 (OpenIntro Statistics 4e): Unexpected expense
+$anstypes = "choices,choices,number,choices,number,choices,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $n = 765
+  $x = 322
+} else {
+  $n = rand(600,900)
+  $x = round($n*rand(380,450)/1000,0)
+}
+$ph = $x/$n
+$se = sqrt($ph*(1-$ph)/$n)
+$ref = 0.5
+$dist = round(abs($ph - $ref)/$se,1)
+$rp = 0.4
+$se2 = sqrt($rp*(1-$rp)/$n)
+$dph = prettyreal($ph,4,"")
+$dse = prettyreal($se,4,"")
+$dse2 = prettyreal($se2,4,"")
+$sn = prettyint($n)
+$sx = prettyint($x)
+// (a) population
+$questions[0] = array("All adults in the United States","The $sn adults in the sample","The $x adults who could not cover the expense","All US households with debt")
+$answer[0] = 0
+// (b) parameter
+$questions[1] = array("The fraction of US adults who could not cover a &#36;400 unexpected expense without borrowing money or going into debt","The fraction of the $sn sampled adults who could not cover the expense","The number of adults in the sample who could not cover the expense","The mean amount of debt among US adults")
+$answer[1] = 0
+// (c) point estimate
+$answer[2] = $ph
+$reqdecimals[2] = 4
+$showanswer[2] = "`$x/$n ~~ $dph`"
+// (d)
+$questions[3] = array("The standard error (SE)","The standard deviation of the sample","The margin of error","The sample proportion")
+$answer[3] = 0
+// (e) SE
+$answer[4] = $se
+$abstolerance[4] = 0.0001
+$showanswer[4] = "`sqrt($dph(1 - $dph)/$n) ~~ $dse`"
+// (f)
+$questions[5] = array("Yes. $ref is more than 2 standard errors from the observed value (about $dist standard errors away), which would be a very uncommon deviation.","No. $ref is within about 2 standard errors of the observed value (about $dist standard errors away), which is not an uncommon deviation.","Yes. Any difference between $ref and the observed value is surprising.","No. Since the sample was random, no observed value is surprising.")
+$answer[5] = 0
+// (g) recomputed SE
+$answer[6] = $se2
+$abstolerance[6] = 0.0001
+$showanswer[6] = "`sqrt($rp(1 - $rp)/$n) ~~ $dse2`"
+// (g) change
+$questions[7] = array("No, it hardly changes ($dse versus $dse2), since $rp is not very different from the observed proportion.","Yes, it changes a lot, since the standard error depends heavily on the proportion used.","No, because the standard error does not depend on the proportion at all.","Yes, it doubles.")
+$answer[7] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In a random sample $sn adults in the United States, $x say they could not cover a &#36;400 unexpected expense without borrowing money or going into debt. Round to four decimal places.</p>
+
+<p>(a) What population is under consideration in the data set?<br/>[AB0]</p>
+
+<p>(b) What parameter is being estimated?<br/>[AB1]</p>
+
+<p>(c) What is the point estimate for the parameter?<br/>[AB2]</p>
+
+<p>(d) What is the name of the statistic we use to measure the uncertainty of the point estimate?<br/>[AB3]</p>
+
+<p>(e) Compute the value from part (d) for this context.<br/>[AB4]</p>
+
+<p>(f) A cable news pundit thinks the value is actually 50%. Should she be surprised by the data?<br/>[AB5]</p>
+
+<p>(g) Suppose the true population value was found to be 40%. If we use this proportion to recompute the value in part (e) using `p = 0.4` instead of `hat(p)`, does the resulting value change much?</p>
+<p>Recomputed value: [AB6]</p>
+<p>Does the resulting value change much?<br/>[AB7]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The sample is from all adults in the United States, so US adults is the population under consideration.</p>
+
+<p>(b) The fraction of US adults who could not cover a &#36;400 expense without borrowing money or going into debt.</p>
+
+<p>(c) We estimate the parameter by computing the observed value in the data: `hat(p) = $x/$n ~~ $dph`.</p>
+
+<p>(d) We quantify this uncertainty using the standard error, which may be abbreviated as SE.</p>
+
+<p>(e) `SE ~~ sqrt((hat(p)(1 - hat(p)))/n) = sqrt(($dph(1 - $dph))/$n) ~~ $dse`.</p>
+
+<p>(f) The standard error can be thought of as the standard deviation of `hat(p)`. A value of 0.50 would be about $dist standard errors from the observed value, which would represent a very uncommon observation. The pundit should be surprised by the data.</p>
+
+<p>(g) The recomputed standard error is `SE = sqrt((0.4(1 - 0.4))/$n) ~~ $dse2`. This value is hardly different, since 0.4 isn&rsquo;t too different from $dph.</p>

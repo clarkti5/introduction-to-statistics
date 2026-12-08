@@ -1,0 +1,283 @@
+MyOpenMath question: Exercise 7.28, Fuel efficiency of manual and automatic cars, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload fuel_eff_city_box.png (it is in this folder),
+   set its variable name to:   city
+   and its description to:
+   Side-by-side box plots of city MPG. Automatic: box from about 14 to 19, median about 16, whiskers from about 7 to 24. Manual: box from about 18 to 24, median about 21, whiskers from about 8 to 31.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Sixteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: H0 and HA (symbol drop-down with numbered groups, relation,
+      value) and the point estimate (symbol, then value);
+    Check: independence and normality (multiple choice);
+    Calculate: df, SE, T and the two-sided p-value;
+    Conclude: the decision and the conclusion (not shuffled).
+- Two-sample symbols use numbered groups with Unicode subscripts (p₁ − p₂,
+  p̂₁ − p̂₂, μ₁ − μ₂, x̄₁ − x̄₂); the Question Text says which group is 1
+  and which is 2.
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- Degrees of freedom for two-sample t follow the book: df = min(n1 - 1,
+  n2 - 1). The Detailed Solution notes that software often uses a
+  different df, so its t* and p-value may differ slightly.
+- As in the book's solutions, the test is two-sided; when H0 is rejected,
+  the sign of the point estimate gives the one-sided conclusion. The
+  conclusion choices follow the student's numbers: the decision can be
+  "reject" or "do not reject" depending on the random draw, and the
+  direction follows the sample proportion.
+- Nothing is randomized: the exercise has a figure of the data.
+- With the book's numbers the key gives T = -3.30 with df = 25 and
+  p = 0.0029 (the manual: p < 0.01).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.28 (OpenIntro Statistics 4e): Fuel efficiency of manual and automatic cars, Part I
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,choices,choices,number,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$x1 = 16.12
+$s1 = 3.58
+$n1 = 26
+$x2 = 19.85
+$s2 = 4.51
+$n2 = 26
+$alpha = 0.05
+$df1 = $n1 - 1
+$df2 = $n2 - 1
+$df = $df1
+if ($df2 < $df) {
+  $df = $df2
+}
+$d = $x1 - $x2
+$se = sqrt($s1^2/$n1 + $s2^2/$n2)
+$t = $d/$se
+$tat = abs($t)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv = 2*$tup
+$dd = prettyreal($d,4,"")
+$dse = prettyreal($se,4,"")
+$dt = prettyreal($t,2,"")
+$dpv = prettyreal($pv,4,"")
+
+// Prepare
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$rels = array("=","≠")
+// H0 symbol: mu1 - mu2
+$questions[0] = $sy
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 2
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = 0
+// HA symbol
+$questions[3] = $sy
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 2
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = 0
+// point estimate symbol: x-bar1 - x-bar2
+$questions[6] = $sy
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 3
+// point estimate
+$answer[7] = $d
+$abstolerance[7] = 0.001
+$showanswer[7] = "`$x1 - $x2 = $dd`"
+
+// Check
+// independence
+$questions[8] = array("We are told to assume the conditions for inference are satisfied. (The cars are random samples, independent of each other.)","The sample size is at least 10, so the observations are independent.","The sample is large, so independence holds automatically.","The cars are paired, since there are 26 of each.")
+$answer[8] = 0
+// normality
+$questions[9] = array("We are told to assume the conditions for inference are satisfied. (The box plots show no extreme outliers.)","No. The sample size is less than 30, so a t procedure can never be used.","Yes, because the sample mean is close to the null value.","Yes, because the standard deviation is small.")
+$answer[9] = 0
+
+// Calculate
+// df (book rule)
+$answer[10] = $df
+$showanswer[10] = "min($n1 - 1, $n2 - 1) = $df"
+// SE
+$answer[11] = $se
+$abstolerance[11] = 0.001
+$showanswer[11] = "`sqrt($s1^2/$n1 + $s2^2/$n2) ~~ $dse`"
+// T
+$answer[12] = $t
+$abstolerance[12] = 0.01
+$showanswer[12] = "`$dd/$dse ~~ $dt`"
+// p-value
+$answer[13] = $pv
+$abstolerance[13] = 0.002
+$showanswer[13] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < $alpha) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = $alpha`, we reject `H_0`."
+  if ($t < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = $alpha`, we do not reject `H_0`."
+}
+$questions[15] = array("The data do not provide strong evidence of a difference in the average city mileage of cars with automatic and manual transmissions.","The data provide strong evidence of a difference; since the point estimate is positive, automatic cars get better city mileage on average.","The data provide strong evidence of a difference; since the point estimate is negative, cars with manual transmissions get better city mileage on average than automatic cars.","The data prove that every manual car gets better mileage than every automatic car.")
+$answer[15] = $concl
+$noshuffle[15] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide strong evidence of a difference in the average city mileage of cars with automatic and manual transmissions."
+}
+if ($concl == 1) {
+  $dir = "The data provide strong evidence of a difference; since the point estimate is positive, automatic cars get better city mileage on average."
+}
+if ($concl == 2) {
+  $dir = "The data provide strong evidence of a difference; since the point estimate is negative, cars with manual transmissions get better city mileage on average than automatic cars."
+}
+// decision
+$questions[14] = $decide
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = $reject
+
+$t11df = $df
+$t11v = abs($t)
+$t11m = $t11v
+if ($t11m > 4.3) {
+  $t11m = 4.3
+}
+$t11pts = ""
+for ($i=0..90) {
+  $t11x = -4.5 + 9*$i/90
+  $t11y = 0.4*(1 + $t11x*$t11x/$t11df)^(-($t11df + 1)/2)
+  if ($i > 0) {
+    $t11pts .= ","
+  }
+  $t11pts .= "[" . round($t11x,4) . "," . round($t11y,5) . "]"
+}
+$t11sl = "[" . -4.5 . ",0]"
+for ($i=0..40) {
+  $t11x = -4.5 + ((-$t11m) - (-4.5))*$i/40
+  $t11y = 0.4*(1 + $t11x*$t11x/$t11df)^(-($t11df + 1)/2)
+  $t11sl .= ",[" . round($t11x,4) . "," . round($t11y,5) . "]"
+}
+$t11sl .= ",[" . (-$t11m) . ",0]"
+$t11sr = "[" . $t11m . ",0]"
+for ($i=0..40) {
+  $t11x = $t11m + (4.5 - ($t11m))*$i/40
+  $t11y = 0.4*(1 + $t11x*$t11x/$t11df)^(-($t11df + 1)/2)
+  $t11sr .= ",[" . round($t11x,4) . "," . round($t11y,5) . "]"
+}
+$t11sr .= ",[" . 4.5 . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t11sl . ']);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t11sr . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t11pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t11m) . ',0],[' . (-$t11m) . ',0.46]);text([' . (-$t11m) . ',0.46],"-' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve .= 'line([' . $t11m . ',0],[' . $t11m . ',0.46]);text([' . $t11m . ',0.46],"' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t11df degrees of freedom, both tails beyond the test statistic shaded (the p-value)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Each year the US Environmental Protection Agency (EPA) releases fuel economy data on cars manufactured in that year. Below are summary statistics on fuel efficiency (in miles/gallon) from random samples of cars with manual and automatic transmissions. Do these data provide strong evidence of a difference between the average fuel efficiency of cars with manual and automatic transmissions in terms of their average city mileage? Assume that conditions for inference are satisfied.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="2" style="padding:2px 10px; border-bottom:1px solid #000;"><em>City MPG</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Automatic</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Manual</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Mean</td><td style="padding:2px 10px; text-align:right;">16.12</td><td style="padding:2px 10px; text-align:right;">19.85</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">SD</td><td style="padding:2px 10px; text-align:right;">3.58</td><td style="padding:2px 10px; text-align:right;">4.51</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">n</td><td style="padding:2px 10px; text-align:right;">26</td><td style="padding:2px 10px; text-align:right;">26</td></tr>
+</table>
+<p style="text-align:center;">$city</p>
+
+<p> Let group 1 be automatic cars and group 2 be manual cars. Use a significance level of `alpha = 0.05`. Round to four decimal places, except the test statistic (two decimal places).</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB8]</p>
+
+<p>Is the normality condition met?<br/>[AB9]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom (use the smaller of `n_1 - 1` and `n_2 - 1`): `df` = [AB10]</p>
+
+<p>Standard error: `SE` = [AB11]</p>
+
+<p>Test statistic: `T` = [AB12] (round to two decimal places)</p>
+
+<p>p-value: [AB13]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB14]</p>
+
+<p>Which conclusion is correct?<br/>[AB15]</p>
+
+<p><small>Source: U.S. Department of Energy, Fuel Economy Data, 2012 Datafile. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p><strong>Prepare.</strong> With group 1 = automatic cars and group 2 = manual cars: `H_0: mu_1 - mu_2 = 0`, `H_A: mu_1 - mu_2 != 0`. The point estimate is `bar(x)_1 - bar(x)_2 = $x1 - $x2 = $dd`.</p>
+
+<p><strong>Check.</strong> We are told to assume the conditions for inference are satisfied. (The cars are random samples, independent of each other.) We are told to assume the conditions for inference are satisfied. (The box plots show no extreme outliers.)</p>
+
+<p><strong>Calculate.</strong> `SE = sqrt(s_1^2/n_1 + s_2^2/n_2) = sqrt($s1^2/$n1 + $s2^2/$n2) ~~ $dse`. `T = ($dd - 0)/$dse ~~ $dt` with `df = min($n1 - 1, $n2 - 1) = $df`, so the p-value is $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec $dir</p>
+
+<p><small>Note: following the book, df = min(n<sub>1</sub> &minus; 1, n<sub>2</sub> &minus; 1). Software (such as GeoGebra or R) often uses a different, usually larger, df for two-sample t procedures, so its t* and p-value may differ slightly from these.</small></p>

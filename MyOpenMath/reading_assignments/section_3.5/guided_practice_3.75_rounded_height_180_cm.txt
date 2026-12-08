@@ -1,0 +1,52 @@
+MyOpenMath question: Reading 3.5, Guided Practice 3.75, A height rounded to 180 cm
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: whether the probability is positive
+  (drop-down) and why (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.5: Guided Practice 3.75, A height rounded to 180 cm (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Yes, it has positive probability","No, the probability is zero")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("Anyone between 179.5 cm and 180.5 cm will have a measured height of 180 cm.","Everyone is about 180 cm tall.","Rounding makes heights discrete, so every height has probability 1/180.","Only people who are exactly 180 cm count.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Suppose a person&rsquo;s height is rounded to the nearest centimeter.</p>
+
+<p>Is there a chance that a random person&rsquo;s measured height will be 180 cm? [AB0]</p>
+
+<p>Why?<br/>[AB1]</p>
+
+<p><small>Guided Practice 3.75, OpenIntro Statistics Section 3.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>This has positive probability. Anyone between 179.5 cm and 180.5 cm will have a measured height of 180 cm. This is probably a more realistic scenario to encounter in practice versus Example 3.74.</p>

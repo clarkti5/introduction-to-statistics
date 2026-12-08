@@ -1,0 +1,90 @@
+MyOpenMath question: Exercise 7.51, Hen eggs
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts: (a) the name of the distribution, (b) its shape, (c) the
+  name of its standard deviation and its value (four decimal places,
+  within 0.001), (d) how its variability changes with smaller samples
+  (all but the value are multiple choice).
+- The mean, SD and sample size are randomized. Set $usebook = 1 for the
+  book's (35, 18.2, 45).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.51 (OpenIntro Statistics 4e): Hen eggs
+$anstypes = "choices,choices,choices,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $mu = 35
+  $sig = 18.2
+  $n = 45
+} else {
+  $mu = rand(25,45)
+  $sig = rand(120,220)/10
+  $n = rand(35,60)
+}
+$se = $sig/sqrt($n)
+$dse = prettyreal($se,4,"")
+// (a)
+$questions[0] = array("A sampling distribution (of the sample mean).","The population distribution.","The distribution of the data.","A t-distribution.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("Symmetric (nearly normal): the samples are random and n = $n is greater than 30, so the Central Limit Theorem applies.","Right skewed, since egg counts cannot be negative.","Left skewed, since the mean is above 30.","Uniform, since all sample means are equally likely.")
+$answer[1] = 0
+// (c) term
+$questions[2] = array("The standard error.","The standard deviation of the eggs laid by each hen.","The margin of error.","The variance.")
+$answer[2] = 0
+// (c) value
+$answer[3] = $se
+$abstolerance[3] = 0.001
+$showanswer[3] = "`$sig/sqrt($n) ~~ $dse`"
+// (d)
+$questions[4] = array("The sample means will be more variable with the smaller sample size.","The sample means will be less variable.","The variability will stay the same.","The variability cannot be compared.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The distribution of the number of eggs laid by a certain species of hen during their breeding period has a mean of $mu eggs with a standard deviation of $sig. Suppose a group of researchers randomly samples $n hens of this species, counts the number of eggs laid during their breeding period, and records the sample mean. They repeat this 1,000 times, and build a distribution of sample means.</p>
+
+<p>(a) What is this distribution called?<br/>[AB0]</p>
+
+<p>(b) Would you expect the shape of this distribution to be symmetric, right skewed, or left skewed?<br/>[AB1]</p>
+
+<p>(c) Calculate the variability of this distribution and state the appropriate term used to refer to this value.</p>
+
+<p>Term:<br/>[AB2]</p>
+
+<p>Value (four decimal places): [AB3]</p>
+
+<p>(d) Suppose the researchers&rsquo; budget is reduced and they are only able to collect random samples of 10 hens. The sample mean of the number of eggs is recorded, and we repeat this 1,000 times, and build a new distribution of sample means. How will the variability of this new distribution compare to the variability of the original distribution?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) We are building a distribution of sample statistics, in this case the sample mean. Such a distribution is called a sampling distribution.</p>
+
+<p>(b) Because we are dealing with the distribution of sample means, we need to check to see if the Central Limit Theorem applies. Our sample size is greater than 30, and we are told that random sampling is employed. With these conditions met, we expect that the distribution of the sample mean will be nearly normal and therefore symmetric.</p>
+
+<p>(c) Because we are dealing with a sampling distribution, we measure its variability with the standard error: `SE = $sig/sqrt($n) ~~ $dse`.</p>
+
+<p>(d) The sample means will be more variable with the smaller sample size.</p>

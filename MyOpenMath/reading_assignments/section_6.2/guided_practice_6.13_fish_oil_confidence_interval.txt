@@ -1,0 +1,122 @@
+MyOpenMath question: Reading 6.2, Guided Practice 6.13, Fish oil: 95% confidence interval
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Eleven parts, equally weighted: point estimate (symbol drop-down,
+  value), SE, z*, the bounds, the fill-in-the-blank interpretation, and
+  what the interval says about fish oil (multiple choice). The book's
+  answer also checks conditions, but the prompt asks only for the
+  interval and its interpretation, so Check is in the solution only.
+- Group 1 = fish oil, group 2 = placebo.
+- The proportions are small, so the question asks for FIVE decimal
+  places. Point estimate within 0.00006, SE within 0.00003 (book:
+  0.00145; software: 0.00143), bounds within 0.0002 (book: (-0.0071,
+  -0.0015)).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Guided Practice 6.13, Fish oil: 95% confidence interval (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,number,number,number,number,choices,number,number,choices"
+
+loadlibrary("stats")
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$questions[0] = $sy
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+$n1 = 12933
+$n2 = 12938
+$p1 = 145/$n1
+$p2 = 200/$n2
+$diff = $p1 - $p2
+$se = sqrt($p1*(1-$p1)/$n1 + $p2*(1-$p2)/$n2)
+$zs = invnormalcdf(0.975,8)
+$lo = $diff - $zs*$se
+$hi = $diff + $zs*$se
+$dp1 = prettyreal($p1,5,"")
+$dp2 = prettyreal($p2,5,"")
+$ddiff = prettyreal($diff,5,"")
+$dse = prettyreal($se,5,"")
+$dzs = prettyreal($zs,4,"")
+$dlo = prettyreal($lo,5,"")
+$dhi = prettyreal($hi,5,"")
+$answer[1] = $diff
+$abstolerance[1] = 6e-05
+$showanswer[1] = "`$dp1 - $dp2 ~~ $ddiff`"
+$answer[2] = $se
+$abstolerance[2] = 3e-05
+$showanswer[2] = "$dse"
+$answer[3] = $zs
+$abstolerance[3] = 0.01
+$showanswer[3] = "$dzs"
+$answer[4] = $lo
+$abstolerance[4] = 0.0002
+$showanswer[4] = "$dlo"
+$answer[5] = $hi
+$abstolerance[5] = 0.0002
+$showanswer[5] = "$dhi"
+$answer[6] = 95
+$questions[7] = array("the difference in 5-year heart attack rates (fish oil minus placebo) for all patients like those in the study","the difference in heart attack rates for the 25,871 patients in this study","the difference in sample proportions in a new study of the same size")
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = 0
+$answer[8] = $lo
+$abstolerance[8] = 0.0002
+$showanswer[8] = "$dlo"
+$answer[9] = $hi
+$abstolerance[9] = 0.0002
+$showanswer[9] = "$dhi"
+$questions[10] = array("Because the interval is entirely below 0, the data provide strong evidence that fish oil reduces heart attacks for patients like those in the study.","Because the interval is entirely below 0, fish oil increases heart attacks for patients like those in the study.","Because the interval is so close to 0, the data show fish oil has no effect.","We cannot draw a conclusion about cause, because this was an observational study.")
+$answer[10] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A 5-year experiment was conducted to evaluate the effectiveness of fish oils on reducing cardiovascular events, where each subject was randomized into one of two treatment groups. We&rsquo;ll consider heart attack outcomes in these patients:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th></th><th style="padding:0.2em 0.8em;">heart attack</th><th style="padding:0.2em 0.8em;">no event</th><th style="padding:0.2em 0.8em;">Total</th></tr>
+<tr><td>fish oil</td><td style="text-align:center;">145</td><td style="text-align:center;">12,788</td><td style="text-align:center;">12,933</td></tr>
+<tr><td>placebo</td><td style="text-align:center;">200</td><td style="text-align:center;">12,738</td><td style="text-align:center;">12,938</td></tr>
+</table>
+<p>Create a 95% confidence interval for the effect of fish oils on heart attacks for patients who are well-represented by those in the study, and interpret the interval in the context of the study. Let group 1 be fish oil and group 2 be placebo. Because these proportions are small, round to <strong>five</strong> decimal places (except `z^**`, four).</p>
+
+<p>Point estimate: [AB0] = [AB1]</p>
+
+<p>Standard error: `SE` = [AB2]</p>
+
+<p>Critical value: `z^**` = [AB3]</p>
+
+<p>Confidence interval: ( [AB4] , [AB5] )</p>
+
+<p>Interpretation: We are [AB6]% confident that [AB7] is between [AB8] and [AB9].</p>
+
+<p>What does the interval tell us about fish oil?<br/>[AB10]</p>
+
+<p><small>Guided Practice 6.13, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Because the patients were randomized, the subjects are independent, both within and between the two groups. The success-failure condition is also met for both groups, as all counts are at least 10. This satisfies the conditions necessary to model the difference in proportions using a normal distribution.</p>
+<p>Compute the sample proportions (`hat(p)_1 = $dp1`, `hat(p)_2 = $dp2`), the point estimate of the difference (`$dp1 - $dp2 ~~ $ddiff`), and the standard error:</p>
+<p>`SE = sqrt((hat(p)_1(1 - hat(p)_1))/12933 + (hat(p)_2(1 - hat(p)_2))/12938) ~~ $dse`</p>
+<p>Next, plug the values into the general formula for a confidence interval, with `z^** = $dzs` for 95% confidence:</p>
+<p>`$ddiff +- $dzs xx $dse -> ($dlo, $dhi)`</p>
+<p>We are 95% confident that fish oils decrease heart attacks by about 0.15 to 0.70 percentage points (off a baseline of about 1.55%) over a 5-year period for subjects who are similar to those in the study. Because the interval is entirely below 0, the data provide strong evidence that fish oil supplements reduce heart attacks in patients like those in the study.</p>

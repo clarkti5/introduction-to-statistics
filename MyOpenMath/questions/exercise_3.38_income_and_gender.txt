@@ -1,0 +1,144 @@
+MyOpenMath question: Exercise 3.38, Income and gender
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a), the assumption in (c), and (d) are
+  multiple choice with the reasoning built in; (b) and (c) are
+  probabilities rounded to four decimal places.
+- The table is randomized: each of the first eight percents moves by up
+  to 0.6 percentage points, and the last row makes the total 100%. The
+  percent female (38-45%) and the percent of females making less than
+  $50,000 (68.0-76.0%, at least 4 points from the overall percent) are
+  also randomized, so (d) is always "not valid." Set $usebook = 1 for
+  the book's numbers.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.38 (OpenIntro Statistics 4e): Income and gender
+$anstypes = "choices,number,number,choices,choices"
+
+// percents are stored in tenths of a percent
+$usebook = 0
+if ($usebook == 1) {
+  $b0 = 22
+  $b1 = 47
+  $b2 = 158
+  $b3 = 183
+  $b4 = 212
+  $b5 = 139
+  $b6 = 58
+  $b7 = 84
+  $b8 = 97
+  $fm = 41
+  $ff = 718
+} else {
+  {
+    $b0 = 22 + rand(-6,6)
+    $b1 = 47 + rand(-6,6)
+    $b2 = 158 + rand(-6,6)
+    $b3 = 183 + rand(-6,6)
+    $b4 = 212 + rand(-6,6)
+    $b5 = 139 + rand(-6,6)
+    $b6 = 58 + rand(-6,6)
+    $b7 = 84 + rand(-6,6)
+    $b8 = 1000 - ($b0+$b1+$b2+$b3+$b4+$b5+$b6+$b7)
+    $fm = rand(38,45)
+    $ff = rand(680,760)
+    $u = $b0+$b1+$b2+$b3+$b4
+  } where (abs($ff - $u) >= 40)
+}
+$u = $b0+$b1+$b2+$b3+$b4
+$d0 = prettyreal($b0/10,1,"")
+$d1 = prettyreal($b1/10,1,"")
+$d2 = prettyreal($b2/10,1,"")
+$d3 = prettyreal($b3/10,1,"")
+$d4 = prettyreal($b4/10,1,"")
+$d5 = prettyreal($b5/10,1,"")
+$d6 = prettyreal($b6/10,1,"")
+$d7 = prettyreal($b7/10,1,"")
+$d8 = prettyreal($b8/10,1,"")
+$pu = $u/1000
+$du = prettyreal($u/10,1,"")
+$dpu = prettyreal($pu,4,"")
+$dpu3 = prettyreal($pu,3,"")
+$mm = 100 - $fm
+$pf = $fm/100
+$dpf = prettyreal($pf,2,"")
+$pc = $pu*$pf
+$dpc = prettyreal($pc,4,"")
+$dff = prettyreal($ff/10,1,"")
+// (a)
+$questions[0] = array("Right skewed: most people make less than &#36;50,000, with a long tail toward high incomes (the last bin, &#36;100,000 or more, is open ended).","Symmetric, centered near &#36;50,000.","Left skewed: most people make more than &#36;50,000.","Uniform: each income range has about the same percent of people.")
+$answer[0] = 0
+// (b)
+$answer[1] = $pu
+$reqdecimals[1] = 4
+$showanswer[1] = "`$d0 + $d1 + $d2 + $d3 + $d4 = $du%`, so $dpu"
+// (c)
+$answer[2] = $pc
+$reqdecimals[2] = 4
+$showanswer[2] = "`$dpu3 * $dpf ~~ $dpc`"
+// (c) assumption
+$questions[3] = array("Income and gender are independent.","Income and gender are mutually exclusive.","Income follows a normal distribution.","Exactly half of the residents are female.")
+$answer[3] = 0
+// (d)
+$questions[4] = array("Not valid. If income and gender were independent, the percent of females making less than &#36;50,000 ($dff%) would equal the percent of all residents who do ($du%). These are not equal, so income and gender are dependent.","Valid. Both percents come from the same survey.","Valid. The sample is very large, so the variables must be independent.","Not valid. The two percents add to more than 100%.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The relative frequency table below displays the distribution of annual total personal income (in 2009 inflation-adjusted dollars) for a representative sample of 96,420,486 Americans. These data come from the American Community Survey for 2005-2009. This sample is comprised of $mm% males and $fm% females.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Income</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">Total</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">&#36;1 to &#36;9,999 or loss</td><td style="padding:2px 10px; text-align:right;">$d0%</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">&#36;10,000 to &#36;14,999</td><td style="padding:2px 10px; text-align:right;">$d1%</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">&#36;15,000 to &#36;24,999</td><td style="padding:2px 10px; text-align:right;">$d2%</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">&#36;25,000 to &#36;34,999</td><td style="padding:2px 10px; text-align:right;">$d3%</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">&#36;35,000 to &#36;49,999</td><td style="padding:2px 10px; text-align:right;">$d4%</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">&#36;50,000 to &#36;64,999</td><td style="padding:2px 10px; text-align:right;">$d5%</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">&#36;65,000 to &#36;74,999</td><td style="padding:2px 10px; text-align:right;">$d6%</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">&#36;75,000 to &#36;99,999</td><td style="padding:2px 10px; text-align:right;">$d7%</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">&#36;100,000 or more</td><td style="padding:2px 10px; text-align:right;">$d8%</td></tr>
+</table>
+
+<p>(a) Describe the distribution of total personal income.<br/>[AB0]</p>
+
+<p>(b) What is the probability that a randomly chosen US resident makes less than &#36;50,000 per year? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) What is the probability that a randomly chosen US resident makes less than &#36;50,000 per year and is female? Round to four decimal places.<br/>[AB2]</p>
+
+<p>What assumption did you make in part (c)?<br/>[AB3]</p>
+
+<p>(d) The same data source indicates that $dff% of females make less than &#36;50,000 per year. Use this value to determine whether or not the assumption you made in part (c) is valid.<br/>[AB4]</p>
+
+<p><small>Source: U.S. Census Bureau, 2005-2009 American Community Survey. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The distribution is right skewed, with a median between &#36;35,000 and &#36;49,999 (or close to it). The distribution is skewed to the high end, and there are probably outliers on the high end due to the nature of the data.</p>
+
+<p>(b) P(less than &#36;50,000) = $d0 + $d1 + $d2 + $d3 + $d4 = $du%, so the probability is $dpu.</p>
+
+<p>(c) Assuming that gender and income are independent: P(less than &#36;50,000 and female) = P(less than &#36;50,000) &times; P(female) = $dpu3 &times; $dpf &asymp; $dpc.</p>
+
+<p>(d) If these variables were independent, then the percentage of females who earn less than &#36;50,000 ($dff%) would equal the percentage of all people who make less than &#36;50,000 ($du%). Since this is not the case, gender and income are dependent, and the assumption in (c) is not valid.</p>

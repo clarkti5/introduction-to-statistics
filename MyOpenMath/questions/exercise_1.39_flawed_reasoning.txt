@@ -1,0 +1,62 @@
+MyOpenMath question: Exercise 1.39, Flawed reasoning
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three multiple-choice parts, equally weighted: the main flaw in each
+  scenario. The book also asks what the individuals should have done
+  differently; the Detailed Solution addresses this.
+- The wrong answers were written for this question, not taken from the
+  book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.39 (OpenIntro Statistics 4e): Flawed reasoning
+$anstypes = "choices,choices,choices"
+
+// (a)
+$questions[0] = array("Non-response bias: parents who returned the questionnaire are probably those who do not have difficulty spending time with their kids, while busy working parents may not have returned it.","The sample is too small: a school does not have enough parents to draw a conclusion.","The question confuses the explanatory and response variables.","There is no flaw: 85% is a large majority, so the conclusion is justified.")
+$answer[0] = 0
+
+// (b)
+$questions[1] = array("The 567 women reached at the same address are unlikely to be a random sample. Those who moved (for example, renters) may differ from those who did not, so the 567 may not represent all mothers.","A sample of 567 is too small to represent all mothers.","The original sample of 1,000 women was not random.","Whether a woman smoked during pregnancy is a categorical variable, so it cannot be studied this way.")
+$answer[1] = 0
+
+// (c)
+$questions[2] = array("There is no control group (patients with joint problems), this is an observational study, and there may be confounding variables, such as runners being generally healthier.","The patients were randomly assigned to run, so a causal conclusion is justified.","There is no flaw: 20 of 30 patients is a large majority.","Running is the response variable, not the explanatory variable.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Identify the flaw(s) in reasoning in the following scenarios.</p>
+
+<p>(a) Students at an elementary school are given a questionnaire that they are asked to return after their parents have completed it. One of the questions asked is, &ldquo;Do you find that your work schedule makes it difficult for you to spend time with your kids after school?&rdquo; Of the parents who replied, 85% said &ldquo;no&rdquo;. Based on these results, the school officials conclude that a great majority of the parents have no difficulty spending time with their kids after school.<br/>[AB0]</p>
+
+<p>(b) A survey is conducted on a simple random sample of 1,000 women who recently gave birth, asking them about whether or not they smoked during pregnancy. A follow-up survey asking if the children have respiratory problems is conducted 3 years later. However, only 567 of these women are reached at the same address. The researcher reports that these 567 women are representative of all mothers.<br/>[AB1]</p>
+
+<p>(c) An orthopedist administers a questionnaire to 30 of his patients who do not have any joint problems and finds that 20 of them regularly go running. He concludes that running decreases the risk of joint problems.<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Non-responders may have a different response to this question. The parents who returned the surveys are probably those who do not have difficulty spending time with their kids after school. Parents who work might not have returned the surveys since they probably have a busier schedule.</p>
+
+<p>(b) It is unlikely that the women who were reached at the same address 3 years later are a random sample. These missing responders are probably renters (as opposed to homeowners) which means that they might have a lower socio-economic status than the respondents.</p>
+
+<p>(c) First, there is no control group in this study. It may be that if we looked at 30 patients with joint problems, 20 of them regularly go running as well. Second, this is an observational study. Third, there may be confounding variables. For example, these people may go running because they are generally healthier and/or do other exercises.</p>

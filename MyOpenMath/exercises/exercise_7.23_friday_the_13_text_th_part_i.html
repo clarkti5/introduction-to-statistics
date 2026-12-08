@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 7.23: Friday the 13 \(^{\text{th}}\) , Part I</title>
+<meta name="exercise-number" content="7.23">
+<meta name="exercise-title" content="Friday the 13 \(^{\text{th}}\) , Part I">
+<meta name="exercise-label" content="friday_13th_traffic">
+<meta name="chapter" content="7">
+<meta name="section" content="7.3 Difference of two means">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="friday_13th_traffic" data-number="7.23">
+<p><span class="eoce-num">7.23</span> <strong class="eoce-title">Friday the 13<span class="math inline">\(^{\text{th}}\)</span>, Part I.</strong> In the early 1990’s, researchers in the UK collected data on traffic flow, number of shoppers, and traffic accident related emergency room admissions on Friday the 13<span class="math inline">\(^{\text{th}}\)</span> and the previous Friday, Friday the 6<span class="math inline">\(^{\text{th}}\)</span>. The histograms below show the distribution of number of cars passing by a specific intersection on Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and Friday the 13<span class="math inline">\(^{\text{th}}\)</span> for many such date pairs. Also given are some sample statistics, where the difference is the number of cars on the 6th minus the number of cars on the 13th.</p>
+<div class="center">
+<p><img alt='Three histograms are shown. The first histogram is for "Friday the 6th", which has values ranging from 110,000 to 140,000. The second histogram is for "Friday the 13th", which also has values ranging from 110,000 to 140,000. The third histogram is for "Difference", with values ranging from 0 to 5,000. While the first two distributions are relatively uniform across the range, the last distribution has most of its distribution ranging between 0 and 3,000, with one observation in the 4,000 to 5,000 bin, which represents one value.' class="oi-figure" src="figures/friday_13th_traffic_hist.svg" style="max-width:100%"/><br/>
+<span class="math inline">\(\:\)</span><br/>
+</p>
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">6<span class="math inline">\(^{\text{th}}\)</span></th>
+<th style="text-align: center;">13<span class="math inline">\(^{\text{th}}\)</span></th>
+<th style="text-align: center;">Diff.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\bar{x}\)</span></td>
+<td style="text-align: center;">128,385</td>
+<td style="text-align: center;">126,550</td>
+<td style="text-align: center;">1,835</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(s\)</span></td>
+<td style="text-align: center;">7,259</td>
+<td style="text-align: center;">7,664</td>
+<td style="text-align: center;">1,176</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Are there any underlying structures in these data that should be considered in an analysis? Explain.</p></li>
+<li><p>What are the hypotheses for evaluating whether the number of people out on Friday the 6<span class="math inline">\(^{\text{th}}\)</span> is different than the number out on Friday the 13<span class="math inline">\(^{\text{th}}\)</span>?</p></li>
+<li><p>Check conditions to carry out the hypothesis test from part (b).</p></li>
+<li><p>Calculate the test statistic and the p-value.</p></li>
+<li><p>What is the conclusion of the hypothesis test?</p></li>
+<li><p>Interpret the p-value in this context.</p></li>
+<li><p>What type of error might have been made in the conclusion of your test? Explain.</p></li>
+</ol>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> Scanlon, T. J., R. N. Luben, Scanlon, and N. F. L. Singleton. 1993.
+<em>BMJ</em> 307: 1584–86.</p>
+<h2>Solution</h2>
+<div class="solution"><p>(a) These data are paired. For example, the Friday the 13th in say, September 1991, would probably be more similar to the Friday the 6th in September 1991 than to Friday the 6th in another month or year.<br/>
+(b) Let <span class="math inline">\(\mu_{\textit{diff}} = \mu_{sixth} - \mu_{thirteenth}\)</span>. <span class="math inline">\(H_0: \mu_{\textit{diff}} = 0\)</span>. <span class="math inline">\(H_A: \mu_{\textit{diff}} \ne 0\)</span>.<br/>
+(c) Independence: The months selected are not random. However, if we think these dates are roughly equivalent to a simple random sample of all such Friday 6th/13th date pairs, then independence is reasonable. To proceed, we must make this strong assumption, though we should note this assumption in any reported results. Normality: With fewer than 10 observations, we would need to see clear outliers to be concerned. There is a borderline outlier on the right of the histogram of the differences, so we would want to report this in formal analysis results.<br/>
+(d) <span class="math inline">\(T = 4.93\)</span> for <span class="math inline">\(df = 10 - 1 = 9\)</span> <span class="math inline">\(\to\)</span> p-value = 0.001.<br/>
+(e) Since p-value <span class="math inline">\(&lt;\)</span> 0.05, reject <span class="math inline">\(H_0\)</span>. The data provide strong evidence that the average number of cars at the intersection is higher on Friday the 6<span class="math inline">\(^{\text{th}}\)</span> than on Friday the 13<span class="math inline">\(^{\text{th}}\)</span>. (We should exercise caution about generalizing the interpretation to all intersections or roads.)<br/>
+(f) If the average number of cars passing the intersection actually was the same on Friday the 6<span class="math inline">\(^{\text{th}}\)</span> and <span class="math inline">\(13^{th}\)</span>, then the probability that we would observe a test statistic so far from zero is less than 0.01.<br/>
+(g) We might have made a Type 1 Error, i.e. incorrectly rejected the null hypothesis.</p></div>
+<p class="meta">Exercise 7.23, from <a href="../../ch_inference_for_means/HTML/7-3-difference-of-two-means.html#friday_13th_traffic">7.3 Difference of two means</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

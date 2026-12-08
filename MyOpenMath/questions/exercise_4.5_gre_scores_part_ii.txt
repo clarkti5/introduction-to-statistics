@@ -1,0 +1,166 @@
+MyOpenMath question: Exercise 4.5, GRE scores, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted. Each of the book's two questions is
+  split into the Z-score (rounded to two decimal places, accepted
+  within 0.01) and the score (rounded to two decimal places, accepted
+  within 0.1).
+- The Detailed Solution has normal curves drawn from the student's own
+  numbers with showasciisvg (the region shaded, the cutoff marked, and
+  the axis labeled in the variable's own units), as in the solutions
+  manual.
+- Probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator. Each answer is accepted within a small
+  tolerance (stated below), so a student who uses a normal table or
+  rounds Z first is not marked wrong.
+- The percents are randomized (Quant percentile 55-95; Verbal "worse
+  than" 55-90%); the two distributions stay as in the book, since the
+  exercise refers back to Exercise 4.3. Set $usebook = 1 for the book's
+  80th percentile and 70%.
+- The book rounds the scores to whole numbers (159 and 147); the answer
+  key gives two decimal places (159.46 and 147.33).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.5 (OpenIntro Statistics 4e): GRE scores, Part II
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $qp = 80
+  $vw = 70
+} else {
+  $qp = rand(55,95)
+  $vw = rand(55,90)
+}
+$vp = 100 - $vw
+$za = invnormalcdf($qp/100,6)
+$xa = 153 + $za*7.67
+$zb = invnormalcdf($vp/100,6)
+$xb = 151 + $zb*7
+$dza = prettyreal($za,2,"")
+$dxa = prettyreal($xa,2,"")
+$dzb = prettyreal($zb,2,"")
+$dxb = prettyreal($xb,2,"")
+$dza4 = prettyreal($za,4,"")
+$dzb4 = prettyreal($zb,4,"")
+$qt0 = round(153 + (-2)*7.67,2)
+$qt1 = round(153 + (-1)*7.67,2)
+$qt2 = round(153 + (0)*7.67,2)
+$qt3 = round(153 + (1)*7.67,2)
+$qt4 = round(153 + (2)*7.67,2)
+$vt0 = round(151 + (-2)*7,0)
+$vt1 = round(151 + (-1)*7,0)
+$vt2 = round(151 + (0)*7,0)
+$vt3 = round(151 + (1)*7,0)
+$vt4 = round(151 + (2)*7,0)
+
+// (a) Z
+$answer[0] = $za
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dza"
+// (a) score
+$answer[1] = $xa
+$abstolerance[1] = 0.1
+$showanswer[1] = "$dxa"
+// (b) Z
+$answer[2] = $zb
+$abstolerance[2] = 0.01
+$showanswer[2] = "$dzb"
+// (b) score
+$answer[3] = $xb
+$abstolerance[3] = 0.1
+$showanswer[3] = "$dxb"
+
+// figures for the Detailed Solution
+$sa = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa19 = -9
+if ($sa19 < -3.5) {
+  $sa19 = -3.5
+}
+$sb19 = $za
+if ($sb19 > 3.5) {
+  $sb19 = 3.5
+}
+$sh19 = "[" . $sa19 . ",0]"
+for ($i=0..40) {
+  $sx19 = $sa19 + ($sb19 - $sa19)*$i/40
+  $sh19 .= ",[" . round($sx19,4) . "," . round(0.398942*exp(-$sx19*$sx19/2),4) . "]"
+}
+$sh19 .= ",[" . $sb19 . ",0]"
+$sa .= 'stroke="none";fill="lightblue";path([' . $sh19 . ']);'
+$sa .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sa .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sa .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $qt0 . '","below");'
+$sa .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $qt1 . '","below");'
+$sa .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $qt2 . '","below");'
+$sa .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $qt3 . '","below");'
+$sa .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $qt4 . '","below");'
+$sa .= 'line([' . ($za) . ',0],[' . ($za) . ',0.45]);text([' . ($za) . ',0.45],"' . "" . $dxa . '","above");'
+$sa = showasciisvg($sa,420,170,"Quant scores, N(153, 7.67), shaded below $dxa ($qp%)")
+$sb = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa20 = -9
+if ($sa20 < -3.5) {
+  $sa20 = -3.5
+}
+$sb20 = $zb
+if ($sb20 > 3.5) {
+  $sb20 = 3.5
+}
+$sh20 = "[" . $sa20 . ",0]"
+for ($i=0..40) {
+  $sx20 = $sa20 + ($sb20 - $sa20)*$i/40
+  $sh20 .= ",[" . round($sx20,4) . "," . round(0.398942*exp(-$sx20*$sx20/2),4) . "]"
+}
+$sh20 .= ",[" . $sb20 . ",0]"
+$sb .= 'stroke="none";fill="lightblue";path([' . $sh20 . ']);'
+$sb .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sb .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sb .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $vt0 . '","below");'
+$sb .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $vt1 . '","below");'
+$sb .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $vt2 . '","below");'
+$sb .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $vt3 . '","below");'
+$sb .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $vt4 . '","below");'
+$sb .= 'line([' . ($zb) . ',0],[' . ($zb) . ',0.45]);text([' . ($zb) . ',0.45],"' . "" . $dxb . '","above");'
+$sb = showasciisvg($sb,420,170,"Verbal scores, N(151, 7), shaded below $dxb ($vp%)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In Exercise 4.3 we saw two distributions for GRE scores: `N(mu = 151, sigma = 7)` for the verbal part of the exam and `N(mu = 153, sigma = 7.67)` for the quantitative part. Use this information to compute each of the following. Round Z-scores to two decimal places. Round scores to two decimal places.</p>
+
+<p>(a) The score of a student who scored in the `$qp^(th)` percentile on the Quantitative Reasoning section.</p>
+<p>Z = [AB0] &nbsp;&nbsp; Score = [AB1]</p>
+
+<p>(b) The score of a student who scored worse than $vw% of the test takers in the Verbal Reasoning section.</p>
+<p>Z = [AB2] &nbsp;&nbsp; Score = [AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The Z-score corresponding to the `$qp^(th)` percentile of the normal distribution is $dza4 (software: the value with $qp% of the area below it). Then `Z = (y - 153)/7.67`, so y = $dza4 &times; 7.67 + 153 &asymp; $dxa.</p>
+<p style="text-align:center;">$sa</p>
+
+<p>(b) If a student scored worse than $vw% of the test takers, she scored in the `$vp^(th)` percentile. The Z-score corresponding to the `$vp^(th)` percentile is $dzb4. Then x = $dzb4 &times; 7 + 151 &asymp; $dxb.</p>
+<p style="text-align:center;">$sb</p>
+
+<p><small>Probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

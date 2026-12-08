@@ -1,0 +1,65 @@
+MyOpenMath question: Exercise 7.43, True / False: ANOVA, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 4 multiple-choice parts, equally weighted, with the reasoning built in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.43 (OpenIntro Statistics 4e): True / False: ANOVA, Part I
+$anstypes = "choices,choices,choices,choices"
+
+// (a)
+$questions[0] = array("False. As the number of groups increases, so does the number of comparisons, and hence the modified significance level decreases.","True. More groups mean more evidence, so the significance level rises.","True. The modified level is alpha times the number of groups.","False. The modified level does not depend on the number of groups.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("True. `df_E = n - k`.","False. The residual degrees of freedom depend only on the number of groups.","False. They decrease.","True, because `df_E = k - 1`.")
+$answer[1] = 0
+// (c)
+$questions[2] = array("True.","False. The constant variance condition can never be relaxed.","False. It can be relaxed only when the samples are small.","True, but only when the means are equal.")
+$answer[2] = 0
+// (d)
+$questions[3] = array("False. We need observations to be independent regardless of sample size.","True. Large samples make observations independent.","True, once the sample size is at least 30.","False. It can be relaxed when the sample size is small.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Determine if the following statements are true or false in ANOVA, and choose the explanation for your reasoning.</p>
+
+<p>(a) As the number of groups increases, the modified significance level for pairwise tests increases as well.<br/>[AB0]</p>
+
+<p>(b) As the total sample size increases, the degrees of freedom for the residuals increases as well.<br/>[AB1]</p>
+
+<p>(c) The constant variance condition can be somewhat relaxed when the sample sizes are relatively consistent across groups.<br/>[AB2]</p>
+
+<p>(d) The independence assumption can be relaxed when the total sample size is large.<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) False. As the number of groups increases, so does the number of comparisons and hence the modified significance level decreases.</p>
+
+<p>(b) True.</p>
+
+<p>(c) True.</p>
+
+<p>(d) False. We need observations to be independent regardless of sample size.</p>

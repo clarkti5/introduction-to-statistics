@@ -1,0 +1,43 @@
+MyOpenMath question: Reading 7.5, Example 7.40, Three lectures: hypotheses
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.5: Example 7.40, Three lectures: hypotheses (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("H₀: the average score is identical in all lectures (μ_A = μ_B = μ_C). Hₐ: the average score varies by class.","H₀: the average scores all differ. Hₐ: they are all equal.","H₀: μ_A = μ_B. Hₐ: μ_B = μ_C.","H₀: the sample means are equal. Hₐ: the sample means differ.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A statistics department runs three lectures (A, B, and C) of an introductory statistics course. We might like to determine whether there are statistically significant differences in first exam scores in these three classes.</p><p>Which hypotheses are appropriate?<br/>[AB0]</p>
+
+<p><small>Example 7.40, OpenIntro Statistics Section 7.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`H_0`: The average score is identical in all lectures. Any observed difference is due to chance. Notationally, `mu_A = mu_B = mu_C`. `H_A`: The average score varies by class. We would reject the null hypothesis in favor of the alternative hypothesis if there were larger differences among the class averages than what we might expect from chance alone.</p>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 8.31: Body measurements, Part IV</title>
+<meta name="exercise-number" content="8.31">
+<meta name="exercise-title" content="Body measurements, Part IV">
+<meta name="exercise-label" content="body_measurements_weight_height_inf">
+<meta name="chapter" content="8">
+<meta name="section" content="8.4 Inference for linear regression">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="body_measurements_weight_height_inf" data-number="8.31">
+<p><span class="eoce-num">8.31</span> <strong class="eoce-title">Body measurements, Part IV.</strong> The scatterplot and least squares summary below show the relationship between weight measured in kilograms and height measured in centimeters of 507 physically active individuals.</p>
+<div class="center">
+<p><img alt='A scatterplot is shown with around 500 points. The horizontal axis is for "Height, in centimeters" and takes values between about 150 to 200 centimeters. The vertical axis is for "Weight, in kilograms" and takes values between about 40 to 120 centimeters. For heights smaller than about 160 centimeters, weights mostly range between 45 and 70 kilograms. For heights between 160 and 175 centimeters, weights mostly range between 55 and 80 kilograms. For heights between 175 and 185 centimeters, weights mostly range between 65 and 90 kilograms. For heights between 185 and 195 centimeters, where there are fewer points, weights mostly range between 80 and 95 kilograms. There are two points with heights at about than 196cm, and these have weights of about 85 and 95 kilograms.' class="oi-figure" src="figures/body_measurements_weight_height.svg" style="max-width:100%"/></p>
+</div>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t value</th>
+<th style="text-align: right;">Pr(<span class="math inline">\(&gt;\)</span><span class="math inline">\(|\)</span>t<span class="math inline">\(|\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">(Intercept)</td>
+<td style="text-align: right;">-105.0113</td>
+<td style="text-align: right;">7.5394</td>
+<td style="text-align: right;">-13.93</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">height</td>
+<td style="text-align: right;">1.0176</td>
+<td style="text-align: right;">0.0440</td>
+<td style="text-align: right;">23.13</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ol class="parts" type="a">
+<li><p>Describe the relationship between height and weight.</p></li>
+<li><p>Write the equation of the regression line. Interpret the slope and intercept in context.</p></li>
+<li><p>Do the data provide strong evidence that an increase in height is associated with an increase in weight? State the null and alternative hypotheses, report the p-value, and state your conclusion.</p></li>
+<li><p>The correlation coefficient for height and weight is 0.72. Calculate <span class="math inline">\(R^2\)</span> and interpret it in context.</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) The relationship is positive, moderate-to-strong, and linear. There are a few outliers but no points that appear to be influential.<br/>
+(b) <span class="math inline">\(\widehat{weight} = -105.0113 + 1.0176 \times height\)</span>.<br/>
+Slope: For each additional centimeter in height, the model predicts the average weight to be 1.0176 additional kilograms (about 2.2 pounds).<br/>
+Intercept: People who are 0 centimeters tall are expected to weigh - 105.0113 kilograms. This is obviously not possible. Here, the <span class="math inline">\(y\)</span>- intercept serves only to adjust the height of the line and is meaningless by itself.<br/>
+(c) <span class="math inline">\(H_0\)</span>: The true slope coefficient of height is zero (<span class="math inline">\(\beta_1 = 0\)</span>).<br/>
+<span class="math inline">\(H_A\)</span>: The true slope coefficient of height is different than zero (<span class="math inline">\(\beta_1 \neq 0\)</span>).<br/>
+The p-value for the two-sided alternative hypothesis (<span class="math inline">\(\beta_1 \ne 0\)</span>) is incredibly small, so we reject <span class="math inline">\(H_0\)</span>. The data provide convincing evidence that height and weight are positively correlated. The true slope parameter is indeed greater than 0.<br/>
+(d) <span class="math inline">\(R^2 = 0.72^2 = 0.52\)</span>. Approximately 52% of the variability in weight can be explained by the height of individuals.</p></div>
+<p class="meta">Exercise 8.31, from <a href="../../ch_regr_simple_linear/HTML/8-4-inference-for-linear-regression.html#body_measurements_weight_height_inf">8.4 Inference for linear regression</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

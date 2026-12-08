@@ -1,0 +1,51 @@
+MyOpenMath question: Reading 7.1, Guided Practice 7.15, Cherry Blossom Race: normality
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload run17SampTimeHistogram.png (it is in this folder),
+   set its variable name to:   runtimes
+   and its description to:
+   Histogram of run times (minutes) for the 100 sampled 2017 Cherry Blossom runners: roughly symmetric and bell shaped from about 50 to 140 minutes, centered near 95, with no outliers of concern.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One drop-down part with the reasoning built in.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.1: Guided Practice 7.15, Cherry Blossom Race: normality (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("Yes: with n = 100, we only worry about particularly extreme outliers, and there are none","No: the histogram has outliers","No: the sample size is too small")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Is the typical US runner getting faster or slower over time? The Cherry Blossom Race is a 10-mile race in Washington, DC each spring. The average time for all runners who finished in 2006 was 93.29 minutes. We use data from a simple random sample of 100 participants in the 2017 race to determine whether runners are getting faster or slower, versus the other possibility that there has been no change.</p><p>The data come from a simple random sample of all participants, so the observations are independent. Should we be worried about the normality condition? Here is a histogram of the sampled run times.</p>
+<p style="text-align:center;">$runtimes</p>
+
+<p>Can we move forward? [AB0]</p>
+
+<p><small>Guided Practice 7.15, OpenIntro Statistics Section 7.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>With a sample of 100, we should only be concerned if there are particularly extreme outliers. The histogram of the data doesn&rsquo;t show any outliers of concern (and arguably, no outliers at all).</p>

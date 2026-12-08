@@ -1,0 +1,56 @@
+MyOpenMath question: Exercise 1.20, Housing proposal across dorms
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%: (a) the type of study,
+  (b) a sampling strategy.
+- The book asks students to suggest a strategy. Here they choose the best
+  of four; the three wrong strategies were written for this question,
+  not taken from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.20 (OpenIntro Statistics 4e): Housing proposal across dorms
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("Observational study","Experiment")
+$answer[0] = 0
+$noshuffle[0] = "all"
+
+// (b)
+$questions[1] = array("Stratified sampling: randomly select a fixed number of students, say 60, from each part of the campus (east and west)","Cluster sampling: randomly select one dorm and survey every student who lives in it","Convenience sampling: survey the students who live in the dorms closest to the administration building","Voluntary response: post the survey online and let any student who wants to respond fill it out")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>On a large college campus first-year students and sophomores live in dorms located on the eastern part of the campus and juniors and seniors live in dorms located on the western part of the campus. Suppose you want to collect student opinions on a new housing structure the college administration is proposing and you want to make sure your survey equally represents opinions from students from all years.</p>
+
+<p>(a) What type of study is this?<br/>[AB0]</p>
+
+<p>(b) Which of the following is the best sampling strategy for carrying out this study?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) This is an observational study.</p>
+
+<p>(b) To ensure students from each year are reasonably represented, we might choose to randomly sample a fixed number of students, say 60, from each part of the campus (east and west). Since a random sample of fixed size was taken within each part in this scenario, this represents a stratified sampling.</p>

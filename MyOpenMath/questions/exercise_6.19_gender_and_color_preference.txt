@@ -1,0 +1,68 @@
+MyOpenMath question: Exercise 6.19, Gender and color preference
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 multiple-choice parts, equally weighted, each a true/false
+  statement with the reasoning built into the choices.
+- Nothing is randomized (the statements use the book's numbers).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.19 (OpenIntro Statistics 4e): Gender and color preference
+$anstypes = "choices,choices,choices,choices,choices"
+
+$questions[0] = array("False. The entire confidence interval is above 0, so males are 2% to 6% higher, not 2% lower.","True. The interval goes from 0.02 to 0.06.","True. Every interval for a difference includes lower values.","False. Males are 2% to 6% lower.")
+$answer[0] = 0
+$questions[1] = array("True. The interval for `p_(male) - p_(female)` is (0.02, 0.06).","False. The interval is about the sample proportions.","False. The interval includes 0.","True, but only for the students in the study.")
+$answer[1] = 0
+$questions[2] = array("True. That is the meaning of the 95% confidence level.","False. 95% of intervals will be (0.02, 0.06).","False. All intervals include the true difference.","True. 95% of sample differences are between 0.02 and 0.06.")
+$answer[2] = 0
+$questions[3] = array("True. The 95% interval does not include 0, so the difference is statistically significant at the 0.05 level.","False. The interval includes 0.","False. A confidence interval cannot show significance.","True. Any difference between sample proportions is significant.")
+$answer[3] = 0
+$questions[4] = array("False. It is simply the negated and reordered values: (&minus;0.06, &minus;0.02).","True. We would need the raw data.","True. We would need the sample sizes and proportions.","False. It is the same interval, (0.02, 0.06).")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A study asked 1,924 male and 3,666 female undergraduate college students their favorite color. A 95% confidence interval for the difference between the proportions of males and females whose favorite color is black `(p_(male) - p_(female))` was calculated to be (0.02, 0.06). Based on this information, determine if the following statements about undergraduate college students are true or false, and choose the explanation for your reasoning.</p>
+
+<p>(a) We are 95% confident that the true proportion of males whose favorite color is black is 2% lower to 6% higher than the true proportion of females whose favorite color is black.<br/>[AB0]</p>
+
+<p>(b) We are 95% confident that the true proportion of males whose favorite color is black is 2% to 6% higher than the true proportion of females whose favorite color is black.<br/>[AB1]</p>
+
+<p>(c) 95% of random samples will produce 95% confidence intervals that include the true difference between the population proportions of males and females whose favorite color is black.<br/>[AB2]</p>
+
+<p>(d) We can conclude that there is a significant difference between the proportions of males and females whose favorite color is black and that the difference between the two sample proportions is too large to plausibly be due to chance.<br/>[AB3]</p>
+
+<p>(e) The 95% confidence interval for `(p_(female) - p_(male))` cannot be calculated with only the information given in this exercise.<br/>[AB4]</p>
+
+<p><small>Source: Ellis, L, and C Ficek. 2001. Personality and Individual Differences 31 (8): 1375&ndash;79. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) False. The entire confidence interval is above 0.</p>
+
+<p>(b) True.</p>
+
+<p>(c) True.</p>
+
+<p>(d) True.</p>
+
+<p>(e) False. It is simply the negated and reordered values: (&minus;0.06, &minus;0.02).</p>

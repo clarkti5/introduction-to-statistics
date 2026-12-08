@@ -1,0 +1,60 @@
+MyOpenMath question: Exercise 5.20, Waiting at an ER, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three multiple-choice parts, equally weighted, with the reasoning built
+  in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.20 (OpenIntro Statistics 4e): Waiting at an ER, Part II
+$anstypes = "choices,choices,choices"
+
+// (a)
+$questions[0] = array("No. 3 hours is 180 minutes, which is not in the interval (128 to 147 minutes).","Yes. Some patients surely wait more than 3 hours.","Yes. 3 hours is close to the upper bound.","It cannot be determined from a confidence interval.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("Yes. 2.2 hours is 132 minutes, which is in the interval, so we do not have evidence to say she is wrong.","No. 2.2 hours is outside the interval.","No. The midpoint of the interval is 137.5 minutes, not 132.","Yes. Any value below 3 hours is supported.")
+$answer[1] = 0
+// (c)
+$questions[2] = array("Yes. A 99% confidence interval is wider than the 95% interval, so 132 minutes would still be in it.","No. A 99% interval is narrower, so 132 minutes might fall outside it.","It cannot be determined without calculating the interval.","No. A higher confidence level rejects more claims.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 5.11 provides a 95% confidence interval for the mean waiting time at an emergency room (ER) of (128 minutes, 147 minutes). Answer the following questions based on this interval.</p>
+
+<p>(a) A local newspaper claims that the average waiting time at this ER exceeds 3 hours. Is this claim supported by the confidence interval?<br/>[AB0]</p>
+
+<p>(b) The Dean of Medicine at this hospital claims the average wait time is 2.2 hours. Is this claim supported by the confidence interval?<br/>[AB1]</p>
+
+<p>(c) Without actually calculating the interval, determine if the claim of the Dean from part (b) would be supported based on a 99% confidence interval?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) This claim is not supported since 3 hours (180 minutes) is not in the interval.</p>
+
+<p>(b) 2.2 hours (132 minutes) is in the 95% confidence interval, so we do not have evidence to say she is wrong.</p>
+
+<p>(c) A 99% confidence interval will be wider than a 95% confidence interval. Even without calculating the interval, we can tell that 132 minutes would be in it, and we would not reject her claim based on a 99% confidence level as well.</p>

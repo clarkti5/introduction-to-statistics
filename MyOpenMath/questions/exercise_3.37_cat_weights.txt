@@ -1,0 +1,67 @@
+MyOpenMath question: Exercise 3.37, Cat weights
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload cat_weights.png (it is in this folder),
+   set its variable name to:   catplot
+   and its description to:
+   A histogram of cat body weights in kilograms. The weight range is from 2.0 to 4.0, and each bin has a width of 0.25. The eight bin heights, from left to right, are 29, 32, 21, 26, 12, 15, 5, and 4.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three fractions, equally weighted. The book accepts approximate
+  answers read from the histogram, so each part accepts answers within
+  0.01 of the exact value ($abstolerance), with no rounding requirement.
+- Nothing is randomized: the data are shown in a figure.
+- The bar heights are 29, 32, 21, 26, 12, 15, 5 and 4 (total 144). The
+  book's alt text for this figure gives 25 for the fourth bar, which is
+  a typo; the image description below uses 26.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.37 (OpenIntro Statistics 4e): Cat weights
+$anstypes = "number,number,number"
+
+// (a) less than 2.5 kg
+$answer[0] = 61/144
+$abstolerance[0] = 0.01
+$showanswer[0] = "`(29+32)/144 ~~ 0.4236`"
+// (b) between 2.5 and 2.75 kg
+$answer[1] = 21/144
+$abstolerance[1] = 0.01
+$showanswer[1] = "`21/144 ~~ 0.1458`"
+// (c) between 2.75 and 3.5 kg
+$answer[2] = 53/144
+$abstolerance[2] = 0.01
+$showanswer[2] = "`(26+12+15)/144 ~~ 0.3681`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The histogram shown below represents the weights (in kg) of 47 female and 97 male cats. Give each answer as a decimal; answers within 0.01 are accepted.</p>
+
+<p style="text-align:center;">$catplot</p>
+
+<p>(a) What fraction of these cats weigh less than 2.5 kg?<br/>[AB0]</p>
+
+<p>(b) What fraction of these cats weigh between 2.5 and 2.75 kg?<br/>[AB1]</p>
+
+<p>(c) What fraction of these cats weigh between 2.75 and 3.5 kg?<br/>[AB2]</p>
+
+<p><small>Source: Venables, W. N., and B. D. Ripley. 2002. <em>Modern Applied Statistics with S</em>. Fourth Edition. New York: Springer. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Approximate answers are OK. The bar heights are 29, 32, 21, 26, 12, 15, 5 and 4, for a total of 144 cats.</p>
+
+<p>(a) (29 + 32)/144 &asymp; 0.42. (b) 21/144 &asymp; 0.15. (c) (26 + 12 + 15)/144 &asymp; 0.37.</p>

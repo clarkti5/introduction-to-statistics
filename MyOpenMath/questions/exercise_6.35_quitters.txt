@@ -1,0 +1,124 @@
+MyOpenMath question: Exercise 6.35, Quitters
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Ten parts, equally weighted: (a) the two-way table (four counts and
+  the two column totals; the group sizes and grand total are given),
+  and (b) for each of the two expected counts, its value (two decimal
+  places, accepted within 0.01) and whether it is higher or lower than
+  the observed count (drop-down, following the data).
+- The numbers who quit are randomized (patch + support 32-48, patch only
+  22-38, never equal). Set $usebook = 1 for the book's numbers (40, 30).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.35 (OpenIntro Statistics 4e): Quitters
+$anstypes = "number,number,number,number,number,number,number,choices,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $q1 = 40
+  $q2 = 30
+} else {
+  {
+    $q1 = rand(32,48)
+    $q2 = rand(22,38)
+  } where ($q1 != $q2)
+}
+$n1 = 150 - $q1
+$n2 = 150 - $q2
+$tq = $q1 + $q2
+$tn = $n1 + $n2
+$e11 = 150*$tq/300
+$e22 = 150*$tn/300
+$de11 = prettyreal($e11,2,"")
+$de22 = prettyreal($e22,2,"")
+if ($q1 > $q2) {
+  $hl = 0
+  $hlw = "lower"
+} else {
+  $hl = 1
+  $hlw = "higher"
+}
+$hlo = array("The expected count is lower than the observed count","The expected count is higher than the observed count")
+$answer[0] = $q1
+$answer[1] = $n1
+$answer[2] = $q2
+$answer[3] = $n2
+$answer[4] = $tq
+$answer[5] = $tn
+// (b-i)
+$answer[6] = $e11
+$abstolerance[6] = 0.01
+$showanswer[6] = "`(150 xx $tq)/300 ~~ $de11`"
+// (b-i) higher/lower
+$questions[7] = $hlo
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = $hl
+// (b-ii)
+$answer[8] = $e22
+$abstolerance[8] = 0.01
+$showanswer[8] = "`(150 xx $tn)/300 ~~ $de22`"
+// (b-ii) higher/lower
+$questions[9] = $hlo
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = $hl
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Does being part of a support group affect the ability of people to quit smoking? A county health department enrolled 300 smokers in a randomized experiment. 150 participants were assigned to a group that used a nicotine patch and met weekly with a support group; the other 150 received the patch and did not meet with a support group. At the end of the study, $q1 of the participants in the patch plus support group had quit smoking while only $q2 smokers had quit in the other group.</p>
+
+<p>(a) Create a two-way table presenting the results of this study.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="3" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Quit</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Treatment</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Yes</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">No</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Total</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Patch + support group</td><td style="padding:2px 10px; text-align:right;">[AB0]</td><td style="padding:2px 10px; text-align:right;">[AB1]</td><td style="padding:2px 10px; text-align:right;">150</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Only patch</td><td style="padding:2px 10px; text-align:right;">[AB2]</td><td style="padding:2px 10px; text-align:right;">[AB3]</td><td style="padding:2px 10px; text-align:right;">150</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">[AB4]</td><td style="padding:2px 10px; text-align:right;">[AB5]</td><td style="padding:2px 10px; text-align:right;">300</td></tr>
+</table>
+
+<p>(b) Answer each of the following questions under the null hypothesis that being part of a support group does not affect the ability of people to quit smoking, and indicate whether the expected values are higher or lower than the observed values. Round to two decimal places.</p>
+
+<p>i. How many subjects in the &ldquo;patch + support&rdquo; group would you expect to quit? [AB6]</p>
+<p>[AB7]</p>
+
+<p>ii. How many subjects in the &ldquo;patch only&rdquo; group would you expect to not quit? [AB8]</p>
+<p>[AB9]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a)</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><td></td><th colspan="3" style="padding:2px 10px; border-bottom:1px solid #000;"><em>Quit</em></th></tr>
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"><em>Treatment</em></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Yes</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">No</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Total</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Patch + support group</td><td style="padding:2px 10px; text-align:right;">$q1</td><td style="padding:2px 10px; text-align:right;">$n1</td><td style="padding:2px 10px; text-align:right;">150</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Only patch</td><td style="padding:2px 10px; text-align:right;">$q2</td><td style="padding:2px 10px; text-align:right;">$n2</td><td style="padding:2px 10px; text-align:right;">150</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Total</td><td style="padding:2px 10px; text-align:right;">$tq</td><td style="padding:2px 10px; text-align:right;">$tn</td><td style="padding:2px 10px; text-align:right;">300</td></tr>
+</table>
+
+<p>(b-i) `E_(row 1, col 1) = ((row 1 total) xx (col 1 total))/(table total) = (150 xx $tq)/300 = $de11`. This is $hlw than the observed value, $q1.</p>
+
+<p>(b-ii) `E_(row 2, col 2) = ((row 2 total) xx (col 2 total))/(table total) = (150 xx $tn)/300 = $de22`. This is $hlw than the observed value, $n2.</p>

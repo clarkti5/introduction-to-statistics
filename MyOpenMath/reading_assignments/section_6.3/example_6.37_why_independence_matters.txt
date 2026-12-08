@@ -1,0 +1,43 @@
+MyOpenMath question: Reading 6.3, Example 6.37, Why not rejecting independence matters
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.3: Example 6.37, Why not rejecting independence matters (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("It suggests the market is not "due" for an Up day after several Down days; any dependence between days is very weak.","It proves the market always goes up after a down day.","It shows stock prices can be predicted from previous days.","It means the market will go down tomorrow.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>In Example 6.36, we did not reject the null hypothesis that S&amp;P500 trading days are independent during the last 10 years of data. Why is this so important?<br/>[AB0]</p>
+
+<p><small>Example 6.37, OpenIntro Statistics Section 6.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>It may be tempting to think the market is &ldquo;due&rdquo; for an Up day if there have been several consecutive days where it has been down. However, we haven&rsquo;t found strong evidence that there&rsquo;s any such property where the market is &ldquo;due&rdquo; for a correction. At the very least, the analysis suggests any dependence between days is very weak.</p>

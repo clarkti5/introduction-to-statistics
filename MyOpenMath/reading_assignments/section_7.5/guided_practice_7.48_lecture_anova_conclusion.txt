@@ -1,0 +1,63 @@
+MyOpenMath question: Reading 7.5, Guided Practice 7.48, Three lectures: what should we conclude?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the decision and the conclusion.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.5: Guided Practice 7.48, Three lectures: what should we conclude? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Reject H₀","Do not reject H₀")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("The differences in the average midterm scores are not due to chance alone: at least one lecture's average differs from the others.","All three lectures have exactly the same average.","Lecture C's average is proven to be the highest.","There is no evidence of any difference.")
+$answer[1] = 0
+$noshuffle[1] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A statistics department runs three lectures (A, B, and C) of an introductory statistics course in the same semester. First midterm scores:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">Class `i`</th><th style="padding:0.2em 0.7em;">A</th><th style="padding:0.2em 0.7em;">B</th><th style="padding:0.2em 0.7em;">C</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`n_i`</td><td style="padding:0.2em 0.7em; text-align:center;">58</td><td style="padding:0.2em 0.7em; text-align:center;">55</td><td style="padding:0.2em 0.7em; text-align:center;">51</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`bar(x)_i`</td><td style="padding:0.2em 0.7em; text-align:center;">75.1</td><td style="padding:0.2em 0.7em; text-align:center;">72.0</td><td style="padding:0.2em 0.7em; text-align:center;">78.9</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`s_i`</td><td style="padding:0.2em 0.7em; text-align:center;">13.9</td><td style="padding:0.2em 0.7em; text-align:center;">13.8</td><td style="padding:0.2em 0.7em; text-align:center;">13.1</td></tr>
+</table><p>ANOVA was conducted for the midterm data:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">Df</th><th style="padding:0.2em 0.7em;">Sum Sq</th><th style="padding:0.2em 0.7em;">Mean Sq</th><th style="padding:0.2em 0.7em;">F value</th><th style="padding:0.2em 0.7em;">Pr(&gt;F)</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">lecture</td><td style="padding:0.2em 0.7em; text-align:center;">2</td><td style="padding:0.2em 0.7em; text-align:center;">1290.11</td><td style="padding:0.2em 0.7em; text-align:center;">645.06</td><td style="padding:0.2em 0.7em; text-align:center;">3.48</td><td style="padding:0.2em 0.7em; text-align:center;">0.0330</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Residuals</td><td style="padding:0.2em 0.7em; text-align:center;">161</td><td style="padding:0.2em 0.7em; text-align:center;">29810.13</td><td style="padding:0.2em 0.7em; text-align:center;">185.16</td><td style="padding:0.2em 0.7em; text-align:center;"></td><td style="padding:0.2em 0.7em; text-align:center;"></td></tr>
+</table><p style="text-align:center;">`s_(pooled) = 13.61` on `df = 161`</p>
+<p>What should we conclude, using `alpha = 0.05`?</p>
+
+<p>Decision: [AB0]</p>
+<p>Conclusion:<br/>[AB1]</p>
+
+<p><small>Guided Practice 7.48, OpenIntro Statistics Section 7.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The p-value of the test is 0.0330, less than the default significance level of 0.05. Therefore, we reject the null hypothesis and conclude that the difference in the average midterm scores are not due to chance.</p>

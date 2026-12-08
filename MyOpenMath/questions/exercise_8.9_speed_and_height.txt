@@ -1,0 +1,84 @@
+MyOpenMath question: Exercise 8.9, Speed and height
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload speed_height_gender.png (it is in this folder),
+   set its variable name to:   sh
+   and its description to:
+   Two scatterplots of fastest speed driven (0 to 150 mph) against height (about 50 to 80 inches) for 1,302 UCLA students. Left: a wide cloud with a slight upward trend and a row of points at 0 mph. Right: the same data marked by gender; females (red x) are mostly shorter than 70 inches and males (green dots) mostly taller than 65 inches, with no clear trend within either group.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 parts: (a) direction, form and strength drop-downs (key: positive,
+  linear, weak, as in the manual's "positive, weak, and possibly linear");
+  (b) and (c) multiple choice with the reasoning built in.
+- Describing a relationship: direction, form and strength drop-downs
+  (strength: weak / weak-to-moderate / moderate / moderate-to-strong /
+  strong), keyed to the solutions manual's description.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.9 (OpenIntro Statistics 4e): Speed and height
+$anstypes = "choices,choices,choices,choices,choices"
+
+$dirs = array("positive","negative","no clear direction")
+$forms = array("linear","curved (nonlinear)")
+$strs = array("weak","weak-to-moderate","moderate","moderate-to-strong","strong")
+// direction
+$questions[0] = $dirs
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// form
+$questions[1] = $forms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// strength
+$questions[2] = $strs
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+// b
+$questions[3] = array("Being tall probably does not make a person drive faster; a third variable, gender, may explain it: males tend to be taller and may tend to drive faster.","Taller people can see farther down the road, so being tall causes people to drive faster.","Taller people have longer legs and press the gas pedal harder.","They are not positively associated; the correlation is negative.")
+$answer[3] = 0
+// c
+$questions[4] = array("Gender is a confounding variable: males are taller on average and they drive faster, and within each gender there is little or no trend.","Gender plays no role, since both genders appear in the plot.","Within each gender the relationship is much stronger than in the combined plot.","Gender explains why some students have a fastest speed of 0 mph.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>1,302 UCLA students were asked to fill out a survey where they were asked about their height, fastest speed they have ever driven, and gender. The scatterplot on the left displays the relationship between height and fastest speed, and the scatterplot on the right displays the breakdown by gender in this relationship.</p>
+
+<p style="text-align:center;">$sh</p>
+
+<p>(a) Describe the relationship between height and fastest speed.</p>
+<p>Direction: [AB0] &nbsp; Form: [AB1] &nbsp; Strength: [AB2]</p>
+
+<p>(b) Why do you think these variables are positively associated?<br/>[AB3]</p>
+
+<p>(c) What role does gender play in the relationship between height and fastest driving speed?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The relationship is positive, weak, and possibly linear. However, there do appear to be some anomalous observations along the left where several students have the same height that is notably far from the cloud of the other points. Additionally, there are many students who appear not to have driven a car, and they are represented by a set of points along the bottom of the scatterplot.</p>
+
+<p>(b) There is no obvious explanation why simply being tall should lead a person to drive faster. However, one confounding factor is gender. Males tend to be taller than females on average, and personal experiences (anecdotal) may suggest they drive faster. If we were to follow up on this suspicion, we would find that sociological studies confirm it.</p>
+
+<p>(c) Males are taller on average and they drive faster. The gender variable is indeed an important confounding variable.</p>

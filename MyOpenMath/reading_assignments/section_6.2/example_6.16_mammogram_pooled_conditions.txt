@@ -1,0 +1,107 @@
+MyOpenMath question: Reading 6.2, Example 6.16, Mammogram study: checking conditions with the pooled proportion
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Eight parts, equally weighted (the Check step): independence
+  (multiple choice), the pooled proportion, the four expected
+  successes and failures (labeled only "successes" and "failures"),
+  whether success-failure holds, and whether a normal model is
+  reasonable.
+- Pooled proportion within 0.0001. The counts are asked to two decimal
+  places but accepted within 1, since the book multiplies by the
+  rounded 0.0112 (503 vs. 502.58 unrounded).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Example 6.16, Mammogram study: checking conditions with the pooled proportion (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$n1 = 44925
+$n2 = 44910
+$pp = 1005/($n1 + $n2)
+$dpp = prettyreal($pp,4,"")
+$e11 = $n1*$pp
+$e12 = $n1*(1-$pp)
+$e21 = $n2*$pp
+$e22 = $n2*(1-$pp)
+$de11 = prettyreal($e11,2,"")
+$de12 = prettyreal($e12,2,"")
+$de21 = prettyreal($e21,2,"")
+$de22 = prettyreal($e22,2,"")
+$questions[0] = array("The women were randomized, so the observations can be treated as independent, both within and between groups.","The study has nearly 90,000 participants, so independence holds automatically.","The study lasted 30 years, so the observations are independent.","Breast cancer death is rare, so the observations are independent.")
+$answer[0] = 0
+$answer[1] = $pp
+$abstolerance[1] = 0.0001
+$showanswer[1] = "`1005/89835 ~~ $dpp`"
+$answer[2] = $e11
+$abstolerance[2] = 1
+$showanswer[2] = "$de11"
+$answer[3] = $e12
+$abstolerance[3] = 1
+$showanswer[3] = "$de12"
+$answer[4] = $e21
+$abstolerance[4] = 1
+$showanswer[4] = "$de21"
+$answer[5] = $e22
+$abstolerance[5] = 1
+$showanswer[5] = "$de22"
+$questions[6] = array("Yes, all four are at least 10","No, at least one is less than 10")
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 0
+$questions[7] = array("Yes, the difference in proportions can be modeled with a normal distribution","No, a normal model is not reasonable")
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A 30-year study was conducted with nearly 90,000 female participants. During a 5-year screening period, each woman was randomized to one of two groups: in the first group, women received regular mammograms to screen for breast cancer, and in the second group, women received regular non-mammogram breast cancer exams. No intervention was made during the following 25 years of the study, and we consider death resulting from breast cancer over the full 30-year period.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th></th><th colspan="2" style="padding:0.2em 0.8em;">Death from breast cancer?</th></tr>
+<tr><th></th><th style="padding:0.2em 0.8em;">Yes</th><th style="padding:0.2em 0.8em;">No</th></tr>
+<tr><td>Mammogram</td><td style="text-align:center;">500</td><td style="text-align:center;">44,425</td></tr>
+<tr><td>Control</td><td style="text-align:center;">505</td><td style="text-align:center;">44,405</td></tr>
+</table>
+<p>Because the null hypothesis is that the two death rates are equal, we check the success-failure condition using the <em>pooled proportion</em>, our best estimate of the common rate if `H_0` is true. Let group 1 be the mammogram group and group 2 be the control group. Is it reasonable to model the difference in proportions using a normal distribution in this study? Round the pooled proportion to four decimal places and the counts to two.</p>
+
+<p>Is the independence condition met?<br/>[AB0]</p>
+
+<p>Pooled proportion: `hat(p)_(pool)` = [AB1]</p>
+
+<p>Group 1 (mammogram), successes: [AB2] &nbsp; failures: [AB3]</p>
+
+<p>Group 2 (control), successes: [AB4] &nbsp; failures: [AB5]</p>
+
+<p>Is the success-failure condition met? [AB6]</p>
+
+<p>Can we use a normal model? [AB7]</p>
+
+<p><small>Example 6.16, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Because the patients are randomized, they can be treated as independent, both within and between groups. We also must check the success-failure condition for each group. Under the null hypothesis, the proportions `p_1` and `p_2` are equal, so we check the success-failure condition with our best estimate of these values under `H_0`, the pooled proportion from the two samples:</p>
+<p>`hat(p)_(pool) = (500 + 505)/(500 + 44425 + 505 + 44405) ~~ $dpp`</p>
+<p>Group 1: `$n1 xx $dpp ~~ $de11` and `$n1 xx (1 - $dpp) ~~ $de12`. Group 2: `$n2 xx $dpp ~~ $de21` and `$n2 xx (1 - $dpp) ~~ $de22`. (The book rounds these to 503, 44,422, 503 and 44,407.)</p>
+<p>The success-failure condition is satisfied since all values are at least 10. With both conditions satisfied, we can safely model the difference in proportions using a normal distribution.</p>

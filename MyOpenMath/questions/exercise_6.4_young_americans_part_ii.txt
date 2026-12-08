@@ -1,0 +1,69 @@
+MyOpenMath question: Exercise 6.4, Young Americans, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 multiple-choice parts, equally weighted, each a true/false
+  statement with the reasoning built into the choices.
+- Nothing is randomized (the statements use the book's numbers).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.4 (OpenIntro Statistics 4e): Young Americans, Part II
+$anstypes = "choices,choices,choices,choices,choices"
+
+$questions[0] = array("True. The success-failure condition is not met (`12 xx 0.25 = 3` successes), and since `hat(p)` is bounded below by 0 and 0.25 is close to 0, the distribution is right skewed.","False. It is left skewed.","False. With 12 people it is symmetric.","True. All small samples are right skewed.")
+$answer[0] = 0
+$questions[1] = array("True. We need `n xx 0.25 >= 10` and `n xx 0.75 >= 10`, so `n >= 40`.","False. We need n to be at least 30.","False. We need n to be at least 14.","True. Every proportion needs a sample of at least 40.")
+$answer[1] = 0
+$questions[2] = array("False. `SE = sqrt(0.25(0.75)/50) ~~ 0.0612`, so 0.20 is only about 0.82 standard errors from 0.25.","True. 0.20 is more than 2 standard errors from 0.25.","True. 20% is lower than 25%.","False. The success-failure condition is not met.")
+$answer[2] = 0
+$questions[3] = array("False. `SE = sqrt(0.25(0.75)/150) ~~ 0.0354`, so 0.20 is about 1.41 standard errors from 0.25, which is not unusual.","True. With a larger sample, any difference is unusual.","True. 0.20 is more than 2 standard errors from 0.25.","False. 0.20 is exactly 0.25.")
+$answer[3] = 0
+$questions[4] = array("False. Since n appears under a square root, tripling n reduces the standard error by a factor of `1/sqrt(3)`.","True. The standard error is proportional to 1/n.","True. Tripling anything reduces it by one-third.","False. Tripling the sample size triples the standard error.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>About 25% of young Americans have delayed starting a family due to the continued economic slump. Determine if the following statements are true or false, and choose the explanation for your reasoning.</p>
+
+<p>(a) The distribution of sample proportions of young Americans who have delayed starting a family due to the continued economic slump in random samples of size 12 is right skewed.<br/>[AB0]</p>
+
+<p>(b) In order for the distribution of sample proportions of young Americans who have delayed starting a family due to the continued economic slump to be approximately normal, we need random samples where the sample size is at least 40.<br/>[AB1]</p>
+
+<p>(c) A random sample of 50 young Americans where 20% have delayed starting a family due to the continued economic slump would be considered unusual.<br/>[AB2]</p>
+
+<p>(d) A random sample of 150 young Americans where 20% have delayed starting a family due to the continued economic slump would be considered unusual.<br/>[AB3]</p>
+
+<p>(e) Tripling the sample size will reduce the standard error of the sample proportion by one-third.<br/>[AB4]</p>
+
+<p><small>Source: Demos.org. 2011. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) True. The success-failure condition is not satisfied: `np = 12 xx 0.25 = 3` and `n(1 - p) = 12 xx 0.75 = 9`. Since 0.25 is closer to 0, the distribution would probably take on a right skewed shape.</p>
+
+<p>(b) True. The minimum sample size that yields at least 10 successes and 10 failures is `n = max(10/0.25, 10/0.75) = max(40, 13.3) = 40`.</p>
+
+<p>(c) False. With n = 50, `SE = sqrt((0.25 xx 0.75)/50) ~~ 0.0612`. A `hat(p)` of 0.20 is only `Z = (0.20 - 0.25)/0.0612 ~~ -0.82` standard errors away from the mean, which would not be considered unusual.</p>
+
+<p>(d) False. With n = 150, `SE ~~ 0.0354`, and `Z = (0.20 - 0.25)/0.0354 ~~ -1.41`, which would not be considered unusual.</p>
+
+<p>(e) False. Since n appears under a square root, tripling the sample size reduces the standard error by a factor of `1/sqrt(3)`.</p>

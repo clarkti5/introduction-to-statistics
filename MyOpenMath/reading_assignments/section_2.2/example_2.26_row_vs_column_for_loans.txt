@@ -1,0 +1,73 @@
+MyOpenMath question: Reading 2.2, Example 2.26, Row or column proportions for the loans table?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: whether either table is obviously more
+  useful (multiple choice) and which variable to condition on
+  (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.2: Example 2.26, Row or column proportions for the loans table? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Neither is obviously more useful, since app_type and homeownership don't have a clear explanatory-response relationship.","Row proportions are always more useful.","Column proportions are always more useful.","Neither is useful, since the variables are categorical.")
+$answer[0] = 0
+$questions[1] = array("the explanatory variable","the response variable","the variable with more levels")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The <code>loans</code> data set contains 10,000 loans made through Lending Club. The contingency table summarizes <code>app_type</code> (individual or joint application) and <code>homeownership</code> (rent, mortgage, or own):</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">app_type</th><th style="padding:0.2em 0.7em;">rent</th><th style="padding:0.2em 0.7em;">mortgage</th><th style="padding:0.2em 0.7em;">own</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">individual</td><td style="padding:0.2em 0.7em; text-align:center;">3496</td><td style="padding:0.2em 0.7em; text-align:center;">3839</td><td style="padding:0.2em 0.7em; text-align:center;">1170</td><td style="padding:0.2em 0.7em; text-align:center;">8505</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">joint</td><td style="padding:0.2em 0.7em; text-align:center;">362</td><td style="padding:0.2em 0.7em; text-align:center;">950</td><td style="padding:0.2em 0.7em; text-align:center;">183</td><td style="padding:0.2em 0.7em; text-align:center;">1495</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">3858</td><td style="padding:0.2em 0.7em; text-align:center;">4789</td><td style="padding:0.2em 0.7em; text-align:center;">1353</td><td style="padding:0.2em 0.7em; text-align:center;">10000</td></tr>
+</table>
+<p><strong>Row proportions</strong> (each count divided by its row total):</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">rent</th><th style="padding:0.2em 0.7em;">mortgage</th><th style="padding:0.2em 0.7em;">own</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">individual</td><td style="padding:0.2em 0.7em; text-align:center;">0.411</td><td style="padding:0.2em 0.7em; text-align:center;">0.451</td><td style="padding:0.2em 0.7em; text-align:center;">0.138</td><td style="padding:0.2em 0.7em; text-align:center;">1.000</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">joint</td><td style="padding:0.2em 0.7em; text-align:center;">0.242</td><td style="padding:0.2em 0.7em; text-align:center;">0.635</td><td style="padding:0.2em 0.7em; text-align:center;">0.122</td><td style="padding:0.2em 0.7em; text-align:center;">1.000</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">0.386</td><td style="padding:0.2em 0.7em; text-align:center;">0.479</td><td style="padding:0.2em 0.7em; text-align:center;">0.135</td><td style="padding:0.2em 0.7em; text-align:center;">1.000</td></tr>
+</table>
+<p><strong>Column proportions</strong> (each count divided by its column total):</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">rent</th><th style="padding:0.2em 0.7em;">mortgage</th><th style="padding:0.2em 0.7em;">own</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">individual</td><td style="padding:0.2em 0.7em; text-align:center;">0.906</td><td style="padding:0.2em 0.7em; text-align:center;">0.802</td><td style="padding:0.2em 0.7em; text-align:center;">0.865</td><td style="padding:0.2em 0.7em; text-align:center;">0.851</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">joint</td><td style="padding:0.2em 0.7em; text-align:center;">0.094</td><td style="padding:0.2em 0.7em; text-align:center;">0.198</td><td style="padding:0.2em 0.7em; text-align:center;">0.135</td><td style="padding:0.2em 0.7em; text-align:center;">0.150</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">1.000</td><td style="padding:0.2em 0.7em; text-align:center;">1.000</td><td style="padding:0.2em 0.7em; text-align:center;">1.000</td><td style="padding:0.2em 0.7em; text-align:center;">1.000</td></tr>
+</table>
+
+<p>In the spam example, the email format was a possible explanatory variable for whether a message was spam, so column proportions were more useful. For the loans tables above, is there an obvious scenario where one is more useful than the other?<br/>[AB0]</p>
+
+<p>Usually it is most useful to &ldquo;condition&rdquo; on [AB1].</p>
+
+<p><small>Example 2.26, OpenIntro Statistics Section 2.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>None that we thought were obvious! What is distinct about app_type and homeownership vs the email example is that these two variables don&rsquo;t have a clear explanatory-response variable relationship that we might hypothesize (see Section 1.2.4 for these terms). Usually it is most useful to &ldquo;condition&rdquo; on the explanatory variable. For instance, in the email example, the email format was seen as a possible explanatory variable of whether the message was spam, so we would find it more interesting to compute the relative frequencies (proportions) for each email format.</p>

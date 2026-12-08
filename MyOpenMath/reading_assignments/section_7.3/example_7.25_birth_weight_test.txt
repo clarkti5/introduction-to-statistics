@@ -1,0 +1,72 @@
+MyOpenMath question: Reading 7.3, Example 7.25, Smoking and birth weight: the test
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: T (accepts 1.54, from SE = 0.26, and
+  1.55), df, the p-value (accepts 0.1273 through the book's 0.135), the
+  decision, and the conclusion.
+- t-distribution conventions as in the Chapter 7 exercises: t* from software
+  (within 0.01), SE to four decimal places, T to two decimal places (within
+  0.01), two-sided p-values to four decimal places (within 0.002).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.3: Example 7.25, Smoking and birth weight: the test (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,choices,choices"
+
+loadlibrary("stats")
+$answer[0] = 1.545
+$abstolerance[0] = 0.0051
+$showanswer[0] = "0.40/0.26 ≈ 1.54 (1.55 with SE = 0.2579)"
+$answer[1] = 49
+$answer[2] = 0.13115
+$abstolerance[2] = 0.00395
+$showanswer[2] = "0.1273 to 0.1300 with software (the book: 0.135)"
+$questions[3] = array("Reject H₀","Do not reject H₀")
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+$questions[4] = array("There is insufficient evidence to say there is a difference in average birth weight between newborns of North Carolina mothers who did and did not smoke.","There is strong evidence that smoking lowers average birth weight.","There is strong evidence that smoking raises average birth weight.","The data prove smoking has no effect on birth weight.")
+$answer[4] = 0
+$noshuffle[4] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The <code>ncbirths</code> data set is a random sample of 150 cases of mothers and their newborns in North Carolina over a year. Summary statistics of birth weight (pounds):</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">smoker</th><th style="padding:0.2em 0.7em;">nonsmoker</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">mean</td><td style="padding:0.2em 0.7em; text-align:center;">6.78</td><td style="padding:0.2em 0.7em; text-align:center;">7.18</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">st. dev.</td><td style="padding:0.2em 0.7em; text-align:center;">1.43</td><td style="padding:0.2em 0.7em; text-align:center;">1.60</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">samp. size</td><td style="padding:0.2em 0.7em; text-align:center;">50</td><td style="padding:0.2em 0.7em; text-align:center;">100</td></tr>
+</table><p>For two independent samples, `SE = sqrt(s_1^2/n_1 + s_2^2/n_2)`, and the `t`-distribution uses `df` = the smaller of `n_1 - 1` and `n_2 - 1`.</p><p>Use software (such as GeoGebra&rsquo;s probability calculator) for the `t`- and `F`-distributions.</p><p>Complete the test of `H_0: mu_1 - mu_2 = 0` against `H_A: mu_1 - mu_2 != 0` (group 1 non-smoking, group 2 smoking), using `bar(x)_1 - bar(x)_2 = 0.40`, `SE = 0.26`, and `alpha = 0.05`. Round to four decimal places, except T (two).</p>
+
+<p>`T` = [AB0]</p>
+<p>`df` = [AB1]</p>
+<p>p-value: [AB2]</p>
+<p>Decision: [AB3]</p>
+<p>Conclusion:<br/>[AB4]</p>
+
+<p><small>Example 7.25, OpenIntro Statistics Section 7.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>`T = (0.40 - 0)/0.26 ~~ 1.54`. We&rsquo;ll use the smaller of `n_1 - 1 = 99` and `n_2 - 1 = 49` as the degrees of freedom: `df = 49`. Using software, the one tail area is about 0.065; doubling gives the p-value, about 0.13. The p-value is larger than the significance value, 0.05, so we do not reject the null hypothesis. There is insufficient evidence to say there is a difference in average birth weight of newborns from North Carolina mothers who did smoke during pregnancy and newborns from North Carolina mothers who did not smoke during pregnancy.</p>

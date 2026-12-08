@@ -1,0 +1,51 @@
+MyOpenMath question: Reading 7.1, Example 7.4, A t-distribution with 2 df: more than 3 units from the mean
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- The tail area from software (four decimal places, within 0.0001).
+- Plus a comparison with the normal distribution (drop-down).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.1: Example 7.4, A t-distribution with 2 df: more than 3 units from the mean (OpenIntro Statistics 4e)
+$anstypes = "number,choices"
+
+loadlibrary("stats")
+$answer[0] = 0.0955
+$abstolerance[0] = 0.0001
+$showanswer[0] = "0.0955"
+$questions[1] = array("much larger","much smaller","about the same")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Use software (such as GeoGebra&rsquo;s probability calculator) for areas and cutoffs of the `t`-distribution.</p><p>What proportion of the `t`-distribution with 2 degrees of freedom falls more than 3 units from the mean (above or below)? Round to four decimal places. [AB0]</p>
+
+<p>Compared with the normal distribution&rsquo;s area beyond 3 standard deviations (about 0.003), this area is [AB1].</p>
+
+<p><small>Example 7.4, OpenIntro Statistics Section 7.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>With so few degrees of freedom, the `t`-distribution will give a more notably different value than the normal distribution. Under a normal distribution, the area would be about 0.003 using the 68-95-99.7 rule. For a `t`-distribution with `df = 2`, the area in both tails beyond 3 units totals 0.0955. This area is dramatically different than what we obtain from the normal distribution.</p>

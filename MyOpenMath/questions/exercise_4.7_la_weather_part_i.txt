@@ -1,0 +1,161 @@
+MyOpenMath question: Exercise 4.7, LA weather, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted. Each of the book's two questions is
+  split into the Z-score (rounded to two decimal places, accepted
+  within 0.01) and the answer: (a) a probability rounded to four decimal
+  places, accepted within 0.002; (b) a temperature rounded to one
+  decimal place, accepted within 0.1.
+- The Detailed Solution has normal curves drawn from the student's own
+  numbers with showasciisvg (the region shaded, the cutoff marked, and
+  the axis labeled in the variable's own units), as in the solutions
+  manual.
+- Probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator. Each answer is accepted within a small
+  tolerance (stated below), so a student who uses a normal table or
+  rounds Z first is not marked wrong.
+- The numbers are randomized (mean 72-80, SD 3-6, the temperature in (a)
+  2-10 degrees above the mean, the coldest 5-20%). Set $usebook = 1 for
+  the book's numbers (77, 5, 83, 10%).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.7 (OpenIntro Statistics 4e): LA weather, Part I
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $m = 77
+  $s = 5
+  $x = 83
+  $c = 10
+} else {
+  $m = rand(72,80)
+  $s = rand(3,6)
+  $x = $m + rand(2,10)
+  $c = rand(5,20)
+}
+$za = ($x - $m)/$s
+$pa = 1 - normalcdf($za,8)
+$zb = invnormalcdf($c/100,6)
+$xb = $m + $zb*$s
+$dza = prettyreal($za,2,"")
+$fa = prettyreal(normalcdf($za,8),4,"")
+$qpa = prettyreal($pa,4,"")
+$dzb = prettyreal($zb,2,"")
+$dzb4 = prettyreal($zb,4,"")
+$dxb = prettyreal($xb,1,"")
+$tt0 = round($m + (-2)*$s,0)
+$tt1 = round($m + (-1)*$s,0)
+$tt2 = round($m + (0)*$s,0)
+$tt3 = round($m + (1)*$s,0)
+$tt4 = round($m + (2)*$s,0)
+
+// (a) Z
+$answer[0] = $za
+$abstolerance[0] = 0.01
+$showanswer[0] = "`($x - $m)/$s ~~ $dza`"
+// (a) probability
+$answer[1] = $pa
+$abstolerance[1] = 0.002
+$showanswer[1] = "$qpa"
+// (b) Z
+$answer[2] = $zb
+$abstolerance[2] = 0.01
+$showanswer[2] = "$dzb"
+// (b) cutoff temperature
+$answer[3] = $xb
+$abstolerance[3] = 0.1
+$showanswer[3] = "$dxb"
+
+$sa = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa23 = $za
+if ($sa23 < -3.5) {
+  $sa23 = -3.5
+}
+$sb23 = 9
+if ($sb23 > 3.5) {
+  $sb23 = 3.5
+}
+$sh23 = "[" . $sa23 . ",0]"
+for ($i=0..40) {
+  $sx23 = $sa23 + ($sb23 - $sa23)*$i/40
+  $sh23 .= ",[" . round($sx23,4) . "," . round(0.398942*exp(-$sx23*$sx23/2),4) . "]"
+}
+$sh23 .= ",[" . $sb23 . ",0]"
+$sa .= 'stroke="none";fill="lightblue";path([' . $sh23 . ']);'
+$sa .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sa .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sa .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $tt0 . '","below");'
+$sa .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $tt1 . '","below");'
+$sa .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $tt2 . '","below");'
+$sa .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $tt3 . '","below");'
+$sa .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $tt4 . '","below");'
+$sa .= 'line([' . ($za) . ',0],[' . ($za) . ',0.45]);text([' . ($za) . ',0.45],"' . "" . $x . '","above");'
+$sa = showasciisvg($sa,420,170,"N($m, $s), shaded above $x")
+$sb = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa24 = -9
+if ($sa24 < -3.5) {
+  $sa24 = -3.5
+}
+$sb24 = $zb
+if ($sb24 > 3.5) {
+  $sb24 = 3.5
+}
+$sh24 = "[" . $sa24 . ",0]"
+for ($i=0..40) {
+  $sx24 = $sa24 + ($sb24 - $sa24)*$i/40
+  $sh24 .= ",[" . round($sx24,4) . "," . round(0.398942*exp(-$sx24*$sx24/2),4) . "]"
+}
+$sh24 .= ",[" . $sb24 . ",0]"
+$sb .= 'stroke="none";fill="lightblue";path([' . $sh24 . ']);'
+$sb .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sb .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sb .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $tt0 . '","below");'
+$sb .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $tt1 . '","below");'
+$sb .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $tt2 . '","below");'
+$sb .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $tt3 . '","below");'
+$sb .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $tt4 . '","below");'
+$sb .= 'line([' . ($zb) . ',0],[' . ($zb) . ',0.45]);text([' . ($zb) . ',0.45],"' . "" . $dxb . '","above");'
+$sb = showasciisvg($sb,420,170,"N($m, $s), shaded below $dxb (coldest $c%)")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The average daily high temperature in June in LA is $m&deg; F with a standard deviation of $s&deg; F. Suppose that the temperatures in June closely follow a normal distribution. Round Z-scores to two decimal places.</p>
+
+<p>(a) What is the probability of observing an $x&deg; F temperature or higher in LA during a randomly chosen day in June? Round to four decimal places.</p>
+<p>Z = [AB0] &nbsp;&nbsp; Probability = [AB1]</p>
+
+<p>(b) How cool are the coldest $c% of the days (days with lowest high temperature) during June in LA? Round the temperature to one decimal place.</p>
+<p>Z = [AB2] &nbsp;&nbsp; The coldest $c% of days have a high of [AB3]&deg; F or colder.</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Let X denote temperatures, then `X ~ N(mu = $m, sigma = $s)`. P(X &gt; $x) = P(Z &gt; `($x - $m)/$s`) = P(Z &gt; $dza) = 1 &minus; $fa = $qpa.</p>
+<p style="text-align:center;">$sa</p>
+
+<p>(b) The Z-score corresponding to the bottom $c% (or `$c^(th)` percentile) is $dzb4. Then x = $dzb4 &times; $s + $m &asymp; $dxb&deg; F or colder.</p>
+<p style="text-align:center;">$sb</p>
+
+<p><small>Probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

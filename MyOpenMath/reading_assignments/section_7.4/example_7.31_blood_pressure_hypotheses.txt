@@ -1,0 +1,69 @@
+MyOpenMath question: Reading 7.4, Example 7.31, A blood pressure trial: hypotheses
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Six parts, equally weighted.
+- Two-sample hypotheses as in the Chapter 6-7 exercises: symbol drop-downs
+  with numbered groups (p₁ − p₂, p̂₁ − p̂₂, μ₁ − μ₂, x̄₁ − x̄₂); the Question
+  Text says which group is 1 and which is 2.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.4: Example 7.31, A blood pressure trial: hypotheses (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,number,choices,choices,number"
+
+loadlibrary("stats")
+$syms2 = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$questions[0] = $syms2
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 2
+$rels = array("=","≠")
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$answer[2] = 0
+$abstolerance[2] = 0.0001
+$questions[3] = $syms2
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 2
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+$answer[5] = 0
+$abstolerance[5] = 0.0001
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A pharmaceutical company has developed a new drug for lowering blood pressure and is preparing a clinical trial. They recruit people who are taking a particular standard blood pressure medication; people in the control group will continue to take their current medication. Previous studies suggest the standard deviation of patients&rsquo; systolic blood pressures will be about 12 mmHg, with a roughly symmetric distribution.</p><p>Write down the hypotheses for a two-sided hypothesis test in this context. Let group 1 be the treatment (new drug) group and group 2 be the control group.</p>
+
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p><small>Example 7.31, OpenIntro Statistics Section 7.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Generally, clinical trials use a two-sided alternative hypothesis: `H_0`: The new drug performs exactly as well as the standard medication, `mu_1 - mu_2 = 0`. `H_A`: The new drug&rsquo;s performance differs from the standard medication, `mu_1 - mu_2 != 0`.</p>

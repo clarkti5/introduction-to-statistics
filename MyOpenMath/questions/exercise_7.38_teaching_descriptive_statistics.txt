@@ -1,0 +1,97 @@
+MyOpenMath question: Exercise 7.38, Teaching descriptive statistics
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts: the hypotheses (multiple choice), the two degrees of freedom
+  (exact), the decision and the conclusion (both following the p-value).
+- The number of students per method (6-12) and the p-value are
+  randomized. Set $usebook = 1 for the book's (9 per method, p = 0.0168).
+- The manual writes df_E = 44 - 6 (a typo); the correct value is
+  45 - 5 = 40.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.38 (OpenIntro Statistics 4e): Teaching descriptive statistics
+$anstypes = "choices,number,number,choices,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $m = 9
+  $pv = 0.0168
+} else {
+  $m = rand(6,12)
+  $pv = randfrom(array(rand(5,450)/10000,rand(600,3000)/10000))
+}
+$N = 5*$m
+$dfe = $N - 5
+// hypotheses
+$questions[0] = array("H<sub>0</sub>: The average test score is the same for all five methods (μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>5</sub>). H<sub>A</sub>: The average score varies across some (or all) methods.","H<sub>0</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>5</sub>. H<sub>A</sub>: All 5 means are different from one another.","H<sub>0</sub>: x̄<sub>1</sub> = x̄<sub>2</sub> = &hellip; = x̄<sub>5</sub>. H<sub>A</sub>: At least one x̄<sub>i</sub> is different.","H<sub>0</sub>: μ<sub>1</sub> &ne; μ<sub>2</sub> &ne; &hellip; &ne; μ<sub>5</sub>. H<sub>A</sub>: μ<sub>1</sub> = μ<sub>2</sub> = &hellip; = μ<sub>5</sub>.")
+$answer[0] = 0
+$answer[1] = 4
+$showanswer[1] = "5 - 1 = 4"
+$answer[2] = $dfe
+$showanswer[2] = "$N - 5 = $dfe"
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < 0.05) {
+  $reject = 0
+  $concl = 1
+} else {
+  $reject = 1
+  $concl = 0
+}
+// decision
+$questions[3] = $decide
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = $reject
+// conclusion
+$questions[4] = array("The data do not provide convincing evidence that the average score varies across the teaching methods.","The data provide convincing evidence that the average score varies across some (or all) teaching methods.","The data provide convincing evidence that all five methods have different average scores.","The data prove that computer instruction is the best method.")
+$answer[4] = $concl
+$noshuffle[4] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A study compared five different methods for teaching descriptive statistics. The five methods were traditional lecture and discussion, programmed textbook instruction, programmed text with lectures, computer instruction, and computer instruction with lectures. $N students were randomly assigned, $m to each method. After completing the course, students took a 1-hour exam.</p>
+
+<p>(a) What are the hypotheses for evaluating if the average test scores are different for the different teaching methods?<br/>[AB0]</p>
+
+<p>(b) What are the degrees of freedom associated with the F-test for evaluating these hypotheses?</p>
+
+<p>`df_G` = [AB1] &nbsp; `df_E` = [AB2]</p>
+
+<p>(c) Suppose the p-value for this test is $pv. What is the conclusion? Use `alpha = 0.05`.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB3]</p>
+
+<p>Which conclusion is correct?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) `H_0: mu_1 = mu_2 = cdots = mu_5`. `H_A`: The average score varies across some (or all) groups.</p>
+
+<p>(b) `df_G = k - 1 = 5 - 1 = 4`, `df_E = n - k = $N - 5 = $dfe`.</p>
+
+<p>(c) Comparing the p-value, $pv, with `alpha = 0.05` gives the decision; if it is less than 0.05, the data provide convincing evidence that the average score varies across some (or all) groups.</p>

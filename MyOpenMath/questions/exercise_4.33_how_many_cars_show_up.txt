@@ -1,0 +1,88 @@
+MyOpenMath question: Exercise 4.33, How many cars show up?
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: (a) and (b) Poisson probabilities
+  rounded to four decimal places; (c) multiple choice with the reasoning
+  built in.
+- The rate (4.0-9.0 cars), the count in (a) (3-7) and the number of
+  people (1.5-2.2 per car on average) are randomized. Set $usebook = 1
+  for the book's numbers (6.5, 5, 11.7).
+- The book's (b) is 0.0431 from rounded terms (0.0430 without rounding);
+  the key gives the unrounded sum.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.33 (OpenIntro Statistics 4e): How many cars show up?
+$anstypes = "number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $lam = 6.5
+  $k = 5
+  $ppl = 11.7
+} else {
+  $lam = rand(40,90)/10
+  $k = rand(3,7)
+  $ppl = round($lam*rand(15,22)/10,1)
+}
+$pa = ($lam)^($k)*exp(-($lam))/factorial($k)
+$p0 = exp(-$lam)
+$p1 = $lam*exp(-$lam)
+$p2 = $lam^2*exp(-$lam)/2
+$pb = $p0 + $p1 + $p2
+$per = round($ppl/$lam,2)
+$dpa = prettyreal($pa,4,"")
+$dp0 = prettyreal($p0,4,"")
+$dp1 = prettyreal($p1,4,"")
+$dp2 = prettyreal($p2,4,"")
+$dpb = prettyreal($pb,4,"")
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`($lam^$k e^(-$lam))/($k!) ~~ $dpa`"
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "$dp0 + $dp1 + $dp2 &asymp; $dpb"
+// (c)
+$questions[2] = array("No. There are about $per people per car, so people arrive in small clusters: if one person arrives, others often come in the same car. The people are not independent, which breaks a core assumption of the Poisson distribution.","Yes. Any count of arrivals over a fixed time follows a Poisson distribution.","Yes. The mean number of people, $ppl, is larger than the mean number of cars.","No. The Poisson distribution can only be used for vehicles.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>For Monday through Thursday when there isn&rsquo;t a holiday, the average number of vehicles that visit a particular retailer between 2pm and 3pm each afternoon is $lam, and the number of cars that show up on any given day follows a Poisson distribution. Round to four decimal places.</p>
+
+<p>(a) What is the probability that exactly $k cars will show up next Monday?<br/>[AB0]</p>
+
+<p>(b) What is the probability that 0, 1, or 2 cars will show up next Monday between 2pm and 3pm?<br/>[AB1]</p>
+
+<p>(c) There is an average of $ppl people who visit during those same hours from vehicles. Is it likely that the number of people visiting by car during this hour is also Poisson?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `($lam^$k xx e^(-$lam))/($k!) ~~` $dpa.</p>
+
+<p>(b) P(0) + P(1) + P(2) = $dp0 + $dp1 + $dp2 &asymp; $dpb.</p>
+
+<p>(c) The number of people per car is `$ppl / $lam ~~ $per`, meaning people are coming in small clusters. That is, if one person arrives, there&rsquo;s a chance that they brought one or more other people in their vehicle. This means individuals (the people) are not independent, even if the car arrivals are independent, and this breaks a core assumption for the Poisson distribution. That is, the number of people visiting between 2pm and 3pm would not follow a Poisson distribution.</p>

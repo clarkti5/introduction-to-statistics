@@ -1,0 +1,298 @@
+MyOpenMath question: Exercise 8.31, Body measurements, Part IV
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload body_measurements_weight_height.png (it is in this folder),
+   set its variable name to:   bw
+   and its description to:
+   Scatterplot of weight (kg, about 40 to 120) against height (cm, about 150 to 200) for 507 people, with a positive linear trend: people under 160 cm mostly weigh 45 to 70 kg, and people 185 to 195 cm mostly weigh 80 to 95 kg, with a few outliers above the trend.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 33 parts: (a) direction, form and strength drop-downs (key: positive,
+  linear, moderate-to-strong, as in the manual); (b) the regression equation
+  (drop-downs and boxes), the slope and intercept sentences, and whether
+  the intercept is meaningful; (c) the slope test in
+  Prepare-Check-Calculate-Conclude form: hypotheses (symbol / relation /
+  value, with β₁ among b₁, β₀, b₀, ρ, R), four condition verdicts, T and the
+  p-value read from the output, the decision and the conclusion (fixed
+  order); (d) R² and the R² sentence.
+- Interpretations are fill-in sentences (as for confidence intervals), so
+  no answer choice reveals a number from another part: the slope sentence
+  has drop-downs for the units of each variable and a box for the slope;
+  the intercept sentence has drop-downs for the two variables and a box for
+  the intercept, followed by a multiple-choice part on whether the
+  intercept is meaningful; the R² sentence has a box for the percent and
+  drop-downs for the two variables. The percent accepts answers within 0.5
+  (so a whole-number percent counts).
+- Nothing is randomized: the exercise has a scatterplot of the data.
+- Conditions: each of the four conditions for least squares (linearity,
+  independence, nearly normal residuals, constant variability) is a
+  multiple-choice part with three verdicts in a fixed order (met / not met
+  or questionable / cannot check, so must assume), each with a reason. The
+  book asks students to check these visually without reporting them; the
+  key follows the scatterplot.
+- T is read from the output (23.13, tolerance 0.005) and the p-value is
+  0.0000 (tolerance 0.0001). R² = 0.72² = 0.5184 (tolerance 0.002, so the
+  manual's 0.52 is accepted).
+- Note: the textbook's short answer in Appendix A drops the minus sign on
+  the intercept (105.0113); the solutions manual and the key use -105.0113.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.31 (OpenIntro Statistics 4e): Body measurements, Part IV
+$anstypes = "choices,choices,choices,choices,number,number,choices,choices,number,choices,choices,choices,number,choices,choices,choices,number,choices,choices,number,choices,choices,choices,choices,number,number,choices,choices,number,number,choices,choices,choices"
+
+$dirs = array("positive","negative","no clear direction")
+$forms = array("linear","curved (nonlinear)")
+$strs = array("weak","weak-to-moderate","moderate","moderate-to-strong","strong")
+// direction
+$questions[0] = $dirs
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// form
+$questions[1] = $forms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// strength
+$questions[2] = $strs
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 3
+$vars = array("weight (kg)","height (cm)")
+// response
+$questions[3] = $vars
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// intercept b0
+$answer[4] = -105.0113
+$abstolerance[4] = 5e-05
+$showanswer[4] = "-105.0113"
+// slope b1
+$answer[5] = 1.0176
+$abstolerance[5] = 5e-05
+$showanswer[5] = "1.0176"
+// explanatory
+$questions[6] = $vars
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+$u1 = array("centimeter of height","kilogram of weight")
+$u2 = array("centimeters of height","kilograms of weight")
+$incdec = array("an increase of","a decrease of")
+$sdir = 0
+if (1.0176 < 0) {
+  $sdir = 1
+}
+// slope sentence: explanatory unit
+$questions[7] = $u1
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = 0
+// slope sentence: increase or decrease
+$questions[32] = $incdec
+$displayformat[32] = "select"
+$noshuffle[32] = "all"
+$answer[32] = $sdir
+// slope sentence: value (absolute)
+$answer[8] = abs(1.0176)
+$abstolerance[8] = 5e-05
+$showanswer[8] = "1.0176"
+// slope sentence: response unit
+$questions[9] = $u2
+$displayformat[9] = "select"
+$noshuffle[9] = "all"
+$answer[9] = 1
+// intercept sentence: explanatory
+$questions[10] = $vars
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = 1
+// intercept sentence: response
+$questions[11] = $vars
+$displayformat[11] = "select"
+$noshuffle[11] = "all"
+$answer[11] = 0
+// intercept sentence: value
+$answer[12] = -105.0113
+$abstolerance[12] = 5e-05
+$showanswer[12] = "-105.0113"
+// is the intercept meaningful?
+$questions[13] = array("No. A height of 0 centimeters (and a negative weight) is impossible, so the intercept only adjusts the height of the line.","Yes. It is the average weight of the people in the study.","Yes. It is how much weight a person loses for each centimeter of height.","No, because the intercept&rsquo;s p-value is small.")
+$answer[13] = 0
+$syb = array("β₁","b₁","β₀","b₀","ρ","R")
+$rels = array("=","≠")
+// H0 symbol beta1
+$questions[14] = $syb
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = 0
+// H0 relation
+$questions[15] = $rels
+$displayformat[15] = "select"
+$noshuffle[15] = "all"
+$answer[15] = 0
+// H0 value
+$answer[16] = 0
+// HA symbol
+$questions[17] = $syb
+$displayformat[17] = "select"
+$noshuffle[17] = "all"
+$answer[17] = 0
+// HA relation
+$questions[18] = $rels
+$displayformat[18] = "select"
+$noshuffle[18] = "all"
+$answer[18] = 1
+// HA value
+$answer[19] = 0
+// linearity
+$questions[20] = array("Met: the scatterplot shows a linear trend with no curvature.","Not met or questionable: the points bend away from a straight line.","Cannot check, so we must assume it: we have no plot of the data.")
+$answer[20] = 0
+$noshuffle[20] = "all"
+// independence
+$questions[21] = array("Met: the data come from a random sample.","Not met or questionable: the 507 people were measured at different times.","Cannot check, so we must assume it: the 507 physically active individuals are not described as a random sample, so we assume one person&rsquo;s measurements do not affect another&rsquo;s.")
+$answer[21] = 2
+$noshuffle[21] = "all"
+// nearly normal residuals
+$questions[22] = array("Met: the points scatter fairly evenly above and below the trend, with only a few outliers and none that look influential.","Not met or questionable: there are a few outliers, so the residuals cannot be nearly normal.","Cannot check, so we must assume it: we would need a histogram of the residuals.")
+$answer[22] = 0
+$noshuffle[22] = "all"
+// constant variability
+$questions[23] = array("Met: the vertical spread of the points around the trend is about the same across all heights.","Not met or questionable: there are fewer points at the tallest heights, so the variability cannot be constant.","Cannot check, so we must assume it: we would need a residual plot.")
+$answer[23] = 0
+$noshuffle[23] = "all"
+// T from the output
+$answer[24] = 23.13
+$abstolerance[24] = 0.005
+$showanswer[24] = "23.13"
+// p-value from the output
+$answer[25] = 0
+$abstolerance[25] = 0.0001
+$showanswer[25] = "0.0000"
+$decide = array("Reject H₀","Do not reject H₀")
+// decision
+$questions[26] = $decide
+$displayformat[26] = "select"
+$noshuffle[26] = "all"
+$answer[26] = 0
+// conclusion
+$questions[27] = array("The data do not provide convincing evidence that height and weight are associated.","The data provide convincing evidence that height and weight are positively associated: the true slope is greater than 0.","The data provide convincing evidence that height and weight are negatively associated: the true slope is less than 0.","The data prove that every increase in height causes an increase in weight.")
+$answer[27] = 1
+$noshuffle[27] = "all"
+// (d) R^2 (accepts 0.52)
+$answer[28] = 0.72^2
+$abstolerance[28] = 0.002
+$showanswer[28] = "0.5184"
+// R^2 sentence: percent
+$answer[29] = 100*0.72^2
+$abstolerance[29] = 0.5
+$showanswer[29] = "51.84"
+// R^2 sentence: response
+$questions[30] = $vars
+$displayformat[30] = "select"
+$noshuffle[30] = "all"
+$answer[30] = 0
+// R^2 sentence: explanatory
+$questions[31] = $vars
+$displayformat[31] = "select"
+$noshuffle[31] = "all"
+$answer[31] = 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The scatterplot and least squares summary below show the relationship between weight measured in kilograms and height measured in centimeters of 507 physically active individuals.</p>
+
+<p style="text-align:center;">$bw</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">-105.0113</td><td style="padding:2px 10px; text-align:right;">7.5394</td><td style="padding:2px 10px; text-align:right;">-13.93</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">height</td><td style="padding:2px 10px; text-align:right;">1.0176</td><td style="padding:2px 10px; text-align:right;">0.0440</td><td style="padding:2px 10px; text-align:right;">23.13</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+</table>
+
+<p>(a) Describe the relationship between height and weight.</p>
+
+<p>Direction: [AB0] &nbsp; Form: [AB1] &nbsp; Strength: [AB2]</p>
+
+<p>(b) Write the equation of the regression line.</p>
+
+<p>predicted [AB3] = [AB4] + [AB5] &times; [AB6]</p>
+
+<p>Interpret the slope and intercept in context by completing the sentences.</p>
+
+<p>For each additional [AB7], the model predicts [AB32] [AB8] [AB9], on average.</p>
+
+<p>When [AB10] is 0, the model predicts [AB11] to be [AB12].</p>
+
+<p>Is the intercept meaningful in this context?<br/>[AB13]</p>
+
+<p>(c) Do the data provide strong evidence that an increase in height is associated with an increase in weight? Use `alpha = 0.05` and a two-sided test.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB14] [AB15] [AB16]</p>
+<p>`H_A`: [AB17] [AB18] [AB19]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>For each condition for fitting a least squares line, choose the best assessment.</p>
+
+<p>Linearity:<br/>[AB20]</p>
+
+<p>Independent observations:<br/>[AB21]</p>
+
+<p>Nearly normal residuals:<br/>[AB22]</p>
+
+<p>Constant variability:<br/>[AB23]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Read the test statistic and p-value for the slope from the output.</p>
+
+<p>`T` = [AB24] &nbsp; p-value = [AB25]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB26]</p>
+
+<p>Which conclusion is correct?<br/>[AB27]</p>
+
+<p>(d) The correlation coefficient for height and weight is 0.72. Calculate `R^2`. Round to four decimal places.<br/>[AB28]</p>
+
+<p>Interpret `R^2` by completing the sentence (round the percent to two decimal places).</p>
+
+<p>About [AB29]% of the variability in [AB30] is explained by the model, that is, by [AB31].</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The relationship appears to be moderate-to-strong, positive, and linear. There are a few outliers but no points that appear to be influential.</p>
+
+<p>(b) `hat(text{weight}) = -105.0113 + 1.0176 * text{height}`</p>
+<p>Slope: for each additional centimeter of height, the model predicts an increase of 1.0176 kilograms of weight, on average. Intercept: when height is 0 centimeters, the model predicts a weight of &minus;105.0113 kilograms. This is obviously not possible; the intercept serves only to adjust the height of the line and is meaningless by itself.</p>
+
+<p>(c) <strong>Prepare.</strong> `H_0`: `beta_1 = 0` (the true slope coefficient of height is zero). `H_A`: `beta_1 != 0`.</p>
+<p><strong>Check.</strong> Linearity: the scatterplot shows a linear trend. Independence: the individuals are not described as a random sample, so we assume the observations are independent. Nearly normal residuals: there are a few outliers, but none that appear influential. Constant variability: the spread around the trend looks about the same across heights.</p>
+<p><strong>Calculate.</strong> From the output, `T = 23.13` and the p-value is 0.0000 (that is, less than 0.00005 when rounded to four decimal places).</p>
+<p><strong>Conclude.</strong> With such a small p-value, we reject `H_0`. The data provide convincing evidence that height and weight are positively correlated: the true slope parameter is greater than 0.</p>
+
+<p>(d) `R^2 = 0.72^2 = 0.5184`. About 51.84% (approximately 52%) of the variability in weight is explained by the model, that is, by height.</p>

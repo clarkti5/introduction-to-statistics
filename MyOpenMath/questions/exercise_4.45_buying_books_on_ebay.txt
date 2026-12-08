@@ -1,0 +1,165 @@
+MyOpenMath question: Exercise 4.45, Buying books on Ebay
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: (a) a probability rounded to four
+  decimal places (accepted within 0.002); (b) and (c) multiple choice
+  with the reasoning built in ((c) has two parts: the percentile and
+  whether a cutoff can guarantee a win); (d) the maximum bid at the
+  10th percentile, rounded to the nearest cent (accepted within 0.25,
+  since the book says answers will vary a little).
+- Normal probabilities and cutoffs come from MyOpenMath's stats library
+  (normalcdf and invnormalcdf), matching software such as GeoGebra's
+  probability calculator, and are accepted within a small tolerance so
+  that a student who uses a normal table or rounds Z first is not marked
+  wrong.
+- The numbers are randomized (mean $70-$110, SD $10-$20, the price in (a)
+  $5-$20 above the mean). Set $usebook = 1 for the book's numbers ($89,
+  $15, $100).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.45 (OpenIntro Statistics 4e): Buying books on Ebay
+$anstypes = "number,choices,choices,choices,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $m = 89
+  $s = 15
+  $x = 100
+} else {
+  $m = rand(70,110)
+  $s = rand(10,20)
+  $x = $m + rand(5,20)
+}
+$z = ($x - $m)/$s
+$pa = 1 - normalcdf($z,8)
+$z10 = invnormalcdf(0.1,6)
+$x10 = $m + $z10*$s
+$dz = prettyreal($z,2,"")
+$dx10 = prettyreal($x10,2,"")
+$dpa = prettyreal($pa,4,"")
+$dz10 = prettyreal($z10,4,"")
+$df = prettyreal(normalcdf($z,8),4,"")
+$tt0 = round($m + (-2)*$s,0)
+$tt1 = round($m + (-1)*$s,0)
+$tt2 = round($m + (0)*$s,0)
+$tt3 = round($m + (1)*$s,0)
+$tt4 = round($m + (2)*$s,0)
+// (a)
+$answer[0] = $pa
+$abstolerance[0] = 0.002
+$showanswer[0] = "$dpa"
+// (b)
+$questions[1] = array("Bid too low on one auction and someone will probably outbid you; bid too high and you may win but pay more than necessary. With several auctions, a very low maximum means you probably won&rsquo;t win any, while even a modestly high one means you may win several.","A higher maximum bid is always better, since you only ever pay the maximum bid.","A lower maximum bid is always better, since you never have to pay more than the mean price.","The maximum bid does not matter, since every auction closes at the mean price.")
+$answer[1] = 0
+// (c) percentile
+$questions[2] = array("About the 10th percentile: with ten auctions, you would expect about one of them to close at or below that price.","About the 90th percentile, so that you win almost every auction.","The 50th percentile (the mean), since half the auctions close below it.","About the 1st percentile, to get the lowest possible price.")
+$answer[2] = 0
+// (c) guarantee
+$questions[3] = array("No. No cutoff guarantees a win, since in principle every auction could close above it; a higher percentile makes a win more likely.","Yes. The 10th percentile guarantees exactly one win in ten auctions.","Yes. Any cutoff above the mean guarantees a win.","Yes. Bidding the maximum observed price guarantees a win.")
+$answer[3] = 0
+// (d) 10th percentile
+$answer[4] = $x10
+$abstolerance[4] = 0.25
+$showanswer[4] = "$dx10"
+$sa = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa11 = $z
+if ($sa11 < -3.5) {
+  $sa11 = -3.5
+}
+$sb11 = 9
+if ($sb11 > 3.5) {
+  $sb11 = 3.5
+}
+$sh11 = "[" . $sa11 . ",0]"
+for ($i=0..40) {
+  $sx11 = $sa11 + ($sb11 - $sa11)*$i/40
+  $sh11 .= ",[" . round($sx11,4) . "," . round(0.398942*exp(-$sx11*$sx11/2),4) . "]"
+}
+$sh11 .= ",[" . $sb11 . ",0]"
+$sa .= 'stroke="none";fill="lightblue";path([' . $sh11 . ']);'
+$sa .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sa .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sa .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $tt0 . '","below");'
+$sa .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $tt1 . '","below");'
+$sa .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $tt2 . '","below");'
+$sa .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $tt3 . '","below");'
+$sa .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $tt4 . '","below");'
+$sa .= 'line([' . ($z) . ',0],[' . ($z) . ',0.45]);text([' . ($z) . ',0.45],"' . "" . $x . '","above");'
+$sa = showasciisvg($sa,420,170,"Prices N($m, $s), shaded above $x")
+$sd = 'initPicture(-3.7,3.7,-0.106,0.64);'
+$sa12 = -9
+if ($sa12 < -3.5) {
+  $sa12 = -3.5
+}
+$sb12 = $z10
+if ($sb12 > 3.5) {
+  $sb12 = 3.5
+}
+$sh12 = "[" . $sa12 . ",0]"
+for ($i=0..40) {
+  $sx12 = $sa12 + ($sb12 - $sa12)*$i/40
+  $sh12 .= ",[" . round($sx12,4) . "," . round(0.398942*exp(-$sx12*$sx12/2),4) . "]"
+}
+$sh12 .= ",[" . $sb12 . ",0]"
+$sd .= 'stroke="none";fill="lightblue";path([' . $sh12 . ']);'
+$sd .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$sd .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$sd .= 'line([' . (-2) . ',0],[' . (-2) . ',-0.015]);text([' . (-2) . ',-0.015],"' . $tt0 . '","below");'
+$sd .= 'line([' . (-1) . ',0],[' . (-1) . ',-0.015]);text([' . (-1) . ',-0.015],"' . $tt1 . '","below");'
+$sd .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . $tt2 . '","below");'
+$sd .= 'line([' . (1) . ',0],[' . (1) . ',-0.015]);text([' . (1) . ',-0.015],"' . $tt3 . '","below");'
+$sd .= 'line([' . (2) . ',0],[' . (2) . ',-0.015]);text([' . (2) . ',-0.015],"' . $tt4 . '","below");'
+$sd .= 'line([' . ($z10) . ',0],[' . ($z10) . ',0.45]);text([' . ($z10) . ',0.45],"' . "" . $dx10 . '","above");'
+$sd = showasciisvg($sd,420,170,"Prices N($m, $s), the lowest 10% shaded below $dx10")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose you&rsquo;re considering buying your expensive chemistry textbook on Ebay. Looking at past auctions suggests that the prices of this textbook follow an approximately normal distribution with mean &#36;$m and standard deviation &#36;$s.</p>
+
+<p>(a) What is the probability that a randomly selected auction for this book closes at more than &#36;$x? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) Ebay allows you to set your maximum bid price so that if someone outbids you on an auction you can automatically outbid them, up to the maximum bid price you set. If you are only bidding on one auction, what are the advantages and disadvantages of setting a bid price too high or too low? What if you are bidding on multiple auctions?<br/>[AB1]</p>
+
+<p>(c) If you watched 10 auctions, roughly what percentile might you use for a maximum bid cutoff to be somewhat sure that you will win one of these ten auctions?</p>
+<p>[AB2]</p>
+<p>Is it possible to find a cutoff point that will ensure that you win an auction?</p>
+<p>[AB3]</p>
+
+<p>(d) If you are willing to track up to ten auctions closely, about what price might you use as your maximum bid price if you want to be somewhat sure that you will buy one of these ten books? Use the percentile from part (c), and round to the nearest cent.<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) P(X &gt; $x) = P(Z &gt; `($x - $m)/$s`) = P(Z &gt; $dz) = 1 &minus; $df = $dpa.</p>
+<p style="text-align:center;">$sa</p>
+
+<p>(b) If you are bidding on only one auction and set a low maximum bid price, someone will probably outbid you. If you set a high maximum bid price, you may win the auction but pay more than is necessary. If bidding on more than one auction, and you set your maximum bid price very low, you probably won&rsquo;t win any of the auctions. However, if the maximum bid price is even modestly high, you are likely to win multiple auctions.</p>
+
+<p>(c) An answer roughly equal to the 10th percentile would be reasonable. Regrettably, no percentile cutoff point guarantees beyond any possible event that you win at least one auction. However, you may pick a higher percentile if you want to be more sure of winning an auction.</p>
+
+<p>(d) Answers will vary a little but should correspond to the answer in part (c). We use the 10th percentile: Z = $dz10, so x = $dz10 &times; $s + $m &asymp; &#36;$dx10.</p>
+<p style="text-align:center;">$sd</p>
+
+<p><small>Normal probabilities and cutoffs are from software (for example, GeoGebra&rsquo;s probability calculator), so they can differ slightly from a normal probability table.</small></p>

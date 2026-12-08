@@ -1,0 +1,57 @@
+MyOpenMath question: Reading 2.1, Example 2.6, Estimating the population mean interest rate
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the estimate of μ (within 0.01), the
+  symbol for that estimate (drop-down), and the effect of sample size
+  (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.1: Example 2.6, Estimating the population mean interest rate (OpenIntro Statistics 4e)
+$anstypes = "number,choices,choices"
+
+loadlibrary("stats")
+$answer[0] = 11.57
+$abstolerance[0] = 0.01
+$questions[1] = array("x̄","μ","s","n")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("Point estimates based on larger samples tend to be more accurate.","Point estimates based on smaller samples tend to be more accurate.","The sample size does not affect accuracy.","A sample mean is always exactly equal to the population mean.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The <code>loan50</code> data set is a sample from a larger population of loans made through Lending Club. The mean interest rate of the 50 loans in the sample is 11.57%. The population mean has a special label, `mu` (here `mu_x`), and it is often too expensive to measure precisely.</p>
+
+<p>Based on the sample of 50 loans, what would be a reasonable estimate of `mu_x`, the mean interest rate for all loans in the full data set (in percent)? [AB0]</p>
+
+<p>This estimate is the sample mean, labeled [AB1].</p>
+
+<p>Which is true about point estimates like this one?<br/>[AB2]</p>
+
+<p><small>Example 2.6, OpenIntro Statistics Section 2.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The sample mean, 11.57%, provides a rough estimate of `mu_x`. While it&rsquo;s not perfect, this is our single best guess of the average interest rate of all the loans in the population under study. In Chapter 5 and beyond, we will develop tools to characterize the accuracy of point estimates like the sample mean. As you might have guessed, point estimates based on larger samples tend to be more accurate than those based on smaller samples.</p>

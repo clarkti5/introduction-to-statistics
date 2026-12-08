@@ -1,0 +1,67 @@
+MyOpenMath question: Reading 3.2, Guided Practice 3.38, Two dice: conditional probability and independence
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: four probabilities (calculated) and
+  whether the answer changed (drop-down).
+- "Calculated" boxes accept an exact fraction or a decimal rounded to four
+  places (within 0.00005).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Guided Practice 3.38, Two dice: conditional probability and independence (OpenIntro Statistics 4e)
+$anstypes = "calculated,calculated,calculated,calculated,choices"
+
+loadlibrary("stats")
+$answer[0] = "1/6"
+$abstolerance[0] = 0.00005
+$showanswer[0] = "1/6"
+$answer[1] = "1/36"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "1/36"
+$answer[2] = "1/6"
+$abstolerance[2] = 0.00005
+$showanswer[2] = "(1/36)/(1/6) = 1/6"
+$answer[3] = "1/6"
+$abstolerance[3] = 0.00005
+$showanswer[3] = "1/6"
+$questions[4] = array("No, it is the same, since X and Y are independent","Yes, knowing X = 1 changes the probability")
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Let `X` and `Y` represent the outcomes of rolling two fair dice. Enter each probability as a fraction or a decimal rounded to four places.</p>
+
+<p>`P(X = 1)` = [AB0]</p>
+<p>`P(X = 1 text( and ) Y = 1)` = [AB1]</p>
+<p>Use the formula for conditional probability: `P(Y = 1 | X = 1)` = [AB2]</p>
+<p>`P(Y = 1)` = [AB3]</p>
+
+<p>Is `P(Y = 1)` different from `P(Y = 1 | X = 1)`? [AB4]</p>
+
+<p><small>Guided Practice 3.38, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `1/6`. (b) `1/36`. (c) `(P(Y = 1 text( and ) X = 1))/(P(X = 1)) = (1/36)/(1/6) = 1/6`. (d) The probability is the same as in part (c): `P(Y = 1) = 1/6`. The probability that `Y = 1` was unchanged by knowledge about `X`, which makes sense as `X` and `Y` are independent.</p>

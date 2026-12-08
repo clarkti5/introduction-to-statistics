@@ -1,0 +1,53 @@
+MyOpenMath question: Reading 3.5, Example 3.71, Changing the number of bins
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload fdicHistograms.png (it is in this folder),
+   set its variable name to:   bins
+   and its description to:
+   Four hollow histograms of the heights (cm) of 3,000,000 US adults, from 140 to 200 cm, drawn with increasingly narrow bins; the shape is the same in each, with more detail as the bins narrow.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, both multiple choice.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.5: Example 3.71, Changing the number of bins (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Adding more bins provides greater detail.","Adding more bins changes the center of the distribution.","Adding more bins makes the distribution skewed.","Adding more bins always hides the shape of the distribution.")
+$answer[0] = 0
+$questions[1] = array("The sample is extremely large, so there are still many observations in each narrow bin.","The heights are all whole numbers.","Narrow bins always work well for any sample size.","The data are categorical.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>The hollow histograms below show the heights of a very large sample of US adults (3,000,000 people), using different numbers of bins.</p>
+<p style="text-align:center;">$bins</p>
+
+<p>How does changing the number of bins allow you to make different interpretations of the data?<br/>[AB0]</p>
+
+<p>Why do the much smaller bins still work well here?<br/>[AB1]</p>
+
+<p><small>Example 3.71, OpenIntro Statistics Section 3.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Adding more bins provides greater detail. This sample is extremely large, which is why much smaller bins still work well. Usually we do not use so many bins with smaller sample sizes since small counts per bin mean the bin heights are very volatile.</p>

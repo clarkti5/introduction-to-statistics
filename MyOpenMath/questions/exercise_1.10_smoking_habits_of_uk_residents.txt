@@ -1,0 +1,111 @@
+MyOpenMath question: Exercise 1.10, Smoking habits of UK residents
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Parts: (a) what each row represents, (b) number of participants,
+  (c) seven drop-downs, one per variable. Parts (a) and (b) are worth
+  twice as much as each drop-down ($answeights).
+- Graded as in the solutions manual: age is numerical, continuous (even
+  though it is recorded in whole years). grossIncome is graded as
+  categorical, because it is recorded in income ranges (the manual calls
+  it ordinal).
+- The variable-type parts are drop-down menus that all share one list
+  of options ($vt in the Common Control). As in the 4th edition, there
+  is a single "Categorical" option, with no ordinal/not-ordinal split,
+  even where the solutions manual makes that distinction. Each drop-down is its own part,
+  so students get partial credit for each one they classify correctly.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.10 (OpenIntro Statistics 4e): Smoking habits of UK residents
+$anstypes = "choices,number,choices,choices,choices,choices,choices,choices,choices"
+$answeights = array(2,2,1,1,1,1,1,1,1)
+
+// (a) what a row represents
+$questions[0] = array("A participant in the survey (one UK resident)","A variable recorded in the survey","A smoker","A household")
+$answer[0] = 0
+
+// (b) number of participants
+$answer[1] = 1691
+
+// (c) variable types, one drop-down per variable
+$vt = array("Numerical, continuous","Numerical, discrete","Categorical")
+for ($i=2..8) {
+  $questions[$i] = $vt
+  $displayformat[$i] = "select"
+  $noshuffle[$i] = "all"
+}
+$answer[2] = 2   // categorical
+$answer[3] = 0   // continuous (recorded in whole years)
+$answer[4] = 2   // categorical
+$answer[5] = 2   // categorical (recorded as income ranges)
+$answer[6] = 2   // categorical
+$answer[7] = 1   // discrete
+$answer[8] = 1   // discrete
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A survey was conducted to study the smoking habits of UK residents. Below is a data matrix displaying a portion of the data collected in this survey. Note that &ldquo;&pound;&rdquo; stands for British Pounds Sterling, &ldquo;cig&rdquo; stands for cigarettes, and &ldquo;N/A&rdquo; refers to a missing component of the data.</p>
+
+<table style="border-collapse:collapse; margin:0.5em auto; text-align:left;">
+<tr style="border-bottom:1px solid #000;"><th></th><th style="padding:2px 8px;">sex</th><th style="padding:2px 8px;">age</th><th style="padding:2px 8px;">marital</th><th style="padding:2px 8px;">grossIncome</th><th style="padding:2px 8px;">smoke</th><th style="padding:2px 8px;">amtWeekends</th><th style="padding:2px 8px;">amtWeekdays</th></tr>
+<tr><td style="padding:2px 8px;">1</td><td style="padding:2px 8px;">Female</td><td style="padding:2px 8px;">42</td><td style="padding:2px 8px;">Single</td><td style="padding:2px 8px;">Under &pound;2,600</td><td style="padding:2px 8px;">Yes</td><td style="padding:2px 8px;">12 cig/day</td><td style="padding:2px 8px;">12 cig/day</td></tr>
+<tr><td style="padding:2px 8px;">2</td><td style="padding:2px 8px;">Male</td><td style="padding:2px 8px;">44</td><td style="padding:2px 8px;">Single</td><td style="padding:2px 8px;">&pound;10,400 to &pound;15,600</td><td style="padding:2px 8px;">No</td><td style="padding:2px 8px;">N/A</td><td style="padding:2px 8px;">N/A</td></tr>
+<tr><td style="padding:2px 8px;">3</td><td style="padding:2px 8px;">Male</td><td style="padding:2px 8px;">53</td><td style="padding:2px 8px;">Married</td><td style="padding:2px 8px;">Above &pound;36,400</td><td style="padding:2px 8px;">Yes</td><td style="padding:2px 8px;">6 cig/day</td><td style="padding:2px 8px;">6 cig/day</td></tr>
+<tr><td style="padding:2px 8px;">&#8942;</td><td style="padding:2px 8px;">&#8942;</td><td style="padding:2px 8px;">&#8942;</td><td style="padding:2px 8px;">&#8942;</td><td style="padding:2px 8px;">&#8942;</td><td style="padding:2px 8px;">&#8942;</td><td style="padding:2px 8px;">&#8942;</td><td style="padding:2px 8px;">&#8942;</td></tr>
+<tr><td style="padding:2px 8px;">1691</td><td style="padding:2px 8px;">Male</td><td style="padding:2px 8px;">40</td><td style="padding:2px 8px;">Single</td><td style="padding:2px 8px;">&pound;2,600 to &pound;5,200</td><td style="padding:2px 8px;">Yes</td><td style="padding:2px 8px;">8 cig/day</td><td style="padding:2px 8px;">8 cig/day</td></tr>
+</table>
+
+<p>(a) What does each row of the data matrix represent?<br/>[AB0]</p>
+
+<p>(b) How many participants were included in the survey? Enter the number without commas.<br/>[AB1]</p>
+
+<p>(c) Indicate whether each variable in the study is numerical or categorical. If numerical, identify as continuous or discrete.</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Item</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">sex</td><td style="padding:2px 10px;">[AB2]</td></tr>
+<tr><td style="padding:2px 10px;">age</td><td style="padding:2px 10px;">[AB3]</td></tr>
+<tr><td style="padding:2px 10px;">marital</td><td style="padding:2px 10px;">[AB4]</td></tr>
+<tr><td style="padding:2px 10px;">grossIncome</td><td style="padding:2px 10px;">[AB5]</td></tr>
+<tr><td style="padding:2px 10px;">smoke</td><td style="padding:2px 10px;">[AB6]</td></tr>
+<tr><td style="padding:2px 10px;">amtWeekends</td><td style="padding:2px 10px;">[AB7]</td></tr>
+<tr><td style="padding:2px 10px;">amtWeekdays</td><td style="padding:2px 10px;">[AB8]</td></tr>
+</table>
+
+<p><small>Source: National STEM Centre, Large Datasets from stats4schools. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Each row of the data matrix represents a participant in the survey.</p>
+
+<p>(b) There are 1,691 participants in the survey.</p>
+
+<p>(c) The table below lists the types of the variables included in the study.</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Variable</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Type</th></tr>
+<tr><td style="padding:2px 10px;">sex</td><td style="padding:2px 10px;">categorical</td></tr>
+<tr><td style="padding:2px 10px;">age</td><td style="padding:2px 10px;">numerical, continuous (recorded as rounded to whole years)</td></tr>
+<tr><td style="padding:2px 10px;">marital</td><td style="padding:2px 10px;">categorical</td></tr>
+<tr><td style="padding:2px 10px;">grossIncome</td><td style="padding:2px 10px;">categorical*</td></tr>
+<tr><td style="padding:2px 10px;">smoke</td><td style="padding:2px 10px;">categorical</td></tr>
+<tr><td style="padding:2px 10px;">amtWeekends</td><td style="padding:2px 10px;">numerical, discrete</td></tr>
+<tr><td style="padding:2px 10px;">amtWeekdays</td><td style="padding:2px 10px;">numerical, discrete</td></tr>
+</table>
+<p>*Note that income is a continuous numerical variable, but in this survey it is recorded in income ranges, which makes it a categorical variable.</p>

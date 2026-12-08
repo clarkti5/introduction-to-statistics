@@ -1,0 +1,82 @@
+MyOpenMath question: Exercise 4.13, Eye color, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: (a) a probability rounded to four
+  decimal places; (b) the mean (exact) and the standard deviation
+  (rounded to two decimal places).
+- The child in (a) is randomized (the 2nd-6th child). The eye-color
+  probabilities stay as in the book, since they come from genetics.
+  Set $usebook = 1 for the book's third child.
+- The book gives (a) as 0.096; the key gives 0.0957.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.13 (OpenIntro Statistics 4e): Eye color, Part I
+$anstypes = "number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $k = 3
+} else {
+  $k = rand(2,6)
+}
+$k1 = $k - 1
+$pa = 0.875^$k1*0.125
+$dpa = prettyreal($pa,4,"")
+$sd = sqrt(0.875)/0.125
+$dsd = prettyreal($sd,2,"")
+if ($k == 2) {
+  $ord = "2nd"
+}
+if ($k == 3) {
+  $ord = "3rd"
+}
+if ($k >= 4) {
+  $ord = $k . "th"
+}
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "`0.875^$k1 xx 0.125 ~~ $dpa`"
+// (b) mean
+$answer[1] = 8
+$reqdecimals[1] = 0
+$showanswer[1] = "8"
+// (b) SD
+$answer[2] = $sd
+$reqdecimals[2] = 2
+$showanswer[2] = "$dsd"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A husband and wife both have brown eyes but carry genes that make it possible for their children to have brown eyes (probability 0.75), blue eyes (0.125), or green eyes (0.125).</p>
+
+<p>(a) What is the probability the first blue-eyed child they have is their $ord child? Assume that the eye colors of the children are independent of each other. Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) On average, how many children would such a pair of parents have before having a blue-eyed child? What is the standard deviation of the number of children they would expect to have until the first blue-eyed child? Round the standard deviation to two decimal places.</p>
+<p>Mean = [AB1] &nbsp;&nbsp; Standard deviation = [AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Since we are asked for the probability of a certain number of trials until the first success we use a geometric distribution with p = 0.125. Let X be the trial at which the first success (first blue-eyed child) occurs. Then P($ord child is the first blue-eyed) = P(X = $k) = `0.875^$k1 xx 0.125 ~~` $dpa.</p>
+
+<p>(b) `mu = 1/p = 1/0.125 = 8`, `sigma = sqrt((1 - p)/p^2) = sqrt(0.875/0.125^2) ~~ $dsd`.</p>

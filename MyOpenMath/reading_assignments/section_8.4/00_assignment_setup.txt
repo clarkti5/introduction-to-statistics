@@ -1,0 +1,32 @@
+MyOpenMath Reading Assignment: Section 8.4, Inference for linear regression
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Guided Practice 8.18  Remove the Great Depression?
+  2. Example 8.19          Midterms: reading the output
+  3. Example 8.20          Midterms: the p-value
+  4. Example 8.21          Elmhurst: predict the test
+  5. Guided Practice 8.22  Elmhurst: testing the slope
+  6. Example 8.23          Elmhurst: 95% CI for the slope
+
+All 6 items fit one reading assignment. Example 8.19 also asks for the
+section's hypotheses (stated in the text just before it) and the T
+computation that follows it.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 8.4 HTML page is hosted; locally it
+is ch_regr_simple_linear/HTML/8-4-inference-for-linear-regression.html)
+---------------------------------------------------------------------
+<p><strong>Reading 8.4: Inference for linear regression.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 8.4</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

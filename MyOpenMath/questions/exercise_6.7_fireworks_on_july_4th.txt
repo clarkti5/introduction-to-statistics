@@ -1,0 +1,83 @@
+MyOpenMath question: Exercise 6.7, Fireworks on July 4th
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: the independence condition (multiple
+  choice), z*, the standard error and the margin of error (four decimal
+  places; z* within 0.01, SE within 0.0001, ME within 0.001).
+- The poll is randomized (50-62% of 500-800 residents). Set $usebook = 1
+  for the book's numbers (56%, 600).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.7 (OpenIntro Statistics 4e): Fireworks on July 4th
+$anstypes = "choices,number,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $pp = 56
+  $n = 600
+} else {
+  $pp = rand(50,62)
+  $n = rand(500,800)
+}
+$ph = $pp/100
+$zs = invnormalcdf(0.975,8)
+$se = sqrt($ph*(1-$ph)/$n)
+$me = $zs*$se
+$dzs = prettyreal($zs,4,"")
+$dse = prettyreal($se,4,"")
+$dme = prettyreal($me,4,"")
+$pme = prettyreal(100*$me,1,"")
+// independence
+$questions[0] = array("The residents are a random sample (fewer than 10% of Kansas residents), so the observations are independent.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[0] = 0
+// z*
+$answer[1] = $zs
+$abstolerance[1] = 0.01
+$showanswer[1] = "$dzs"
+// SE
+$answer[2] = $se
+$abstolerance[2] = 0.0001
+$showanswer[2] = "`sqrt($ph(1 - $ph)/$n) ~~ $dse`"
+// ME
+$answer[3] = $me
+$abstolerance[3] = 0.001
+$showanswer[3] = "`$dzs xx $dse ~~ $dme`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A local news outlet reported that $pp% of $n randomly sampled Kansas residents planned to set off fireworks on July `4^(th)`. Determine the margin of error for the $pp% point estimate using a 95% confidence level. Round to four decimal places.</p>
+
+<p>Is the independence condition met?<br/>[AB0]</p>
+
+<p>Critical value: `z^**` = [AB1]</p>
+
+<p>Standard error: `SE` = [AB2]</p>
+
+<p>Margin of error: `ME` = [AB3]</p>
+
+<p><small>Source: Survey USA, News Poll #19333, data collected on June 27, 2012. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>With a random sample, independence is satisfied. The success-failure condition is also satisfied. `ME = z^** sqrt((hat(p)(1 - hat(p)))/n) = $dzs sqrt(($ph xx (1 - $ph))/$n) ~~ $dme`, about $pme%.</p>

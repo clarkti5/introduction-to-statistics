@@ -1,0 +1,60 @@
+MyOpenMath Reading Assignment: Section 5.3, Hypothesis testing for a proportion
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Guided Practice 5.17  The court as a hypothesis test
+  2. Example 5.18          Reject H0 without evidence?
+  3. Guided Practice 5.19  Hypotheses for a new drug
+  4. Example 5.20          Vaccination question: 95% CI
+  5. Example 5.21          Why we can't conclude they guessed
+  6. Guided Practice 5.22  Children in 2100: hypotheses
+  7. Guided Practice 5.23  Children in 2100: normal model?
+  8. Example 5.24          Children in 2100: CI and test
+  9. Guided Practice 5.25  Type 1 and 2 Errors in court
+ 10. Example 5.26          Reducing Type 1 Errors
+ 11. Guided Practice 5.27  Reducing Type 2 Errors
+ 12. Example 5.28          Coal: hypotheses
+ 13. Example 5.29          Coal: null distribution
+ 14. Example 5.30          Coal: p-value
+ 15. Example 5.31          Coal: conclusion
+ 16. Guided Practice 5.32  Nuclear arms: hypotheses
+ 17. Example 5.33          Nuclear arms: full test (PCCC)
+ 18. Example 5.34          Door hinges: significance level
+ 19. Example 5.35          Safety parts: significance level
+ 20. Guided Practice 5.36  An expensive machine part
+ 21. Example 5.37          Why two-sided for stents (extra material)
+ 22. Example 5.38          One-sided after seeing data (extra material)
+
+This is a heavy section (22 items), so here is a suggested CORE assignment
+of 14 items; the other 8 work as extra reading/practice.
+
+  CORE:  GP 5.17, GP 5.19, Example 5.20, Example 5.21, GP 5.22,
+         Example 5.24, GP 5.25, Example 5.28, Example 5.29, Example 5.30,
+         Example 5.31, Example 5.33, Example 5.35, Example 5.37
+  EXTRA: Example 5.18, GP 5.23, Example 5.26, GP 5.27, GP 5.32,
+         Example 5.34, GP 5.36, Example 5.38
+
+All tests are two-sided, with the direction of a rejection read from the
+point estimate, as in the exercises. Example 5.33 is a full Prepare-Check-
+Calculate-Conclude test. Examples 5.37 and 5.38 are the section's
+one-sided "extra material" (both explain why the book uses two-sided
+tests); they are left as the book has them. The book's p-value
+discussion mentions the normal table; these versions use software only.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 5.3 HTML page is hosted; locally it
+is ch_foundations_for_inf/HTML/5-3-hypothesis-testing-for-a-proportion.html)
+---------------------------------------------------------------------
+<p><strong>Reading 5.3: Hypothesis testing for a proportion.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 5.3</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

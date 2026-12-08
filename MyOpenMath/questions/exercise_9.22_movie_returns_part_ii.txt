@@ -1,0 +1,49 @@
+MyOpenMath question: Exercise 9.22, Movie returns, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload horror_movies_by_genre.png (it is in this folder),
+   set its variable name to:   hg
+   and its description to:
+   Five scatterplots of predicted ROI against actual ROI, one per genre. For action, adventure, comedy and drama, the predicted ROI is about 2.5 to 3.5 for every movie while actual ROIs range from 0 up to about 15, 16, 45 and 56. For horror, the predicted ROI is about 11 for every movie while actual ROIs range from 0 to about 100.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 1 multiple-choice part with the reasoning built in.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.22 (OpenIntro Statistics 4e): Movie returns, Part II
+$anstypes = "choices"
+
+$questions[0] = array("Yes. The model does not fit well for any genre, but it under-predicts return-on-investment for horror movies far more than for other genres (actual ROIs reach about 100), suggesting unusually high margins for horror movies.","No. The predicted ROI for horror movies is higher than for other genres, so the model already explains their returns.","No. Horror movies have lower actual ROI than the other genres.","Yes, because horror movies have the most movies in the data set.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The student from "Movie returns, Part I" analyzed return-on-investment (ROI) for movies based on release year and genre of movies. The plots below show the predicted ROI vs. actual ROI for each of the genres separately. Note that the x-axis range varies for each plot.</p>
+
+<p style="text-align:center;">$hg</p>
+
+<p>Do these figures support the comment in the FiveThirtyEight.com article that states, "The return-on-investment potential for horror movies is absurd"?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>While the model is not doing a good fit for any genre, it is under-predicting return-on-investment for horror movies a lot more than other genres. This is in line with the FiveThirtyEight article, since it suggests the margins are unusually high for horror movies.</p>

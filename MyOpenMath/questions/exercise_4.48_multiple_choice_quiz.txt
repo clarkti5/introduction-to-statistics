@@ -1,0 +1,106 @@
+MyOpenMath question: Exercise 4.48, Multiple choice quiz
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three probabilities, equally weighted, rounded to four decimal places.
+- Binomial, geometric, negative binomial and Poisson probabilities are
+  exact, rounded to four decimal places (strict, as in Chapter 3).
+- The number of choices per question (3, 4 or 5) and the question in
+  (a) (2nd-4th) are randomized; the quiz has 5 questions as in the book.
+  Set $usebook = 1 for the book's numbers (4 choices, 3rd question).
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.48 (OpenIntro Statistics 4e): Multiple choice quiz
+$anstypes = "number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $c = 4
+  $j = 3
+} else {
+  $c = rand(3,5)
+  $j = rand(2,4)
+}
+$p = 1/$c
+$q = 1 - $p
+$j1 = $j - 1
+$pa = $q^$j1*$p
+$p3 = nCr(5,3)*($p)^(3)*(1-($p))^((5)-(3))
+$p4 = nCr(5,4)*($p)^(4)*(1-($p))^((5)-(4))
+$p5 = $p^5
+$pb = $p3 + $p4
+$pc = $p3 + $p4 + $p5
+$dpa = prettyreal($pa,4,"")
+$dp3 = prettyreal($p3,4,"")
+$dp4 = prettyreal($p4,4,"")
+$dp5 = prettyreal($p5,4,"")
+$dpb = prettyreal($pb,4,"")
+$dpc = prettyreal($pc,4,"")
+if ($c == 3) {
+  $cl = "a, b, c"
+}
+if ($c == 4) {
+  $cl = "a, b, c, d"
+}
+if ($c == 5) {
+  $cl = "a, b, c, d, e"
+}
+if ($j == 2) {
+  $jo = "2nd"
+}
+if ($j == 3) {
+  $jo = "3rd"
+}
+if ($j == 4) {
+  $jo = "4th"
+}
+// (a)
+$answer[0] = $pa
+$reqdecimals[0] = 4
+$showanswer[0] = "$dpa"
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "$dp3 + $dp4 = $dpb"
+// (c)
+$answer[2] = $pc
+$reqdecimals[2] = 4
+$showanswer[2] = "$dp3 + $dp4 + $dp5 = $dpc"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In a multiple choice quiz there are 5 questions and $c choices for each question ($cl). Robin has not studied for the quiz at all, and decides to randomly guess the answers. Round to four decimal places. What is the probability that:</p>
+
+<p>(a) the first question she gets right is the $jo question?<br/>[AB0]</p>
+
+<p>(b) she gets exactly 3 or exactly 4 questions right?<br/>[AB1]</p>
+
+<p>(c) she gets the majority of the questions right?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Since she is randomly guessing, the probability of getting each question right is p = 1/$c. Let X = trial at which the first success occurs. Using a geometric distribution: `P(X = $j) = (1 - 1/$c)^$j1 xx 1/$c ~~` $dpa.</p>
+
+<p>(b) Let X = number of questions she answers correctly, binomial with n = 5 and p = 1/$c. `P(X = 3) = ((5),(3)) p^3 (1-p)^2 ~~` $dp3 and `P(X = 4) = ((5),(4)) p^4 (1-p) ~~` $dp4, so P(X = 3 or 4) &asymp; $dpb.</p>
+
+<p>(c) Majority means that she gets more than half of the questions right: 3, 4 or 5. P(X &ge; 3) = $dp3 + $dp4 + `p^5 ~~` $dp3 + $dp4 + $dp5 = $dpc.</p>

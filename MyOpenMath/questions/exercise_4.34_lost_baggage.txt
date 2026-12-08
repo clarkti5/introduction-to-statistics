@@ -1,0 +1,79 @@
+MyOpenMath question: Exercise 4.34, Lost baggage
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: (a) and (b) Poisson probabilities
+  rounded to four decimal places; (c) multiple choice with the reasoning
+  built in.
+- The mean is randomized (1.5-4.0 bags). Set $usebook = 1 for the book's
+  2.2.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 4.34 (OpenIntro Statistics 4e): Lost baggage
+$anstypes = "number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $lam = 2.2
+} else {
+  $lam = rand(15,40)/10
+}
+$p0 = exp(-$lam)
+$p1 = $lam*exp(-$lam)
+$p2 = $lam^2*exp(-$lam)/2
+$pb = $p0 + $p1 + $p2
+$dp0 = prettyreal($p0,4,"")
+$dp1 = prettyreal($p1,4,"")
+$dp2 = prettyreal($p2,4,"")
+$dpb = prettyreal($pb,4,"")
+// (a)
+$answer[0] = $p0
+$reqdecimals[0] = 4
+$showanswer[0] = "`e^(-$lam) ~~ $dp0`"
+// (b)
+$answer[1] = $pb
+$reqdecimals[1] = 4
+$showanswer[1] = "$dp0 + $dp1 + $dp2 &asymp; $dpb"
+// (c)
+$questions[2] = array("A Poisson model may still be reasonable, but not with a mean of $lam: with twice as many flights, the rate of lost bags has likely changed. Re-estimate the mean from recent data (and check that the counts still look Poisson).","Keep the Poisson model with mean $lam, since the parameter of a Poisson model never changes.","Double the mean to exactly 2 &times; $lam without checking any data.","Stop using a Poisson model, since a Poisson model cannot be used for a growing airline.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Occasionally an airline will lose a bag. Suppose a small airline has found it can reasonably model the number of bags lost each weekday using a Poisson model with a mean of $lam bags. Round to four decimal places.</p>
+
+<p>(a) What is the probability that the airline will lose no bags next Monday?<br/>[AB0]</p>
+
+<p>(b) What is the probability that the airline will lose 0, 1, or 2 bags on next Monday?<br/>[AB1]</p>
+
+<p>(c) Suppose the airline expands over the course of the next 3 years, doubling the number of flights it makes, and the CEO asks you if it&rsquo;s reasonable for them to continue using the Poisson model with a mean of $lam. What is an appropriate recommendation?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) `($lam^0 xx e^(-$lam))/(0!) ~~` $dp0.</p>
+
+<p>(b) P(0) + P(1) + P(2) = $dp0 + $dp1 + $dp2 &asymp; $dpb.</p>
+
+<p>(c) It would certainly not be reasonable to model it using a Poisson distribution with a mean of $lam, since the rate of bags lost may have changed. It may be reasonable to model the number of bags lost as a Poisson distribution after re-estimating the parameter. A good first step would be looking at the distribution of bags lost per day over a few recent months and see if it looks like a Poisson distribution with `lambda` equal to the average number of bags lost per day.</p>

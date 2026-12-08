@@ -1,0 +1,227 @@
+MyOpenMath question: Exercise 8.23, The Coast Starlight, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 20 parts: (a) the regression equation (response and explanatory
+  drop-downs, intercept and slope boxes); (b) the slope and intercept
+  interpretation sentences and whether the intercept is meaningful;
+  (c) R² (number) and the R² sentence; (d) the prediction at 103 miles;
+  (e) the residual for 168 minutes and its meaning (fixed order, keyed to
+  the sign of the residual); (f) extrapolation.
+- Randomized: the two means, two standard deviations and r vary around the
+  book's values (means 122-136 and 101-115, SDs 106-120 and 92-106,
+  r 0.600-0.670). Set $usebook = 1 for the book's numbers. The 103 miles
+  and 168 minutes stay fixed; with these ranges the residual is always
+  positive, but the key follows its sign either way.
+- Interpretations are fill-in sentences (as for confidence intervals), so
+  no answer choice reveals a number from another part: the slope sentence
+  has drop-downs for the units of each variable and a box for the slope;
+  the intercept sentence has drop-downs for the two variables and a box for
+  the intercept, followed by a multiple-choice part on whether the
+  intercept is meaningful; the R² sentence has a box for the percent and
+  drop-downs for the two variables. The percent accepts answers within 0.5
+  (so a whole-number percent counts).
+- Regression coefficients, predictions, residuals and R² are rounded to
+  four decimal places. The key uses unrounded values; tolerances accept
+  answers computed from coefficients rounded to four decimal places.
+- Tolerances: slope 0.0006 and intercept 0.06 accept a slope rounded to
+  three decimals (the manual's 0.726); prediction and residual 0.15.
+- Book numbers: b1 = 0.7259, b0 = 50.5985, R² = 0.4045, prediction
+  125.3703, residual 42.6297. The manual uses x̄ = 107 instead of 108
+  (b0 = 51, prediction 126, residual 42); the key uses the exercise's 108.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.23 (OpenIntro Statistics 4e): The Coast Starlight, Part II
+$anstypes = "choices,number,number,choices,choices,number,choices,choices,choices,number,choices,number,number,choices,choices,number,number,choices,choices,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $ybar = 129
+  $sy = 113
+  $xbar = 108
+  $sx = 99
+  $r = 0.636
+} else {
+  $ybar = rand(122,136)
+  $sy = rand(106,120)
+  $xbar = rand(101,115)
+  $sx = rand(92,106)
+  $r = rand(600,670)/1000
+}
+$b1 = $r*$sy/$sx
+$b0 = $ybar - $b1*$xbar
+$b1r = round($b1,4)
+$b0r = round($b0,4)
+$r2 = $r^2
+$r2r = round($r2,4)
+$r2p = round(100*$r2,2)
+$yh = $b0 + $b1*103
+$yhr = round($yh,4)
+$res = 168 - $yh
+$resr = round($res,4)
+$vars = array("travel time (minutes)","distance (miles)")
+// response
+$questions[0] = $vars
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// intercept b0
+$answer[1] = $b0
+$abstolerance[1] = 0.06
+$showanswer[1] = "$b0r"
+// slope b1
+$answer[2] = $b1
+$abstolerance[2] = 0.0006
+$showanswer[2] = "$b1r"
+// explanatory
+$questions[3] = $vars
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+$u1 = array("mile of distance","minute of travel time")
+$u2 = array("miles of distance","minutes of travel time")
+$incdec = array("an increase of","a decrease of")
+$sdir = 0
+if ($b1 < 0) {
+  $sdir = 1
+}
+// slope sentence: explanatory unit
+$questions[4] = $u1
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// slope sentence: increase or decrease
+$questions[19] = $incdec
+$displayformat[19] = "select"
+$noshuffle[19] = "all"
+$answer[19] = $sdir
+// slope sentence: value (absolute)
+$answer[5] = abs($b1)
+$abstolerance[5] = 0.0006
+$showanswer[5] = "$b1r"
+// slope sentence: response unit
+$questions[6] = $u2
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 1
+// intercept sentence: explanatory
+$questions[7] = $vars
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = 1
+// intercept sentence: response
+$questions[8] = $vars
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 0
+// intercept sentence: value
+$answer[9] = $b0
+$abstolerance[9] = 0.06
+$showanswer[9] = "$b0r"
+// is the intercept meaningful?
+$questions[10] = array("No. A distance of 0 miles does not make sense for a trip between stops, so the intercept only sets the height of the line.","Yes. It is the average travel time between stops.","Yes. It is the time the train waits at each stop before leaving.","No, because the intercept is positive.")
+$answer[10] = 0
+// (c) R^2
+$answer[11] = $r2
+$abstolerance[11] = 0.0005
+$showanswer[11] = "$r2r"
+// R^2 sentence: percent
+$answer[12] = 100*$r2
+$abstolerance[12] = 0.5
+$showanswer[12] = "$r2p"
+// R^2 sentence: response
+$questions[13] = $vars
+$displayformat[13] = "select"
+$noshuffle[13] = "all"
+$answer[13] = 0
+// R^2 sentence: explanatory
+$questions[14] = $vars
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = 1
+// (d) prediction at 103 miles
+$answer[15] = $yh
+$abstolerance[15] = 0.15
+$showanswer[15] = "$yhr"
+// (e) residual
+$answer[16] = $res
+$abstolerance[16] = 0.15
+$showanswer[16] = "$resr"
+if ($res > 0) {
+  $rs = 0
+} else {
+  $rs = 1
+}
+// (e) meaning
+$questions[17] = array("The residual is positive, so the model underestimates the travel time.","The residual is negative, so the model overestimates the travel time.","The residual is positive, so the model overestimates the travel time.","The residual is negative, so the model underestimates the travel time.")
+$answer[17] = $rs
+$noshuffle[17] = "all"
+// (f) extrapolation
+$questions[18] = array("No. The data cover distances of about 10 to 350 miles, so predicting at 500 miles would be extrapolation; the linear relationship may not hold there.","Yes. The correlation is positive, so the model works for any distance.","Yes. The intercept is positive, so all predictions are reasonable.","No, because the correlation is less than 0.7, so the model cannot be used for any prediction.")
+$answer[18] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The Coast Starlight Amtrak train runs from Seattle to Los Angeles. The mean travel time from one stop to the next on the Coast Starlight is $ybar minutes, with a standard deviation of $sy minutes. The mean distance traveled from one stop to the next is $xbar miles with a standard deviation of $sx miles. The correlation between travel time and distance is $r.</p>
+
+<p>(a) Write the equation of the regression line for predicting travel time. Round the intercept and slope to four decimal places.</p>
+
+<p>predicted [AB0] = [AB1] + [AB2] &times; [AB3]</p>
+
+<p>(b) Interpret the slope and the intercept in this context by completing the sentences.</p>
+
+<p>For each additional [AB4], the model predicts [AB19] [AB5] [AB6], on average.</p>
+
+<p>When [AB7] is 0, the model predicts [AB8] to be [AB9].</p>
+
+<p>Is the intercept meaningful in this context?<br/>[AB10]</p>
+
+<p>(c) Calculate `R^2` of the regression line for predicting travel time from distance traveled. Round to four decimal places.<br/>[AB11]</p>
+
+<p>Interpret `R^2` by completing the sentence (round the percent to two decimal places).</p>
+
+<p>About [AB12]% of the variability in [AB13] is explained by the model, that is, by [AB14].</p>
+
+<p>(d) The distance between Santa Barbara and Los Angeles is 103 miles. Use the model to estimate the time (in minutes) it takes for the Starlight to travel between these two cities.<br/>[AB15]</p>
+
+<p>(e) It actually takes the Coast Starlight about 168 minutes to travel from Santa Barbara to Los Angeles. Calculate the residual.<br/>[AB16]</p>
+
+<p>(e) What does this residual mean?<br/>[AB17]</p>
+
+<p>(f) Suppose Amtrak is considering adding a stop to the Coast Starlight 500 miles away from Los Angeles. Would it be appropriate to use this linear model to predict the travel time from Los Angeles to this point?<br/>[AB18]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) First calculate the slope: `b_1 = r * s_y/s_x = $r * $sy/$sx = $b1r`. The regression line passes through `(bar(x), bar(y))`, so `bar(y) = b_0 + b_1 bar(x)`: `$ybar = b_0 + $b1r * $xbar`, giving `b_0 = $ybar - $b1r * $xbar = $b0r`.</p>
+<p>`hat(text{travel time}) = $b0r + $b1r * text{distance}`</p>
+
+<p>(b) Slope: for each additional mile of distance, the model predicts an increase of $b1r minutes of travel time, on average. Intercept: when distance is 0 miles, the model predicts a travel time of $b0r minutes. It does not make sense to have a travel distance of 0 miles, so the intercept serves only to adjust the height of the line and is meaningless by itself.</p>
+
+<p>(c) `R^2 = $r^2 = $r2r`. About $r2p% of the variability in travel time is explained by the model, that is, by the distance traveled.</p>
+
+<p>(d) `hat(text{travel time}) = $b0r + $b1r * 103 = $yhr` minutes. (We should be cautious with this prediction, since we have not checked whether the model fits well.)</p>
+
+<p>(e) `e = y - hat(y) = 168 - $yhr = $resr` minutes. A positive residual means the model underestimates the travel time (a negative one would mean it overestimates).</p>
+
+<p>(f) No. The data cover distances of about 10 to 350 miles, so predicting at 500 miles would require extrapolation; the linear model may not hold outside the range of the data.</p>

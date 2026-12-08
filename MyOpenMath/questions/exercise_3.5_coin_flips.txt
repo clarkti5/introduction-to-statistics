@@ -1,0 +1,72 @@
+MyOpenMath question: Exercise 3.5, Coin flips
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Three probabilities, equally weighted, rounded to four decimal places.
+- The number of flips is randomized (8 to 12; the book uses 10). The
+  all-tails probability is then between 0.0002 and 0.0039 after
+  rounding. Set $usebook = 1 to use 10.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.5 (OpenIntro Statistics 4e): Coin flips
+$anstypes = "number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $n = 10
+} else {
+  $n = rand(8,12)
+}
+$p = 0.5^$n
+$dp = prettyreal($p,4,"")
+$dq = prettyreal(1-$p,4,"")
+
+// (a) all tails
+$answer[0] = 0.5^$n
+$reqdecimals[0] = 4
+$showanswer[0] = "`0.5^$n ~~ $dp`"
+// (b) all heads
+$answer[1] = 0.5^$n
+$reqdecimals[1] = 4
+$showanswer[1] = "`0.5^$n ~~ $dp`"
+// (c) at least one tails
+$answer[2] = 1 - 0.5^$n
+$reqdecimals[2] = 4
+$showanswer[2] = "`1 - 0.5^$n ~~ $dq`"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>If you flip a fair coin $n times, what is the probability of</p>
+
+<p>(a) getting all tails? Round to four decimal places.<br/>[AB0]</p>
+
+<p>(b) getting all heads? Round to four decimal places.<br/>[AB1]</p>
+
+<p>(c) getting at least one tails? Round to four decimal places.<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `0.5^$n ~~` $dp.</p>
+
+<p>(b) `0.5^$n ~~` $dp.</p>
+
+<p>(c) P(at least one tails) = 1 &minus; P(no tails) = `1 - 0.5^$n ~~` $dq.</p>

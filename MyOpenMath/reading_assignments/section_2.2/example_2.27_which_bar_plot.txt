@@ -1,0 +1,81 @@
+MyOpenMath question: Reading 2.2, Example 2.27, Stacked, side-by-side, or standardized bar plots?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload loan_app_type_home_seg_bar.png (it is in this folder),
+   set its variable name to:   segbar
+   and its description to:
+   Stacked bar plot of homeownership (rent, mortgage, own), each bar divided into individual and joint applications.
+Under "Image files", upload loan_app_type_home_sbs_bar.png (it is in this folder),
+   set its variable name to:   sbsbar
+   and its description to:
+   Side-by-side bar plot: for each homeownership level (rent, mortgage, own), one bar for individual and one for joint applications.
+Under "Image files", upload loan_app_type_home_seg_bar_standardized.png (it is in this folder),
+   set its variable name to:   stdbar
+   and its description to:
+   Standardized stacked bar plot: each homeownership bar has height 1, split into the proportions of individual and joint applications.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: match three situations to a plot type
+  (same drop-down, not shuffled), and the main downside of the
+  standardized version (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.2: Example 2.27, Stacked, side-by-side, or standardized bar plots? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("stacked bar plot","side-by-side bar plot","standardized stacked bar plot")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("stacked bar plot","side-by-side bar plot","standardized stacked bar plot")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 1
+$questions[2] = array("stacked bar plot","side-by-side bar plot","standardized stacked bar plot")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 2
+$questions[3] = array("We lose all sense of how many cases each bar represents.","It cannot show more than two groups.","It hides the proportions in each group.","It requires a lot of horizontal space.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Three bar plots of <code>homeownership</code> and <code>app_type</code> are shown: (a) a stacked bar plot, (b) a side-by-side bar plot, and (c) a standardized stacked bar plot.</p>
+<p style="text-align:center;">$segbar</p>
+<p style="text-align:center;">$sbsbar</p>
+<p style="text-align:center;">$stdbar</p>
+
+<p>It is reasonable to treat one variable as explanatory and the other as the response: [AB0]</p>
+
+<p>There is no clear explanatory variable, and you want to easily see the number of cases in each of the six group combinations: [AB1]</p>
+
+<p>The primary variable&rsquo;s groups are very different in size, and you want to check for an association: [AB2]</p>
+
+<p>What is the major downside of the standardized stacked bar plot?<br/>[AB3]</p>
+
+<p><small>Example 2.27, OpenIntro Statistics Section 2.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The stacked bar plot is most useful when it&rsquo;s reasonable to assign one variable as the explanatory variable and the other variable as the response, since we are effectively grouping by one variable first and then breaking it down by the others.</p>
+<p>Side-by-side bar plots are more agnostic in their display about which variable, if any, represents the explanatory and which the response variable. It is also easy to discern the number of cases in the six different group combinations. However, one downside is that it tends to require more horizontal space. Additionally, when two groups are of very different sizes, as we see in the own group relative to either of the other two groups, it is difficult to discern if there is an association between the variables.</p>
+<p>The standardized stacked bar plot is helpful if the primary variable in the stacked bar plot is relatively imbalanced, e.g. the own category has only a third of the observations in the mortgage category, making the simple stacked bar plot less useful for checking for an association. The major downside of the standardized version is that we lose all sense of how many cases each of the bars represents.</p>

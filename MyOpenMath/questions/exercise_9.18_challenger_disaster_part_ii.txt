@@ -1,0 +1,101 @@
+MyOpenMath question: Exercise 9.18, Challenger disaster, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload these 2 images (they are in this folder),
+   each with the variable name and description shown:
+   - challenger_damage_temp.png
+     variable name:   ch
+     description:
+     Scatterplot of the proportion of damaged O-rings (0 to 1) against launch temperature (about 53 to 81 degrees F) for 23 shuttle missions. The coldest launch, at 53 degrees, had a proportion near 0.83; launches at 57, 58, 63, 70 and 75 degrees had about 0.17; all others had 0.
+   - challenger_candidate_curves.png
+     variable name:   cc
+     description:
+     Four copies of the O-ring scatterplot labeled (1) to (4), each with a different curve. (1) An S-shaped curve that increases from about 0.3 at 50 degrees to nearly 1 at 80 degrees. (2) An S-shaped curve that decreases from nearly 1 at 50 degrees, passing 0.5 near 65 degrees, to nearly 0 at 80 degrees. (3) A curve that decreases from about 0.7 at 50 degrees, passing 0.5 near 54 degrees, to nearly 0 above 70 degrees. (4) A straight line falling from about 0.9 at 50 degrees to about 0.2 at 82 degrees.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 parts: (a) the three probabilities (0.6540, 0.5509, 0.4432; tolerance
+  0.0006, so the manual's three-decimal answers are accepted); (b) which of
+  four plots shows the model's curve (drop-down); (c) the independence
+  assumption (multiple choice).
+- (b) replaces "add the probabilities to the plot and draw a smooth curve",
+  which cannot be graded automatically. The four candidate plots (drawn for
+  this question with the 23 missions' proportions of damaged O-rings) show:
+  (1) an increasing logistic curve (the sign of the slope flipped);
+  (2) a decreasing logistic curve centered near 65 degrees (the wrong
+  intercept); (3) the model's curve, passing through 0.654 at 51 degrees and
+  0.024 at 71 degrees; (4) a straight line.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.18 (OpenIntro Statistics 4e): Challenger disaster, Part II
+$anstypes = "number,number,number,choices,choices"
+
+// p at 51 F
+$answer[0] = 1/(1 + exp(-(11.6630 - 0.2162*51)))
+$abstolerance[0] = 0.0006
+$showanswer[0] = "0.6540"
+// p at 53 F
+$answer[1] = 1/(1 + exp(-(11.6630 - 0.2162*53)))
+$abstolerance[1] = 0.0006
+$showanswer[1] = "0.5509"
+// p at 55 F
+$answer[2] = 1/(1 + exp(-(11.6630 - 0.2162*55)))
+$abstolerance[2] = 0.0006
+$showanswer[2] = "0.4432"
+$curves = array("(1)","(2)","(3)","(4)")
+// which curve
+$questions[3] = $curves
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 2
+// c
+$questions[4] = array("Each O-ring must be independent of the others; if, for example, the O-ring manufacturing process changed dramatically over the time of the launches, we should be skeptical of the model.","The temperatures must be nearly normal.","There must be at least 10 damaged and 10 undamaged O-rings at every temperature.","The relationship between temperature and the probability of damage must be a straight line.")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>An investigation of the Challenger space shuttle disaster found that the ambient temperature at the time of the shuttle launch was closely related to the damage of O-rings, which are a critical component of the shuttle. The plot below shows the proportion of damaged O-rings for each of 23 earlier shuttle missions against the temperature at launch.</p>
+
+<p style="text-align:center;">$ch</p>
+
+<p>(a) The logistic model fit to these data may be written as</p>
+<p>`log(hat(p)/(1 - hat(p))) = 11.6630 - 0.2162 xx text{Temperature}`</p>
+<p>where `hat(p)` is the model-estimated probability that an O-ring will become damaged. Use the model to calculate the probability that an O-ring will become damaged at each of the following ambient temperatures (round to four decimal places). The model-estimated probabilities for several additional ambient temperatures are `hat(p)_57 = 0.341`, `hat(p)_59 = 0.251`, `hat(p)_61 = 0.179`, `hat(p)_63 = 0.124`, `hat(p)_65 = 0.084`, `hat(p)_67 = 0.056`, `hat(p)_69 = 0.037`, `hat(p)_71 = 0.024`.</p>
+
+<p>`hat(p)_51` = [AB0] &nbsp; `hat(p)_53` = [AB1] &nbsp; `hat(p)_55` = [AB2]</p>
+
+<p>(b) If we added the model-estimated probabilities from part (a) to the plot and connected all of the model-estimated probabilities with a smooth curve, which of the plots below would we get?</p>
+
+<p style="text-align:center;">$cc</p>
+
+<p>The model-estimated probabilities are shown by plot [AB3].</p>
+
+<p>(c) Which assumption is required to accept the model&rsquo;s validity in this application?<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) `log(hat(p)_51/(1 - hat(p)_51)) = 11.6630 - 0.2162 xx 51 = 0.6368`, so `hat(p)_51 = e^0.6368/(1 + e^0.6368) = 0.6540`.</p>
+<p>Similarly, `hat(p)_53 = e^0.2044/(1 + e^0.2044) = 0.5509` and `hat(p)_55 = e^(-0.2280)/(1 + e^(-0.2280)) = 0.4432`.</p>
+
+<p>(b) Plot (3): the curve decreases from about 0.65 at 51 degrees through 0.34 at 57 degrees to nearly 0 above 70 degrees.</p>
+
+<p>(c) For logistic regression to be appropriate in this case, each O-ring must be independent of the others. We must assume independence is true (or very nearly so) if we are to believe the model. For example, if the O-ring manufacturing process has changed dramatically over the time of the different shuttle launches, then we should be skeptical of independence and therefore also of the model.</p>

@@ -1,0 +1,51 @@
+MyOpenMath question: Exercise 2.3, Reproducing bacteria
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload bacteriasketches.png (it is in this folder),
+   set its variable name to:   sketches
+   and its description to:
+   Four sketches of number of cells against time, labeled Plot A to Plot D, each with a dashed line at 1 million. Plot A: slow growth that curves sharply upward past 1 million. Plot B: a straight line rising past 1 million. Plot C: an S-shaped curve that rises slowly, then quickly, then levels off at 1 million. Plot D: a curve that starts above 1 million and decreases toward zero.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- One multiple-choice part. The book asks students to sketch a plot.
+  Here they choose which of four sketches matches; the four sketches
+  were drawn for this question (bacteriasketches.png), with the
+  correct one as Plot C. The options are not shuffled, so the plot
+  letters always match the figure.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.3 (OpenIntro Statistics 4e): Reproducing bacteria
+$anstypes = "choices"
+
+$questions[0] = array("Plot A","Plot B","Plot C","Plot D")
+$answer[0] = 2
+$noshuffle[0] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Suppose that there is only sufficient space and nutrients to support one million bacterial cells in a petri dish. You place a few bacterial cells in this petri dish, allow them to reproduce freely, and record the number of bacterial cells in the dish over time.</p>
+
+<p style="text-align:center;">$sketches</p>
+
+<p>Which plot best represents the relationship between number of bacterial cells and time?<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Plot C. The graph shows a ramp up period. There may also be a period of exponential growth at the start before the size of the petri dish becomes a factor in slowing growth, and the number of cells levels off near one million.</p>

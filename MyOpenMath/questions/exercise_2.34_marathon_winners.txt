@@ -1,0 +1,103 @@
+MyOpenMath question: Exercise 2.34, Marathon winners
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload these 3 images (they are in this folder),
+   each with the variable name and description shown:
+   - marathonhistbox.png
+     variable name:   mhist
+     description:
+     A histogram and a box plot of winning times in hours, from 2.0 to 3.2. Histogram counts: 2.0-2.2: 21; 2.2-2.4: 6; 2.4-2.6: 25; 2.6-2.8: 3; 2.8-3.0: 2; 3.0-3.2: 2. Box plot: box from about 2.2 to 2.5, median about 2.4, whiskers from about 2.15 to 2.75, four points above at about 2.9 to 3.15.
+   - marathongenderbox.png
+     variable name:   mgender
+     description:
+     Side-by-side horizontal box plots of winning times for men and women, from 2.0 to 3.2 hours. Men: box about 2.16 to 2.22, median 2.19, whiskers 2.12 to 2.27, six points from 2.32 to 2.50. Women: box about 2.44 to 2.52, median 2.46, whiskers 2.41 to 2.57, six points from 2.72 to 3.15.
+   - marathontimeseries.png
+     variable name:   mseries
+     description:
+     A time series plot of winning marathon times (2.0 to 3.2 hours) by year, 1970 to 1999, with women shown as x marks and men as dots. Women's times drop from about 2.9-3.15 in the early 1970s to about 2.4-2.5 from 1979 on; men's times drop from about 2.4-2.55 to about 2.15-2.2 from 1976 on. The men's time is below the women's every year.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Five multiple-choice parts, equally weighted: two for (a), and one
+  each for (b), (c) and (d). Three images are needed.
+- Where the book asks students to explain, the reasoning is built into
+  the options.
+  The wrong answers were written for this question, not taken from
+  the book.
+- The time series plot is the repaired version (the men's points were
+  missing before the figure fix).
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.34 (OpenIntro Statistics 4e): Marathon winners
+$anstypes = "choices,choices,choices,choices,choices"
+
+// (a) histogram only
+$questions[0] = array("The distribution is bimodal","The median is about 2.4 hours","There are several unusually long times above 2.8 hours","The times range from about 2.1 to 3.2 hours")
+$answer[0] = 0
+
+// (a) box plot only
+$questions[1] = array("The more extreme observations, many of which could be considered outliers, are easier to identify","The distribution has two modes","The number of winners in each time interval","The distribution is bimodal, with peaks near 2.1 and 2.5 hours")
+$answer[1] = 0
+
+// (b)
+$questions[2] = array("Gender: it is likely that men and women have different winning marathon times","Weather: some races were run in the rain","Measurement error in the finishing times","The histogram uses bins of width 0.2 hours")
+$answer[2] = 0
+
+// (c)
+$questions[3] = array("Men are faster: the median time is about 2.2 hours for men and about 2.5 hours for women, and both distributions have apparent outliers on the high end","Women are faster: the median time is about 2.2 hours for women and about 2.5 hours for men","Men and women have about the same median time, but women have more outliers","Men are faster, and only the women&rsquo;s distribution has outliers")
+$answer[3] = 0
+
+// (d)
+$questions[4] = array("Times decreased greatly between 1970 and 1975 and remained fairly steady afterward, and the winning man was faster than the winning woman in every year","Times increased steadily from 1970 to 1999 for both men and women","Women&rsquo;s winning times were faster than men&rsquo;s in the early 1970s","The time series shows the same information as the box plots, and nothing more")
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The histogram and box plots below show the distribution of finishing times in hours for male and female winners of the New York Marathon between 1970 and 1999.</p>
+
+<p style="text-align:center;">$mhist</p>
+
+<p>(a) What feature of the distribution is apparent in the histogram and not the box plot?<br/>[AB0]</p>
+
+<p>What feature is apparent in the box plot but not in the histogram?<br/>[AB1]</p>
+
+<p>(b) What may be the reason for the bimodal distribution?<br/>[AB2]</p>
+
+<p>(c) Compare the distribution of marathon times for men and women based on the box plot shown below.</p>
+
+<p style="text-align:center;">$mgender</p>
+
+<p>[AB3]</p>
+
+<p>(d) The time series plot shown below is another way to look at these data. Which of the following is visible in this plot but not in the others?</p>
+
+<p style="text-align:center;">$mseries</p>
+
+<p>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) From the histogram we can see the the distribution is bimodal. In the box plot the more extreme observations, many of which could be considered outliers, are easier to identify.</p>
+
+<p>(b) Gender may be the reason, it is likely that men and women have different average marathon times.</p>
+
+<p>(c) The median marathon time for men is about 2.2 hrs while it is about 2.5 hrs for women; therefore, men are faster on average. The minimum marathon time for men is about 2.1 hrs whereas it is about 2.4 hrs for women. The maximum marathon time for men is about 2.5 hrs whereas it is about 3.1 hrs for women. Both distributions have apparent outliers on the high end.</p>
+
+<p>(d) It appears that marathon times decreased greatly between 1970-1975 and remained somewhat steady thereafter. Males consistently had shorter marathon times than females throughout the years. From the box plots of males and females, we could tell that males ran faster &ldquo;on average&rdquo;, however, we could not tell that the winning male time for each year was better than the winning female time. We also could not tell from the histogram or the box plot that marathon times have been decreasing for males and females throughout the years.</p>

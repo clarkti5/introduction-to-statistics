@@ -1,0 +1,30 @@
+MyOpenMath Reading Assignment: Section 1.4, Experiments
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Reading Check 1.4a    The four principles of experimental design
+  2. Reading Check 1.4b    Blinding, placebos, double-blind
+  3. Guided Practice 1.16  Stent study: experiment? blind? double-blind?
+  4. Guided Practice 1.17  Stent study: could a placebo be used?
+
+The section has no Examples and two Guided Practices (both about the
+stent study), so two Reading Checks were written from its text; they
+come first because the section covers those ideas before the
+Guided Practices.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 1.4 HTML page is hosted; locally it
+is ch_intro_to_data/HTML/1-4-experiments.html)
+---------------------------------------------------------------------
+<p><strong>Reading 1.4: Experiments.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 1.4</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

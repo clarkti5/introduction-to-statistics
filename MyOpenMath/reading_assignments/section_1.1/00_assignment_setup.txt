@@ -1,0 +1,27 @@
+MyOpenMath Reading Assignment: Section 1.1, Case study: using stents to prevent strokes
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Guided Practice 1.1   Proportion of strokes, treatment group
+  2. Reading Check 1.1a    Reading the table; comparing the groups
+  3. Reading Check 1.1b    What can (and can't) we conclude?
+
+The section has no Examples and one Guided Practice, so two Reading
+Checks were written from its text.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 1.1 HTML page is hosted; locally it
+is ch_intro_to_data/HTML/1-1-case-study-using-stents-to-prevent-strokes.html)
+---------------------------------------------------------------------
+<p><strong>Reading 1.1: Case study: using stents to prevent strokes.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 1.1</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+---------------------------------------------------------------------

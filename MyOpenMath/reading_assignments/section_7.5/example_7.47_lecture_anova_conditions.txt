@@ -1,0 +1,68 @@
+MyOpenMath question: Reading 7.5, Example 7.47, Three lectures: ANOVA conditions
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload classDataSBSBoxPlot.png (it is in this folder),
+   set its variable name to:   lectures
+   and its description to:
+   Side-by-side box plots of midterm scores for lectures A, B, and C: roughly symmetric, similar spreads, medians near 73, 72, and 81, no noticeable outliers.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: one drop-down per ANOVA condition, with
+  the reasoning built in.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.5: Example 7.47, Three lectures: ANOVA conditions (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Reasonable: no reason (such as a star TA for only part of a class) to doubt independence was evident","Not reasonable: students in the same lecture are never independent")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("Yes: the box plots look roughly symmetric with no noticeable outliers","No: there are clear outliers")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("Yes: the box plots and SDs (13.9, 13.8, 13.1) show approximately equal variability","No: the variability differs a lot between lectures")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A statistics department runs three lectures (A, B, and C) of an introductory statistics course in the same semester. First midterm scores:</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">Class `i`</th><th style="padding:0.2em 0.7em;">A</th><th style="padding:0.2em 0.7em;">B</th><th style="padding:0.2em 0.7em;">C</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`n_i`</td><td style="padding:0.2em 0.7em; text-align:center;">58</td><td style="padding:0.2em 0.7em; text-align:center;">55</td><td style="padding:0.2em 0.7em; text-align:center;">51</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`bar(x)_i`</td><td style="padding:0.2em 0.7em; text-align:center;">75.1</td><td style="padding:0.2em 0.7em; text-align:center;">72.0</td><td style="padding:0.2em 0.7em; text-align:center;">78.9</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">`s_i`</td><td style="padding:0.2em 0.7em; text-align:center;">13.9</td><td style="padding:0.2em 0.7em; text-align:center;">13.8</td><td style="padding:0.2em 0.7em; text-align:center;">13.1</td></tr>
+</table><p style="text-align:center;">$lectures</p>
+<p>ANOVA requires independence, approximately normal data within each group, and constant variance across groups. Do you see any deviations from these conditions?</p>
+
+<p>Independence: [AB0]</p>
+<p>Approximately normal: [AB1]</p>
+<p>Constant variance: [AB2]</p>
+
+<p><small>Example 7.47, OpenIntro Statistics Section 7.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>In this case (like many others) it is difficult to check independence in a rigorous way. Instead, the best we can do is use common sense to consider reasons the assumption of independence may not hold. For instance, the independence assumption may not be reasonable if there is a star teaching assistant that only half of the students may access; such a scenario would divide a class into two subgroups. No such situations were evident for these particular data, and we believe that independence is acceptable. The distributions in the side-by-side box plot appear to be roughly symmetric and show no noticeable outliers. The box plots show approximately equal variability, which can be verified in the summary statistics, supporting the constant variance assumption.</p>

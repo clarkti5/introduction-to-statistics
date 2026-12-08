@@ -1,0 +1,81 @@
+MyOpenMath question: Reading 6.2, Example 6.17, Mammogram study: point estimate and pooled standard error
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the point estimate (symbol drop-down,
+  then its value) and the standard error using the pooled proportion.
+- The values are tiny, so the question asks for FIVE decimal places
+  (the book reports -0.00012 and 0.00070); each is accepted within
+  0.00001.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.2: Example 6.17, Mammogram study: point estimate and pooled standard error (OpenIntro Statistics 4e)
+$anstypes = "choices,number,number"
+
+loadlibrary("stats")
+$sy = array("p₁ − p₂","p̂₁ − p̂₂","μ₁ − μ₂","x̄₁ − x̄₂")
+$questions[0] = $sy
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+$n1 = 44925
+$n2 = 44910
+$p1 = 500/$n1
+$p2 = 505/$n2
+$diff = $p1 - $p2
+$pp = 1005/($n1 + $n2)
+$se = sqrt($pp*(1-$pp)*(1/$n1 + 1/$n2))
+$dp1 = prettyreal($p1,5,"")
+$dp2 = prettyreal($p2,5,"")
+$ddiff = prettyreal($diff,5,"")
+$dse = prettyreal($se,5,"")
+$answer[1] = $diff
+$abstolerance[1] = 1e-05
+$showanswer[1] = "`$dp1 - $dp2 ~~ $ddiff`"
+$answer[2] = $se
+$abstolerance[2] = 1e-05
+$showanswer[2] = "$dse"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>A 30-year study was conducted with nearly 90,000 female participants. During a 5-year screening period, each woman was randomized to one of two groups: in the first group, women received regular mammograms to screen for breast cancer, and in the second group, women received regular non-mammogram breast cancer exams. No intervention was made during the following 25 years of the study, and we consider death resulting from breast cancer over the full 30-year period.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th></th><th colspan="2" style="padding:0.2em 0.8em;">Death from breast cancer?</th></tr>
+<tr><th></th><th style="padding:0.2em 0.8em;">Yes</th><th style="padding:0.2em 0.8em;">No</th></tr>
+<tr><td>Mammogram</td><td style="text-align:center;">500</td><td style="text-align:center;">44,425</td></tr>
+<tr><td>Control</td><td style="text-align:center;">505</td><td style="text-align:center;">44,405</td></tr>
+</table>
+<p>Let group 1 be the mammogram group and group 2 be the control group. Compute the point estimate of the difference in breast cancer death rates in the two groups, and use the pooled proportion `hat(p)_(pool) = 0.0112` to calculate the standard error. Because these numbers are very small, round to <strong>five</strong> decimal places.</p>
+
+<p>Point estimate: [AB0] = [AB1]</p>
+
+<p>Standard error (pooled): `SE` = [AB2]</p>
+
+<p><small>Example 6.17, OpenIntro Statistics Section 6.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The point estimate of the difference in breast cancer death rates is</p>
+<p>`hat(p)_1 - hat(p)_2 = 500/(500 + 44425) - 505/(505 + 44405) ~~ $dp1 - $dp2 ~~ $ddiff`</p>
+<p>The breast cancer death rate in the mammogram group was 0.012 percentage points less than in the control group. Next, the standard error is calculated <em>using the pooled proportion</em>, `hat(p)_(pool)`:</p>
+<p>`SE = sqrt((hat(p)_(pool)(1 - hat(p)_(pool)))/n_1 + (hat(p)_(pool)(1 - hat(p)_(pool)))/n_2) ~~ $dse`</p>

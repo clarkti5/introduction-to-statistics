@@ -1,0 +1,64 @@
+MyOpenMath question: Reading 4.3, Guided Practice 4.33, None, one, or at most one
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: whether the binomial model is appropriate
+  (drop-down) and three probabilities (calculated).
+- Probability boxes are "calculated": an exact expression (e.g. 0.3*0.7) or a
+  decimal rounded to four places, within 0.00005.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 4.3: Guided Practice 4.33, None, one, or at most one (OpenIntro Statistics 4e)
+$anstypes = "choices,calculated,calculated,calculated"
+
+loadlibrary("stats")
+$questions[0] = array("Yes","No")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$answer[1] = "0.7^4"
+$abstolerance[1] = 0.00005
+$showanswer[1] = "0.7^4 = 0.2401"
+$answer[2] = "4*0.3*0.7^3"
+$abstolerance[2] = 0.00005
+$showanswer[2] = "4(0.3)(0.7)^3 = 0.4116"
+$answer[3] = "0.7^4+4*0.3*0.7^3"
+$abstolerance[3] = 0.00005
+$showanswer[3] = "0.2401 + 0.4116 = 0.6517"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The probability that a random smoker will develop a severe lung condition in his or her lifetime is about 0.3.</p><p>Suppose four friends who smoke do not know each other and we can treat them as a random sample from the population.</p><p>The <em>binomial distribution</em> describes the number of successes `k` in `n` independent trials, each with the same probability of success `p`: `P(k) = ((n),(k)) p^k (1-p)^(n-k)`, where `((n),(k)) = (n!)/(k!(n-k)!)`. Its mean is `mu = np` and its standard deviation is `sigma = sqrt(np(1-p))`.</p><p>Give probabilities to four decimal places (or as an exact expression such as 0.3*0.7).</p>
+
+<p>Is the binomial model appropriate? [AB0]</p>
+
+<p>Probability that none of them will develop a severe lung condition: [AB1]</p>
+<p>Probability that exactly one will: [AB2]</p>
+<p>Probability that no more than one will: [AB3]</p>
+
+<p><small>Guided Practice 4.33, OpenIntro Statistics Section 4.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(i) Since we are supposing we can treat the friends as a random sample, they are independent. (ii) We have a fixed number of trials (`n = 4`). (iii) Each outcome is a success or failure. (iv) The probability of a success is the same for each trial (`p = 0.3` if we say a &ldquo;success&rdquo; is someone getting a lung condition, a morbid choice).</p>
+<p>`P(0) = ((4),(0))(0.3)^0(0.7)^4 = 0.2401`, `P(1) = ((4),(1))(0.3)^1(0.7)^3 = 0.4116`. Note: `0! = 1`. Part (c) is the sum: `P(0) + P(1) = 0.2401 + 0.4116 = 0.6517`. That is, there is about a 65% chance that no more than one of your four smoking friends will develop a severe lung condition.</p>

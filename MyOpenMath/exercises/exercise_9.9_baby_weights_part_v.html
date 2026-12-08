@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 9.9: Baby weights, Part V</title>
+<meta name="exercise-number" content="9.9">
+<meta name="exercise-title" content="Baby weights, Part V">
+<meta name="exercise-label" content="baby_weights_model_select_forward">
+<meta name="chapter" content="9">
+<meta name="section" content="9.2 Model selection">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="baby_weights_model_select_forward" data-number="9.9">
+<p><span class="eoce-num">9.9</span> <strong class="eoce-title">Baby weights, Part V.</strong> Exercise <a class="xref" href="exercise_9.3_baby_weights_part_iii.html">9.3</a> provides regression output for the full model (including all explanatory variables available in the data set) for predicting birth weight of babies. In this exercise we consider a forward-selection algorithm and add variables to the model one-at-a-time. The table below shows the p-value and adjusted <span class="math inline">\(R^2\)</span> of each model where we include only the corresponding predictor. Based on this table, which variable should be added to the model first?</p>
+<div class="center">
+<div class="table-scroll"><table class="oi-table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">variable</th>
+<th style="text-align: center;">gestation</th>
+<th style="text-align: center;">parity</th>
+<th style="text-align: center;">age</th>
+<th style="text-align: center;">height</th>
+<th style="text-align: center;">weight</th>
+<th style="text-align: center;">smoke</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">p-value</td>
+<td style="text-align: center;"><span class="math inline">\(2.2 \times 10^{-16}\)</span></td>
+<td style="text-align: center;">0.1052</td>
+<td style="text-align: center;">0.2375</td>
+<td style="text-align: center;"><span class="math inline">\(2.97 \times 10^{-12}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8.2 \times 10^{-8}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.2 \times 10^{-16}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_{adj}^2\)</span></td>
+<td style="text-align: center;">0.1657</td>
+<td style="text-align: center;">0.0013</td>
+<td style="text-align: center;">0.0003</td>
+<td style="text-align: center;">0.0386</td>
+<td style="text-align: center;">0.0229</td>
+<td style="text-align: center;">0.0569</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>Based on the p-value alone, either gestation or smoke should be added to the model first. However, since the adjusted <span class="math inline">\(R^2\)</span> for the model with gestation is higher, it would be preferable to add gestation in the first step of the forward- selection algorithm. (Other explanations are possible. For instance, it would be reasonable to only use the adjusted <span class="math inline">\(R^2\)</span>.)</p></div>
+<p class="meta">Exercise 9.9, from <a href="../../ch_regr_mult_and_log/HTML/9-2-model-selection.html#baby_weights_model_select_forward">9.2 Model selection</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

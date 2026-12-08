@@ -1,0 +1,89 @@
+MyOpenMath question: Reading 9.5, Example 9.32, Resume callbacks: comparing applicants perceived as White and Black
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Five parts, equally weighted: the right side of the model equation
+  and the probability for the applicant perceived as Black (otherwise
+  the same as Example 9.31), the average number of applications needed
+  for one callback for each applicant (whole numbers: 12 and 18), and
+  how many percent more applications the second applicant needs
+  (50, accepted within 1.5 so 51 from unrounded values counts).
+- Right side within 0.001 (key -2.8380), probability within 0.0005
+  (key 0.0553, as in the book).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.5: Example 9.32, Resume callbacks: comparing applicants perceived as White and Black (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number,number"
+
+loadlibrary("stats")
+$w = -2.7162 - 0.4364 + 0.0206*14 + 0.2221 - 0.1959
+$p = exp($w)/(1 + exp($w))
+$ww = $w + 0.4429
+$pw = exp($ww)/(1 + exp($ww))
+$dw = prettyreal($w,4,"")
+$dp = prettyreal($p,4,"")
+$answer[0] = $w
+$abstolerance[0] = 0.001
+$showanswer[0] = "$dw"
+$answer[1] = $p
+$abstolerance[1] = 0.0005
+$showanswer[1] = "$dp"
+$answer[2] = 12
+$answer[3] = 18
+$answer[4] = 50
+$abstolerance[4] = 1.5
+$showanswer[4] = "50 (18 is 50% more than 12)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>In a study of job application callback rates, researchers sent fake resumes to job postings in Boston and Chicago. Every resume characteristic (years of experience, honors, military experience, email address, and so on) was randomly assigned, and each resume was randomly given a first name that would usually be interpreted as belonging to a Black or White, male or female applicant. The response is whether the employer called back.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th></th><th style="padding:0.2em 0.8em;">Estimate</th><th style="padding:0.2em 0.8em;">Std. Error</th><th style="padding:0.2em 0.8em;">z value</th><th style="padding:0.2em 0.8em;">Pr(&gt;|z|)</th></tr>
+<tr><td>(Intercept)</td><td style="text-align:right; padding:0.2em 0.8em;">-2.7162</td><td style="text-align:right; padding:0.2em 0.8em;">0.1551</td><td style="text-align:right; padding:0.2em 0.8em;">-17.51</td><td style="text-align:right; padding:0.2em 0.8em;">&lt;0.0001</td></tr>
+<tr><td>job_city: <em>Chicago</em></td><td style="text-align:right; padding:0.2em 0.8em;">-0.4364</td><td style="text-align:right; padding:0.2em 0.8em;">0.1141</td><td style="text-align:right; padding:0.2em 0.8em;">-3.83</td><td style="text-align:right; padding:0.2em 0.8em;">0.0001</td></tr>
+<tr><td>years_experience</td><td style="text-align:right; padding:0.2em 0.8em;">0.0206</td><td style="text-align:right; padding:0.2em 0.8em;">0.0102</td><td style="text-align:right; padding:0.2em 0.8em;">2.02</td><td style="text-align:right; padding:0.2em 0.8em;">0.0430</td></tr>
+<tr><td>honors</td><td style="text-align:right; padding:0.2em 0.8em;">0.7634</td><td style="text-align:right; padding:0.2em 0.8em;">0.1852</td><td style="text-align:right; padding:0.2em 0.8em;">4.12</td><td style="text-align:right; padding:0.2em 0.8em;">&lt;0.0001</td></tr>
+<tr><td>military</td><td style="text-align:right; padding:0.2em 0.8em;">-0.3443</td><td style="text-align:right; padding:0.2em 0.8em;">0.2157</td><td style="text-align:right; padding:0.2em 0.8em;">-1.60</td><td style="text-align:right; padding:0.2em 0.8em;">0.1105</td></tr>
+<tr><td>email_address</td><td style="text-align:right; padding:0.2em 0.8em;">0.2221</td><td style="text-align:right; padding:0.2em 0.8em;">0.1130</td><td style="text-align:right; padding:0.2em 0.8em;">1.97</td><td style="text-align:right; padding:0.2em 0.8em;">0.0494</td></tr>
+<tr><td>race: <em>white</em></td><td style="text-align:right; padding:0.2em 0.8em;">0.4429</td><td style="text-align:right; padding:0.2em 0.8em;">0.1080</td><td style="text-align:right; padding:0.2em 0.8em;">4.10</td><td style="text-align:right; padding:0.2em 0.8em;">&lt;0.0001</td></tr>
+<tr><td>sex: <em>male</em></td><td style="text-align:right; padding:0.2em 0.8em;">-0.1959</td><td style="text-align:right; padding:0.2em 0.8em;">0.1352</td><td style="text-align:right; padding:0.2em 0.8em;">-1.45</td><td style="text-align:right; padding:0.2em 0.8em;">0.1473</td></tr>
+</table>
+<p style="text-align:center;"><small>Logistic regression model for the callback data, after variable selection using AIC (Figure 9.24).</small></p>
+<p>In Example 9.31, the model gave a callback probability of 0.0835 for a job in Chicago where the candidate lists 14 years experience, no honors, no military experience, includes an email address, and has a first name that implies they are a White male. Compute the probability of a callback for an individual with a name commonly inferred to be from a Black male but who otherwise has the same characteristics. Round to four decimal places.</p>
+
+<p>Value of the right side of the model equation: [AB0]</p>
+
+<p>Probability of a callback: [AB1]</p>
+
+<p>On average, about how many jobs would each applicant need to apply to in order to receive one callback? (Use 1 divided by the probability, rounded to the nearest whole number.)</p>
+<p>Applicant perceived as White (probability 0.0835): [AB2] &nbsp; Applicant perceived as Black: [AB3]</p>
+
+<p>Using your whole numbers, the applicant perceived as Black needs to apply to about [AB4]% more employers.</p>
+
+<p><small>Example 9.32, OpenIntro Statistics Section 9.5. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We complete the same steps as in Example 9.31, where the only difference is that the indicator variable `text(race)_(text(white))` takes the value 0:</p>
+<p>`log_e(p/(1 - p)) = -2.7162 - 0.4364 + 0.0206 xx 14 + 0.2221 + 0.4429 xx 0 - 0.1959 ~~ $dw`, so `p = e^($dw)/(1 + e^($dw)) ~~ $dp`.</p>
+<p>In practical terms, an individual perceived as White based on their first name would need to apply to `1/0.0835 ~~ 12` jobs on average to receive a callback, while an individual perceived as Black based on their first name would need to apply to `1/0.0553 ~~ 18` jobs on average to receive a callback. That is, applicants who are perceived as Black need to apply to 50% more employers to receive a callback than someone who is perceived as White based on their first name for jobs like those in the study.</p>

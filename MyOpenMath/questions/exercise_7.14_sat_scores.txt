@@ -1,0 +1,107 @@
+MyOpenMath question: Exercise 7.14, SAT scores
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Five parts: (a) z* and Raina's sample size, (b) multiple choice, (c) z*
+  and Luke's sample size. Sample sizes are rounded up; anything from the
+  value with the software z* to the value with the table z* (1.65 or
+  2.58) is accepted.
+- The SD and margin of error are randomized. Set $usebook = 1 for the
+  book's (250, 25).
+- With the book's numbers the key gives 271 and 664; the solutions manual
+  uses 1.65 and 2.58 and gets 273 and 666. Both are accepted.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.14 (OpenIntro Statistics 4e): SAT scores
+$anstypes = "number,number,choices,number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $sig = 250
+  $me = 25
+} else {
+  $sig = randfrom(array(200,225,250,275,300))
+  $me = randfrom(array(20,25,30))
+}
+$z90 = invnormalcdf(0.95,8)
+$z99 = invnormalcdf(0.995,8)
+$dz90 = prettyreal($z90,4,"")
+$dz99 = prettyreal($z99,4,"")
+$answer[0] = $z90
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dz90"
+$m1zs = invnormalcdf(1 - (1 - 90/100)/2,8)
+$m1lo = ceil(($m1zs*$sig/$me)^2)
+$m1hi = ceil((1.65*$sig/$me)^2)
+if ($m1hi < $m1lo) {
+  $m1t = $m1lo
+  $m1lo = $m1hi
+  $m1hi = $m1t
+}
+$answer[1] = ($m1lo + $m1hi)/2
+$abstolerance[1] = ($m1hi - $m1lo)/2 + 0.5
+$dm1zs = prettyreal($m1zs,4,"")
+$showanswer[1] = "$m1lo (using z* = $dm1zs; $m1hi with z* = 1.65)"
+// (b)
+$questions[2] = array("Larger: a higher confidence level needs a larger critical value, so to keep the same margin of error Luke needs a larger sample.","Smaller: a higher confidence level makes the interval more precise.","The same: the margin of error is the same.","Smaller: a 99% interval is always narrower than a 90% interval.")
+$answer[2] = 0
+$answer[3] = $z99
+$abstolerance[3] = 0.01
+$showanswer[3] = "$dz99"
+$m4zs = invnormalcdf(1 - (1 - 99/100)/2,8)
+$m4lo = ceil(($m4zs*$sig/$me)^2)
+$m4hi = ceil((2.58*$sig/$me)^2)
+if ($m4hi < $m4lo) {
+  $m4t = $m4lo
+  $m4lo = $m4hi
+  $m4hi = $m4t
+}
+$answer[4] = ($m4lo + $m4hi)/2
+$abstolerance[4] = ($m4hi - $m4lo)/2 + 0.5
+$dm4zs = prettyreal($m4zs,4,"")
+$showanswer[4] = "$m4lo (using z* = $dm4zs; $m4hi with z* = 2.58)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The standard deviation of SAT scores for students at a particular Ivy League college is $sig points. Two statistics students, Raina and Luke, want to estimate the average SAT score of students at this college as part of a class project. They want their margin of error to be no more than $me points.</p>
+
+<p>(a) Raina wants to use a 90% confidence interval. How large a sample should she collect?</p>
+
+<p>Critical value: `z^**` = [AB0] &nbsp; Sample size: [AB1]</p>
+
+<p>(b) Luke wants to use a 99% confidence interval. Without calculating the actual sample size, determine whether his sample should be larger or smaller than Raina&rsquo;s.<br/>[AB2]</p>
+
+<p>(c) Calculate the minimum required sample size for Luke.</p>
+
+<p>Critical value: `z^**` = [AB3] &nbsp; Sample size: [AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) `$me >= $dz90 xx $sig/sqrt(n) -> n >= (($dz90 xx $sig)/$me)^2`, so Raina should collect at least $m1lo students ($m1hi with `z^** = 1.65`).</p>
+
+<p>(b) If Luke had the same sample size as Raina but used a higher confidence level, he would end up with a wider interval. To keep the width of his confidence interval the same as Raina&rsquo;s, Luke will need a larger sample size.</p>
+
+<p>(c) `n >= (($dz99 xx $sig)/$me)^2`, so Luke should collect at least $m4lo students ($m4hi with `z^** = 2.58`).</p>

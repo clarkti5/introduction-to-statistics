@@ -1,0 +1,42 @@
+MyOpenMath question: Exercise 8.18, Which is higher?
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 1 multiple-choice part with the reasoning built in.
+- Nothing is randomized: there are no numbers to vary.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.18 (OpenIntro Statistics 4e): Which is higher?
+$anstypes = "choices"
+
+$questions[0] = array("I is higher: the more scatter around the line, the less precisely the data pin down the slope.","II is higher: with little scatter, small changes in the data change the slope a lot.","They are equal: the uncertainty in the slope depends only on the sample size.","II is higher: little scatter means a stronger correlation, which makes the slope less certain.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>For a regression line, the uncertainty associated with the slope estimate, `b_1`, is higher when<br/>I. there is a lot of scatter around the regression line, or<br/>II. there is very little scatter around the regression line.<br/>Determine if I or II is higher or if they are equal.<br/>[AB0]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>I is higher. The more the scatter, the lower the correlation coefficient, and hence the higher the uncertainty around the regression line.</p>

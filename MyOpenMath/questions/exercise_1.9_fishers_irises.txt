@@ -1,0 +1,82 @@
+MyOpenMath question: Exercise 1.9, Fisher's irises
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload irisversicolor.jpg (it is in this folder),
+   set its variable name to:   iris
+   and its description to:
+   A purple Iris versicolor flower.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Seven parts, equally weighted:
+  (a) number of cases;
+  (b) number of numerical variables, which ones (select all that apply),
+      and continuous or discrete;
+  (c) number of categorical variables, which one, and how many levels.
+- The book asks students to list the levels by name. Here they give the
+  number of levels instead, so the part can be graded automatically; the
+  Detailed Solution names them.
+- The select-all part gives partial credit by default. Add
+  $scoremethod[2] = "allornothing" to the Common Control to remove it.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.9 (OpenIntro Statistics 4e): Fisher's irises
+$anstypes = "number,number,multans,choices,number,choices,number"
+
+// (a) cases
+$answer[0] = 150
+
+// (b) numerical variables: how many, which ones, continuous or discrete
+$answer[1] = 4
+$questions[2] = array("Sepal length","Sepal width","Petal length","Petal width","Species")
+$answers[2] = "0,1,2,3"
+$noshuffle[2] = "all"
+$questions[3] = array("Continuous","Discrete")
+$answer[3] = 0
+$noshuffle[3] = "all"
+
+// (c) categorical variables: how many, which one, how many levels
+$answer[4] = 1
+$questions[5] = array("Species","Sepal length","Petal width","The number of flowers")
+$answer[5] = 0
+$answer[6] = 3
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Sir Ronald Aylmer Fisher was an English statistician, evolutionary biologist, and geneticist who worked on a data set that contained sepal length and width, and petal length and width from three species of iris flowers (<em>setosa</em>, <em>versicolor</em> and <em>virginica</em>). There were 50 flowers from each species in the data set.</p>
+
+<p style="text-align:center;">$iris<br/><small>Photo by Ryan Claussen (<a href="http://flic.kr/p/6QTcuX">http://flic.kr/p/6QTcuX</a>), CC BY-SA 2.0 license.</small></p>
+
+<p>(a) How many cases were included in the data?<br/>[AB0]</p>
+
+<p>(b) How many numerical variables are included in the data?<br/>[AB1]</p>
+<p>Which of the following are numerical variables? Select all that apply.<br/>[AB2]</p>
+<p>Are these numerical variables continuous or discrete?<br/>[AB3]</p>
+
+<p>(c) How many categorical variables are included in the data?<br/>[AB4]</p>
+<p>Which variable is categorical?<br/>[AB5]</p>
+<p>How many levels (categories) does it have?<br/>[AB6]</p>
+
+<p><small>Source: Fisher, R. A. 1936. <em>Annals of Eugenics</em> 7: 179&ndash;88. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) There are `50 * 3 = 150` cases included in this data set.</p>
+
+<p>(b) There are 4 numerical variables in the data: sepal length, sepal width, petal length, and petal width. They are all continuous numerical variables.</p>
+
+<p>(c) There is only one categorical variable in the data, which is species. It has 3 levels: <em>setosa</em>, <em>versicolor</em>, and <em>virginica</em>.</p>

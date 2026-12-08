@@ -1,0 +1,61 @@
+MyOpenMath question: Reading 3.1, Guided Practice 3.15, Probabilities from the loans Venn diagram
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, four decimal places within 0.0001 (the
+  book gives 0.095 and 0.534, its second answer off by 0.001 from
+  rounding; the key is 0.0950 and 0.5334).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.1: Guided Practice 3.15, Probabilities from the loans Venn diagram (OpenIntro Statistics 4e)
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$answer[0] = 0.095
+$abstolerance[0] = 0.0001
+$showanswer[0] = "950/10000 = 0.0950"
+$answer[1] = 0.5334
+$abstolerance[1] = 0.0001
+$showanswer[1] = "(3839 + 950 + 545)/10000 = 0.5334"
+$venn = 'initPicture(0,100,0,62);'
+$venn .= 'rect([2,2],[98,60]);circle([39,29],22);circle([61,29],22);'
+$venn .= 'text([30,56],"Mortgage");text([70,56],"Joint application");'
+$venn .= 'text([28,29],"3839");text([50,29],"950");text([72,29],"545");'
+$venn .= 'text([80,6],"Neither: 4666");'
+$venn = showasciisvg($venn,420,260,"Venn diagram with overlapping circles Mortgage and Joint application. Mortgage only: 3839. Both: 950. Joint only: 545. Neither: 4666.")
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>In the <code>loans</code> data set describing 10,000 loans, 1495 loans were from joint applications (e.g. a couple applied together), 4789 applicants had a mortgage, and 950 had both of these characteristics.</p>
+<p>The Venn diagram regions are: mortgage only 3839, both 950, joint only 545, and neither 4666. Round to four decimal places.</p>
+
+<p>Probability a randomly drawn loan is from a joint application where the couple had a mortgage: [AB0]</p>
+
+<p>Probability the loan had either of these attributes (mortgage or joint application): [AB1]</p>
+
+<p><small>Guided Practice 3.15, OpenIntro Statistics Section 3.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p style="text-align:center;">$venn</p>
+<p>(a) The solution is represented by the intersection of the two circles: `950/10000 = 0.0950`. (b) This is the sum of the three disjoint regions in the circles: `(3839 + 950 + 545)/10000 = 0.5334`. (Equivalently, by the General Addition Rule, `0.4789 + 0.1495 - 0.0950 = 0.5334`.)</p>

@@ -1,0 +1,174 @@
+MyOpenMath question: Exercise 8.25, Murders and poverty, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload murders_poverty.png (it is in this folder),
+   set its variable name to:   mp
+   and its description to:
+   Scatterplot of annual murders per million (about 5 to 40) against percent in poverty (14% to 26%) for 20 metropolitan areas, with an upward trend: areas below 18% poverty mostly have 5 to 13 murders per million, and areas above 22% have 25 to 40.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 16 parts: (a) the linear model (response and explanatory drop-downs,
+  intercept and slope boxes); (b) the intercept sentence and whether it is
+  meaningful; (c) the slope sentence; (d) the R² sentence; (e) the
+  correlation (number).
+- Interpretations are fill-in sentences (as for confidence intervals), so
+  no answer choice reveals a number from another part: the slope sentence
+  has drop-downs for the units of each variable and a box for the slope;
+  the intercept sentence has drop-downs for the two variables and a box for
+  the intercept, followed by a multiple-choice part on whether the
+  intercept is meaningful; the R² sentence has a box for the percent and
+  drop-downs for the two variables. The percent accepts answers within 0.5
+  (so a whole-number percent counts).
+- Nothing is randomized: the exercise has a scatterplot of the data, so the
+  book's output is kept.
+- The correlation is positive because the slope is positive; the key is
+  sqrt(0.7052) = 0.8398 (tolerance 0.0005), so a negative answer is wrong.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.25 (OpenIntro Statistics 4e): Murders and poverty, Part I
+$anstypes = "choices,number,number,choices,choices,choices,number,choices,choices,number,choices,number,choices,choices,number,choices"
+
+$vars = array("annual murders per million","percent in poverty")
+// response
+$questions[0] = $vars
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// intercept b0
+$answer[1] = -29.901
+$abstolerance[1] = 0.0005
+$showanswer[1] = "-29.901"
+// slope b1
+$answer[2] = 2.559
+$abstolerance[2] = 0.0005
+$showanswer[2] = "2.559"
+// explanatory
+$questions[3] = $vars
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+$u1 = array("percentage point of poverty","murder per million")
+$u2 = array("percentage points of poverty","murders per million")
+// intercept sentence: explanatory
+$questions[4] = $vars
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// intercept sentence: response
+$questions[5] = $vars
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 0
+// intercept sentence: value
+$answer[6] = -29.901
+$abstolerance[6] = 0.0005
+$showanswer[6] = "-29.901"
+// is the intercept meaningful?
+$questions[7] = array("No. A negative murder rate is impossible (and no area in the data has 0% poverty), so the intercept only adjusts the height of the line.","Yes. It is the murder rate in areas with no poverty.","Yes. It shows that areas with no poverty have fewer murders than other areas.","No, because the intercept is not statistically significant.")
+$answer[7] = 0
+$incdec = array("an increase of","a decrease of")
+$sdir = 0
+if (2.559 < 0) {
+  $sdir = 1
+}
+// slope sentence: explanatory unit
+$questions[8] = $u1
+$displayformat[8] = "select"
+$noshuffle[8] = "all"
+$answer[8] = 0
+// slope sentence: increase or decrease
+$questions[15] = $incdec
+$displayformat[15] = "select"
+$noshuffle[15] = "all"
+$answer[15] = $sdir
+// slope sentence: value (absolute)
+$answer[9] = abs(2.559)
+$abstolerance[9] = 0.0005
+$showanswer[9] = "2.559"
+// slope sentence: response unit
+$questions[10] = $u2
+$displayformat[10] = "select"
+$noshuffle[10] = "all"
+$answer[10] = 1
+// R^2 sentence: percent
+$answer[11] = 70.52
+$abstolerance[11] = 0.5
+$showanswer[11] = "70.52"
+// R^2 sentence: response
+$questions[12] = $vars
+$displayformat[12] = "select"
+$noshuffle[12] = "all"
+$answer[12] = 0
+// R^2 sentence: explanatory
+$questions[13] = $vars
+$displayformat[13] = "select"
+$noshuffle[13] = "all"
+$answer[13] = 1
+// (e) correlation (positive slope)
+$answer[14] = sqrt(0.7052)
+$abstolerance[14] = 0.0005
+$showanswer[14] = "0.8398"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The following regression output is for predicting annual murders per million from percentage living in poverty in a random sample of 20 metropolitan areas.</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">-29.901</td><td style="padding:2px 10px; text-align:right;">7.789</td><td style="padding:2px 10px; text-align:right;">-3.839</td><td style="padding:2px 10px; text-align:right;">0.001</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">poverty%</td><td style="padding:2px 10px; text-align:right;">2.559</td><td style="padding:2px 10px; text-align:right;">0.390</td><td style="padding:2px 10px; text-align:right;">6.562</td><td style="padding:2px 10px; text-align:right;">0.000</td></tr>
+</table>
+
+<p>`s = 5.512`, &nbsp; `R^2 = 70.52%`, &nbsp; `R_(adj)^2 = 68.89%`</p>
+
+<p style="text-align:center;">$mp</p>
+
+<p>(a) Write out the linear model.</p>
+
+<p>predicted [AB0] = [AB1] + [AB2] &times; [AB3]</p>
+
+<p>(b) Interpret the intercept by completing the sentence.</p>
+
+<p>When [AB4] is 0, the model predicts [AB5] to be [AB6].</p>
+
+<p>Is the intercept meaningful in this context?<br/>[AB7]</p>
+
+<p>(c) Interpret the slope by completing the sentence.</p>
+
+<p>For each additional [AB8], the model predicts [AB15] [AB9] [AB10], on average.</p>
+
+<p>(d) Interpret `R^2` by completing the sentence.</p>
+
+<p>About [AB11]% of the variability in [AB12] is explained by the model, that is, by [AB13].</p>
+
+<p>(e) Calculate the correlation coefficient. Round to four decimal places.<br/>[AB14]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `hat(text{murder}) = -29.901 + 2.559 * text{poverty%}`</p>
+
+<p>(b) When percent in poverty is 0, the model predicts &minus;29.901 annual murders per million. This is obviously not a meaningful value; it just serves to adjust the height of the regression line.</p>
+
+<p>(c) For each additional percentage point of poverty, the model predicts an increase of 2.559 murders per million, on average.</p>
+
+<p>(d) About 70.52% of the variability in murder rates in metropolitan areas is explained by the model, that is, by poverty level.</p>
+
+<p>(e) The slope is positive, so the correlation is positive: `r = sqrt(0.7052) = 0.8398`.</p>

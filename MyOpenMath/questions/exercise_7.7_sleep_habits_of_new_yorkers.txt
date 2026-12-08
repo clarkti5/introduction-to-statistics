@@ -1,0 +1,297 @@
+MyOpenMath question: Exercise 7.7, Sleep habits of New Yorkers
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Sixteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: H0 and HA (symbol drop-down: p, p-hat, mu, x-bar; relation;
+      value) and the point estimate (symbol, then value);
+    Check: independence and normality (multiple choice with the
+      reasoning built in);
+    Calculate: df, SE, T and the two-sided p-value;
+    Conclude: the decision and the conclusion (not shuffled).
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- As in the book's solutions, the test is two-sided; when H0 is rejected,
+  the sign of the point estimate gives the one-sided conclusion. The
+  conclusion choices follow the student's numbers: the decision can be
+  "reject" or "do not reject" depending on the random draw, and the
+  direction follows the sample proportion.
+- The sample is randomized (mean 7.50-7.95 hours, SD 0.60-0.90, n = 25; the minimum and maximum stay within 2.7 SDs of the mean), so some versions reject H0 and some do not. Set $usebook = 1 for the book's numbers.
+- The solutions manual's (e) says "Yes" (because H0 was not rejected at
+  0.05), but the book's own answer key says "No, since the p-value
+  (0.093) is smaller than 1 - 0.90 = 0.10." The key follows the answer
+  key, and the answer follows the version's p-value.
+  The wrong answers were written for this question, not taken from
+  the book.- Extra parts: (c) the meaning of the p-value and (e) whether a 90%
+  interval would include 8 (both multiple choice, following the data).
+  Eighteen parts in all.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.7 (OpenIntro Statistics 4e): Sleep habits of New Yorkers
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,choices,choices,number,number,number,number,choices,choices,choices,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$usebook = 0
+if ($usebook == 1) {
+  $n = 25
+  $xb = 7.73
+  $s = 0.77
+  $mn = 6.17
+  $mx = 9.78
+} else {
+  $n = 25
+  $xb = rand(750,795)/100
+  $s = rand(60,90)/100
+  $mn = round($xb - rand(18,23)*$s/10,2)
+  $mx = round($xb + rand(20,27)*$s/10,2)
+}
+$mu0 = 8
+$alpha = 0.05
+$df = $n - 1
+$se = $s/sqrt($n)
+$dxb = prettyreal($xb,4,"")
+$dse = prettyreal($se,4,"")
+$t = ($xb - $mu0)/$se
+$tat = abs($t)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv = 2*$tup
+$dt = prettyreal($t,2,"")
+$dpv = prettyreal($pv,4,"")
+
+// Prepare
+$syms = array("p","p̂","μ","x̄")
+$rels = array("=","≠")
+// H0 symbol
+$questions[0] = $syms
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 2
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = $mu0
+// HA symbol
+$questions[3] = $syms
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 2
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = $mu0
+// point estimate symbol
+$questions[6] = $syms
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 3
+// point estimate
+$answer[7] = $xb
+$abstolerance[7] = 0.001
+$showanswer[7] = "$dxb"
+
+// Check
+// independence
+$questions[8] = array("The New Yorkers are a random sample (fewer than 10% of New Yorkers), so the observations are independent.","The sample size is at least 10, so the observations are independent.","The sample is large, so independence holds automatically.","The New Yorkers all live in the same city, so they are independent.")
+$answer[8] = 0
+// normality
+$questions[9] = array("Yes, reasonably: n = 25 is less than 30, so we look for clear outliers; all observations are within three standard deviations of the mean (from the min and max), so we proceed, while noting we have not seen the raw data.","No. The sample size is less than 30, so a t procedure can never be used.","Yes, because the sample mean is close to the null value.","Yes, because the standard deviation is small.")
+$answer[9] = 0
+
+// Calculate
+// df
+$answer[10] = $df
+$showanswer[10] = "$n - 1 = $df"
+// SE
+$answer[11] = $se
+$abstolerance[11] = 0.001
+$showanswer[11] = "`$s/sqrt($n) ~~ $dse`"
+// T
+$answer[12] = $t
+$abstolerance[12] = 0.01
+$showanswer[12] = "`($dxb - $mu0)/$dse ~~ $dt`"
+// p-value
+$answer[13] = $pv
+$abstolerance[13] = 0.002
+$showanswer[13] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < $alpha) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = $alpha`, we reject `H_0`."
+  if ($t < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = $alpha`, we do not reject `H_0`."
+}
+$questions[15] = array("The data do not provide convincing evidence that New Yorkers sleep more or less than 8 hours per night on average.","The data provide convincing evidence that the average differs from 8 hours; since the sample mean is above 8, New Yorkers sleep more than 8 hours per night on average.","The data provide convincing evidence that the average differs from 8 hours; since the sample mean is below 8, New Yorkers sleep less than 8 hours per night on average.","The data prove that New Yorkers sleep exactly 8 hours per night on average.")
+$answer[15] = $concl
+$noshuffle[15] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide convincing evidence that New Yorkers sleep more or less than 8 hours per night on average."
+}
+if ($concl == 1) {
+  $dir = "The data provide convincing evidence that the average differs from 8 hours; since the sample mean is above 8, New Yorkers sleep more than 8 hours per night on average."
+}
+if ($concl == 2) {
+  $dir = "The data provide convincing evidence that the average differs from 8 hours; since the sample mean is below 8, New Yorkers sleep less than 8 hours per night on average."
+}
+// decision
+$questions[14] = $decide
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = $reject
+
+$t1df = $df
+$t1v = abs($t)
+$t1m = $t1v
+if ($t1m > 4.3) {
+  $t1m = 4.3
+}
+$t1pts = ""
+for ($i=0..90) {
+  $t1x = -4.5 + 9*$i/90
+  $t1y = 0.4*(1 + $t1x*$t1x/$t1df)^(-($t1df + 1)/2)
+  if ($i > 0) {
+    $t1pts .= ","
+  }
+  $t1pts .= "[" . round($t1x,4) . "," . round($t1y,5) . "]"
+}
+$t1sl = "[" . -4.5 . ",0]"
+for ($i=0..40) {
+  $t1x = -4.5 + ((-$t1m) - (-4.5))*$i/40
+  $t1y = 0.4*(1 + $t1x*$t1x/$t1df)^(-($t1df + 1)/2)
+  $t1sl .= ",[" . round($t1x,4) . "," . round($t1y,5) . "]"
+}
+$t1sl .= ",[" . (-$t1m) . ",0]"
+$t1sr = "[" . $t1m . ",0]"
+for ($i=0..40) {
+  $t1x = $t1m + (4.5 - ($t1m))*$i/40
+  $t1y = 0.4*(1 + $t1x*$t1x/$t1df)^(-($t1df + 1)/2)
+  $t1sr .= ",[" . round($t1x,4) . "," . round($t1y,5) . "]"
+}
+$t1sr .= ",[" . 4.5 . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t1sl . ']);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t1sr . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t1pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t1m) . ',0],[' . (-$t1m) . ',0.46]);text([' . (-$t1m) . ',0.46],"-' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve .= 'line([' . $t1m . ',0],[' . $t1m . ',0.46]);text([' . $t1m . ',0.46],"' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t1df degrees of freedom, both tails beyond the test statistic shaded (the p-value)")
+$hi8 = prettyreal(16 - $xb,2,"")
+// (c)
+$questions[16] = array("If in fact the true mean amount New Yorkers sleep per night were 8 hours, the probability of a random sample of 25 New Yorkers with an average of $xb hours or less (or $hi8 hours or more) would be $dpv.","The p-value is the probability that New Yorkers sleep 8 hours per night on average.","The p-value is the probability that New Yorkers sleep less than 8 hours per night.","The p-value is the proportion of New Yorkers who sleep less than 8 hours.")
+$answer[16] = 0
+if ($pv < 0.10) {
+  $i8 = 0
+} else {
+  $i8 = 1
+}
+$questions[17] = array("No. The p-value is less than 1 - 0.90 = 0.10, so a 90% confidence interval would not include 8.","Yes. The p-value is greater than 1 - 0.90 = 0.10, so a 90% confidence interval would include 8.","Yes. We did not reject H<sub>0</sub> at the 5% level, so 8 must be in every confidence interval.","No. A confidence interval never includes the null value.")
+$answer[17] = $i8
+$noshuffle[17] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>New York is known as &ldquo;the city that never sleeps&rdquo;. A random sample of 25 New Yorkers were asked how much sleep they get per night. Statistical summaries of these data are shown below. The point estimate suggests New Yorkers sleep less than 8 hours a night on average. Is the result statistically significant?</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">n</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">`bar(x)`</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">s</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">min</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">max</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;"></td><td style="padding:2px 10px; text-align:right;">$n</td><td style="padding:2px 10px; text-align:right;">$xb</td><td style="padding:2px 10px; text-align:right;">$s</td><td style="padding:2px 10px; text-align:right;">$mn</td><td style="padding:2px 10px; text-align:right;">$mx</td></tr>
+</table>
+
+<p>(a)&ndash;(d) Conduct the test. Use a significance level of `alpha = 0.05`. Round to four decimal places, except the test statistic (two decimal places).</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB8]</p>
+
+<p>Is the normality condition met?<br/>[AB9]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: `df` = [AB10]</p>
+
+<p>Standard error: `SE` = [AB11]</p>
+
+<p>Test statistic: `T` = [AB12] (round to two decimal places)</p>
+
+<p>p-value: [AB13]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB14]</p>
+
+<p>Which conclusion is correct?<br/>[AB15]</p>
+
+<p>(c) Interpret the p-value in this context.<br/>[AB16]</p>
+
+<p>(e) If you were to construct a 90% confidence interval that corresponded to this hypothesis test, would you expect 8 hours to be in the interval?<br/>[AB17]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p><strong>Prepare.</strong> `H_0: mu = $mu0`, `H_A: mu != $mu0`. The point estimate is `bar(x) = $dxb`.</p>
+
+<p><strong>Check.</strong> The New Yorkers are a random sample (fewer than 10% of New Yorkers), so the observations are independent. Yes, reasonably: n = 25 is less than 30, so we look for clear outliers; all observations are within three standard deviations of the mean (from the min and max), so we proceed, while noting we have not seen the raw data.</p>
+
+<p><strong>Calculate.</strong> `SE = s/sqrt(n) = $s/sqrt($n) ~~ $dse`. `T = (bar(x) - $mu0)/(SE) = ($dxb - $mu0)/$dse ~~ $dt` with `df = $n - 1 = $df`, so the p-value is $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec $dir</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>
+
+<p>(c) If in fact the true population mean of the amount New Yorkers sleep per night was 8 hours, the probability of getting a random sample of 25 New Yorkers where the average amount of sleep is $xb hours per night or less (or $hi8 hours or more) is $dpv.</p>
+
+<p>(e) A 90% interval corresponds to a two-sided test at the 0.10 level: 8 hours is in the interval exactly when the p-value is greater than 0.10. Here the p-value is $dpv.</p>

@@ -1,0 +1,60 @@
+MyOpenMath question: Reading 7.4, Guided Practice 7.36, A blood pressure trial: power with 500 per group
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: SE (accepts 0.7589 and the book's 0.76),
+  the rejection boundary (1.4875 to 1.49), Z (within 0.01), and the power
+  (0.9767 to 0.9769).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.4: Guided Practice 7.36, A blood pressure trial: power with 500 per group (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number"
+
+loadlibrary("stats")
+$answer[0] = 0.75945
+$abstolerance[0] = 0.00065
+$showanswer[0] = "sqrt(12²/500 + 12²/500) ≈ 0.7589"
+$answer[1] = 1.48875
+$abstolerance[1] = 0.00135
+$showanswer[1] = "1.96 × 0.76 ≈ 1.49"
+$answer[2] = 1.99
+$abstolerance[2] = 0.01
+$showanswer[2] = "(-1.49 - (-3))/0.76 ≈ 1.99"
+$answer[3] = 0.9768
+$abstolerance[3] = 0.0002
+$showanswer[3] = "about 0.977"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A pharmaceutical company has developed a new drug for lowering blood pressure and is preparing a clinical trial. They recruit people who are taking a particular standard blood pressure medication; people in the control group will continue to take their current medication. Previous studies suggest the standard deviation of patients&rsquo; systolic blood pressures will be about 12 mmHg, with a roughly symmetric distribution.</p><p>The <em>power</em> of a test is the probability of rejecting `H_0` when the alternative is true. For large samples, the difference in sample means is approximately normal, so we can use the normal distribution (with software) in place of the `t`-distribution.</p><p>Calculate the power to detect a change of &minus;3 mmHg when using a sample size of 500 per group, with `alpha = 0.05`. Round to four decimal places, except Z (two).</p>
+
+<p>Standard error: [AB0]</p>
+<p>The rejection regions are below `-c` and above `c`, where `c` = [AB1]</p>
+<p>If `mu_(trmt) - mu_(ctrl) = -3`, the Z-score of the boundary `-c` is `Z` = [AB2]</p>
+<p>Power (probability of rejecting `H_0`): [AB3]</p>
+
+<p><small>Guided Practice 7.36, OpenIntro Statistics Section 7.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The standard error is `SE = sqrt(12^2/500 + 12^2/500) ~~ 0.76`. (b) & (c) The rejection regions are the areas outside `+-0.76 xx 1.96 = +-1.49`. (d) The alternative distribution, where `mu_(trmt) - mu_(ctrl) = -3`, is normal with mean &minus;3 and standard deviation 0.76. We compute the Z-score and find the tail area: `Z = (-1.49 - (-3))/0.76 ~~ 1.99 -> 0.977`. With 500 patients per group, we would be about 97.7% sure (or more) that we&rsquo;d detect any effects that are at least 3 mmHg in size.</p>

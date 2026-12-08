@@ -1,0 +1,50 @@
+MyOpenMath question: Reading 6.4, Guided Practice 6.39, iPod sellers: expected hiders in the Positive Assumption group
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One part (two decimal places, within 0.01).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.4: Guided Practice 6.39, iPod sellers: expected hiders in the Positive Assumption group (OpenIntro Statistics 4e)
+$anstypes = "number"
+
+loadlibrary("stats")
+$answer[0] = 52.67
+$abstolerance[0] = 0.01
+$showanswer[0] = "(1 - 0.2785) × 73 ≈ 52.67"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>Researchers recruited 219 participants to sell a used iPod that was known to have frozen twice in the past. Scripted buyers ended the conversation with one of three questions: <em>General</em>: &ldquo;What can you tell me about it?&rdquo;; <em>Positive Assumption</em>: &ldquo;It doesn&rsquo;t have any problems, does it?&rdquo;; <em>Negative Assumption</em>: &ldquo;What problems does it have?&rdquo; The response is whether the seller disclosed the freezing problem.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">General</th><th style="padding:0.2em 0.7em;">Positive Assumption</th><th style="padding:0.2em 0.7em;">Negative Assumption</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Disclose problem</td><td style="padding:0.2em 0.7em; text-align:center;">2</td><td style="padding:0.2em 0.7em; text-align:center;">23</td><td style="padding:0.2em 0.7em; text-align:center;">36</td><td style="padding:0.2em 0.7em; text-align:center;">61</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Hide problem</td><td style="padding:0.2em 0.7em; text-align:center;">71</td><td style="padding:0.2em 0.7em; text-align:center;">50</td><td style="padding:0.2em 0.7em; text-align:center;">37</td><td style="padding:0.2em 0.7em; text-align:center;">158</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">73</td><td style="padding:0.2em 0.7em; text-align:center;">73</td><td style="padding:0.2em 0.7em; text-align:center;">73</td><td style="padding:0.2em 0.7em; text-align:center;">219</td></tr>
+</table><p>If the questions were actually equally effective, meaning about 27.85% of respondents would disclose the freezing issue regardless of the question, about how many sellers would we expect to <em>hide</em> the problem in the Positive Assumption group? Round to two decimal places. [AB0]</p>
+
+<p><small>Guided Practice 6.39, OpenIntro Statistics Section 6.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We would expect `(1 - 0.2785) xx 73 ~~ 52.67`. It is okay that this result, like the result from Example 6.38, is a fraction.</p>

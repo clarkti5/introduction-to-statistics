@@ -1,0 +1,73 @@
+MyOpenMath question: Reading 7.1, Example 7.16, Cherry Blossom Race: the test
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Six parts, equally weighted (the Calculate and Conclude steps; the
+  hypotheses and conditions are Guided Practices 7.14 and 7.15): SE
+  (accepts 1.6980 and the book's 1.70), df, T, the two-sided p-value, the
+  decision, and the conclusion (not shuffled; the direction follows the
+  sign of x̄ - 93.29).
+- t-distribution conventions as in the Chapter 7 exercises: t* from software
+  (four decimal places, within 0.01, so a t-table value counts), SE to four
+  decimal places, T to two decimal places (within 0.01), two-sided p-values
+  to four decimal places (within 0.002).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.1: Example 7.16, Cherry Blossom Race: the test (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number,choices,choices"
+
+loadlibrary("stats")
+$answer[0] = 1.699
+$abstolerance[0] = 0.0011
+$showanswer[0] = "16.98/sqrt(100) = 1.6980"
+$answer[1] = 99
+$answer[2] = 2.37
+$abstolerance[2] = 0.01
+$showanswer[2] = "(97.32 - 93.29)/1.698 ≈ 2.37"
+$answer[3] = 0.0196
+$abstolerance[3] = 0.002
+$showanswer[3] = "0.0196 (the book: 0.02)"
+$questions[4] = array("Reject H₀","Do not reject H₀")
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+$questions[5] = array("The data do not provide strong evidence that the 2017 average run time differs from 2006.","The data provide strong evidence that the average run time differs; since x̄ = 97.32 is above 93.29, runners were slower on average in 2017 than in 2006.","The data provide strong evidence that the average run time differs; since x̄ = 97.32 is above 93.29, runners were faster on average in 2017 than in 2006.","The data prove every 2017 runner was slower.")
+$answer[5] = 1
+$noshuffle[5] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Is the typical US runner getting faster or slower over time? The Cherry Blossom Race is a 10-mile race in Washington, DC each spring. The average time for all runners who finished in 2006 was 93.29 minutes. We use data from a simple random sample of 100 participants in the 2017 race to determine whether runners are getting faster or slower, versus the other possibility that there has been no change.</p><p>Use software (such as GeoGebra&rsquo;s probability calculator) for areas and cutoffs of the `t`-distribution.</p><p>We test `H_0: mu = 93.29` against `H_A: mu != 93.29`, and the conditions are satisfied. The sample mean and standard deviation of the 100 runners are 97.32 and 16.98 minutes. Find the test statistic and p-value, and draw a conclusion using `alpha = 0.05`. Round to four decimal places, except T (two).</p>
+
+<p>`SE` = [AB0]</p>
+<p>`df` = [AB1]</p>
+<p>`T` = [AB2]</p>
+<p>p-value: [AB3]</p>
+<p>Decision: [AB4]</p>
+<p>Conclusion:<br/>[AB5]</p>
+
+<p><small>Example 7.16, OpenIntro Statistics Section 7.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>To find the test statistic (T-score), we first must determine the standard error: `SE = 16.98/sqrt(100) ~~ 1.70`. Now we can compute the T-score using the sample mean (97.32), null value (93.29), and `SE`: `T = (97.32 - 93.29)/1.70 ~~ 2.37`. For `df = 100 - 1 = 99`, statistical software gives a one-tail area of about 0.01, which we double to get the p-value: about 0.02 (0.0196). Because the p-value is smaller than 0.05, we reject the null hypothesis. That is, the data provide strong evidence that the average run time for the Cherry Blossom Run in 2017 is different than the 2006 average. Since the observed value is above the null value and we have rejected the null hypothesis, we would conclude that runners in the race were slower on average in 2017 than in 2006.</p>

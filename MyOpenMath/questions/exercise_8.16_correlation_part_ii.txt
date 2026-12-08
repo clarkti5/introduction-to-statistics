@@ -1,0 +1,72 @@
+MyOpenMath question: Exercise 8.16, Correlation, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 3 number parts, each exactly 1.
+- Randomized: the dollar amount ($2,000-$8,000 in steps of $500) and the
+  percents (10-40% more, 5-20% less). Set $usebook = 1 for the book's
+  $5,000, 25% and 15%. The answer is always 1: each is a perfect linear
+  relationship with a positive slope.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.16 (OpenIntro Statistics 4e): Correlation, Part II
+$anstypes = "number,number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $amtn = 5000
+  $pm = 25
+  $pl = 15
+} else {
+  $amtn = 500*rand(4,16)
+  $pm = 5*rand(2,8)
+  $pl = rand(5,20)
+}
+$amt = prettyint($amtn)
+$mm = round(1 + $pm/100,2)
+$ml = round(1 - $pl/100,2)
+// a
+$answer[0] = 1
+$showanswer[0] = "1"
+// b
+$answer[1] = 1
+$showanswer[1] = "1"
+// c
+$answer[2] = 1
+$showanswer[2] = "1"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>What would be the correlation between the annual salaries of males and females at a company if for a certain type of position men always made</p>
+
+<p>(a) &#36;$amt more than women?<br/>[AB0]</p>
+
+<p>(b) $pm% more than women?<br/>[AB1]</p>
+
+<p>(c) $pl% less than women?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>In each part, we may write the pay for men as a linear function of the women&rsquo;s pay:</p>
+<p>(a) `text{pay}_M = text{pay}_W + $amtn`. (b) `text{pay}_M = $mm * text{pay}_W`. (c) `text{pay}_M = $ml * text{pay}_W`.</p>
+<p>Therefore, the correlation will be exactly 1 in all three parts (each is a perfect linear relationship with a positive slope). Alternatively, we can create a mock data set, such as 3 women with salaries &#36;15,000, &#36;25,000, and &#36;35,000, find the men&rsquo;s salaries from each rule, and plot them: the points line up on a straight line, giving a correlation of 1.</p>

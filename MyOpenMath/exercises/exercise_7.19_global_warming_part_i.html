@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 7.19: Global warming, Part I</title>
+<meta name="exercise-number" content="7.19">
+<meta name="exercise-title" content="Global warming, Part I">
+<meta name="exercise-label" content="global_warming_v2_1">
+<meta name="chapter" content="7">
+<meta name="section" content="7.2 Paired data">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="global_warming_v2_1" data-number="7.19">
+<p><span class="eoce-num">7.19</span> <strong class="eoce-title">Global warming, Part I.</strong> Let’s consider a limited set of climate data, examining temperature differences in 1948 vs 2018. We sampled 197 locations from the National Oceanic and Atmospheric Administration’s (NOAA) historical data, where the data was available for both years of interest. We want to know: were there more days with temperatures exceeding 90°F in 2018 or in 1948? The difference in number of days exceeding 90°F (number of days in 2018 - number of days in 1948) was calculated for each of the 197 locations. The average of these differences was 2.9 days with a standard deviation of 17.2 days. We are interested in determining whether these data provide strong evidence that there were more days in 2018 that exceeded 90°F from NOAA’s weather stations.</p>
+<ol class="parts" type="a">
+<li><p>Is there a relationship between the observations collected in 1948 and 2018? Or are the observations in the two groups independent? Explain.</p></li>
+<li><p>Write hypotheses for this research in symbols and in words.</p></li>
+<li><p>Check the conditions required to complete this test. A histogram of the differences is given to the right.</p></li>
+<li><p>Calculate the test statistic and find the p-value.</p></li>
+<li><p>Use <span class="math inline">\(\alpha = 0.05\)</span> to evaluate the test, and interpret your conclusion in context.</p></li>
+<li><p>What type of error might we have made? Explain in context what the error means.</p></li>
+<li><p>Based on the results of this hypothesis test, would you expect a confidence interval for the average difference between the number of days exceeding 90°F from 1948 and 2018 to include 0? Explain your reasoning.</p></li>
+</ol>
+<p><img alt='A histogram is shown for "Differences in Number of Days", which has bins between -70 and 60, where the bin width is 10. There is a prominent peak around zero, where much of the data lies between -40 and positive 40. The non-zero bins beyond this range are -70 to -60 has a bin height of 1, the 40 to 50 bin has a bin height of 2, and the 50 to 60 bin has a bin height of 1.' class="oi-figure" src="figures/global_warming_v2_1_diffs.svg" style="max-width:100%"/></p>
+
+</div>
+<p class="source"><span class="source-label">Source:</span> NOAA, <a href="https://www.openintro.org/redirect.php?go=textbook-noaa_1948_2018">www.ncdc.noaa.gov/cdo-web/datasets</a>, April 24, 2019.</p>
+<h2>Solution</h2>
+<div class="solution"><p>(a) For each observation in one data set, there is exactly one specially corresponding observation in the other data set for the same geographic location. The data are paired. (b) <span class="math inline">\(H_0: \mu_{\text{diff}} = 0\)</span> (There is no difference in average number of days exceeding 90°F in 1948 and 2018 for NOAA stations.) <span class="math inline">\(H_A: \mu_{\text{diff}} \neq 0\)</span> (There is a difference.) (c) Locations were randomly sampled, so independence is reasonable. The sample size is at least 30, so we’re just looking for particularly extreme outliers: none are present (the observation off left in the histogram would be considered a clear outlier, but not a particularly extreme one). Therefore, the conditions are satisfied. (d) <span class="math inline">\(SE = 17.2 / \sqrt{197} = 1.23\)</span>. <span class="math inline">\(T = \frac{2.9 - 0}{1.23} = 2.36\)</span> with degrees of freedom <span class="math inline">\(df = 197 - 1 = 196\)</span>. This leads to a one-tail area of 0.0096 and a p-value of about 0.019. (e) Since the p-value is less than 0.05, we reject <span class="math inline">\(H_0\)</span>. The data provide strong evidence that NOAA stations observed more 90°F days in 2018 than in 1948. (f) Type 1 Error, since we may have incorrectly rejected <span class="math inline">\(H_0\)</span>. This error would mean that NOAA stations did not actually observe a decrease, but the sample we took just so happened to make it appear that this was the case. (g) No, since we rejected <span class="math inline">\(H_0\)</span>, which had a null value of 0.</p></div>
+<p class="meta">Exercise 7.19, from <a href="../../ch_inference_for_means/HTML/7-2-paired-data.html#global_warming_v2_1">7.2 Paired data</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

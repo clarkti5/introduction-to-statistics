@@ -1,0 +1,59 @@
+MyOpenMath question: Reading 2.1, Guided Practice 2.17, Which statistics are affected by extreme observations?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted (drop-downs).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.1: Guided Practice 2.17, Which statistics are affected by extreme observations? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("the mean","the median")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("the standard deviation","the IQR")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The table shows how summary statistics of the interest rates change if the largest observation, 26.3%, had instead been 15% or 35%.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;">scenario</th><th style="padding:0.2em 0.7em;">median</th><th style="padding:0.2em 0.7em;">IQR</th><th style="padding:0.2em 0.7em;">`bar(x)`</th><th style="padding:0.2em 0.7em;">`s`</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">original interest_rate data</td><td style="padding:0.2em 0.7em; text-align:center;">9.93%</td><td style="padding:0.2em 0.7em; text-align:center;">5.76%</td><td style="padding:0.2em 0.7em; text-align:center;">11.57%</td><td style="padding:0.2em 0.7em; text-align:center;">5.05%</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">move 26.3% &rarr; 15%</td><td style="padding:0.2em 0.7em; text-align:center;">9.93%</td><td style="padding:0.2em 0.7em; text-align:center;">5.76%</td><td style="padding:0.2em 0.7em; text-align:center;">11.34%</td><td style="padding:0.2em 0.7em; text-align:center;">4.61%</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">move 26.3% &rarr; 35%</td><td style="padding:0.2em 0.7em; text-align:center;">9.93%</td><td style="padding:0.2em 0.7em; text-align:center;">5.76%</td><td style="padding:0.2em 0.7em; text-align:center;">11.74%</td><td style="padding:0.2em 0.7em; text-align:center;">5.68%</td></tr>
+</table>
+
+<p>Which is more affected by extreme observations? [AB0]</p>
+
+<p>Which is more affected by extreme observations? [AB1]</p>
+
+<p><small>Guided Practice 2.17, OpenIntro Statistics Section 2.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The mean is affected more. (b) The standard deviation is affected more. The median and IQR are called robust statistics because extreme observations have little effect on their values; the mean and standard deviation are more heavily influenced by changes in extreme observations.</p>

@@ -1,0 +1,47 @@
+MyOpenMath question: Reading 7.2, Guided Practice 7.20, Should UCLA students always buy on Amazon?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload diffInTextbookPricesF18.png (it is in this folder),
+   set its variable name to:   pricediff
+   and its description to:
+   Histogram of the 68 price differences (UCLA Bookstore price minus Amazon price, in US dollars): most between -$10 and $10, right skewed, with a few large differences out to about $80.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.2: Guided Practice 7.20, Should UCLA students always buy on Amazon? (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("Not necessarily: the average difference is only mildly useful. Amazon is sometimes much cheaper, but often the prices are similar or the bookstore is cheaper, so it's worth checking both, especially if getting the book right away matters.","Yes: Amazon is always cheaper.","No: the bookstore is always cheaper.","Yes: the test proves every book costs less on Amazon.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>We sampled 201 UCLA courses; 68 of the required books could be found on Amazon. Each book has two prices, one at the UCLA Bookstore and one on Amazon, so the data are <em>paired</em>. We analyze the differences, diff = UCLA Bookstore price &minus; Amazon price. The 68 differences have mean `bar(x)_(diff) = 3.58` dollars and standard deviation `s_(diff) = 13.42` dollars; the books are a simple random sample.</p>
+<p style="text-align:center;">$pricediff</p><p>We have strong evidence that Amazon is, on average, less expensive. How should this conclusion affect UCLA student buying habits? Should UCLA students always buy their books on Amazon?<br/>[AB0]</p>
+
+<p><small>Guided Practice 7.20, OpenIntro Statistics Section 7.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The average price difference is only mildly useful for this question. Examine the distribution of differences. There are certainly a handful of cases where Amazon prices are far below the UCLA Bookstore&rsquo;s, which suggests it is worth checking Amazon (and probably other online sites) before purchasing. However, in many cases the Amazon price is above what the UCLA Bookstore charges, and most of the time the price isn&rsquo;t that different. Ultimately, if getting a book immediately from the bookstore is notably more convenient, it&rsquo;s likely a good idea to go with the UCLA Bookstore unless the price difference on a specific book happens to be quite large.</p>

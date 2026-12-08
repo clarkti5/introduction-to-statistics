@@ -1,0 +1,71 @@
+MyOpenMath question: Exercise 1.21, Internet use and life expectancy
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload internetlifeexpectancy.png (it is in this folder),
+   set its variable name to:   lifeexp
+   and its description to:
+   A scatterplot of life expectancy at birth (vertical axis, 50 to 90 years) against percent internet users (horizontal axis, 0% to 100%) for 208 countries. Life expectancy rises steeply as internet use goes from 0% to about 20%, then levels off at around 75 to 82 years for countries with higher internet use.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three multiple-choice parts, equally weighted: (a) describing the
+  relationship, (b) the type of study, (c) a possible confounding
+  variable and its effect.
+- The book asks students to describe and to state a confounder. Here
+  each is multiple choice so it is graded automatically; the wrong
+  answers were written for this question, not taken from the book. The
+  manual notes that answers to (c) may vary; wealth is the one offered.
+- The scatterplot was converted from the book's SVG to PNG for upload.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.21 (OpenIntro Statistics 4e): Internet use and life expectancy
+$anstypes = "choices,choices,choices"
+
+// (a)
+$questions[0] = array("Positive and nonlinear, and somewhat strong: countries with a higher percentage of internet users tend to have higher life expectancies, but the rise trails off before about 80 years","Positive and linear: life expectancy increases by the same amount for each additional percent of internet users","Negative: countries with a higher percentage of internet users tend to have lower life expectancies","There is no apparent relationship between the two variables")
+$answer[0] = 0
+
+// (b)
+$questions[1] = array("Observational study","Experiment")
+$answer[1] = 0
+$noshuffle[1] = "all"
+
+// (c)
+$questions[2] = array("Wealth: countries whose residents can widely afford the internet can probably also afford basic medical care, which raises life expectancy","The number of countries in the study: with 208 countries, some relationship is bound to appear by chance","Life expectancy itself: people who live longer have more years in which to start using the internet","The year the data were collected: internet use was measured in 2009 and life expectancy in 2014")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The following scatterplot was created as part of a study evaluating the relationship between estimated life expectancy at birth (as of 2014) and percentage of internet users (as of 2009) in 208 countries for which such data were available.</p>
+
+<p style="text-align:center;">$lifeexp</p>
+
+<p>(a) Which of the following best describes the relationship between life expectancy and percentage of internet users?<br/>[AB0]</p>
+
+<p>(b) What type of study is this?<br/>[AB1]</p>
+
+<p>(c) Which of the following is a possible confounding variable that might explain this relationship, with a description of its potential effect?<br/>[AB2]</p>
+
+<p><small>Source: CIA Factbook, Country Comparisons, 2014. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) The two variables are positively associated. Countries in which a higher percentage of the population have access to the internet also tend to have higher average life expectancies. However rise in life expectancy trails off before around 80 years old, hence resulting in a non-linear relationship between the two variables. The relationship is also somewhat strong.</p>
+
+<p>(b) This is an observational study.</p>
+
+<p>(c) Wealth is one confounding variable. Countries with individuals who can widely afford the internet can probably also afford basic medical care. (Note: Answers may vary.)</p>

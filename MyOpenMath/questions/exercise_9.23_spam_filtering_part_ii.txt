@@ -1,0 +1,119 @@
+MyOpenMath question: Exercise 9.23, Spam filtering, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 8 parts: (a) the logistic equation; (b) the log-odds and probability
+  for a message; (c) multiple choice on the cutoff and its tradeoffs (the
+  exercise asks for an opinion; the key follows the manual's reasoning that
+  the cutoff should be high because misfiled real email is costly).
+- Logistic equation: the left side, log(p̂/(1 − p̂)), is printed; there is a
+  box for the intercept and for each coefficient, with the predictor names
+  printed (tolerance 0.00005: the coefficients are copied from the output).
+- Randomized: the message's four indicator values (each 0 or 1). Set
+  $usebook = 1 for the book's message (0, 1, 0, 0).
+- Tolerances: log-odds 0.005, probability 0.0006 (so a three-decimal answer
+  is accepted).
+- Book numbers: log-odds 0.8148, probability 0.6931 (the manual gives 0.693).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 9.23 (OpenIntro Statistics 4e): Spam filtering, Part II
+$anstypes = "number,number,number,number,number,number,number,choices"
+
+$usebook = 0
+if ($usebook == 1) {
+  $x1 = 0
+  $x2 = 1
+  $x3 = 0
+  $x4 = 0
+} else {
+  $x1 = rand(0,1)
+  $x2 = rand(0,1)
+  $x3 = rand(0,1)
+  $x4 = rand(0,1)
+}
+$lo = -0.8124 - 2.6351*$x1 + 1.6272*$x2 - 1.5881*$x3 - 3.0467*$x4
+$lor = round($lo,4)
+$p = exp($lo)/(1 + exp($lo))
+$pr = round($p,4)
+// intercept
+$answer[0] = -0.8124
+$abstolerance[0] = 5e-05
+$showanswer[0] = "-0.8124"
+// to_multiple
+$answer[1] = -2.6351
+$abstolerance[1] = 5e-05
+$showanswer[1] = "-2.6351"
+// winner
+$answer[2] = 1.6272
+$abstolerance[2] = 5e-05
+$showanswer[2] = "1.6272"
+// format
+$answer[3] = -1.5881
+$abstolerance[3] = 5e-05
+$showanswer[3] = "-1.5881"
+// re_subj
+$answer[4] = -3.0467
+$abstolerance[4] = 5e-05
+$showanswer[4] = "-3.0467"
+$answer[5] = $lo
+$abstolerance[5] = 0.005
+$showanswer[5] = "$lor"
+$answer[6] = $p
+$abstolerance[6] = 0.0006
+$showanswer[6] = "$pr"
+// c
+$questions[7] = array("Pretty high (perhaps 99%): missing a real email is much more disruptive than seeing some spam, and a second model for how important a message is could let the cutoff depend on importance.","Anything above 50%, since the message is then more likely spam than not.","Anything above 10%, since it is better to be safe and catch all spam.","Exactly the model&rsquo;s intercept, converted to a probability.")
+$answer[7] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>In "Spam filtering, Part I", we encountered a data set where we applied logistic regression to aid in spam classification for individual emails. In this exercise, we&rsquo;ve taken a small set of these variables and fit a formal model with the following output:</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">z value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|z|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">-0.8124</td><td style="padding:2px 10px; text-align:right;">0.0870</td><td style="padding:2px 10px; text-align:right;">-9.34</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">to_multiple</td><td style="padding:2px 10px; text-align:right;">-2.6351</td><td style="padding:2px 10px; text-align:right;">0.3036</td><td style="padding:2px 10px; text-align:right;">-8.68</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">winner</td><td style="padding:2px 10px; text-align:right;">1.6272</td><td style="padding:2px 10px; text-align:right;">0.3185</td><td style="padding:2px 10px; text-align:right;">5.11</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">format</td><td style="padding:2px 10px; text-align:right;">-1.5881</td><td style="padding:2px 10px; text-align:right;">0.1196</td><td style="padding:2px 10px; text-align:right;">-13.28</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">re_subj</td><td style="padding:2px 10px; text-align:right;">-3.0467</td><td style="padding:2px 10px; text-align:right;">0.3625</td><td style="padding:2px 10px; text-align:right;">-8.40</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+</table>
+
+<p>(a) Write down the model using the coefficients from the model fit.</p>
+<p>`log(hat(p)/(1 - hat(p)))` = [AB0] + [AB1] &times; to_multiple + [AB2] &times; winner + [AB3] &times; format + [AB4] &times; re_subj</p>
+
+<p>(b) Suppose we have an observation where to_multiple = $x1, winner = $x2, format = $x3, and re_subj = $x4.</p>
+
+<p>Calculate the log-odds, `log(hat(p)/(1 - hat(p)))`, for this message. Round to four decimal places.<br/>[AB5]</p>
+
+<p>What is the predicted probability that this message is spam? Round to four decimal places.<br/>[AB6]</p>
+
+<p>(c) Put yourself in the shoes of a data scientist working on a spam filter. For a given message, how high must the probability that a message is spam be before you think it would be reasonable to put it in a spambox (which the user is unlikely to check)? Which reasoning is best?<br/>[AB7]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `log(hat(p)/(1 - hat(p))) = -0.8124 - 2.6351 xx text{to_multiple} + 1.6272 xx text{winner} - 1.5881 xx text{format} - 3.0467 xx text{re_subj}`</p>
+
+<p>(b) `log(hat(p)/(1 - hat(p))) = -0.8124 - 2.6351 xx $x1 + 1.6272 xx $x2 - 1.5881 xx $x3 - 3.0467 xx $x4 = $lor`, so `hat(p) = e^($lor)/(1 + e^($lor)) = $pr`.</p>
+
+<p>(c) It should probably be pretty high, since it could be very disruptive to the person using the email service if they are missing emails that aren&rsquo;t spam. Even only a 90% chance that a message is spam is probably enough to warrant keeping it in the inbox. Maybe a probability of 99% would be a reasonable cutoff. As for other ideas to make it even better, it may be worth building a second model that tries to classify the importance of an email message. If we have both the spam model and the importance model, we now have a better way to think about cost-benefit tradeoffs. For instance, perhaps we would be willing to have a lower probability-of-spam threshold for messages we were confident were not important, and perhaps we want an even higher probability threshold (e.g. 99.99%) for emails we are pretty sure are important.</p>

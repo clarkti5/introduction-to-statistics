@@ -1,0 +1,143 @@
+MyOpenMath question: Exercise 8.22, Nutrition at Starbucks, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload starbucks_cals_carbos.png (it is in this folder),
+   set its variable name to:   sb
+   and its description to:
+   Three plots for Starbucks food items. Left: carbohydrates (about 20 to 80 grams) against calories (about 100 to 500) with an upward least squares line; items under 200 calories cluster tightly at 18 to 25 grams, and items with more calories are much more spread out. Middle: residuals against calories; the residuals are near 0 for low-calorie items and spread from about -20 to 20 for higher-calorie items. Right: a histogram of the residuals, roughly bell-shaped and centered at 0.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 13 parts: (a) direction, form and strength drop-downs (key: positive,
+  linear, moderate, as in the manual) and a multiple-choice part on the
+  non-constant variance and clusters; (b) explanatory and response
+  drop-downs; (c) multiple choice; (d) four condition verdicts and an
+  overall verdict.
+- Describing a relationship: direction, form and strength drop-downs
+  (strength: weak / weak-to-moderate / moderate / moderate-to-strong /
+  strong), keyed to the solutions manual's description.
+- Conditions: each of the four conditions for least squares (linearity,
+  independence, nearly normal residuals, constant variability) is a
+  multiple-choice part with three verdicts in a fixed order (met / not met
+  or questionable / cannot check, so must assume), each with a reason. The
+  book asks students to check these visually without reporting them; the
+  key follows the scatterplot.
+- The manual discusses linearity (appears linear) and constant variability
+  (violated). The verdicts for independence (cannot check, so must assume:
+  the menu items are not a random sample) and nearly normal residuals (met:
+  the histogram is roughly bell-shaped) are read from the exercise and plots.
+- Nothing is randomized: the exercise has a figure of the data.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.22 (OpenIntro Statistics 4e): Nutrition at Starbucks, Part I
+$anstypes = "choices,choices,choices,choices,choices,choices,choices,choices,choices,choices,choices,choices"
+
+$dirs = array("positive","negative","no clear direction")
+$forms = array("linear","curved (nonlinear)")
+$strs = array("weak","weak-to-moderate","moderate","moderate-to-strong","strong")
+// direction
+$questions[0] = $dirs
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// form
+$questions[1] = $forms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// strength
+$questions[2] = $strs
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 2
+$questions[3] = array("The amount of carbohydrates is more variable for items with more calories (non-constant variance), and there appear to be two clusters: about a dozen items in the lower left and a larger group on the right.","The relationship is clearly curved.","The variability in carbohydrates is the same for all calorie counts.","There is one extreme outlier that determines the line.")
+$answer[3] = 0
+$vars = array("number of calories","amount of carbohydrates (in grams)")
+// explanatory
+$questions[4] = $vars
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+// response
+$questions[5] = $vars
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 1
+// c
+$questions[6] = array("To predict the amount of carbohydrates from the number of calories, which is useful if only calorie counts are posted.","To predict the number of calories from the amount of carbohydrates, which is posted on every item.","To prove that calories cause carbohydrates.","To find the average number of calories on the menu.")
+$answer[6] = 0
+// linearity
+$questions[7] = array("Met: the scatterplot shows a roughly linear trend.","Not met or questionable: the points follow a curved pattern.","Cannot check, so we must assume it: we have no plot of the data.")
+$answer[7] = 0
+$noshuffle[7] = "all"
+// independence
+$questions[8] = array("Met: the menu items are a random sample.","Not met or questionable: the menu items are listed in alphabetical order.","Cannot check, so we must assume it: the menu items are not a random sample, so we assume one item&rsquo;s values do not affect another&rsquo;s.")
+$answer[8] = 2
+$noshuffle[8] = "all"
+// nearly normal residuals
+$questions[9] = array("Met: the histogram of residuals is roughly bell-shaped and centered at 0.","Not met or questionable: the residuals are strongly skewed.","Cannot check, so we must assume it: we would need a normal probability plot.")
+$answer[9] = 0
+$noshuffle[9] = "all"
+// constant variability
+$questions[10] = array("Met: the residuals have about the same spread at all calorie counts.","Not met or questionable: the residuals are much more spread out for items with more calories.","Cannot check, so we must assume it: we would need a histogram of the residuals.")
+$answer[10] = 1
+$noshuffle[10] = "all"
+$questions[11] = array("No. Even though the relationship appears linear, the constant variability condition is violated.","Yes. The relationship is linear and positive, so all the conditions are met.","No. The relationship is clearly curved.","Yes. The histogram of residuals is bell-shaped, which is all that is needed.")
+$answer[11] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The scatterplot below shows the relationship between the number of calories and amount of carbohydrates (in grams) Starbucks food menu items contain. Since Starbucks only lists the number of calories on the display items, we are interested in predicting the amount of carbs a menu item has based on its calorie content.</p>
+
+<p style="text-align:center;">$sb</p>
+
+<p>(a) Describe the relationship between number of calories and amount of carbohydrates (in grams) that Starbucks food menu items contain.</p>
+<p>Direction: [AB0] &nbsp; Form: [AB1] &nbsp; Strength: [AB2]</p>
+
+<p>Which other feature of the plots is most notable?<br/>[AB3]</p>
+
+<p>(b) What are the explanatory and response variables?</p>
+<p>Explanatory: [AB4] &nbsp; Response: [AB5]</p>
+
+<p>(c) Why might we want to fit a regression line to these data?<br/>[AB6]</p>
+
+<p>(d) Do these data meet the conditions required for fitting a least squares line?</p>
+<p>For each condition for fitting a least squares line, choose the best assessment.</p>
+
+<p>Linearity:<br/>[AB7]</p>
+
+<p>Independent observations:<br/>[AB8]</p>
+
+<p>Nearly normal residuals:<br/>[AB9]</p>
+
+<p>Constant variability:<br/>[AB10]</p>
+
+<p>Overall, should we fit a least squares line to these data?<br/>[AB11]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) There is a positive, moderate, linear association between number of calories and amount of carbohydrates. In addition, the amount of carbohydrates is more variable for menu items with higher calories, indicating non-constant variance. There also appear to be two clusters of data: a patch of about a dozen observations in the lower left and a larger patch on the right side.</p>
+
+<p>(b) Explanatory: number of calories. Response: amount of carbohydrates (in grams).</p>
+
+<p>(c) With a regression line, we can predict the amount of carbohydrates for a given number of calories. This may be useful if only calorie counts for the food items are posted but the amount of carbohydrates in each food item is not readily available.</p>
+
+<p>(d) Even though the relationship appears linear in the scatterplot, the constant variability assumption is violated. We should not fit a least squares line to these data. (Independence must be assumed, and the histogram of residuals is roughly bell-shaped.)</p>

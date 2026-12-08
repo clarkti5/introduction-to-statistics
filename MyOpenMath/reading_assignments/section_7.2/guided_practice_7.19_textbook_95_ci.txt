@@ -1,0 +1,74 @@
+MyOpenMath question: Reading 7.2, Guided Practice 7.19, UCLA vs. Amazon: a 95% confidence interval
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Seven parts, equally weighted: t*, the bounds, and the fill-in
+  interpretation. Bounds accept the software value (0.3317, 6.8283) through
+  the book's (0.32, 6.84), from t* = 2.00 and SE = 1.63.
+- t-distribution conventions as in the Chapter 7 exercises: t* from software
+  (four decimal places, within 0.01, so a t-table value counts), SE to four
+  decimal places, T to two decimal places (within 0.01), two-sided p-values
+  to four decimal places (within 0.002).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 7.2: Guided Practice 7.19, UCLA vs. Amazon: a 95% confidence interval (OpenIntro Statistics 4e)
+$anstypes = "number,number,number,number,choices,number,number"
+
+loadlibrary("stats")
+$answer[0] = 1.996
+$abstolerance[0] = 0.01
+$showanswer[0] = "1.9960"
+$answer[1] = 0.32585
+$abstolerance[1] = 0.00595
+$showanswer[1] = "0.3317"
+$answer[2] = 6.83415
+$abstolerance[2] = 0.00595
+$showanswer[2] = "6.8283"
+$answer[3] = 95
+$subj = array("the average price difference (UCLA Bookstore − Amazon) for all UCLA course books available on Amazon","the average price difference for the 68 books in the sample","the price difference for 95% of UCLA course books")
+$questions[4] = $subj
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+$answer[5] = 0.32585
+$abstolerance[5] = 0.00595
+$showanswer[5] = "0.3317"
+$answer[6] = 6.83415
+$abstolerance[6] = 0.00595
+$showanswer[6] = "6.8283"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>We sampled 201 UCLA courses; 68 of the required books could be found on Amazon. Each book has two prices, one at the UCLA Bookstore and one on Amazon, so the data are <em>paired</em>. We analyze the differences, diff = UCLA Bookstore price &minus; Amazon price. The 68 differences have mean `bar(x)_(diff) = 3.58` dollars and standard deviation `s_(diff) = 13.42` dollars; the books are a simple random sample.</p>
+<p>Use software (such as GeoGebra&rsquo;s probability calculator) for areas and cutoffs of the `t`-distribution.</p><p>The standard error is `SE ~~ 1.6274` with `df = 67`. Create a 95% confidence interval for the average price difference between books at the UCLA Bookstore and books on Amazon. Round to four decimal places.</p>
+
+<p>`t^**_(67)` = [AB0]</p>
+<p>Confidence interval: ( [AB1] , [AB2] )</p>
+
+<p>Interpretation: We are [AB3]% confident that [AB4] is between [AB5] and [AB6].</p>
+
+<p><small>Guided Practice 7.19, OpenIntro Statistics Section 7.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Conditions have already been verified and the standard error computed in Example 7.18. To find the interval, identify `t^**_(67) ~~ 1.9960` (the book uses 2.00), and plug it, the point estimate, and the standard error into the confidence interval formula: `3.58 +- 1.9960 xx 1.6274 -> (0.3317, 6.8283)`. We are 95% confident that Amazon is, on average, between $0.33 and $6.83 less expensive than the UCLA Bookstore for UCLA course books.</p>

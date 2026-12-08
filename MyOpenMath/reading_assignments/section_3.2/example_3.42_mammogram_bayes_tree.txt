@@ -1,0 +1,156 @@
+MyOpenMath question: Reading 3.2, Example 3.42, Breast cancer screening: a positive mammogram
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- The tree is graded on a fill-in tree in the Question Text, built as an
+  HTML table with the branch lines drawn as cell borders, as in Exercise
+  3.19: two drop-downs choose the variable for each level of branches
+  (the same two options, not shuffled), then a box on each branch and a
+  box for each joint probability. Branch probabilities within 0.0001.
+- The Detailed Solution draws the tree with showasciisvg ($tree), followed
+  by the same tree as a table.
+- The joint probabilities are tiny, so they are asked to FIVE decimal
+  places (as in the book: 0.00312, 0.07288), accepted within 0.00001
+  (each exact value ends in 5 at the sixth place, so either rounding
+  counts). P(positive) to five places within 0.00002 (key 0.07287; book
+  0.07288), and P(has BC | positive) to four places within 0.0002 (key
+  0.0427; book 0.0428). Sixteen parts in all.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 3.2: Example 3.42, Breast cancer screening: a positive mammogram (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,number,number,number,number,number,number,number,number,number,number,number,number"
+
+loadlibrary("stats")
+$tvars = array("Breast cancer?","Mammogram")
+$questions[0] = $tvars
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$questions[1] = $tvars
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[0] = 0
+$answer[1] = 1
+$tp0 = 0.0035
+$answer[2] = $tp0
+$abstolerance[2] = 0.0001
+$showanswer[2] = "0.0035"
+$tc00 = 0.89
+$answer[4] = $tc00
+$abstolerance[4] = 0.0001
+$showanswer[4] = "0.89"
+$tj00 = $tp0*$tc00
+$dtj00 = prettyreal($tj00,5,"")
+$answer[8] = $tj00
+$abstolerance[8] = 1e-05
+$showanswer[8] = "0.0035 &times; 0.89 = $dtj00"
+$tc01 = 0.11
+$answer[5] = $tc01
+$abstolerance[5] = 0.0001
+$showanswer[5] = "0.11"
+$tj01 = $tp0*$tc01
+$dtj01 = prettyreal($tj01,5,"")
+$answer[9] = $tj01
+$abstolerance[9] = 1e-05
+$showanswer[9] = "0.0035 &times; 0.11 = $dtj01"
+$tp1 = 0.9965
+$answer[3] = $tp1
+$abstolerance[3] = 0.0001
+$showanswer[3] = "0.9965"
+$tc10 = 0.07
+$answer[6] = $tc10
+$abstolerance[6] = 0.0001
+$showanswer[6] = "0.07"
+$tj10 = $tp1*$tc10
+$dtj10 = prettyreal($tj10,5,"")
+$answer[10] = $tj10
+$abstolerance[10] = 1e-05
+$showanswer[10] = "0.9965 &times; 0.07 = $dtj10"
+$tc11 = 0.93
+$answer[7] = $tc11
+$abstolerance[7] = 0.0001
+$showanswer[7] = "0.93"
+$tj11 = $tp1*$tc11
+$dtj11 = prettyreal($tj11,5,"")
+$answer[11] = $tj11
+$abstolerance[11] = 1e-05
+$showanswer[11] = "0.9965 &times; 0.93 = $dtj11"
+$tree = 'initPicture(0,100,0,66);'
+$tree .= 'line([3,33.4],[30,47.4]);line([3,33.4],[30,19.4]);'
+$tree .= 'line([31,47.4],[58,55.8]);line([31,47.4],[58,39.0]);line([31,19.4],[58,27.8]);line([31,19.4],[58,11.0]);'
+$tree .= 'text([15,63],"Breast cancer?");text([45,63],"Mammogram");'
+$tree .= 'text([15,40.4],"Has BC, 0.0035","above");'
+$tree .= 'text([42,51.6],"Positive, 0.89","above");'
+$tree .= 'text([59,55.8],"' . "0.0035 * 0.89 = $dtj00" . '","right");'
+$tree .= 'text([42,43.2],"Negative, 0.11","below");'
+$tree .= 'text([59,39.0],"' . "0.0035 * 0.11 = $dtj01" . '","right");'
+$tree .= 'text([15,26.4],"No BC, 0.9965","below");'
+$tree .= 'text([42,23.6],"Positive, 0.07","above");'
+$tree .= 'text([59,27.8],"' . "0.9965 * 0.07 = $dtj10" . '","right");'
+$tree .= 'text([42,15.2],"Negative, 0.93","below");'
+$tree .= 'text([59,11.0],"' . "0.9965 * 0.93 = $dtj11" . '","right");'
+$treealt = "Tree diagram. First branch, Breast cancer?: Has BC 0.0035; No BC 0.9965. Second branch, Mammogram: after Has BC, Positive 0.89 (joint $dtj00) and Negative 0.11 (joint $dtj01); after No BC, Positive 0.07 (joint $dtj10) and Negative 0.93 (joint $dtj11)."
+$tree = showasciisvg($tree,560,330,$treealt)
+$answer[12] = $tj00+$tj10
+$abstolerance[12] = 2e-05
+$showanswer[12] = "0.00312 + 0.06976 &asymp; 0.07287"
+$answer[13] = $tj00/($tj00+$tj10)
+$abstolerance[13] = 0.0002
+$showanswer[13] = "0.00312/0.07287 &asymp; 0.0427"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>In Canada, about 0.35% of women over 40 will develop breast cancer in any given year. A common screening test for cancer is the mammogram, but this test is not perfect. In about 11% of patients with breast cancer, the test gives a <em>false negative</em>: it indicates a woman does not have breast cancer when she does have breast cancer. Similarly, the test gives a <em>false positive</em> in 7% of patients who do not have breast cancer: it indicates these patients have breast cancer when they actually do not.</p>
+<p>If we tested a random woman over 40 for breast cancer using a mammogram and the test came back positive &ndash; that is, the test suggested the patient has cancer &ndash; what is the probability that the patient actually has breast cancer?</p>
+<p>Organize this information into a tree diagram. Choose the variable for each level of branches, then enter the probability on each branch (four decimal places) and the joint probability at the end of each path (<strong>five</strong> decimal places, since these are small).</p>
+<table style="border-collapse:collapse; margin:0.75em 0;">
+<tr><td></td><td></td><th style="padding:0 6px 6px 6px; text-align:left; font-weight:normal;">[AB0]</th><th style="padding:0 6px 6px 6px; text-align:left; font-weight:normal;">[AB1]</th><th style="padding:0 6px 6px 6px; text-align:left;">Joint probability</th></tr>
+<tr><td rowspan="8" style="padding:0 4px; vertical-align:middle;">&#9679;</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Positive, [AB4]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB8]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Has BC, [AB2]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">Negative, [AB5]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB9]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0; border-bottom:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333;">Positive, [AB6]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB10]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">No BC, [AB3]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-left:2px solid #333;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; border-bottom:2px solid #333; border-left:2px solid #333;">Negative, [AB7]</td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;">[AB11]</td></tr>
+<tr><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom; width:18px; padding:0;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td><td style="padding:0 6px 2px 6px; height:30px; white-space:nowrap; vertical-align:bottom;"></td></tr>
+</table>
+
+<p>Probability of a positive test result, `P(text(mammogram)^+)` (five decimal places): [AB12]</p>
+
+<p>`P(text(has BC) | text(mammogram)^+)` (four decimal places): [AB13]</p>
+
+<p><small>Example 3.42, OpenIntro Statistics Section 3.2. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>A tree diagram of this scenario:</p>
+<p style="text-align:center;">$tree</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Breast cancer?</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Mammogram</th><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Joint probability</th></tr>
+<tr><td style="padding:2px 10px;">Has BC (0.0035)</td><td style="padding:2px 10px;">Positive (0.89)</td><td style="padding:2px 10px;">0.0035 &times; 0.89 = $dtj00</td></tr>
+<tr><td style="padding:2px 10px;">Has BC (0.0035)</td><td style="padding:2px 10px;">Negative (0.11)</td><td style="padding:2px 10px;">0.0035 &times; 0.11 = $dtj01</td></tr>
+<tr><td style="padding:2px 10px;">No BC (0.9965)</td><td style="padding:2px 10px;">Positive (0.07)</td><td style="padding:2px 10px;">0.9965 &times; 0.07 = $dtj10</td></tr>
+<tr><td style="padding:2px 10px;">No BC (0.9965)</td><td style="padding:2px 10px;">Negative (0.93)</td><td style="padding:2px 10px;">0.9965 &times; 0.93 = $dtj11</td></tr>
+</table>
+<p>The probability the patient has breast cancer and the mammogram is positive is `P(text(has BC and mammogram)^+) = P(text(mammogram)^+ | text(has BC)) P(text(has BC)) = 0.89 xx 0.0035 ~~ 0.00312`.</p>
+<p>The probability of a positive test result is the sum of the two corresponding scenarios: `0.0035 xx 0.89 + 0.9965 xx 0.07 ~~ 0.07287`.</p>
+<p>Then if the mammogram screening is positive for a patient, the probability the patient has breast cancer is `0.00312/0.07287 ~~ 0.0427` (the book, using rounded values, gets about 0.0428). That is, even if a patient has a positive mammogram screening, there is still only about a 4% chance that she has breast cancer.</p>

@@ -1,0 +1,71 @@
+MyOpenMath question: Exercise 3.35, American roulette
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Two numbers, equally weighted, rounded to four decimal places (as in
+  the book's answer).
+- The bet is randomized ($1-$5). Set $usebook = 1 for the book's $1 bet.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 3.35 (OpenIntro Statistics 4e): American roulette
+$anstypes = "number,number"
+
+$usebook = 0
+if ($usebook == 1) {
+  $bet = 1
+} else {
+  $bet = rand(1,5)
+}
+$ex = $bet*18/38 - $bet*20/38
+$v = $bet*$bet - $ex*$ex
+$sd = sqrt($v)
+$de = prettyreal($ex,4,"")
+$dv = prettyreal($v,4,"")
+$dsd = prettyreal($sd,4,"")
+// E(winnings)
+$answer[0] = $ex
+$reqdecimals[0] = 4
+$showanswer[0] = "$de"
+// SD(winnings)
+$answer[1] = $sd
+$reqdecimals[1] = 4
+$showanswer[1] = "$dsd"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The game of American roulette involves spinning a wheel with 38 slots: 18 red, 18 black, and 2 green. A ball is spun onto the wheel and will eventually land in a slot, where each slot has an equal chance of capturing the ball. Gamblers can place bets on red or black. If the ball lands on their color, they double their money. If it lands on another color, they lose their money. Suppose you bet &#36;$bet on red. What&rsquo;s the expected value and standard deviation of your winnings? Round to four decimal places.</p>
+
+<p>Expected value = &#36;[AB0]</p>
+
+<p>Standard deviation = &#36;[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="text-align:left; padding:2px 10px; border-bottom:1px solid #000;">Outcome</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">X</th><th style="text-align:right; padding:2px 10px; border-bottom:1px solid #000;">P(X)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Red</td><td style="padding:2px 10px; text-align:right;">$bet</td><td style="padding:2px 10px; text-align:right;">18/38</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">Black or green</td><td style="padding:2px 10px; text-align:right;">&minus;$bet</td><td style="padding:2px 10px; text-align:right;">20/38</td></tr>
+</table>
+
+<p>E(X) = `$bet xx 18/38 + (-$bet) xx 20/38 ~~` $de.</p>
+
+<p>Since X<sup>2</sup> = $bet<sup>2</sup> for every outcome, V(X) = E(X<sup>2</sup>) &minus; E(X)<sup>2</sup> = `$bet^2 - ($de)^2 ~~` $dv, and SD(X) = `sqrt($dv) ~~` $dsd.</p>

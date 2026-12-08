@@ -1,0 +1,28 @@
+MyOpenMath Reading Assignment: Section 4.5, Poisson distribution
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 4.50          Heart attacks in NYC: shape, center, spread
+  2. Reading Check 4.5a    Poisson mean, SD and probabilities (rate 4.4)
+  3. Reading Check 4.5b    When a Poisson model is reasonable
+
+The section has one Example and no Guided Practices, so two Reading
+Checks were written from its text.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 4.5 HTML page is hosted; locally it
+is ch_distributions/HTML/4-5-poisson-distribution.html)
+---------------------------------------------------------------------
+<p><strong>Reading 4.5: Poisson distribution.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 4.5</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

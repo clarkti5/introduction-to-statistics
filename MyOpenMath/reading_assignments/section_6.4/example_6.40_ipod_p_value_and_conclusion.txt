@@ -1,0 +1,62 @@
+MyOpenMath question: Reading 6.4, Example 6.40, iPod sellers: p-value and conclusion
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Three parts, equally weighted: the p-value (four decimal places, so
+  0.0000; within 0.002), the decision, and the conclusion.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 6.4: Example 6.40, iPod sellers: p-value and conclusion (OpenIntro Statistics 4e)
+$anstypes = "number,choices,choices"
+
+loadlibrary("stats")
+$answer[0] = 0
+$abstolerance[0] = 0.002
+$showanswer[0] = "0.0000 (about 0.000000002)"
+$questions[1] = array("Reject H₀","Do not reject H₀")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("The data provide convincing evidence that the question asked affects a seller's likelihood to tell the truth about problems with the iPod.","The data do not provide convincing evidence that the question matters.","The data prove that every seller lies.","The data prove the Negative Assumption question always works.")
+$answer[2] = 0
+$noshuffle[2] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Researchers recruited 219 participants to sell a used iPod that was known to have frozen twice in the past. Scripted buyers ended the conversation with one of three questions: <em>General</em>: &ldquo;What can you tell me about it?&rdquo;; <em>Positive Assumption</em>: &ldquo;It doesn&rsquo;t have any problems, does it?&rdquo;; <em>Negative Assumption</em>: &ldquo;What problems does it have?&rdquo; The response is whether the seller disclosed the freezing problem.</p>
+<table style="border-collapse:collapse; margin:0.5em auto;">
+<tr><th style="padding:0.2em 0.7em;"></th><th style="padding:0.2em 0.7em;">General</th><th style="padding:0.2em 0.7em;">Positive Assumption</th><th style="padding:0.2em 0.7em;">Negative Assumption</th><th style="padding:0.2em 0.7em;">Total</th></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Disclose problem</td><td style="padding:0.2em 0.7em; text-align:center;">2</td><td style="padding:0.2em 0.7em; text-align:center;">23</td><td style="padding:0.2em 0.7em; text-align:center;">36</td><td style="padding:0.2em 0.7em; text-align:center;">61</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Hide problem</td><td style="padding:0.2em 0.7em; text-align:center;">71</td><td style="padding:0.2em 0.7em; text-align:center;">50</td><td style="padding:0.2em 0.7em; text-align:center;">37</td><td style="padding:0.2em 0.7em; text-align:center;">158</td></tr>
+<tr><td style="padding:0.2em 0.7em; text-align:center;">Total</td><td style="padding:0.2em 0.7em; text-align:center;">73</td><td style="padding:0.2em 0.7em; text-align:center;">73</td><td style="padding:0.2em 0.7em; text-align:center;">73</td><td style="padding:0.2em 0.7em; text-align:center;">219</td></tr>
+</table><p>For a two-way table, the expected count for a cell is `(text(row total) xx text(column total))/(text(table total))`. The chi-square statistic is `X^2 = sum (O - E)^2/E` over all cells, with `df = (text(number of rows) - 1) xx (text(number of columns) - 1)`. Use software for chi-square areas.</p><p>`H_0`: the question asked is independent of whether the seller discloses the problem. `H_A`: they are not independent. The test statistic is `X^2 = 40.13` with `df = 2`. Find the p-value and draw a conclusion using `alpha = 0.05`.</p>
+
+<p>p-value (four decimal places): [AB0]</p>
+<p>Decision: [AB1]</p>
+<p>Conclusion:<br/>[AB2]</p>
+
+<p><small>Example 6.40, OpenIntro Statistics Section 6.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Using a computer, we can compute a very precise value for the tail area above `X^2 = 40.13` for a chi-square distribution with 2 degrees of freedom: about 0.000000002, which is 0.0000 to four decimal places. Using a significance level of `alpha = 0.05`, the null hypothesis is rejected since the p-value is smaller. That is, the data provide convincing evidence that the question asked did affect a seller&rsquo;s likelihood to tell the truth about problems with the iPod.</p>

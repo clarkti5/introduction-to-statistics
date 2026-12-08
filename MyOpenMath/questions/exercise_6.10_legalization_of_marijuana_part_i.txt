@@ -1,0 +1,254 @@
+MyOpenMath question: Exercise 6.10, Legalization of marijuana, Part I
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Sixteen parts, equally weighted, in the book's Prepare-Check-Calculate-
+  Conclude steps:
+    Prepare: the parameter (multiple choice) and the point estimate (a
+      symbol drop-down: p, p-hat, mu, x-bar; then its value);
+    Check: the successes and failures (exact), whether both are at least
+      10 (drop-down), and independence (multiple choice with the
+      reasoning built in);
+    Calculate: z*, the standard error, the margin of error, and the
+      bounds;
+    Conclude: a fill-in-the-blank interpretation, "We are __% confident
+      that [drop-down] is between __ and __." The drop-down is not
+      shuffled: the population proportion (correct), the sample
+      proportion, or the proportion in a new sample. The bounds are
+      accepted within 0.001, as in Calculate.
+- Calculations use software values (z* from invnormalcdf), rounded to
+  four decimal places, with tolerances so that a student who rounds
+  along the way is not marked wrong: z* within 0.01 (so 1.64, 1.645 and
+  1.65 all count for 90%), the standard error within 0.0001, and the
+  margin of error and the bounds within 0.001.
+- The survey is randomized (1,400-1,700 residents, 55-65% saying legal; the interval then always lies above 50%). Set $usebook = 1 for the book's numbers (1,578, 61%).
+  The wrong answers were written for this question, not taken from
+  the book.- Extra parts for the book's (a), (c) and (d), all multiple choice:
+  statistic or parameter (shown before the interval), whether the
+  normal model applies, and whether the "majority" headline is
+  justified. Nineteen parts in all.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.10 (OpenIntro Statistics 4e): Legalization of marijuana, Part I
+$anstypes = "choices,choices,number,number,number,choices,choices,number,number,number,number,number,number,choices,number,number,choices,choices,choices"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $n = 1578
+  $pp = 61
+} else {
+  $n = rand(1400,1700)
+  $pp = rand(55,65)
+}
+$x = round($n*$pp/100,0)
+$conf = 95
+$f = $n - $x
+$ph = $x/$n
+$zs = invnormalcdf(1 - (1 - $conf/100)/2,8)
+$se = sqrt($ph*(1-$ph)/$n)
+$me = $zs*$se
+$lo = $ph - $me
+$hi = $ph + $me
+$dph = prettyreal($ph,4,"")
+$dzs = prettyreal($zs,4,"")
+$dse = prettyreal($se,4,"")
+$dme = prettyreal($me,4,"")
+$dlo = prettyreal($lo,4,"")
+$dhi = prettyreal($hi,4,"")
+$plo = prettyreal(100*$lo,2,"")
+$phi = prettyreal(100*$hi,2,"")
+$nzs = -$zs
+$sn = prettyint($n)
+$sx = prettyint($x)
+$sf = prettyint($f)
+
+// Prepare
+// parameter
+$questions[0] = array("p, the proportion of all US residents who think marijuana should be made legal","p̂, the proportion of all US residents who think marijuana should be made legal","p, the proportion of the $sn respondents who said it should be made legal","μ, the mean number of US residents who use marijuana")
+$answer[0] = 0
+$syms = array("p","p̂","μ","x̄")
+// point estimate symbol: p-hat
+$questions[1] = $syms
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 1
+// point estimate
+$answer[2] = $ph
+$reqdecimals[2] = 4
+$showanswer[2] = "`$x/$n ~~ $dph`"
+
+// Check
+// successes
+$answer[3] = $x
+// failures
+$answer[4] = $f
+$sfopts = array("Yes, both are at least 10","No, at least one is less than 10")
+// success-failure
+$questions[5] = $sfopts
+$displayformat[5] = "select"
+$noshuffle[5] = "all"
+$answer[5] = 0
+// independence
+$questions[6] = array("The General Social Survey is a random sample, and $sn is less than 10% of US residents, so the observations are independent.","The sample size is at least 30, so the observations are independent.","The sample proportion is close to 0.5, so the observations are independent.","The sample is large, so independence holds automatically.")
+$answer[6] = 0
+
+// Calculate
+// z*
+$answer[7] = $zs
+$abstolerance[7] = 0.01
+$showanswer[7] = "$dzs"
+// SE
+$answer[8] = $se
+$abstolerance[8] = 0.0001
+$showanswer[8] = "`sqrt($dph(1 - $dph)/$n) ~~ $dse`"
+// ME
+$answer[9] = $me
+$abstolerance[9] = 0.001
+$showanswer[9] = "`$dzs xx $dse ~~ $dme`"
+// lower bound
+$answer[10] = $lo
+$abstolerance[10] = 0.001
+$showanswer[10] = "$dlo"
+// upper bound
+$answer[11] = $hi
+$abstolerance[11] = 0.001
+$showanswer[11] = "$dhi"
+
+// Conclude: fill in the blanks
+$subj = array("the proportion of all US residents who think marijuana should be made legal","the proportion of the $sn respondents who said it should be made legal","the sample proportion in a new random sample of $n US residents")
+// confidence level
+$answer[12] = $conf
+// what the interval is about
+$questions[13] = $subj
+$displayformat[13] = "select"
+$noshuffle[13] = "all"
+$answer[13] = 0
+// lower bound
+$answer[14] = $lo
+$abstolerance[14] = 0.001
+$showanswer[14] = "$dlo"
+// upper bound
+$answer[15] = $hi
+$abstolerance[15] = 0.001
+$showanswer[15] = "$dhi"
+
+$scurve = 'initPicture(-3.7,3.7,-0.117,0.71);'
+$sa3 = $nzs
+if ($sa3 < -3.5) {
+  $sa3 = -3.5
+}
+$sb3 = $zs
+if ($sb3 > 3.5) {
+  $sb3 = 3.5
+}
+$sh3 = "[" . $sa3 . ",0]"
+for ($i=0..40) {
+  $sx3 = $sa3 + ($sb3 - $sa3)*$i/40
+  $sh3 .= ",[" . round($sx3,4) . "," . round(0.398942*exp(-$sx3*$sx3/2),4) . "]"
+}
+$sh3 .= ",[" . $sb3 . ",0]"
+$scurve .= 'stroke="none";fill="lightblue";path([' . $sh3 . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([[-3.5,0.0009],[-3.4,0.0012],[-3.3,0.0017],[-3.2,0.0024],[-3.1,0.0033],[-3,0.0044],[-2.9,0.0060],[-2.8,0.0079],[-2.7,0.0104],[-2.6,0.0136],[-2.5,0.0175],[-2.4,0.0224],[-2.3,0.0283],[-2.2,0.0355],[-2.1,0.0440],[-2,0.0540],[-1.9,0.0656],[-1.8,0.0790],[-1.7,0.0940],[-1.6,0.1109],[-1.5,0.1295],[-1.4,0.1497],[-1.3,0.1714],[-1.2,0.1942],[-1.1,0.2179],[-1,0.2420],[-0.9,0.2661],[-0.8,0.2897],[-0.7,0.3123],[-0.6,0.3332],[-0.5,0.3521],[-0.4,0.3683],[-0.3,0.3814],[-0.2,0.3910],[-0.1,0.3970],[0,0.3989],[0.1,0.3970],[0.2,0.3910],[0.3,0.3814],[0.4,0.3683],[0.5,0.3521],[0.6,0.3332],[0.7,0.3123],[0.8,0.2897],[0.9,0.2661],[1,0.2420],[1.1,0.2179],[1.2,0.1942],[1.3,0.1714],[1.4,0.1497],[1.5,0.1295],[1.6,0.1109],[1.7,0.0940],[1.8,0.0790],[1.9,0.0656],[2,0.0540],[2.1,0.0440],[2.2,0.0355],[2.3,0.0283],[2.4,0.0224],[2.5,0.0175],[2.6,0.0136],[2.7,0.0104],[2.8,0.0079],[2.9,0.0060],[3,0.0044],[3.1,0.0033],[3.2,0.0024],[3.3,0.0017],[3.4,0.0012],[3.5,0.0009]]);'
+$scurve .= 'strokewidth="1";line([-3.6,0],[3.6,0]);'
+$scurve .= 'line([' . (0) . ',0],[' . (0) . ',-0.015]);text([' . (0) . ',-0.015],"' . "0" . '","below");'
+$scurve .= 'line([' . ($nzs) . ',0],[' . ($nzs) . ',0.45]);text([' . ($nzs) . ',0.45],"' . "-" . $dzs . '","above");'
+$scurve .= 'line([' . ($zs) . ',0],[' . ($zs) . ',0.52]);text([' . ($zs) . ',0.52],"' . "" . $dzs . '","above");'
+$scurve = showasciisvg($scurve,420,170,"Standard normal curve with the middle $conf% shaded between -$dzs and $dzs")
+// (a)
+$questions[16] = array("A sample statistic: it is the observed sample proportion.","A population parameter: it describes all US residents.","A population parameter, since the sample is large.","Neither; it is a margin of error.")
+$answer[16] = 0
+// (c)
+$questions[17] = array("Yes. The observations are independent (a random sample of less than 10% of the population) and the success-failure condition is met (about $x successes and $f failures), so the normal model is a good approximation.","No. The sample proportion never follows a normal distribution.","No. The success-failure condition is not met.","Yes, because the sample size is at least 30.")
+$answer[17] = 0
+// (d)
+$questions[18] = array("Yes. The interval lies entirely above 50%, suggesting that the true proportion is greater than 50%.","No. The interval includes 50%.","No. A confidence interval cannot support a claim about a majority.","Yes, but only because the sample proportion is above 50%.")
+$answer[18] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The General Social Survey asked $sn US residents: &ldquo;Do you think the use of marijuana should be made legal, or not?&rdquo; $pp% of the respondents said it should be made legal. Construct a 95% confidence interval for the proportion of US residents who think marijuana should be made legal, and interpret it in the context of the data. Use the number of successes `$x` (that is, $pp% of $sn, rounded). Round to four decimal places.</p>
+
+<p>(a) Is $pp% a sample statistic or a population parameter?<br/>[AB16]</p>
+
+<p>(b) The confidence interval:</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>What parameter is being estimated?<br/>[AB0]</p>
+
+<p>Point estimate: [AB1] = [AB2]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Success-failure condition:</p>
+<p>Successes: [AB3]</p>
+
+<p>Failures: [AB4]</p>
+
+<p>Is the success-failure condition met? [AB5]</p>
+
+<p>Is the independence condition met?<br/>[AB6]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Critical value: `z^**` = [AB7]</p>
+
+<p>Standard error: `SE` = [AB8]</p>
+
+<p>Margin of error: `ME` = [AB9]</p>
+
+<p>Confidence interval: ( [AB10] , [AB11] )</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Complete the interpretation of the confidence interval:</p>
+<p>We are [AB12]% confident that [AB13] is between [AB14] and [AB15].</p>
+
+<p>(c) A critic points out that this 95% confidence interval is only accurate if the statistic follows a normal distribution, or if the normal model is a good approximation. Is this true for these data?<br/>[AB17]</p>
+
+<p>(d) A news piece on this survey&rsquo;s findings states, &ldquo;Majority of Americans think marijuana should be legalized.&rdquo; Based on your confidence interval, is this news piece&rsquo;s statement justified?<br/>[AB18]</p>
+
+<p><small>Source: National Opinion Research Center, General Social Survey, 2018. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) $pp% is a sample statistic; it&rsquo;s the observed sample proportion.</p>
+
+<p>(b)</p>
+
+<p><strong>Prepare.</strong> The parameter is p, the proportion of all US residents who think marijuana should be made legal. The point estimate is `hat(p) = $x/$n ~~ $dph`.</p>
+
+<p><strong>Check.</strong> The General Social Survey is a random sample, and $sn is less than 10% of US residents, so the observations are independent. The success-failure condition is also satisfied, with both $sx successes and $sn &minus; $sx = $sf failures at least 10. Therefore, we can use a normal distribution to model `hat(p)` and construct a confidence interval.</p>
+
+<p><strong>Calculate.</strong> For a $conf% confidence interval, use `z^** = $dzs`.</p>
+<p style="text-align:center;">$scurve</p>
+<p>`SE = sqrt((hat(p)(1 - hat(p)))/n) = sqrt(($dph(1 - $dph))/$n) ~~ $dse`</p>
+<p>`ME = z^** xx SE = $dzs xx $dse ~~ $dme`</p>
+<p>`hat(p) +- ME = $dph +- $dme`, so the interval is ($dlo, $dhi).</p>
+
+<p><strong>Conclude.</strong> We are $conf% confident that the proportion of all US residents who think marijuana should be made legal is between $dlo and $dhi, that is, between $plo% and $phi%.</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>
+
+<p>(c) Independence: the sample is random and comprises less than 10% of the American population. Success-failure: $x successes and $f failures are both greater than 10. Therefore the distribution of the sample proportion is expected to be approximately normal.</p>
+
+<p>(d) Yes, the interval is above 50%, suggesting, with 95% confidence, that the true population proportion of Americans who think marijuana should be legalized is greater than 50%.</p>

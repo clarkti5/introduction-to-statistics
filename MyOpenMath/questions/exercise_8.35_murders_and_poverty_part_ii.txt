@@ -1,0 +1,281 @@
+MyOpenMath question: Exercise 8.35, Murders and poverty, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- 21 parts: (a) hypotheses; (b) the p-value read from the output, the
+  decision and the conclusion; (c) a 95% confidence interval for the slope;
+  (d) whether the test and interval agree (fixed order, keyed to the
+  interval).
+- Randomized (an output table with no graph): the slope estimate (2.450-2.650) and
+  its SE (0.360-0.420) vary around the book's 2.559 and 0.390; the rest of the output is
+  recomputed to stay consistent (T, the p-values, the intercept's SE, s, R²
+  and adjusted R²). Set $usebook = 1 for the book's output. The table shows
+  three decimals, as in the book.
+- Slope test in Prepare-Check-Calculate-Conclude form: hypotheses (symbol /
+  relation / value drop-downs and boxes, with β₁ among b₁, β₀, b₀, ρ, R;
+  two-sided, following the course convention), T and the p-value read from
+  the output, the decision and the conclusion (fixed order, with the
+  direction keyed to the sign of the slope).
+- Slope interval (11 parts): the point estimate and SE (read from the
+  output), df = n - 2, t* (from MyOpenMath's invtcdf; tolerance 0.005 so a
+  table value is accepted), the margin of error and the bounds (tolerance
+  0.002), and the fill-in conclusion sentence.
+- No Check step: the exercise gives only the regression output, so the
+  conditions cannot be checked from what students see.
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.- Book numbers: t* = 2.1009 (df = 18), interval (1.7396, 3.3784); the manual
+  uses t* = 2.10 and gives (1.74, 3.378).
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.35 (OpenIntro Statistics 4e): Murders and poverty, Part II
+$anstypes = "choices,choices,number,choices,choices,number,number,choices,choices,number,number,number,number,number,number,number,number,choices,number,number,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$usebook = 0
+if ($usebook == 1) {
+  $b1 = 2.559
+  $se = 0.390
+} else {
+  $b1 = rand(2450,2650)/1000
+  $se = rand(360,420)/1000
+}
+$n = 20
+$df = $n - 2
+$t = $b1/$se
+$tat = abs($t)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv = 2*$tup
+$b0 = -29.901
+$se0 = 7.789*$se/0.390
+$t0 = $b0/$se0
+$tat = abs($t0)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv0 = 2*$tup
+$s = 5.512*$se/0.390
+$r2 = $t^2/($t^2 + $df)
+$r2a = 1 - (1 - $r2)*($n - 1)/($n - 2)
+$db1 = prettyreal($b1,3,"")
+$dse = prettyreal($se,3,"")
+$dt = prettyreal($t,3,"")
+$dpv = prettyreal($pv,3,"")
+$dse0 = prettyreal($se0,3,"")
+$dt0 = prettyreal($t0,3,"")
+$dpv0 = prettyreal($pv0,3,"")
+$ds = prettyreal($s,3,"")
+$dr2 = prettyreal(100*$r2,2,"")
+$dr2a = prettyreal(100*$r2a,2,"")
+$syb = array("β₁","b₁","β₀","b₀","ρ","R")
+$rels = array("=","≠")
+// H0 symbol beta1
+$questions[0] = $syb
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = 0
+// HA symbol
+$questions[3] = $syb
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = 0
+// p-value from the output
+$answer[6] = $pv
+$abstolerance[6] = 0.0005
+$showanswer[6] = "$dpv"
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < 0.05) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = 0.05`, we reject `H_0`."
+  if ($t < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+$questions[8] = array("The data do not provide convincing evidence that poverty percentage is associated with murder rate.","The data provide convincing evidence that poverty percentage is a significant (positive) predictor of murder rate: the true slope is greater than 0.","The data provide convincing evidence that poverty percentage is a significant (negative) predictor of murder rate: the true slope is less than 0.","The data prove that the sample slope is exactly the true slope.")
+$answer[8] = $concl
+$noshuffle[8] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide convincing evidence that poverty percentage is associated with murder rate."
+}
+if ($concl == 1) {
+  $dir = "The data provide convincing evidence that poverty percentage is a significant (positive) predictor of murder rate: the true slope is greater than 0."
+}
+if ($concl == 2) {
+  $dir = "The data provide convincing evidence that poverty percentage is a significant (negative) predictor of murder rate: the true slope is less than 0."
+}
+// decision
+$questions[7] = $decide
+$displayformat[7] = "select"
+$noshuffle[7] = "all"
+$answer[7] = $reject
+$cconf = 95
+$cts = abs(invtcdf(1 - (1 - $cconf/100)/2,$df,8))
+$cme = $cts*$se
+$clo = $b1 - $cme
+$chi = $b1 + $cme
+$dcts = prettyreal($cts,4,"")
+$dcme = prettyreal($cme,4,"")
+$dclo = prettyreal($clo,4,"")
+$dchi = prettyreal($chi,4,"")
+$subj = array("the average change in annual murders per million for each additional percentage point of poverty (the true slope)","the sample slope for these 20 metropolitan areas","the average murder rate in metropolitan areas","the average poverty rate in metropolitan areas")
+// point estimate
+$answer[9] = $b1
+$abstolerance[9] = 5e-05
+$showanswer[9] = "$db1"
+// SE
+$answer[10] = $se
+$abstolerance[10] = 5e-05
+$showanswer[10] = "$dse"
+// df
+$answer[11] = $df
+// t* (accepts table values)
+$answer[12] = $cts
+$abstolerance[12] = 0.005
+$showanswer[12] = "$dcts"
+// ME
+$answer[13] = $cme
+$abstolerance[13] = 0.002
+$showanswer[13] = "$dcme"
+// lower
+$answer[14] = $clo
+$abstolerance[14] = 0.002
+$showanswer[14] = "$dclo"
+// upper
+$answer[15] = $chi
+$abstolerance[15] = 0.002
+$showanswer[15] = "$dchi"
+// confidence level
+$answer[16] = $cconf
+// what the interval is about
+$questions[17] = $subj
+$displayformat[17] = "select"
+$noshuffle[17] = "all"
+$answer[17] = 0
+// lower
+$answer[18] = $clo
+$abstolerance[18] = 0.002
+$showanswer[18] = "$dclo"
+// upper
+$answer[19] = $chi
+$abstolerance[19] = 0.002
+$showanswer[19] = "$dchi"
+if ($clo > 0 || $chi < 0) {
+  $agree = 0
+} else {
+  $agree = 1
+}
+// (d) agreement
+$questions[20] = array("Yes. We rejected H<sub>0</sub>: β₁ = 0, and the confidence interval does not include 0.","Yes. We did not reject H<sub>0</sub>: β₁ = 0, and the confidence interval includes 0.","No. The test rejected H<sub>0</sub>, but the confidence interval includes 0.","No. A hypothesis test and a confidence interval answer unrelated questions.")
+$answer[20] = $agree
+$noshuffle[20] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Regression output from a model for predicting annual murders per million from percentage living in poverty, based on a random sample of 20 metropolitan areas, is provided below.</p>
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">-29.901</td><td style="padding:2px 10px; text-align:right;">$dse0</td><td style="padding:2px 10px; text-align:right;">$dt0</td><td style="padding:2px 10px; text-align:right;">$dpv0</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">poverty%</td><td style="padding:2px 10px; text-align:right;">$db1</td><td style="padding:2px 10px; text-align:right;">$dse</td><td style="padding:2px 10px; text-align:right;">$dt</td><td style="padding:2px 10px; text-align:right;">$dpv</td></tr>
+</table>
+<p>`s = $ds`, &nbsp; `R^2 = $dr2%`, &nbsp; `R_(adj)^2 = $dr2a%`</p>
+
+<p>(a) What are the hypotheses for evaluating whether poverty percentage is a significant predictor of murder rate? (Use a two-sided test.)</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>(b) State the conclusion of the hypothesis test from part (a) in context of the data. Use `alpha = 0.05`.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+<p>p-value for the slope (from the output) = [AB6]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+<p>Decision: [AB7]</p>
+<p>Which conclusion is correct?<br/>[AB8]</p>
+
+<p>(c) Calculate a 95% confidence interval for the slope, and interpret it in context of the data.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Point estimate `b_1` = [AB9] &nbsp; Standard error = [AB10]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: df = [AB11]</p>
+
+<p>Critical value: `t^**` = [AB12]</p>
+
+<p>Margin of error: `ME` = [AB13]</p>
+
+<p>Confidence interval: ( [AB14] , [AB15] )</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>We are [AB16]% confident that [AB17] is between [AB18] and [AB19].</p>
+
+<p>(d) Do your results from the hypothesis test and the confidence interval agree?<br/>[AB20]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) `H_0`: `beta_1 = 0`. `H_A`: `beta_1 != 0`.</p>
+
+<p>(b) The p-value for this test is $dpv (from the output). $dec The data provide convincing evidence that poverty percentage is a significant predictor of murder rate. (With the book&rsquo;s numbers the p-value is approximately 0.)</p>
+
+<p>(c) `n = 20`, so `df = 20 - 2 = 18` and `t^** = $dcts`. The interval is `$db1 +- $dcts xx $dse = $db1 +- $dcme`, or ($dclo, $dchi). For each percentage point poverty is higher, the murder rate is expected to be higher on average by $dclo to $dchi per million.</p>
+
+<p>(d) Yes: we rejected `H_0`, and the confidence interval does not include 0.</p>

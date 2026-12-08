@@ -1,0 +1,72 @@
+MyOpenMath question: Exercise 2.21, Antibiotic use in children
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload these 2 images (they are in this folder),
+   each with the variable name and description shown:
+   - antibioticbar.png
+     variable name:   abbar
+     description:
+     A horizontal bar plot of relative frequency (0 to about 0.35) for pre-existing conditions, in decreasing order: Prematurity about 0.36, Cardiovascular 0.17, Respiratory 0.14, Trauma 0.11, Neuromuscular 0.11, Genetic/metabolic 0.07, Immunocompromised 0.02, Gastrointestinal 0.02.
+   - antibioticpie.png
+     variable name:   abpie
+     description:
+     A pie chart of the same data. Prematurity is about a third of the pie, Cardiovascular about a sixth, Respiratory and Trauma together about a quarter, and the remaining categories (Neuromuscular, Genetic/metabolic, Immunocompromised, Gastrointestinal) just under a quarter.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three multiple-choice parts, equally weighted. Two images are needed.
+  The wrong answers were written for this question, not taken from
+  the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 2.21 (OpenIntro Statistics 4e): Antibiotic use in children
+$anstypes = "choices,choices,choices"
+
+// (a)
+$questions[0] = array("The order of the categories and their relative frequencies, which can be read from the axis","The proportion of the whole that each category makes up","The number of children in the study","Which categories are numerical")
+$answer[0] = 0
+
+// (b)
+$questions[1] = array("There are no features that are apparent in the pie chart but not in the bar plot","The relative frequency of each category","Which category is the most common","The order of the categories from most to least common")
+$answer[1] = 0
+
+// (c)
+$questions[2] = array("The bar plot, since we can also see the relative frequencies of the categories in it","The pie chart, since it shows how the categories make up the whole","Either one; they show exactly the same features","Neither; a histogram is the best display for categorical data")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The bar plot and the pie chart below show the distribution of pre-existing medical conditions of children involved in a study on the optimal duration of antibiotic use in treatment of tracheitis, which is an upper respiratory infection.</p>
+
+<p style="text-align:center;">$abbar</p>
+<p style="text-align:center;">$abpie</p>
+
+<p>(a) What features are apparent in the bar plot but not in the pie chart?<br/>[AB0]</p>
+
+<p>(b) What features are apparent in the pie chart but not in the bar plot?<br/>[AB1]</p>
+
+<p>(c) Which graph would you prefer to use for displaying these categorical data?<br/>[AB2]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) We see the order of the categories and the relative frequencies in the bar plot.</p>
+
+<p>(b) There are no features that are apparent in the pie chart but not in the bar plot.</p>
+
+<p>(c) We usually prefer to use a bar plot as we can also see the relative frequencies of the categories in this graph.</p>

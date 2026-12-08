@@ -1,0 +1,51 @@
+MyOpenMath question: Reading 1.4, Guided Practice 1.17, The stent study: could a placebo be used?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted, both multiple choice: what a placebo
+  would look like (a sham surgery), and the ethical concern the section
+  raises right after the exercise.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 1.4: Guided Practice 1.17, The stent study: could a placebo be used? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("Yes: a sham surgery, where the patient undergoes surgery but does not receive the full treatment (no stent).","No: a placebo must be a pill.","Yes: give the control group a sugar pill.","No: a control group can never receive a placebo.")
+$answer[0] = 0
+$questions[1] = array("A sham surgery creates additional risk for the patient, while withholding a treatment only maintains the patient's risk.","A sham surgery is more expensive than a sugar pill.","A sham surgery would make the study observational.","A sham surgery would let patients know which group they are in.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>In Section 1.1, researchers tested whether stents were effective at reducing strokes in at-risk patients. Each patient was randomly assigned to a treatment group, which received a stent (a device placed inside a blood vessel) plus medical management, or a control group, which received the same medical management but no stent.</p>
+<p>Could the researchers have employed a placebo? If so, what would that placebo have looked like?<br/>[AB0]</p>
+
+<p>What ethical concern does the section raise about this kind of placebo?<br/>[AB1]</p>
+
+<p><small>Guided Practice 1.17, OpenIntro Statistics Section 1.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Ultimately, can we make patients think they got treated from a surgery? In fact, we can, and some experiments use what&rsquo;s called a sham surgery. In a sham surgery, the patient does undergo surgery, but the patient does not receive the full treatment, though they will still get a placebo effect.</p>
+<p>The main ethical difference from withholding a treatment in an ordinary experiment is that a sham surgery tends to create additional risk, while withholding a treatment only maintains a person&rsquo;s risk.</p>

@@ -1,0 +1,75 @@
+MyOpenMath question: Exercise 6.15, National Health Plan, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: z* (accepted within 0.01) and the sample
+  size, rounded up to a whole number (anything from the value with the
+  software z* to the value with the table z*, 1.65, is accepted).
+- The margin of error is randomized (1%, 1.5%, 2%); the proportion
+  stays as in the book, since the exercise refers back to an earlier one.
+  Set $usebook = 1 for the book's 1%.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 6.15 (OpenIntro Statistics 4e): National Health Plan, Part II
+$anstypes = "number,number"
+
+loadlibrary("stats")
+$usebook = 0
+if ($usebook == 1) {
+  $mep = 1
+} else {
+  $mep = randfrom(array(1,1.5,2))
+}
+$mes = $mep/100
+$ph = 0.55
+$zs = invnormalcdf(1 - (1 - 90/100)/2,8)
+$dzs = prettyreal($zs,4,"")
+// z*
+$answer[0] = $zs
+$abstolerance[0] = 0.01
+$showanswer[0] = "$dzs"
+$ss_zs = invnormalcdf(1 - (1 - 90/100)/2,8)
+$ss_lo = ceil($ss_zs^2*$ph*(1-$ph)/($mes)^2)
+$ss_hi = ceil(1.65^2*$ph*(1-$ph)/($mes)^2)
+if ($ss_hi < $ss_lo) {
+  $ss_t = $ss_lo
+  $ss_lo = $ss_hi
+  $ss_hi = $ss_t
+}
+$answer[1] = ($ss_lo + $ss_hi)/2
+$abstolerance[1] = ($ss_hi - $ss_lo)/2 + 0.5
+$dss_zs = prettyreal($ss_zs,4,"")
+$showanswer[1] = "$ss_lo (using z* = $dss_zs; $ss_hi with z* = 1.65)"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 6.11 presents the results of a poll evaluating support for a generic &ldquo;National Health Plan&rdquo; in the US in 2019, reporting that 55% of Independents are supportive. If we wanted to estimate this number to within $mep% with 90% confidence, what would be an appropriate sample size? Round the critical value to four decimal places.</p>
+
+<p>Critical value: `z^**` = [AB0]</p>
+
+<p>Sample size: [AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>Because a sample proportion (`hat(p) = 0.55`) is available, we use this for the sample size calculations. The margin of error for a 90% confidence interval is `$dzs xx sqrt((p(1 - p))/n)`. We want this to be less than $mes, where we use `hat(p)` in place of p:</p>
+<p>`$dzs^2 (0.55(1 - 0.55))/($mes)^2 <= n`</p>
+<p>From this, we get that n must be at least $ss_lo.</p>

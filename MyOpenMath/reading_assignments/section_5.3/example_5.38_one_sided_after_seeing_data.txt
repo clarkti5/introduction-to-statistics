@@ -1,0 +1,50 @@
+MyOpenMath question: Reading 5.3, Example 5.38, Why not a one-sided test in the direction of the data?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the effective Type 1 Error rate (within 0.0001) and the reason (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 5.3: Example 5.38, Why not a one-sided test in the direction of the data? (OpenIntro Statistics 4e)
+$anstypes = "number,choices"
+
+loadlibrary("stats")
+$answer[0] = 0.1
+$abstolerance[0] = 0.0001
+$showanswer[0] = "0.10"
+$questions[1] = array("Picking the direction after seeing the data means rejecting H₀ in either 5% tail, so the real Type 1 Error rate is 0.10, not 0.05.","One-sided tests always give the wrong answer.","The p-value would be negative.","It would make the Type 1 Error rate smaller.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#eef4fa; border-left:4px solid #2a5d8f; padding:0.4em 0.8em;"><em>Worked example: try it before reading on. You get three tries; then the book&rsquo;s worked solution is shown.</em></p>
+
+<p>Imagine we could pick the direction of a one-sided test after seeing the data, using `alpha = 0.05`: if `hat(p)` is below the null value we test `p &lt; p_0`, and if it is above we test `p &gt; p_0`.</p>
+
+<p>If `H_0` were true, what would the actual Type 1 Error rate be? [AB0]</p>
+
+<p>Why can&rsquo;t we simply run a one-sided test that goes in the direction of the data?<br/>[AB1]</p>
+
+<p><small>Example 5.38, OpenIntro Statistics Section 5.3. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>We&rsquo;ve been building a careful framework that controls for the Type 1 Error, which is the significance level `alpha` in a hypothesis test. If `hat(p)` is smaller than the null value, then a one-sided test where `p &lt; p_0` would mean that any observation in the lower 5% tail of the null distribution would lead to us rejecting `H_0`. If `hat(p)` is larger than the null value, a one-sided test where `p &gt; p_0` would reject for any observation in the upper 5% tail. Then if `H_0` were true, there&rsquo;s a 10% chance of being in one of the two tails, so our testing error is actually `alpha = 0.10`, not 0.05. That is, not being careful about when to use one-sided tests effectively undermines the methods we&rsquo;re working so hard to develop and utilize.</p>

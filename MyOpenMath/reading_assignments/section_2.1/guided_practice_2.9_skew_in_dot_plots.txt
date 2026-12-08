@@ -1,0 +1,68 @@
+MyOpenMath question: Reading 2.1, Guided Practice 2.9, Seeing skew in dot plots and histograms
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload loan_int_rate_dot_plot.png (it is in this folder),
+   set its variable name to:   dotplot
+   and its description to:
+   Dot plot of interest_rate for the 50 loans (5% to 27%), with the mean marked by a red triangle near 11.6%.
+Under "Image files", upload loan_int_rate_dot_plot_stacked.png (it is in this folder),
+   set its variable name to:   stacked
+   and its description to:
+   Stacked dot plot of interest_rate for the 50 loans, rounded to the nearest percent; most dots are between 5% and 13%, with a few between 15% and 21% and two near 25% to 26%. The mean is marked by a red triangle.
+Under "Image files", upload loan50IntRateHist.png (it is in this folder),
+   set its variable name to:   hist
+   and its description to:
+   Histogram of interest_rate for the 50 loans with bins of width 2.5%: counts 11, 15, 8, 4, 5, 4, 1, 1, 1 from 5% to 27.5%.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Two parts, equally weighted: the direction of skew and the least
+  useful plot for seeing it (drop-downs).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.1: Guided Practice 2.9, Seeing skew in dot plots and histograms (OpenIntro Statistics 4e)
+$anstypes = "choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("right skewed","left skewed","symmetric")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+$questions[1] = array("the (flat) dot plot","the stacked dot plot","the histogram")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The interest rates of the 50 loans in <code>loan50</code> are shown three ways: a dot plot, a stacked dot plot (rates rounded to the nearest percent), and a histogram.</p>
+<p style="text-align:center;">$dotplot</p>
+<p style="text-align:center;">$stacked</p>
+<p style="text-align:center;">$hist</p>
+
+<p>What is the skew of the data? [AB0]</p>
+
+<p>Which plot is least useful for seeing the skew? [AB1]</p>
+
+<p><small>Guided Practice 2.9, OpenIntro Statistics Section 2.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The skew is visible in all three plots, though the flat dot plot is the least useful. The stacked dot plot and histogram are helpful visualizations for identifying skew. The data trail off to the right, so the distribution is right skewed.</p>

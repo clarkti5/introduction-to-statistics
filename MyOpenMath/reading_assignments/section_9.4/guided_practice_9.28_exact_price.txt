@@ -1,0 +1,44 @@
+MyOpenMath question: Reading 9.4, Guided Practice 9.28, Would the exact price be a surprise?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- One multiple-choice part.
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 9.4: Guided Practice 9.28, Would the exact price be a surprise? (OpenIntro Statistics 4e)
+$anstypes = "choices"
+
+loadlibrary("stats")
+$questions[0] = array("No: the model gives the average price we would expect, and individual auction prices still vary from one to the next.","Yes: the model's predictions are exact.","Yes: the model must be wrong if the price differs.","No: because auction prices never vary.")
+$answer[0] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>The <code>mariokart</code> data set has 141 Ebay auctions of Mario Kart for the Nintendo Wii. Variables: <code>price</code> (final price plus shipping, &#36;), <code>cond_new</code> (1 if new, 0 if used), <code>stock_photo</code> (1 if the auction&rsquo;s main photo is a stock photo), <code>duration</code> (auction length in days, 1 to 10), and <code>wheels</code> (number of Wii wheels included).</p>
+<p>The reduced model predicted &#36;51.77 for a used game with a stock photo and two wheels. Would you be surprised if the seller didn&rsquo;t get the exact price predicted?<br/>[AB0]</p>
+
+<p><small>Guided Practice 9.28, OpenIntro Statistics Section 9.4. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>No. The model provides the average auction price we would expect, and the price for one auction to the next will continue to vary a bit (but less than what our prediction would be without the model).</p>

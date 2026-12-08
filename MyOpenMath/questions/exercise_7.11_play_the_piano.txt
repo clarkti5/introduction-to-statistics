@@ -1,0 +1,335 @@
+MyOpenMath question: Exercise 7.11, Play the piano
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, choose to use the question's
+   variables, and show it with the answer key.
+
+ABOUT THE QUESTION
+- Sixteen parts in the Prepare-Check-Calculate-Conclude steps:
+    Prepare: H0 and HA (symbol drop-down: p, p-hat, mu, x-bar; relation;
+      value) and the point estimate (symbol, then value);
+    Check: independence and normality (multiple choice with the
+      reasoning built in);
+    Calculate: df, SE, T and the two-sided p-value;
+    Conclude: the decision and the conclusion (not shuffled).
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.
+- As in the book's solutions, the test is two-sided; when H0 is rejected,
+  the sign of the point estimate gives the one-sided conclusion. The
+  conclusion choices follow the student's numbers: the decision can be
+  "reject" or "do not reject" depending on the random draw, and the
+  direction follows the sample proportion.
+- The sample is randomized (18-30 children, mean 4.0-4.8 years, SD 1.8-2.6), so some versions reject H0 and some do not. Set $usebook = 1 for the book's numbers (20, 4.6, 2.2).
+- With the book's numbers the key gives T = -0.81, p = 0.4262 and the
+  interval (3.5704, 5.6296), as in the manual (0.42; 3.57 to 5.63).
+  The wrong answers were written for this question, not taken from
+  the book.- Extra parts: (b) the 95% interval (t*, ME, bounds, fill-in
+  interpretation) and (c) whether the test and interval agree (following
+  the student's decision). Twenty-five parts in all.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 7.11 (OpenIntro Statistics 4e): Play the piano
+$anstypes = "choices,choices,number,choices,choices,number,choices,number,choices,choices,number,number,number,number,choices,choices,number,number,number,number,number,choices,number,number,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$usebook = 0
+if ($usebook == 1) {
+  $n = 20
+  $xb = 4.6
+  $s = 2.2
+} else {
+  $n = rand(18,30)
+  $xb = rand(40,48)/10
+  $s = rand(18,26)/10
+}
+$mu0 = 5
+$alpha = 0.05
+$df = $n - 1
+$se = $s/sqrt($n)
+$dxb = prettyreal($xb,4,"")
+$dse = prettyreal($se,4,"")
+$t = ($xb - $mu0)/$se
+$tat = abs($t)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv = 2*$tup
+$dt = prettyreal($t,2,"")
+$dpv = prettyreal($pv,4,"")
+
+// Prepare
+$syms = array("p","p̂","μ","x̄")
+$rels = array("=","≠")
+// H0 symbol
+$questions[0] = $syms
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 2
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = $mu0
+// HA symbol
+$questions[3] = $syms
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 2
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = $mu0
+// point estimate symbol
+$questions[6] = $syms
+$displayformat[6] = "select"
+$noshuffle[6] = "all"
+$answer[6] = 3
+// point estimate
+$answer[7] = $xb
+$abstolerance[7] = 0.001
+$showanswer[7] = "$dxb"
+
+// Check
+// independence
+$questions[8] = array("The children are a random sample, so the observations are independent.","The sample size is at least 10, so the observations are independent.","The sample is large, so independence holds automatically.","The children all live in the same city, so they are independent.")
+$answer[8] = 0
+// normality
+$questions[9] = array("We cannot check it: n = $n is small and we have no plot, so to proceed we must assume the distribution of years of piano lessons is approximately normal (no clear outliers).","No. The sample size is less than 30, so a t procedure can never be used.","Yes, because the sample mean is close to the null value.","Yes, because the standard deviation is small.")
+$answer[9] = 0
+
+// Calculate
+// df
+$answer[10] = $df
+$showanswer[10] = "$n - 1 = $df"
+// SE
+$answer[11] = $se
+$abstolerance[11] = 0.001
+$showanswer[11] = "`$s/sqrt($n) ~~ $dse`"
+// T
+$answer[12] = $t
+$abstolerance[12] = 0.01
+$showanswer[12] = "`($dxb - $mu0)/$dse ~~ $dt`"
+// p-value
+$answer[13] = $pv
+$abstolerance[13] = 0.002
+$showanswer[13] = "$dpv"
+
+// Conclude
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < $alpha) {
+  $reject = 0
+  $dec = "Because the p-value is less than `alpha = $alpha`, we reject `H_0`."
+  if ($t < 0) {
+    $concl = 2
+  } else {
+    $concl = 1
+  }
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = $alpha`, we do not reject `H_0`."
+}
+$questions[15] = array("The data do not provide convincing evidence that the average differs from 5 years, so they do not support Georgianna&rsquo;s claim.","The data provide convincing evidence that the average differs from 5 years; since the sample mean is above 5, children take more than 5 years on average.","The data provide convincing evidence that the average differs from 5 years; since the sample mean is below 5, they support Georgianna&rsquo;s claim that the average child takes less than 5 years.","The data prove that the average child takes exactly 5 years of piano lessons.")
+$answer[15] = $concl
+$noshuffle[15] = "all"
+if ($concl == 0) {
+  $dir = "The data do not provide convincing evidence that the average differs from 5 years, so they do not support Georgianna&rsquo;s claim."
+}
+if ($concl == 1) {
+  $dir = "The data provide convincing evidence that the average differs from 5 years; since the sample mean is above 5, children take more than 5 years on average."
+}
+if ($concl == 2) {
+  $dir = "The data provide convincing evidence that the average differs from 5 years; since the sample mean is below 5, they support Georgianna&rsquo;s claim that the average child takes less than 5 years."
+}
+// decision
+$questions[14] = $decide
+$displayformat[14] = "select"
+$noshuffle[14] = "all"
+$answer[14] = $reject
+
+$t2df = $df
+$t2v = abs($t)
+$t2m = $t2v
+if ($t2m > 4.3) {
+  $t2m = 4.3
+}
+$t2pts = ""
+for ($i=0..90) {
+  $t2x = -4.5 + 9*$i/90
+  $t2y = 0.4*(1 + $t2x*$t2x/$t2df)^(-($t2df + 1)/2)
+  if ($i > 0) {
+    $t2pts .= ","
+  }
+  $t2pts .= "[" . round($t2x,4) . "," . round($t2y,5) . "]"
+}
+$t2sl = "[" . -4.5 . ",0]"
+for ($i=0..40) {
+  $t2x = -4.5 + ((-$t2m) - (-4.5))*$i/40
+  $t2y = 0.4*(1 + $t2x*$t2x/$t2df)^(-($t2df + 1)/2)
+  $t2sl .= ",[" . round($t2x,4) . "," . round($t2y,5) . "]"
+}
+$t2sl .= ",[" . (-$t2m) . ",0]"
+$t2sr = "[" . $t2m . ",0]"
+for ($i=0..40) {
+  $t2x = $t2m + (4.5 - ($t2m))*$i/40
+  $t2y = 0.4*(1 + $t2x*$t2x/$t2df)^(-($t2df + 1)/2)
+  $t2sr .= ",[" . round($t2x,4) . "," . round($t2y,5) . "]"
+}
+$t2sr .= ",[" . 4.5 . ",0]"
+$scurve = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t2sl . ']);'
+$scurve .= 'stroke="none";fill="lightblue";path([' . $t2sr . ']);'
+$scurve .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t2pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$scurve .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$scurve .= 'line([' . (-$t2m) . ',0],[' . (-$t2m) . ',0.46]);text([' . (-$t2m) . ',0.46],"-' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve .= 'line([' . $t2m . ',0],[' . $t2m . ',0.46]);text([' . $t2m . ',0.46],"' . "" . prettyreal(abs($t),2,"") . '","above");'
+$scurve = showasciisvg($scurve,420,170,"t curve with $t2df degrees of freedom, both tails beyond the test statistic shaded (the p-value)")
+$cconf = 95
+$cts = abs(invtcdf(1 - (1 - $cconf/100)/2,$df,8))
+$cme = $cts*$se
+$clo = $xb - $cme
+$chi = $xb + $cme
+$dcts = prettyreal($cts,4,"")
+$dcme = prettyreal($cme,4,"")
+$dclo = prettyreal($clo,4,"")
+$dchi = prettyreal($chi,4,"")
+$subj = array("the average number of years children in this city take piano lessons","the average number of years for the $n sampled children","the sample mean in a new random sample")
+// t*
+$answer[16] = $cts
+$abstolerance[16] = 0.01
+$showanswer[16] = "$dcts"
+// ME
+$answer[17] = $cme
+$abstolerance[17] = 0.01
+$showanswer[17] = "`$dcts xx $dse ~~ $dcme`"
+// lower
+$answer[18] = $clo
+$abstolerance[18] = 0.01
+$showanswer[18] = "$dclo"
+// upper
+$answer[19] = $chi
+$abstolerance[19] = 0.01
+$showanswer[19] = "$dchi"
+// confidence level
+$answer[20] = $cconf
+// what the interval is about
+$questions[21] = $subj
+$displayformat[21] = "select"
+$noshuffle[21] = "all"
+$answer[21] = 0
+// lower
+$answer[22] = $clo
+$abstolerance[22] = 0.01
+$showanswer[22] = "$dclo"
+// upper
+$answer[23] = $chi
+$abstolerance[23] = 0.01
+$showanswer[23] = "$dchi"
+if ($reject == 1) {
+  $agr = 0
+} else {
+  $agr = 1
+}
+$questions[24] = array("Yes. We did not reject H<sub>0</sub>, and the null value 5 is inside the 95% interval.","Yes. We rejected H<sub>0</sub>, and the null value 5 is outside the 95% interval.","No. The test and the interval answer different questions, so they cannot be compared.","No. The interval includes 5, but we rejected H<sub>0</sub>.")
+$answer[24] = $agr
+$noshuffle[24] = "all"
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Georgianna claims that in a small city renowned for its music school, the average child takes less than 5 years of piano lessons. We have a random sample of $n children from the city, with a mean of $xb years of piano lessons and a standard deviation of $s years.</p>
+
+<p>(a) Evaluate Georgianna&rsquo;s claim (or that the opposite might be true) using a hypothesis test. Use a significance level of `alpha = 0.05`. Round to four decimal places, except the test statistic (two decimal places).</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p>Point estimate: [AB6] = [AB7]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>Is the independence condition met?<br/>[AB8]</p>
+
+<p>Is the normality condition met?<br/>[AB9]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Degrees of freedom: `df` = [AB10]</p>
+
+<p>Standard error: `SE` = [AB11]</p>
+
+<p>Test statistic: `T` = [AB12] (round to two decimal places)</p>
+
+<p>p-value: [AB13]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB14]</p>
+
+<p>Which conclusion is correct?<br/>[AB15]</p>
+
+<p>(b) Construct a 95% confidence interval for the number of years students in this city take piano lessons, and interpret it. (The conditions were checked above, and the standard error is the same as in the test.)</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Critical value: `t^**` = [AB16]</p>
+
+<p>Margin of error: `ME` = [AB17]</p>
+
+<p>Confidence interval: ( [AB18] , [AB19] )</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>We are [AB20]% confident that [AB21] is between [AB22] and [AB23].</p>
+
+<p>(c) Do your results from the hypothesis test and the confidence interval agree?<br/>[AB24]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p><strong>Prepare.</strong> `H_0: mu = $mu0`, `H_A: mu != $mu0`. The point estimate is `bar(x) = $dxb`.</p>
+
+<p><strong>Check.</strong> The children are a random sample, so the observations are independent. We cannot check it: n = $n is small and we have no plot, so to proceed we must assume the distribution of years of piano lessons is approximately normal (no clear outliers).</p>
+
+<p><strong>Calculate.</strong> `SE = s/sqrt(n) = $s/sqrt($n) ~~ $dse`. `T = (bar(x) - $mu0)/(SE) = ($dxb - $mu0)/$dse ~~ $dt` with `df = $n - 1 = $df`, so the p-value is $dpv.</p>
+<p style="text-align:center;">$scurve</p>
+
+<p><strong>Conclude.</strong> $dec $dir</p>
+
+<p><small>Values are from software (for example, GeoGebra&rsquo;s probability calculator), carried unrounded until the end.</small></p>
+
+<p>(b) With `df = $df`, `t^** = $dcts` for 95% confidence, so `ME = $dcts xx $dse ~~ $dcme` and the interval is `$dxb +- $dcme`, or ($dclo, $dchi). We are 95% confident that the average number of years children in this city take piano lessons is between $dclo and $dchi.</p>
+
+<p>(c) They agree: a two-sided test at `alpha = 0.05` rejects `H_0` exactly when the null value, 5, is outside the 95% confidence interval.</p>

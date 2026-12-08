@@ -1,0 +1,59 @@
+MyOpenMath question: Exercise 5.19, Cyberbullying rates
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Three multiple-choice parts, equally weighted, with the reasoning built
+  in.
+- Nothing is randomized.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.19 (OpenIntro Statistics 4e): Cyberbullying rates
+$anstypes = "choices,choices,choices"
+
+// (a)
+$questions[0] = array("Yes. The entire interval lies above 50%, so the claim is reasonable.","No. The interval includes values below 50%.","Yes, but only because the point estimate is 59%.","No. A confidence interval cannot support a claim.")
+$answer[0] = 0
+// (b)
+$questions[1] = array("No. 70% lies outside the interval, so we have convincing evidence that the researcher&rsquo;s conjecture is wrong.","Yes. 70% is close to the interval.","Yes. The interval is about the sample, so it says nothing about 70%.","No. 70% is above 50%.")
+$answer[1] = 0
+// (c)
+$questions[2] = array("No. A 90% confidence interval is narrower than the 95% interval, so 70% would still fall outside it.","Yes. A 90% interval is wider, so it would include 70%.","It cannot be determined without calculating the interval.","Yes. A lower confidence level makes any claim more plausible.")
+$answer[2] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Teens were surveyed about cyberbullying, and 54% to 64% reported experiencing cyberbullying (95% confidence interval). Answer the following questions based on this interval.</p>
+
+<p>(a) A newspaper claims that a majority of teens have experienced cyberbullying. Is this claim supported by the confidence interval?<br/>[AB0]</p>
+
+<p>(b) A researcher conjectured that 70% of teens have experienced cyberbullying. Is this claim supported by the confidence interval?<br/>[AB1]</p>
+
+<p>(c) Without actually calculating the interval, determine if the claim of the researcher from part (b) would be supported based on a 90% confidence interval?<br/>[AB2]</p>
+
+<p><small>Source: Pew Research Center, A Majority of Teens Have Experienced Some Form of Cyberbullying. September 27, 2018. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) This claim is reasonable, since the entire interval lies above 50%.</p>
+
+<p>(b) The value of 70% lies outside of the interval, so we have convincing evidence that the researcher&rsquo;s conjecture is wrong.</p>
+
+<p>(c) A 90% confidence interval will be narrower than a 95% confidence interval. Even without calculating the interval, we can tell that 70% would not fall in the interval, and we would reject the researcher&rsquo;s conjecture based on a 90% confidence level as well.</p>

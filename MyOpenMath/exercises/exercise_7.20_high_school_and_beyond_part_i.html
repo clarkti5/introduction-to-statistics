@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 7.20: High School and Beyond, Part I</title>
+<meta name="exercise-number" content="7.20">
+<meta name="exercise-title" content="High School and Beyond, Part I">
+<meta name="exercise-label" content="hs_beyond_1">
+<meta name="chapter" content="7">
+<meta name="section" content="7.2 Paired data">
+<meta name="has-solution" content="false">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="false" data-label="hs_beyond_1" data-number="7.20">
+<p><span class="eoce-num">7.20</span> <strong class="eoce-title">High School and Beyond, Part I.</strong> The National Center of Education Statistics conducted a survey of high school seniors, collecting test data on reading, writing, and several other subjects. Here we examine a simple random sample of 200 students from this survey. Side-by-side box plots of reading and writing scores as well as a histogram of the differences in scores are shown below.</p>
+<div class="center">
+<p><img alt='A side-by-side box plot with dot plots also overlaid for each box plot. There are two categories shown, "read" and "write", for values ranging from about 27 to 77. The box portion of each distribution is nearly identical, ranging from about 45 to 60. The median of "read" is about 49 while the median of "write" is about 53. The whiskers for "read" extend down to about 27 and up to 77, while the whiskers for "write" extend down to about 32 and up to about 67. No points are shown beyond the whiskers for either box plot.' class="oi-figure" src="figures/hs_beyond_read_write_box.svg" style="width:44%"/> <img alt='A histogram is shown for "Difference in scores (read minus write)", which is centered at approximately zero and is roughly bell-shaped with values ranging from -25 to positive 25.' class="oi-figure" src="figures/hs_beyond_diff_hist.svg" style="width:54%"/></p>
+</div>
+<ol class="parts" type="a">
+<li><p>Is there a clear difference in the average reading and writing scores?</p></li>
+<li><p>Are the reading and writing scores of each student independent of each other?</p></li>
+<li><p>Create hypotheses appropriate for the following research question: is there an evident difference in the average scores of students in the reading and writing exam?</p></li>
+<li><p>Check the conditions required to complete this test.</p></li>
+<li><p>The average observed difference in scores is <span class="math inline">\(\bar{x}_{read-write} = -0.545\)</span>, and the standard deviation of the differences is 8.887 points. Do these data provide convincing evidence of a difference between the average scores on the two exams?</p></li>
+<li><p>What type of error might we have made? Explain what the error means in the context of the application.</p></li>
+<li><p>Based on the results of this hypothesis test, would you expect a confidence interval for the average difference between the reading and writing scores to include 0? Explain your reasoning.</p></li>
+</ol>
+</div>
+
+<p class="meta">Exercise 7.20, from <a href="../../ch_inference_for_means/HTML/7-2-paired-data.html#hs_beyond_1">7.2 Paired data</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

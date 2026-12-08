@@ -1,0 +1,369 @@
+MyOpenMath question: Exercise 8.39, Husbands and wives, Part III
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload husbands_wives_age.png (it is in this folder),
+   set its variable name to:   hw
+   and its description to:
+   Scatterplot of wife's age against husband's age (both about 20 to 65 years) for 170 British couples, showing a strong, positive, linear trend with points tightly clustered around a straight line.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 33 parts: (a) the test of H0: β₁ = 1 in Prepare-Check-Calculate-Conclude
+  form: hypotheses (symbol / relation / value, with β₁ among b₁, β₀, b₀,
+  ρ, R), four condition verdicts, the point estimate and SE (read from the
+  output), df, the T score the student computes, the p-value, the decision
+  and the conclusion (fixed order, keyed to the decision); (b) the
+  regression equation; (c) the slope and intercept sentences and whether
+  the intercept is meaningful; (d) the correlation; (e) the prediction at
+  55 and its reliability; (f) extrapolation at 85.
+- Interpretations are fill-in sentences (as for confidence intervals), so
+  no answer choice reveals a number from another part: the slope sentence
+  has drop-downs for the units of each variable and a box for the slope;
+  the intercept sentence has drop-downs for the two variables and a box for
+  the intercept, followed by a multiple-choice part on whether the
+  intercept is meaningful; the R² sentence has a box for the percent and
+  drop-downs for the two variables. The percent accepts answers within 0.5
+  (so a whole-number percent counts).
+- Nothing is randomized: the exercise has a scatterplot of the data.
+- As the exercise requires, the student computes T = (0.9112 - 1)/0.0259 =
+  -3.43 (tolerance 0.005); this is not the t value printed in the output
+  (35.25, which tests β₁ = 0).
+- Conditions: each of the four conditions for least squares (linearity,
+  independence, nearly normal residuals, constant variability) is a
+  multiple-choice part with three verdicts in a fixed order (met / not met
+  or questionable / cannot check, so must assume), each with a reason. The
+  book asks students to check these visually without reporting them; the
+  key follows the scatterplot.
+- p-value from MyOpenMath's stats library with df = 168: 0.0008
+  (tolerance 0.0003, so the manual's "about 0.001" is accepted).
+- t values: t* and p-values come from MyOpenMath's stats library (invtcdf
+  and tcdf). The control code first checks which tail tcdf returns, so it
+  works either way. t* is shown to four decimal places and accepted within
+  0.01 (so a t-table value is accepted); T is rounded to two decimal
+  places and accepted within 0.01; p-values to four decimal places,
+  accepted within 0.002.- R = sqrt(0.88) = 0.9381 (tolerance 0.002, accepting the manual's 0.94).
+- Note: the book's alt text for this figure describes a different plot (tree
+  volumes); the image description below is written for this scatterplot.
+  The wrong answers were written for this question, not taken from
+  the book.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 8.39 (OpenIntro Statistics 4e): Husbands and wives, Part III
+$anstypes = "choices,choices,number,choices,choices,number,choices,choices,choices,choices,number,number,number,number,number,choices,choices,choices,number,number,choices,choices,number,choices,choices,choices,number,choices,number,number,choices,choices,choices"
+
+loadlibrary("stats")
+$tck = tcdf(2,10,10)
+$tleft = 1
+if ($tck < 0.5) {
+  $tleft = 0
+}
+$b1 = 0.9112
+$se = 0.0259
+$df = 168
+$t = ($b1 - 1)/$se
+$tr = round($t,2)
+$tat = abs($t)
+$tup = tcdf($tat,$df,10)
+if ($tleft == 1) {
+  $tup = 1 - $tup
+}
+$pv = 2*$tup
+$pvr = round($pv,4)
+$t1df = $df
+$t1v = abs($t)
+$t1m = $t1v
+if ($t1m > 4.3) {
+  $t1m = 4.3
+}
+$t1pts = ""
+for ($i=0..90) {
+  $t1x = -4.5 + 9*$i/90
+  $t1y = 0.4*(1 + $t1x*$t1x/$t1df)^(-($t1df + 1)/2)
+  if ($i > 0) {
+    $t1pts .= ","
+  }
+  $t1pts .= "[" . round($t1x,4) . "," . round($t1y,5) . "]"
+}
+$t1sl = "[" . -4.5 . ",0]"
+for ($i=0..40) {
+  $t1x = -4.5 + ((-$t1m) - (-4.5))*$i/40
+  $t1y = 0.4*(1 + $t1x*$t1x/$t1df)^(-($t1df + 1)/2)
+  $t1sl .= ",[" . round($t1x,4) . "," . round($t1y,5) . "]"
+}
+$t1sl .= ",[" . (-$t1m) . ",0]"
+$t1sr = "[" . $t1m . ",0]"
+for ($i=0..40) {
+  $t1x = $t1m + (4.5 - ($t1m))*$i/40
+  $t1y = 0.4*(1 + $t1x*$t1x/$t1df)^(-($t1df + 1)/2)
+  $t1sr .= ",[" . round($t1x,4) . "," . round($t1y,5) . "]"
+}
+$t1sr .= ",[" . 4.5 . ",0]"
+$tc = 'initPicture(-4.7,4.7,-0.09,0.56);'
+$tc .= 'stroke="none";fill="lightblue";path([' . $t1sl . ']);'
+$tc .= 'stroke="none";fill="lightblue";path([' . $t1sr . ']);'
+$tc .= 'stroke="black";fill="none";strokewidth="1.5";path([' . $t1pts . ']);strokewidth="1";line([-4.6,0],[4.6,0]);'
+$tc .= 'line([0,0],[0,-0.015]);text([0,-0.015],"0","below");'
+$tc .= 'line([' . (-$t1m) . ',0],[' . (-$t1m) . ',0.46]);text([' . (-$t1m) . ',0.46],"-' . "" . prettyreal(abs($t),2,"") . '","above");'
+$tc .= 'line([' . $t1m . ',0],[' . $t1m . ',0.46]);text([' . $t1m . ',0.46],"' . "" . prettyreal(abs($t),2,"") . '","above");'
+$tc = showasciisvg($tc,420,170,"t curve with $t1df degrees of freedom, both tails beyond the test statistic shaded (the p-value)")
+$syb = array("β₁","b₁","β₀","b₀","ρ","R")
+$rels = array("=","≠")
+// H0 symbol beta1
+$questions[0] = $syb
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 0
+// H0 relation
+$questions[1] = $rels
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+// H0 value
+$answer[2] = 1
+// HA symbol
+$questions[3] = $syb
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 0
+// HA relation
+$questions[4] = $rels
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 1
+// HA value
+$answer[5] = 1
+// linearity
+$questions[6] = array("Met: the scatterplot shows a straight-line trend.","Not met or questionable: the trend bends at older ages.","Cannot check, so we must assume it: we have no plot of the data.")
+$answer[6] = 0
+$noshuffle[6] = "all"
+// independence
+$questions[7] = array("Met: the couples are a random sample, and 170 is less than 10% of all married couples in Britain.","Not met or questionable: husbands and wives are paired, so the observations are not independent.","Cannot check, so we must assume it: we do not know how the couples were chosen.")
+$answer[7] = 0
+$noshuffle[7] = "all"
+// nearly normal residuals
+$questions[8] = array("Met: the points scatter evenly around the trend with no clear outliers.","Not met or questionable: the ages are skewed, so the residuals cannot be normal.","Cannot check, so we must assume it: we would need a histogram of the residuals.")
+$answer[8] = 0
+$noshuffle[8] = "all"
+// constant variability
+$questions[9] = array("Met: the vertical spread around the trend is about the same at all ages.","Not met or questionable: there are fewer older couples, so the variability cannot be constant.","Cannot check, so we must assume it: we would need a residual plot.")
+$answer[9] = 0
+$noshuffle[9] = "all"
+// point estimate
+$answer[10] = $b1
+$abstolerance[10] = 5e-05
+$showanswer[10] = "0.9112"
+// SE
+$answer[11] = $se
+$abstolerance[11] = 5e-05
+$showanswer[11] = "0.0259"
+// df
+$answer[12] = $df
+$showanswer[12] = "168"
+// T (2 dp)
+$answer[13] = $t
+$abstolerance[13] = 0.005
+$showanswer[13] = "$tr"
+// p-value (accepts the manual's 0.001)
+$answer[14] = $pv
+$abstolerance[14] = 0.0003
+$showanswer[14] = "$pvr"
+$decide = array("Reject H₀","Do not reject H₀")
+if ($pv < 0.05) {
+  $reject = 0
+  $concl = 1
+  $dec = "Because the p-value is less than `alpha = 0.05`, we reject `H_0`."
+} else {
+  $reject = 1
+  $concl = 0
+  $dec = "Because the p-value is greater than `alpha = 0.05`, we do not reject `H_0`."
+}
+// decision
+$questions[15] = $decide
+$displayformat[15] = "select"
+$noshuffle[15] = "all"
+$answer[15] = $reject
+// conclusion
+$questions[16] = array("The data do not provide convincing evidence that the slope differs from 1: the age difference between husbands and wives may be the same at all ages.","The data provide convincing evidence that the slope is less than 1: the age difference between husbands and wives differs across ages, with wives&rsquo; ages tending to be lower relative to their husbands&rsquo; at older ages (a larger average gap for older couples).","The data provide convincing evidence that the slope is greater than 1: wives tend to be older than their husbands at older ages.","The data prove that the age difference between husbands and wives is exactly the same at every age.")
+$answer[16] = $concl
+$noshuffle[16] = "all"
+$vars = array("wife's age","husband's age")
+// response
+$questions[17] = $vars
+$displayformat[17] = "select"
+$noshuffle[17] = "all"
+$answer[17] = 0
+// intercept b0
+$answer[18] = 1.5740
+$abstolerance[18] = 5e-05
+$showanswer[18] = "1.5740"
+// slope b1
+$answer[19] = 0.9112
+$abstolerance[19] = 5e-05
+$showanswer[19] = "0.9112"
+// explanatory
+$questions[20] = $vars
+$displayformat[20] = "select"
+$noshuffle[20] = "all"
+$answer[20] = 1
+$u1 = array("year of husband's age","year of wife's age")
+$u2 = array("years of husband's age","years of wife's age")
+$incdec = array("an increase of","a decrease of")
+$sdir = 0
+if (0.9112 < 0) {
+  $sdir = 1
+}
+// slope sentence: explanatory unit
+$questions[21] = $u1
+$displayformat[21] = "select"
+$noshuffle[21] = "all"
+$answer[21] = 0
+// slope sentence: increase or decrease
+$questions[32] = $incdec
+$displayformat[32] = "select"
+$noshuffle[32] = "all"
+$answer[32] = $sdir
+// slope sentence: value (absolute)
+$answer[22] = abs(0.9112)
+$abstolerance[22] = 5e-05
+$showanswer[22] = "0.9112"
+// slope sentence: response unit
+$questions[23] = $u2
+$displayformat[23] = "select"
+$noshuffle[23] = "all"
+$answer[23] = 1
+// intercept sentence: explanatory
+$questions[24] = $vars
+$displayformat[24] = "select"
+$noshuffle[24] = "all"
+$answer[24] = 1
+// intercept sentence: response
+$questions[25] = $vars
+$displayformat[25] = "select"
+$noshuffle[25] = "all"
+$answer[25] = 0
+// intercept sentence: value
+$answer[26] = 1.5740
+$abstolerance[26] = 5e-05
+$showanswer[26] = "1.5740"
+// is the intercept meaningful?
+$questions[27] = array("No. Husbands who are 0 years old are impossible (and far outside the data), so the intercept only adjusts the height of the line.","Yes. It is the average age difference between husbands and wives.","Yes. It is how much older wives are than their husbands, on average.","No, because the intercept is positive.")
+$answer[27] = 0
+// (d) R, positive (accepts 0.94)
+$answer[28] = sqrt(0.88)
+$abstolerance[28] = 0.002
+$showanswer[28] = "0.9381"
+// (e) prediction
+$answer[29] = 1.5740 + 0.9112*55
+$abstolerance[29] = 0.01
+$showanswer[29] = "51.6900"
+// (e) reliability
+$questions[30] = array("Fairly reliable: R² = 0.88 is high, and 55 is within the range of husbands&rsquo; ages in the data.","Not reliable: the intercept is not meaningful, so no prediction from this model can be trusted.","Not reliable: we rejected H₀: β₁ = 1, so the model is wrong.","Completely reliable: every 55-year-old man&rsquo;s wife will be exactly the predicted age.")
+$answer[30] = 0
+// (f) extrapolation
+$questions[31] = array("No. The husbands in the data are about 20 to 65 years old, so predicting for an 85-year-old would be extrapolation.","Yes. R² is high, so the model works for any age.","Yes, because the slope is close to 1.","No, because the intercept is not meaningful.")
+$answer[31] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>A random sample of 170 married couples in Britain, where both partners&rsquo; ages are below 65 years, was used to study the relationship between husbands&rsquo; and wives&rsquo; ages. Given below is a scatterplot and summary output of the least squares fit for predicting wife&rsquo;s age from husband&rsquo;s age.</p>
+
+<p style="text-align:center;">$hw</p>
+
+<table style="border-collapse:collapse; margin:0.5em 0;">
+<tr><th style="padding:2px 10px; text-align:left; border-bottom:1px solid #000;"></th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Estimate</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Std. Error</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">t value</th><th style="padding:2px 10px; text-align:right; border-bottom:1px solid #000;">Pr(&gt;|t|)</th></tr>
+<tr><td style="padding:2px 10px; text-align:left;">(Intercept)</td><td style="padding:2px 10px; text-align:right;">1.5740</td><td style="padding:2px 10px; text-align:right;">1.1501</td><td style="padding:2px 10px; text-align:right;">1.37</td><td style="padding:2px 10px; text-align:right;">0.1730</td></tr>
+<tr><td style="padding:2px 10px; text-align:left;">age_husband</td><td style="padding:2px 10px; text-align:right;">0.9112</td><td style="padding:2px 10px; text-align:right;">0.0259</td><td style="padding:2px 10px; text-align:right;">35.25</td><td style="padding:2px 10px; text-align:right;">0.0000</td></tr>
+</table>
+
+<p>`df = 168`</p>
+
+<p>(a) We might wonder, is the age difference between husbands and wives consistent across ages? If this were the case, then the slope parameter would be `beta_1 = 1`. Use the information above to evaluate if there is strong evidence that the difference in husband and wife ages differs for different ages. Use `alpha = 0.05`.</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Prepare</strong></p>
+
+<p>Hypotheses:</p>
+<p>`H_0`: [AB0] [AB1] [AB2]</p>
+<p>`H_A`: [AB3] [AB4] [AB5]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Check</strong></p>
+
+<p>For each condition for fitting a least squares line, choose the best assessment.</p>
+
+<p>Linearity:<br/>[AB6]</p>
+
+<p>Independent observations:<br/>[AB7]</p>
+
+<p>Nearly normal residuals:<br/>[AB8]</p>
+
+<p>Constant variability:<br/>[AB9]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Calculate</strong></p>
+
+<p>Point estimate `b_1` = [AB10] &nbsp; Standard error = [AB11] &nbsp; df = [AB12]</p>
+
+<p>Test statistic `T` (round to two decimal places) = [AB13]</p>
+
+<p>p-value (round to four decimal places) = [AB14]</p>
+
+<p style="font-size:1.15em; margin:1.2em 0 0.3em 0;"><strong>Conclude</strong></p>
+
+<p>Decision: [AB15]</p>
+
+<p>Which conclusion is correct?<br/>[AB16]</p>
+
+<p>(b) Write the equation of the regression line for predicting wife&rsquo;s age from husband&rsquo;s age.</p>
+
+<p>predicted [AB17] = [AB18] + [AB19] &times; [AB20]</p>
+
+<p>(c) Interpret the slope and intercept in context by completing the sentences.</p>
+
+<p>For each additional [AB21], the model predicts [AB32] [AB22] [AB23], on average.</p>
+
+<p>When [AB24] is 0, the model predicts [AB25] to be [AB26].</p>
+
+<p>Is the intercept meaningful in this context?<br/>[AB27]</p>
+
+<p>(d) Given that `R^2 = 0.88`, what is the correlation of ages in this data set? Round to four decimal places.<br/>[AB28]</p>
+
+<p>(e) You meet a married man from Britain who is 55 years old. What would you predict his wife&rsquo;s age to be?<br/>[AB29]</p>
+
+<p>How reliable is this prediction?<br/>[AB30]</p>
+
+<p>(f) You meet another married man from Britain who is 85 years old. Would it be wise to use the same linear model to predict his wife&rsquo;s age?<br/>[AB31]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) <strong>Prepare.</strong> `H_0`: `beta_1 = 1` (the age difference is consistent across ages). `H_A`: `beta_1 != 1`.</p>
+
+<p><strong>Check.</strong> Linearity: the scatterplot shows a straight-line trend. Independence: the couples are a random sample, and 170 is less than 10% of all married couples in Britain. Nearly normal residuals: there are no clear outliers. Constant variability: the spread around the line is about the same at all ages.</p>
+
+<p><strong>Calculate.</strong> The point estimate and standard error are `b_1 = 0.9112` and `SE = 0.0259`, so `T = (0.9112 - 1)/0.0259 = $tr`. Using `df = 168`, the p-value is $pvr.</p>
+
+<p style="text-align:center;">$tc</p>
+
+<p><strong>Conclude.</strong> $dec The data provide strong evidence that the average difference between husbands&rsquo; and wives&rsquo; ages differs for different ages. Since `b_1 < 1`, wives&rsquo; ages tend to be lower relative to their husbands&rsquo; at later ages, suggesting the average age gap is larger for older couples.</p>
+
+<p>(b) `hat(text{age})_W = 1.5740 + 0.9112 * text{age}_H`</p>
+
+<p>(c) Slope: for each additional year of husband&rsquo;s age, the model predicts an increase of 0.9112 years of wife&rsquo;s age, on average. Intercept: when husband&rsquo;s age is 0, the model predicts a wife&rsquo;s age of 1.5740 years. The intercept is meaningless and serves only to adjust the height of the line.</p>
+
+<p>(d) The slope is positive, so the correlation is positive: `R = sqrt(0.88) = 0.9381`.</p>
+
+<p>(e) `hat(text{age})_W = 1.5740 + 0.9112 * 55 = 51.69`. Since `R^2` is pretty high, the prediction based on this regression model is reliable.</p>
+
+<p>(f) No. This would require extrapolation: the husbands in this data set are approximately 20 to 65 years old, and the model may not be reasonable outside this range.</p>

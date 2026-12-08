@@ -1,0 +1,71 @@
+MyOpenMath question: Exercise 5.2, Identify the parameter, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- 5 drop-downs, equally weighted, sharing one list ($mp, not
+  shuffled) with the reasoning built in: "Mean: each response is a
+  number..." or "Proportion: each response is a category...".
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 5.2 (OpenIntro Statistics 4e): Identify the parameter, Part II
+$anstypes = "choices,choices,choices,choices,choices"
+
+$mp = array("Mean: each response is a number, and we average the numbers","Proportion: each response is a category (such as yes or no), and we find the fraction in one category")
+$questions[0] = $mp
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 1
+$questions[1] = $mp
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = $mp
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 1
+$questions[3] = $mp
+$displayformat[3] = "select"
+$noshuffle[3] = "all"
+$answer[3] = 1
+$questions[4] = $mp
+$displayformat[4] = "select"
+$noshuffle[4] = "all"
+$answer[4] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>For each of the following situations, state whether the parameter of interest is a mean or a proportion. It may be helpful to examine whether individual responses are numerical or categorical.</p>
+
+<p>(a) A poll shows that 64% of Americans personally worry a great deal about federal spending and the budget deficit.<br/>[AB0]</p>
+
+<p>(b) A survey reports that local TV news has shown a 17% increase in revenue within a two year period while newspaper revenues decreased by 6.4% during this time period.<br/>[AB1]</p>
+
+<p>(c) In a survey, high school and college students are asked whether or not they use geolocation services on their smart phones.<br/>[AB2]</p>
+
+<p>(d) In a survey, smart phone users are asked whether or not they use a web-based taxi service.<br/>[AB3]</p>
+
+<p>(e) In a survey, smart phone users are asked how many times they used a web-based taxi service over the last year.<br/>[AB4]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) Proportion. Each respondent reports whether or not they worry a great deal about federal spending and the budget deficit, so this is a categorical variable and we use a proportion. (b) Mean. Each TV news program and newspaper report a number: revenue. (c) Proportion. Each student reports whether or not they use geolocation services on their smart phones, so this is a categorical variable and we use a proportion. (d) Proportion. Each user reports whether or not they use a web-based taxi service, so this is a categorical variable and we use a proportion. (e) Mean. Each user reports a number: how many times they used a web-based taxi service over the last year.</p>

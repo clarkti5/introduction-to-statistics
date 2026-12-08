@@ -1,0 +1,58 @@
+MyOpenMath question: Exercise 1.7, Migraine and acupuncture, Part II
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%: (a) the explanatory
+  variable, (b) the response variable. Both parts use the same four
+  options, shuffled separately for each part. The two wrong options
+  (the number of patients, the patient's age) were written for this
+  question.
+- This is Part II of Exercise 1.1; it does not depend on the numbers
+  from Part I, so the two can be assigned separately.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.7 (OpenIntro Statistics 4e): Migraine and acupuncture, Part II
+$anstypes = "choices,choices"
+
+$opts = array("Whether the patient received acupuncture designed to treat migraines (treatment) or placebo acupuncture (control)","Whether the patient was pain free 24 hours after receiving acupuncture","The number of patients in the study","The patient's age")
+
+// (a) explanatory variable
+$questions[0] = $opts
+$answer[0] = 0
+
+// (b) response variable
+$questions[1] = $opts
+$answer[1] = 1
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>Exercise 1.1 introduced a study exploring whether acupuncture had any effect on migraines. Researchers conducted a randomized controlled study where patients were randomly assigned to one of two groups: treatment or control. The patients in the treatment group received acupuncture that was specifically designed to treat migraines. The patients in the control group received placebo acupuncture (needle insertion at non-acupoint locations). 24 hours after patients received acupuncture, they were asked if they were pain free.</p>
+
+<p>(a) What is the explanatory variable in this study?<br/>[AB0]</p>
+
+<p>(b) What is the response variable in this study?<br/>[AB1]</p>
+
+<p><small>Source: Allais, G., et al. 2011. <em>Neurological Sciences</em> 32 (1): 173&ndash;75. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>(a) Explanatory: acupuncture or not (whether the patient received acupuncture designed to treat migraines or placebo acupuncture).</p>
+
+<p>(b) Response: whether the patient was pain free or not 24 hours after receiving acupuncture.</p>

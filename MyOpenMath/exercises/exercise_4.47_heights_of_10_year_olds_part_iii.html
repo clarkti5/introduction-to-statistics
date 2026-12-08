@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 4.47: Heights of 10 year olds, Part III</title>
+<meta name="exercise-number" content="4.47">
+<meta name="exercise-title" content="Heights of 10 year olds, Part III">
+<meta name="exercise-label" content="heights_10_yrs_dist">
+<meta name="chapter" content="4">
+<meta name="section" content="Chapter 4 exercises">
+<meta name="has-solution" content="true">
+<script>
+window.MathJax = { loader: { load: ['[tex]/textmacros'] }, tex: { packages: { '[+]': ['textmacros'] }, inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; color: #1f2328;
+       max-width: 46rem; margin: 1.5rem auto; padding: 0 1rem; }
+.eoce-num, .eoce-title, h2 { font-family: "Helvetica Neue", Arial, sans-serif; color: #2a5d8f; }
+.eoce-num { font-weight: bold; margin-right: 0.3em; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1.5rem; }
+img { max-width: 100%; height: auto; }
+.center, figure { text-align: center; }
+table { border-collapse: collapse; margin: 0.75rem auto; font-size: 0.9rem; }
+th, td { padding: 0.2rem 0.6rem; }
+thead th { border-top: 1.5px solid #333; border-bottom: 1px solid #333; }
+tbody tr:last-child td { border-bottom: 1.5px solid #333; }
+.table-scroll { overflow-x: auto; }
+ol.parts, ol.subparts { list-style: none; counter-reset: part; padding-left: 2.2em; }
+ol.parts > li, ol.subparts > li { counter-increment: part; position: relative; margin: 0.3em 0; }
+ol.parts > li::before { content: "(" counter(part, lower-alpha) ")"; position: absolute; left: -2.2em; }
+ol.subparts > li::before { content: counter(part, lower-roman) "."; position: absolute; left: -2.2em; }
+li > p { margin: 0.2em 0; }
+.source { font-size: 0.85rem; color: #59636e; }
+.solution { background: #e8f0f8; padding: 0.5rem 1rem; border-radius: 4px; }
+.meta { font-size: 0.8rem; color: #59636e; border-top: 1px solid #d0d7de; margin-top: 2rem; padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<h2>Problem</h2>
+<div class="problem" data-has-solution="true" data-label="heights_10_yrs_dist" data-number="4.47">
+<p><span class="eoce-num">4.47</span> <strong class="eoce-title">Heights of 10 year olds, Part III.</strong> Heights of 10 year olds, regardless of gender, closely follow a normal distribution with mean 55 inches and standard deviation 6 inches.</p>
+<ol class="parts" type="a">
+<li><p>What fraction of 10 year olds are taller than 76 inches?</p></li>
+<li><p><span class="anchor" id="heights_10_yrs_dist_76_inches"></span> If there are 2,000 10 year olds entering Six Flags Magic Mountain in a single day, then compute the expected number of 10 year olds who are at least 76 inches tall. (You may assume the heights of the 10-year olds are independent.)</p></li>
+<li><p>Using the binomial distribution, compute the probability that 0 of the 2,000 10 year olds will be at least 76 inches tall.</p></li>
+<li><p>The number of 10 year olds who enter Six Flags Magic Mountain and are at least 76 inches tall in a given day follows a Poisson distribution with mean equal to the value found in part (<a class="xref" href="../../ch_distributions/HTML/4-6-chapter-exercises.html#heights_10_yrs_dist_76_inches">b</a>). Use the Poisson distribution to identify the probability no 10 year old will enter the park who is 76 inches or taller.</p></li>
+</ol>
+
+</div>
+
+<h2>Solution</h2>
+<div class="solution"><p>(a) <span class="math inline">\(Z = 3.5\)</span>, upper tail is 0.0002. (More precise value: 0.000233, but we’ll use 0.0002 for the calculations here.)<br/>
+(b) <span class="math inline">\(0.0002 \times 2000 = 0.4\)</span>. We would expect about 0.4 10 year olds who are 76 inches or taller to show up.<br/>
+(c) <span class="math inline">\({{2000}\choose{0}} (0.0002)^0 (1 - 0.0002)^{2000}
+    = 0.67029\)</span>.<br/>
+(d) <span class="math inline">\(\frac{0.4^0 \times e^{-0.4}}{0!}
+    = \frac{1 \times e^{-0.4}}{1}
+    = 0.67032\)</span>.</p></div>
+<p class="meta">Exercise 4.47, from <a href="../../ch_distributions/HTML/4-6-chapter-exercises.html#heights_10_yrs_dist">Chapter 4 exercises</a>.<br>Adapted from <em>OpenIntro Statistics</em>, Fourth Edition, by David Diez, Mine &Ccedil;etinkaya-Rundel, and Christopher Barr (<a href="https://www.openintro.org/book/os/">openintro.org/book/os</a>). Not affiliated with or endorsed by OpenIntro. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+</body>
+</html>

@@ -1,0 +1,29 @@
+MyOpenMath Reading Assignment: Section 7.2, Paired data
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+QUESTION ORDER (book order)
+  1. Example 7.17          Textbooks: hypotheses and conditions
+  2. Example 7.18          Textbooks: the test
+  3. Guided Practice 7.19  Textbooks: 95% CI
+  4. Guided Practice 7.20  Always buy on Amazon?
+
+All 4 items fit one reading assignment. Image: diffInTextbookPricesF18.png
+(Example 7.17 and GP 7.20), in this folder.
+
+ASSESSMENT SETTINGS
+- 3 tries per question; show the answer (with the Detailed Solution)
+  after the last try. Adjust point values so Examples stay "credit
+  for trying."
+- No randomization: every question uses the book's numbers.
+- Reading Checks are not from the book; they were written for this
+  assignment from the section's own text and numbers.
+
+INTRO TEXT BLOCK (add as a text segment before question 1; replace
+SECTION_URL with wherever the Section 7.2 HTML page is hosted; locally it
+is ch_inference_for_means/HTML/7-2-paired-data.html)
+---------------------------------------------------------------------
+<p><strong>Reading 7.2: Paired data.</strong> Open the section here and read along: <a href="SECTION_URL" target="_blank">OpenIntro Statistics, Section 7.2</a>.</p>
+<p>The questions follow the section in order. <em>Examples</em> are worked examples: try each one before reading the book's solution. <em>Guided Practices</em> check your understanding, and <em>Reading Checks</em> ask about the section's text. You get three tries on each question, and then the solution or answer is shown.</p>
+<p>Use software (such as GeoGebra's probability calculator) for probabilities.</p>
+---------------------------------------------------------------------

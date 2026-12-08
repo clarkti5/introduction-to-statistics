@@ -1,0 +1,74 @@
+MyOpenMath question: Exercise 1.40, Income and education in US counties
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload countyincomeeducation.png (it is in this folder),
+   set its variable name to:   countyinc
+   and its description to:
+   A scatterplot with Percent with Bachelor's Degree on the horizontal axis (0% to 80%) and Per Capita Income on the vertical axis ($0 to $65,000), with several thousand points. Counties with 0% to 20% bachelor's degrees mostly have incomes between $10,000 and $25,000; 20% to 40%, between $15,000 and $35,000; 40% to 60%, between $25,000 and $45,000. About 5 counties have more than 60%, all above $45,000.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Four multiple-choice parts, equally weighted: (a) the explanatory
+  and the response variable (same four options, $v, shuffled
+  separately), (b) the relationship, (c) the causal question.
+- Where the book asks students to describe or explain, the reason is
+  built into the options. The wrong answers were written for this
+  question, not taken from the book.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.40 (OpenIntro Statistics 4e): Income and education in US counties
+$anstypes = "choices,choices,choices,choices"
+
+$v = array("Percent of population with a bachelor&rsquo;s degree","Per capita income","Number of counties","Year")
+// (a) explanatory, response
+$questions[0] = $v
+$answer[0] = 0
+$questions[1] = $v
+$answer[1] = 1
+
+// (b)
+$questions[2] = array("Strong, positive, and linear: as the percent with a bachelor&rsquo;s degree increases, per capita income increases. Very few counties have more than 60% with a bachelor&rsquo;s degree or more than &#36;50,000 per capita income.","Strong, negative, and linear: counties with a higher percent with a bachelor&rsquo;s degree have lower per capita income.","Positive but nonlinear: per capita income levels off once more than 20% of the population has a bachelor&rsquo;s degree.","There is no relationship between the two variables.")
+$answer[2] = 0
+
+// (c)
+$questions[3] = array("No. This is an observational study, so we can only say that a higher percent with a bachelor&rsquo;s degree is associated with higher per capita income.","Yes. The relationship is strong, so having a bachelor&rsquo;s degree increases income.","Yes. With 3,143 counties, the sample is large enough to establish causation.","No. The relationship between the two variables is negative.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>The scatterplot below shows the relationship between per capita income (in thousands of dollars) and percent of population with a bachelor&rsquo;s degree in 3,143 counties in the US in 2010.</p>
+
+<p style="text-align:center;">$countyinc</p>
+
+<p>(a) What is the explanatory variable?<br/>[AB0]</p>
+
+<p>What is the response variable?<br/>[AB1]</p>
+
+<p>(b) Which of the following best describes the relationship between the two variables, including any unusual observations?<br/>[AB2]</p>
+
+<p>(c) Can we conclude that having a bachelor&rsquo;s degree increases one&rsquo;s income?<br/>[AB3]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<!-- EVEN EXERCISE: remove before publishing publicly -->
+<p>(a) The explanatory variable is percent of population with a bachelor&rsquo;s degree and the response variable is per capita income (in thousands). This is implied by the plot since the x-axis is typically set as the explanatory variable.</p>
+
+<p>(b) There is a strong positive linear relationship between the two variables. As the percentage of population with a bachelor&rsquo;s degree increases, the per capita income increases as well. There are very few counties where more than 60% of the population have a bachelor&rsquo;s degree and very few counties that have more than &#36;50,000 in per capita income.</p>
+
+<p>(c) This is an observational study so we cannot make a causal statement based on the results. We can only infer that having a higher percentage of population with bachelor&rsquo;s degree is associated with a higher per capita income.</p>

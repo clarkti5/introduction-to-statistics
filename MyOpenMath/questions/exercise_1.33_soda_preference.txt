@@ -1,0 +1,56 @@
+MyOpenMath question: Exercise 1.33, Soda preference
+Adapted from OpenIntro Statistics, 4th ed. (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. No image files are needed for this question.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+
+ABOUT THE QUESTION
+- Two multiple-choice parts, each worth 50%: (a) the best design,
+  (b) what makes the design double-blind.
+- The book asks students to outline a design. Here they choose the best
+  of four outlines; the three flawed outlines were written for this
+  question, not taken from the book. The manual notes that answers vary.
+- Nothing is randomized.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Exercise 1.33 (OpenIntro Statistics 4e): Soda preference
+$anstypes = "choices,choices"
+
+// (a)
+$questions[0] = array("Prepare two identical cups for each participant with equal amounts of regular Coke and Diet Coke, labeled A and B, randomizing which label goes with which soda for each trial. Give each participant the two cups one at a time, in random order, and have them record how much they liked each.","Prepare two cups for each participant labeled &ldquo;Coke&rdquo; and &ldquo;Diet Coke.&rdquo; Have each participant taste both and record which they liked better.","Give every participant regular Coke first and Diet Coke second, in identical unlabeled cups, and have them record how much they liked each.","Ask classmates whether they usually drink regular Coke or Diet Coke, and record which is more popular.")
+$answer[0] = 0
+
+// (b)
+$questions[1] = array("Neither the participant nor the person handing out the cups knows which cup contains which soda.","The participant tastes both sodas, one after the other.","Each participant receives the two cups in a random order.","Two different people record the participants&rsquo; ratings.")
+$answer[1] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p>You would like to conduct an experiment in class to see if your classmates prefer the taste of regular Coke or Diet Coke.</p>
+
+<p>(a) Which of the following is the best outline of a design for this study?<br/>[AB0]</p>
+
+<p>(b) What would make this a double-blind experiment?<br/>[AB1]</p>
+
+<p><small>Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>For a good experiment we need randomization and blinding. Here is one possible outline:</p>
+<ul>
+<li>Prepare two cups for each participant, one containing regular Coke and the other containing Diet Coke. Make sure the cups are identical and contain equal amounts of soda. Label the cups A (regular) and B (diet). (Be sure to randomize A and B for each trial!)</li>
+<li>Give each participant the two cups, one cup at a time, in random order, and ask the participant to record a value that indicates how much she liked the beverage. Be sure that neither the participant nor the person handing out the cups knows the identity of the beverage to make this a double-blind experiment. (Answers may vary.)</li>
+</ul>

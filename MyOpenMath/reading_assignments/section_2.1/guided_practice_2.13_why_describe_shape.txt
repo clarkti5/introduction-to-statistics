@@ -1,0 +1,67 @@
+MyOpenMath question: Reading 2.1, Guided Practice 2.13, Why describe the shape of a distribution?
+Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0)
+=====================================================================
+
+HOW TO ADD THIS QUESTION
+1. In the question editor, set "Question type" to Multipart.
+2. Paste each section below into the matching box in the editor:
+   COMMON CONTROL, QUESTION TEXT, DETAILED SOLUTION.
+   (Paste QUESTION TEXT with the rich-text editor toggled OFF, so the
+   HTML is kept as written.)
+3. Under "Image files", upload severalDiffDistWithSdOf1.png (it is in this folder),
+   set its variable name to:   threedist
+   and its description to:
+   Three distributions stacked top to bottom, each with mean 0 and standard deviation 1: top, two spikes at -1 and 1; middle, a symmetric bell shape; bottom, a unimodal shape with a long right tail.
+4. License: Creative Commons BY-SA (the textbook is CC BY-SA 3.0).
+5. In the Detailed solution options, show it with the answer key.
+6. In the assessment, set this question to 3 tries (see 00_assignment_setup.txt).
+
+ABOUT THE QUESTION
+- Four parts, equally weighted: the shape of each of the three
+  distributions (same drop-down, not shuffled) and why a description
+  of shape matters (multiple choice).
+- Uses the book's numbers (no randomization), so it matches the reading.
+
+
+=====================================================================
+COMMON CONTROL
+=====================================================================
+// Reading 2.1: Guided Practice 2.13, Why describe the shape of a distribution? (OpenIntro Statistics 4e)
+$anstypes = "choices,choices,choices,choices"
+
+loadlibrary("stats")
+$questions[0] = array("unimodal and symmetric","unimodal and right skewed","unimodal and left skewed","bimodal")
+$displayformat[0] = "select"
+$noshuffle[0] = "all"
+$answer[0] = 3
+$questions[1] = array("unimodal and symmetric","unimodal and right skewed","unimodal and left skewed","bimodal")
+$displayformat[1] = "select"
+$noshuffle[1] = "all"
+$answer[1] = 0
+$questions[2] = array("unimodal and symmetric","unimodal and right skewed","unimodal and left skewed","bimodal")
+$displayformat[2] = "select"
+$noshuffle[2] = "all"
+$answer[2] = 1
+$questions[3] = array("They have the same mean and standard deviation but look very different, so center and variability alone don't describe a distribution.","They have different means, so the shape is not needed.","They have different standard deviations, so the shape is not needed.","The shape tells us the mean and standard deviation.")
+$answer[3] = 0
+
+=====================================================================
+QUESTION TEXT
+=====================================================================
+<p style="background:#f6f1e7; border-left:4px solid #b07d2e; padding:0.4em 0.8em;"><em>Guided Practice: you get three tries; then the book&rsquo;s answer is shown.</em></p>
+
+<p>A good description of the shape of a distribution should include modality and whether the distribution is symmetric or skewed to one side. The three distributions below all have mean `mu = 0` and standard deviation `sigma = 1`.</p>
+<p style="text-align:center;">$threedist</p>
+
+<p>Top distribution: [AB0]</p>
+<p>Middle distribution: [AB1]</p>
+<p>Bottom distribution: [AB2]</p>
+
+<p>Why is a description of shape important?<br/>[AB3]</p>
+
+<p><small>Guided Practice 2.13, OpenIntro Statistics Section 2.1. Adapted from OpenIntro Statistics, 4th edition (CC BY-SA 3.0).</small></p>
+
+=====================================================================
+DETAILED SOLUTION
+=====================================================================
+<p>The figure shows three distributions that look quite different, but all have the same mean, variance, and standard deviation. Using modality, we can distinguish between the first plot (bimodal) and the last two (unimodal). Using skewness, we can distinguish between the last plot (right skewed) and the first two. While a picture, like a histogram, tells a more complete story, we can use modality and shape (symmetry/skew) to characterize basic information about a distribution.</p>

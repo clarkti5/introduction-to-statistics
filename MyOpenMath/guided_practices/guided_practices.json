@@ -1,0 +1,1730 @@
+[
+ {
+  "num": "1.1",
+  "label": null,
+  "chnum": 1,
+  "section": "1.1 Case study: using stents to prevent strokes",
+  "file": "guided_practice_1.1_224_patients_treatment_group_45_had.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "1.2",
+  "label": null,
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "guided_practice_1.2_grade_first_loan_home_ownership_status.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "1.3",
+  "label": null,
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "guided_practice_1.3_grades_assignments_quizzes_exams_course_often.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "1.4",
+  "label": "desc_county_as_data_matrix",
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "guided_practice_1.4_data_3_142_counties_united_states.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "1.6",
+  "label": null,
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "guided_practice_1.6_experiment_evaluating_effectiveness_new_drug_treating.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "1.7",
+  "label": null,
+  "chnum": 1,
+  "section": "1.2 Data basics",
+  "file": "guided_practice_1.7_examine_variables_loan50_data_set_which.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "1.9",
+  "label": "identifyingThePopulationForTwoQuestionsInPopAndSampSubsection",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "guided_practice_1.9_second_third_questions_above_identify_target.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "1.11",
+  "label": null,
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "guided_practice_1.11_easily_access_ratings_products_sellers_companies.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "1.12",
+  "label": "sunscreenLurkingExample",
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "guided_practice_1.12_observational_study_tracked_sunscreen_use_skin.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "1.13",
+  "label": null,
+  "chnum": 1,
+  "section": "1.3 Sampling principles and strategies",
+  "file": "guided_practice_1.13_shows_negative_association_between_homeownership_rate.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "1.16",
+  "label": null,
+  "chnum": 1,
+  "section": "1.4 Experiments",
+  "file": "guided_practice_1.16_look_back_study_where_researchers_were.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "1.17",
+  "label": "gp_sham_surgery",
+  "chnum": 1,
+  "section": "1.4 Experiments",
+  "file": "guided_practice_1.17_study_could_researchers_have_employed_placebo.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.2",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.2_scatterplots_reveal_about_data_they_useful.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.3",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.3_describe_two_variables_have_horseshoe_shaped.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.4",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.4_examine_equation_mean_correspond_you_infer.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.5",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.5_was_sample_loans.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.9",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.9_take_look_at_dot_plots_you.html",
+  "referenced_figures": 2,
+  "has_answer": true
+ },
+ {
+  "num": "2.10",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.10_besides_mean_since_was_labeled_you.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.12",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.12_height_measurements_young_students_adult_teachers.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.13",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.13_concept_shape_distribution_was_introduced_good.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "2.15",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.15_percent_data_fall_between_median_percent.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.16",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.16_using_estimate_following_values_interest_rate.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "2.17",
+  "label": "interestRateWhichIsMoreRobust",
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.17_which_more_affected_by_extreme_observations.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "2.19",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.19_distribution_loan_amounts_loan50_data_set.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.22",
+  "label": null,
+  "chnum": 2,
+  "section": "2.1 Examining numerical data",
+  "file": "guided_practice_2.22_interesting_features_evident_median_hh_income.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.23",
+  "label": null,
+  "chnum": 2,
+  "section": "2.2 Considering categorical data",
+  "file": "guided_practice_2.23_0_451_represent_b_0_802.html",
+  "referenced_figures": 2,
+  "has_answer": true
+ },
+ {
+  "num": "2.24",
+  "label": null,
+  "chnum": 2,
+  "section": "2.2 Considering categorical data",
+  "file": "guided_practice_2.24_0_122_at_intersection_joint_own.html",
+  "referenced_figures": 2,
+  "has_answer": true
+ },
+ {
+  "num": "2.28",
+  "label": "comparingPriceByTypeExercise",
+  "chnum": 2,
+  "section": "2.2 Considering categorical data",
+  "file": "guided_practice_2.28_use_plots_compare_incomes_counties_across.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "2.29",
+  "label": null,
+  "chnum": 2,
+  "section": "2.2 Considering categorical data",
+  "file": "guided_practice_2.29_components_each_plot_you_find_most.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "2.31",
+  "label": null,
+  "chnum": 2,
+  "section": "2.3 Case study: malaria vaccine",
+  "file": "guided_practice_2.31_dont_think_side_room_person_sits.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.32",
+  "label": null,
+  "chnum": 2,
+  "section": "2.3 Case study: malaria vaccine",
+  "file": "guided_practice_2.32_observational_study_experiment_implications_study_type.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "2.34",
+  "label": "malaria_vaccine_20_exp_summary_rand_1_diff",
+  "chnum": 2,
+  "section": "2.3 Case study: malaria vaccine",
+  "file": "guided_practice_2.34_difference_infection_rates_between_two_simulated.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "3.6",
+  "label": "randomProcessExercise",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.6_random_processes_include_rolling_die_flipping.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.7",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.7_interested_probability_rolling_1_4_5.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.8",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.8_loans_data_set_homeownership_variable_described.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.9",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.9_verify_probability_event_using_addition_rule.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.10",
+  "label": "exerExaminingDisjointSetsABD",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.10_using_as_reference_outcomes_represented_by.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "3.11",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.11_you_confirmed_from_disjoint_compute_probability.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "3.12",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.12_probability_randomly_selected_card_diamond_b.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.13",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.13_disjoint_describe_why_implies_b_using.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.14",
+  "label": "emailSpamNumberVennExer",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.14_loans_data_set_describing_10_000.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.15",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.15_use_your_venn_diagram_from_determine.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.16",
+  "label": "usHouseholdIncomeDistsExercise",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.16_suggests_three_distributions_household_income_united.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "3.17",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.17_compute_rolling_1_4_5_6.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.18",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.18_events_1_2_4_6_shown.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "3.19",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.19_let_represent_event_where_roll_two.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "3.20",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.20_find_following_probabilities_rolling_two_dice.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.22",
+  "label": "ex2Handedness",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.22_about_9_people_left_handed_2.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.23",
+  "label": "ex5Handedness",
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.23_5_people_selected_at_random_probability.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.24",
+  "label": null,
+  "chnum": 3,
+  "section": "3.1 Defining probability",
+  "file": "guided_practice_3.24_three_people_selected_at_random_probability.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.28",
+  "label": null,
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.28_verify_represents_probability_distribution_events_disjoint.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "3.29",
+  "label": "fashionProbOfMLNotGivenTruthNot",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.29_write_out_following_statement_conditional_probability.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "3.30",
+  "label": "whyCondProbSumTo1",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.30_determine_probability_algorithm_incorrect_known_photo.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.31",
+  "label": "probDiedIfNotInoculated",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.31_write_out_formal_notation_probability_randomly.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.32",
+  "label": null,
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.32_determine_probability_inoculated_person_died_from.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.33",
+  "label": "SmallpoxInoculationObsExpExercise",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.33_people_boston_self_selected_whether_not.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.35",
+  "label": null,
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.35_use_inoculated_yes_result_lived_inoculated.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "3.36",
+  "label": null,
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.36_97_54_inoculated_people_lived_proportion.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.37",
+  "label": null,
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.37_based_probabilities_computed_above_appear_inoculation.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.38",
+  "label": "condProbOfRollingA1AfterOne1",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.38_let_represent_outcomes_rolling_two_dice.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.39",
+  "label": null,
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.39_ron_watching_roulette_table_casino_notices.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.41",
+  "label": null,
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.41_after_introductory_statistics_course_78_students.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.43",
+  "label": "exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsASportingEvent",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.43_jose_visits_campus_every_thursday_evening.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.45",
+  "label": "exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsAnAcademicEvent",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.45_use_information_previous_exercise_example_verify.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.46",
+  "label": "exerciseForParkingLotOnCampusBeingFullAndWhetherOrNotThereIsNoEvent",
+  "chnum": 3,
+  "section": "3.2 Conditional probability",
+  "file": "guided_practice_3.46_you_found_parking_lot_full_probability.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.49",
+  "label": null,
+  "chnum": 3,
+  "section": "3.3 Sampling from a small population",
+  "file": "guided_practice_3.49_rule_permitted_us_multiply_probabilities.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.51",
+  "label": null,
+  "chnum": 3,
+  "section": "3.3 Sampling from a small population",
+  "file": "guided_practice_3.51_under_setup_probability_being_picked_answer.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.52",
+  "label": "raffleOf30TicketsWWOReplacement",
+  "chnum": 3,
+  "section": "3.3 Sampling from a small population",
+  "file": "guided_practice_3.52_your_department_holding_raffle_they_sell.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.53",
+  "label": "followUpToRaffleOf30TicketsWWOReplacement",
+  "chnum": 3,
+  "section": "3.3 Sampling from a small population",
+  "file": "guided_practice_3.53_compare_your_answers_much_influence_sampling.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.55",
+  "label": null,
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "guided_practice_3.55_you_surprised_bookstore_sold_slightly_more.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.59",
+  "label": null,
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "guided_practice_3.59_bookstore_also_offers_chemistry_textbook_159.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.62",
+  "label": "elenaIsSellingATVAndBuyingAToasterOvenAtAnAuction",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "guided_practice_3.62_elena_selling_tv_at_cash_auction.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.63",
+  "label": null,
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "guided_practice_3.63_based_past_auctions_elena_figures_she.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.64",
+  "label": "explainWhyThereIsUncertaintyInTheSum",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "guided_practice_3.64_you_surprised_johns_weekly_commute_wasnt.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.66",
+  "label": "expectedChangeInLeonardsStockPortfolio",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "guided_practice_3.66_caterpillar_stock_has_recently_been_rising.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.67",
+  "label": null,
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "guided_practice_3.67_you_should_have_found_leonard_expects.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.69",
+  "label": null,
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "guided_practice_3.69_computation_relied_important_assumption_commute_time.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.70",
+  "label": "elenaIsSellingATVAndBuyingAToasterOvenAtAnAuctionVariability",
+  "chnum": 3,
+  "section": "3.4 Random variables",
+  "file": "guided_practice_3.70_elenas_two_auctions_from_these_auctions.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.73",
+  "label": null,
+  "chnum": 3,
+  "section": "3.5 Continuous distributions",
+  "file": "guided_practice_3.73_three_us_adults_randomly_selected_probability.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "3.75",
+  "label": null,
+  "chnum": 3,
+  "section": "3.5 Continuous distributions",
+  "file": "guided_practice_3.75_persons_height_rounded_nearest_centimeter_there.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.1",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.1_write_down_short_hand_normal_distribution.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.3",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.3_use_toms_act_score_24_along.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.4",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.4_let_represent_random_variable_from_observe.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.5",
+  "label": "headLZScore",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.5_head_lengths_brushtail_possums_follow_normal.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.6",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.6_which_observations_more_unusual.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.8",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.8_probability_shannon_scoring_at_least_1190.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.10",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.10_use_results_compute_proportion_sat_takers.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.11",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.11_stuart_earned_sat_score_1500_draw.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.12",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.12_mike_57_jose_64_they_both.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.15",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.15_sat_scores_follow_percentile_sat_scores.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.16",
+  "label": "more74Less69",
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.16_adult_male_heights_follow_probability_randomly.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.18",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.18_sat_scores_follow_percent_sat_takers.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.19",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.19_adult_male_heights_follow_percent_adult.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.20",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.20_use_software_calculator_probability_table_confirm.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.21",
+  "label": null,
+  "chnum": 4,
+  "section": "4.1 Normal distribution",
+  "file": "guided_practice_4.21_sat_scores_closely_follow_normal_model.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.23",
+  "label": null,
+  "chnum": 4,
+  "section": "4.2 Geometric distribution",
+  "file": "guided_practice_4.23_probability_particular_case_not_exceed_their.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.25",
+  "label": null,
+  "chnum": 4,
+  "section": "4.2 Geometric distribution",
+  "file": "guided_practice_4.25_determine_more_clever_way_solve_show.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.27",
+  "label": null,
+  "chnum": 4,
+  "section": "4.2 Geometric distribution",
+  "file": "guided_practice_4.27_using_results_from_appropriate_use_normal.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.29",
+  "label": null,
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "guided_practice_4.29_verify_scenario_where_brittany_only_one.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.31",
+  "label": null,
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "guided_practice_4.31_randomly_sampled_40_case_files_from.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.32",
+  "label": null,
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "guided_practice_4.32_probability_random_smoker_will_develop_severe.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.33",
+  "label": "noMoreThanOneFriendWSevereLungCondition",
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "guided_practice_4.33_these_four_friends_not_know_each.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.34",
+  "label": null,
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "guided_practice_4.34_probability_at_least_2_your_4.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.35",
+  "label": null,
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "guided_practice_4.35_you_have_7_friends_who_smokers.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.36",
+  "label": null,
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "guided_practice_4.36_why_true_any_number.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.37",
+  "label": null,
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "guided_practice_4.37_many_ways_you_arrange_one_success.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.39",
+  "label": null,
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "guided_practice_4.39_here_binomial_model_when_probability_success.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "4.41",
+  "label": null,
+  "chnum": 4,
+  "section": "4.3 Binomial distribution",
+  "file": "guided_practice_4.41_use_normal_model_estimate_probability_observing.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.43",
+  "label": null,
+  "chnum": 4,
+  "section": "4.4 Negative binomial distribution",
+  "file": "guided_practice_4.43_brian_very_diligent_his_attempts_he.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.45",
+  "label": "probOfEachSeqOfSixTriesToGetFourSuccesses",
+  "chnum": 4,
+  "section": "4.4 Negative binomial distribution",
+  "file": "guided_practice_4.45_each_sequence_has_exactly_two_failures.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "4.47",
+  "label": null,
+  "chnum": 4,
+  "section": "4.4 Negative binomial distribution",
+  "file": "guided_practice_4.47_negative_binomial_distribution_requires_each_kick.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.48",
+  "label": null,
+  "chnum": 4,
+  "section": "4.4 Negative binomial distribution",
+  "file": "guided_practice_4.48_assume_brians_kick_attempts_independent_probability.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "4.49",
+  "label": null,
+  "chnum": 4,
+  "section": "4.4 Negative binomial distribution",
+  "file": "guided_practice_4.49_70_days_hospital_admits_at_least.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.5",
+  "label": null,
+  "chnum": 5,
+  "section": "5.1 Point estimates and sampling variability",
+  "file": "guided_practice_5.5_discussed_smaller_sample_tend_produce_less.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.6",
+  "label": null,
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "guided_practice_5.6_want_very_certain_capture_population_proportion.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.9",
+  "label": "leadInForMakingA99PercentCIExercise",
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "guided_practice_5.9_normally_distributed_random_variable_probability_value.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "5.14",
+  "label": null,
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "guided_practice_5.14_answer_following_two_questions_about_confidence.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.15",
+  "label": "pew_wind_turbine_support_normal_dist_gp",
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "guided_practice_5.15_pew_research_poll_about_solar_energy.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.16",
+  "label": null,
+  "chnum": 5,
+  "section": "5.2 Confidence intervals for a proportion",
+  "file": "guided_practice_5.16_90_confidence_interval_solar_energy_survey.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.17",
+  "label": "hypTestCourtExample",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "guided_practice_5.17_us_court_considers_two_possible_claims.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.19",
+  "label": null,
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "guided_practice_5.19_another_example_real_world_hypothesis_testing.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.22",
+  "label": "roslingB_hypothesis_setup",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "guided_practice_5.22_lets_move_onto_second_question_posed.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.23",
+  "label": "roslingB_normality",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "guided_practice_5.23_time_took_larger_sample_228_college.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.25",
+  "label": "whatAreTheErrorTypesInUSCourts",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "guided_practice_5.25_us_court_defendant_either_innocent_guilty.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "5.27",
+  "label": "howToReduceType2ErrorsInUSCourts",
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "guided_practice_5.27_could_reduce_type_2_error_rate.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.32",
+  "label": null,
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "guided_practice_5.32_majority_americans_support_oppose_nuclear_arms.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "5.36",
+  "label": null,
+  "chnum": 5,
+  "section": "5.3 Hypothesis testing for a proportion",
+  "file": "guided_practice_5.36_part_inside_machine_very_expensive_replace.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.2",
+  "label": "seOfPropOfPDBorrowersSupportReg",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "guided_practice_6.2_estimate_standard_error_because_unknown_standard.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.4",
+  "label": "paydayCC_hypotheses_gp",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "guided_practice_6.4_set_up_hypotheses_evaluate_whether_borrowers.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.5",
+  "label": "paydayCC_conditions_gp",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "guided_practice_6.5_payday_loan_borrowers_support_regulation_require.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.8",
+  "label": "tire_failure_rate_3_samp_size_calc",
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "guided_practice_6.8_manager_about_oversee_mass_production_new.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.10",
+  "label": null,
+  "chnum": 6,
+  "section": "6.1 Inference for a single proportion",
+  "file": "guided_practice_6.10_want_continually_track_support_payday_borrowers.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.13",
+  "label": null,
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "guided_practice_6.13_5_year_experiment_was_conducted_evaluate.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.14",
+  "label": null,
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "guided_practice_6.14_study_experiment_observational_study.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.15",
+  "label": "htFormammogramStudySummaryTable",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "guided_practice_6.15_set_up_hypotheses_test_whether_there.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.19",
+  "label": "carWheelBladeManufacturer",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "guided_practice_6.19_quadcopter_company_considering_new_manufacturer_rotor.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.21",
+  "label": "derivingSEForDiffOfTwoMeansExercise",
+  "chnum": 6,
+  "section": "6.2 Difference of two proportions",
+  "file": "guided_practice_6.21_prerequisite_rewrite_equation_above_different_way.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.23",
+  "label": null,
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "guided_practice_6.23_twelve_percent_population_hispanic_9_represent.html",
+  "referenced_figures": 1,
+  "has_answer": false
+ },
+ {
+  "num": "6.24",
+  "label": "exerChiSquareDistributionDescriptionWithMoreDOF",
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "guided_practice_6.24_shows_three_chi_square_distributions_center.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "6.28",
+  "label": null,
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "guided_practice_6.28_shows_cutoff_11_7_chi_square.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.29",
+  "label": null,
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "guided_practice_6.29_shows_cutoff_10_chi_square_distribution.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.30",
+  "label": null,
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "guided_practice_6.30_shows_cutoff_9_21_chi_square.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.34",
+  "label": null,
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "guided_practice_6.34_provides_set_count_data_waiting_times.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "6.35",
+  "label": null,
+  "chnum": 6,
+  "section": "6.3 Testing for goodness of fit using chi-square",
+  "file": "guided_practice_6.35_because_expected_counts_all_at_least.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.39",
+  "label": "iPodExComputeExpBB",
+  "chnum": 6,
+  "section": "6.4 Testing for independence in two-way tables",
+  "file": "guided_practice_6.39_questions_were_actually_equally_effective_meaning.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.42",
+  "label": null,
+  "chnum": 6,
+  "section": "6.4 Testing for independence in two-way tables",
+  "file": "guided_practice_6.42_chi_square_test_two_way_table.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "6.43",
+  "label": null,
+  "chnum": 6,
+  "section": "6.4 Testing for independence in two-way tables",
+  "file": "guided_practice_6.43_compute_chi_square_test_statistic_data.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "6.44",
+  "label": null,
+  "chnum": 6,
+  "section": "6.4 Testing for independence in two-way tables",
+  "file": "guided_practice_6.44_because_there_3_rows_2_columns.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.5",
+  "label": null,
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "guided_practice_7.5_proportion_distribution_19_degrees_freedom_falls.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.10",
+  "label": "croakerWhiteFishPacificExerConditions",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "guided_practice_7.10_fdas_webpage_provides_some_data_mercury.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.12",
+  "label": "croakerWhiteFish90ci",
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "guided_practice_7.12_using_information_results_compute_90_confidence.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.13",
+  "label": null,
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "guided_practice_7.13_90_confidence_interval_from_0_256.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.14",
+  "label": null,
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "guided_practice_7.14_appropriate_hypotheses_context.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.15",
+  "label": null,
+  "chnum": 7,
+  "section": "7.1 One-sample means with the \\(t\\) -distribution",
+  "file": "guided_practice_7.15_data_come_from_simple_random_sample.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "7.19",
+  "label": null,
+  "chnum": 7,
+  "section": "7.2 Paired data",
+  "file": "guided_practice_7.19_create_95_confidence_interval_average_price.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.20",
+  "label": null,
+  "chnum": 7,
+  "section": "7.2 Paired data",
+  "file": "guided_practice_7.20_have_strong_evidence_amazon_average_less.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "7.24",
+  "label": "babySmokeCalcForWeight",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "guided_practice_7.24_summary_statistics_may_useful_point_estimate.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "7.26",
+  "label": null,
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "guided_practice_7.26_weve_seen_much_research_suggesting_smoking.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.27",
+  "label": "babySmokeHTIDingHowToDetectDifferences",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "guided_practice_7.27_made_type_2_error_there_difference.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.28",
+  "label": "htSetupForEvaluatingTwoExamVersions",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "guided_practice_7.28_construct_hypotheses_evaluate_whether_observed_difference.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.29",
+  "label": "conditionsForTDistForEvaluatingTwoExamVersions",
+  "chnum": 7,
+  "section": "7.3 Difference of two means",
+  "file": "guided_practice_7.29_evaluate_hypotheses_using_distribution_must_first.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.36",
+  "label": null,
+  "chnum": 7,
+  "section": "7.4 Power calculations for a difference of means",
+  "file": "guided_practice_7.36_calculate_power_detect_change_3_mmhg.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.38",
+  "label": null,
+  "chnum": 7,
+  "section": "7.4 Power calculations for a difference of means",
+  "file": "guided_practice_7.38_targeted_power_was_90_were_using.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.39",
+  "label": null,
+  "chnum": 7,
+  "section": "7.4 Power calculations for a difference of means",
+  "file": "guided_practice_7.39_some_considerations_important_determining_power_should.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.42",
+  "label": "nullHypForOBPAgainstPosition",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "guided_practice_7.42_null_hypothesis_under_consideration_following_write.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.45",
+  "label": null,
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "guided_practice_7.45_baseball_data_identify_degrees_freedom_associated.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "7.48",
+  "label": "exerExaminingAnovaSummaryTableForMidtermData",
+  "chnum": 7,
+  "section": "7.5 Comparing many means with ANOVA",
+  "file": "guided_practice_7.48_anova_was_conducted_midterm_data_summary.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "8.3",
+  "label": null,
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "guided_practice_8.3_model_underestimates_observation_will_residual_positive.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "8.4",
+  "label": null,
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "guided_practice_8.4_compute_residuals_observation_observation_figure_using.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "8.6",
+  "label": null,
+  "chnum": 8,
+  "section": "8.1 Fitting a line, residuals, and correlation",
+  "file": "guided_practice_8.6_no_straight_line_good_fit_data.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "8.7",
+  "label": null,
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "guided_practice_8.7_correlation_positive_negative.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "8.8",
+  "label": null,
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "guided_practice_8.8_should_have_concerns_about_applying_least.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "8.9",
+  "label": "findingTheSlopeOfTheLSRLineForIncomeAndAid",
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "guided_practice_8.9_using_summary_statistics_compute_slope_regression.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "8.15",
+  "label": null,
+  "chnum": 8,
+  "section": "8.2 Least squares regression",
+  "file": "guided_practice_8.15_linear_model_has_very_strong_negative.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "8.18",
+  "label": null,
+  "chnum": 8,
+  "section": "8.4 Inference for linear regression",
+  "file": "guided_practice_8.18_data_great_depression_1934_1938_were.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "8.22",
+  "label": null,
+  "chnum": 8,
+  "section": "8.4 Inference for linear regression",
+  "file": "guided_practice_8.22_shows_statistical_software_output_from_fitting.html",
+  "referenced_figures": 2,
+  "has_answer": true
+ },
+ {
+  "num": "9.5",
+  "label": null,
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "guided_practice_9.5_compute_average_interest_rate_borrowers_whose.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.6",
+  "label": null,
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "guided_practice_9.6_interpret_coefficients_income_ver_model.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.7",
+  "label": null,
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "guided_practice_9.7_much_larger_interest_rate_expect_borrower.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.9",
+  "label": null,
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "guided_practice_9.9_coefficient_variable_credit_util_represent_point.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.12",
+  "label": null,
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "guided_practice_9.12_estimated_value_intercept_1_925_one.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.13",
+  "label": "computeUnadjR2ForFullLoansModel",
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "guided_practice_9.13_variance_residuals_model_given_18_53.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.14",
+  "label": null,
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "guided_practice_9.14_there_were_auctions_loans_data_set.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.15",
+  "label": null,
+  "chnum": 9,
+  "section": "9.1 Introduction to multiple regression",
+  "file": "guided_practice_9.15_you_added_another_predictor_model_but.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.19",
+  "label": null,
+  "chnum": 9,
+  "section": "9.2 Model selection",
+  "file": "guided_practice_9.19_examine_which_considers_model_including_all.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "9.20",
+  "label": "condNewVarForMarioKartOnly",
+  "chnum": 9,
+  "section": "9.4 Multiple regression case study: Mario Kart",
+  "file": "guided_practice_9.20_fit_linear_regression_model_games_condition.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.21",
+  "label": "eqForMultRegrOfTotalPrForAllPredWithCoef",
+  "chnum": 9,
+  "section": "9.4 Multiple regression case study: Mario Kart",
+  "file": "guided_practice_9.21_write_out_models_equation_using_point.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "9.22",
+  "label": null,
+  "chnum": 9,
+  "section": "9.4 Multiple regression case study: Mario Kart",
+  "file": "guided_practice_9.22_coefficient_variable_wii_wheels_represent_point.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.23",
+  "label": "computeMultipleRegressionResidualForMarioKart",
+  "chnum": 9,
+  "section": "9.4 Multiple regression case study: Mario Kart",
+  "file": "guided_practice_9.23_compute_residual_first_observation_using_equation.html",
+  "referenced_figures": 1,
+  "has_answer": true
+ },
+ {
+  "num": "9.26",
+  "label": null,
+  "chnum": 9,
+  "section": "9.4 Multiple regression case study: Mario Kart",
+  "file": "guided_practice_9.26_eliminated_duration_variable_which_resulted_model.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.27",
+  "label": "totPrPredictionUsedStockPhotoTwoWheels",
+  "chnum": 9,
+  "section": "9.4 Multiple regression case study: Mario Kart",
+  "file": "guided_practice_9.27_after_eliminating_auctions_duration_from_model.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ },
+ {
+  "num": "9.28",
+  "label": null,
+  "chnum": 9,
+  "section": "9.4 Multiple regression case study: Mario Kart",
+  "file": "guided_practice_9.28_you_surprised_seller_from_didnt_get.html",
+  "referenced_figures": 0,
+  "has_answer": true
+ }
+]
