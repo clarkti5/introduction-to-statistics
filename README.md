@@ -1,5 +1,5 @@
 # An Introduction to Statistics
-This repository contains free materials for an introductory statistics course with applications implemented in Python. Elements of [OpenIntro Statistics by Diez, Çetinkaya-Rundel, and Barr](https://www.openintro.org/book/os/) were adapted into Colab Notebooks for a more hands-on overview of the concepts.
+This repository contains free materials for an introductory statistics course with applications implemented in Python. Elements of [OpenIntro Statistics by Diez, Çetinkaya-Rundel, and Barr](https://www.openintro.org/book/os/) were adapted into Colab Notebooks for a more hands-on overview of the concepts. An HTML conversion of the textbook is also available here.
 
 ## Student Learning Outcomes
 
